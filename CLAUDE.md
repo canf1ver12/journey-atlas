@@ -61,9 +61,24 @@
   "stops": [
     {"type": "meal", "meal": "breakfast", "start": "08:00", "end": "08:30"},
     {"type": "place", "place_id": "frauenkirche", "start": "08:40", "end": "09:10"}
-  ]
+  ],
+  "highlights": ["先逛舊城區的教堂，走路就到", "王宮排在開館後，避開人潮"]
 }
 ```
+
+`highlights` 是 2 到 4 點條列的安排理由，每點 25 字以內，不重複時間和花費數字（畫面上已經有）
+
+### 輸出頁面（`planner/render.py`）
+
+- 每個景點都要有 Google 地圖連結（用德文名稱加 München 搜尋）
+- 要買票的景點先寫出門票價格，有官方購票網站就附連結，沒有就寫 `ticket_note` 或「現場購票」，免費的寫「免費」
+- 花費明細下面的行程重點用條列，不用整段文字
+
+## 未來擴充（這一版不做）
+
+- 不同身分的門票價格：學生、65 歲以上、兒童等。目前 `price_eur` 只有成人全票，之後改成 `prices: {"adult": 10, "student": 9, ...}`，使用者輸入加上身分
+- 具體的餐廳和旅館
+- 多日行程、多人投票、旅行手帳、旅行知識庫
 
 ### 軟性偏好（由另一個 LLM 呼叫檢查）
 
@@ -108,6 +123,7 @@
 │   ├── prompts.py           # 排程、偏好檢查、修正的 Prompt 和 JSON Schema
 │   ├── validator.py         # 硬性限制檢查（純程式）
 │   ├── agent.py             # 排程、偏好檢查、修正的迴圈
+│   ├── render.py            # 輸出地圖加時間軸的 HTML（Leaflet + OpenStreetMap）
 │   └── travel.py            # 移動時間估算
 ├── examples/                # 使用者需求範例
 ├── runs/                    # 每次執行的完整紀錄（不進 git）
@@ -115,7 +131,11 @@
 │   ├── scenarios.json       # 6 個有陷阱的測試情境
 │   └── results/             # 每次實驗的 summary.md 和 raw.json
 ├── tests/                   # pytest
-├── scripts/                 # 手動執行的檢查工具，檔名用 check_ 開頭，不要用 test_ 開頭
+├── scripts/
+│   ├── check_claude_cli.py  # 確認 claude -p 能用（手動執行的檢查工具用 check_ 開頭，不要用 test_）
+│   ├── run_plan.py          # 排一次行程，輸出紀錄 JSON 和地圖 HTML
+│   ├── run_experiment.py    # 跑 6 個情境的實驗
+│   └── render_run.py        # 把跑過的結果重新畫成 HTML，不花訂閱額度
 └── devlog/                  # 開發日誌和截圖（作業註二用，不進 git）
 ```
 
