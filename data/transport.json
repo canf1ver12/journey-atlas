@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "note": "第一版不呼叫地圖 API，用兩點直線距離估算移動時間和費用",
+    "compiled_on": "2026-12-10"
+  },
+  "walking": {
+    "max_distance_km": 1.2,
+    "speed_kmh": 4.5,
+    "detour_factor": 1.3,
+    "note": "1.2 公里內走路。直線距離乘 1.3 模擬實際路線會繞路"
+  },
+  "transit": {
+    "speed_kmh": 20,
+    "overhead_min": 10,
+    "detour_factor": 1.3,
+    "note": "超過 1.2 公里搭大眾運輸。加 10 分鐘走到車站和等車的時間"
+  },
+  "fares": {
+    "single_ride_eur": 4.2,
+    "day_ticket_eur": 10.8,
+    "rule": "總交通費 = min(搭乘次數 × 單程票價, 一日票價)。所有景點都在 Zone M 內，Zone M 單程票不管坐多遠都是同一個價格",
+    "source": "MVV 2027-01-01 新票價公告：一日票 Zone M 漲到 10.80，Zone M 單程票價格維持不變（4.20）",
+    "source_url": "https://www.mvv-muenchen.de/en/mvv-im-ueberblick/die-gesellschaft/press/press-releases/neue-fahrpreise-im-mvv-zum-01012027/",
+    "verified": true,
+    "ticket_url": "https://www.mvg.de/ticketshop"
+  }
+}

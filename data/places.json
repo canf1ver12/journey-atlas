@@ -1,0 +1,556 @@
+{
+  "meta": {
+    "city": "München",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，測試日期都在 2027 年 1 到 3 月",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-10",
+    "compiled_by": "Claude 草擬，使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "marienplatz",
+      "name": "瑪利亞廣場與新市政廳",
+      "name_de": "Marienplatz / Neues Rathaus",
+      "name_en": "Marienplatz & New Town Hall",
+      "lat": 48.1374,
+      "lng": 11.5755,
+      "categories": [
+        "architecture",
+        "history",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price_eur": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "公共廣場，全天開放。報時鐘人偶表演 11:00、12:00",
+      "source": "公共空間，無需查證",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "frauenkirche",
+      "name": "聖母教堂",
+      "name_de": "Frauenkirche",
+      "name_en": "Frauenkirche (Cathedral of Our Lady)",
+      "lat": 48.1386,
+      "lng": 11.5736,
+      "categories": [
+        "church",
+        "architecture",
+        "history",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price_eur": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "20:00"
+        ],
+        "tue": [
+          "08:00",
+          "20:00"
+        ],
+        "wed": [
+          "08:00",
+          "20:00"
+        ],
+        "thu": [
+          "08:00",
+          "20:00"
+        ],
+        "fri": [
+          "08:00",
+          "20:00"
+        ],
+        "sat": [
+          "08:00",
+          "20:00"
+        ],
+        "sun": [
+          "08:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "教堂免費。彌撒時間不能參觀。南塔另外收費，這裡不含",
+      "source": "https://www.muenchen.de/sehenswuerdigkeiten/frauenkirche",
+      "verified": false,
+      "ticket_url": null
+    },
+    {
+      "id": "alter_peter",
+      "name": "聖彼得教堂鐘樓（老彼得）",
+      "name_de": "St. Peter / Alter Peter Turm",
+      "name_en": "St. Peter's Church Tower (Alter Peter)",
+      "lat": 48.1365,
+      "lng": 11.5759,
+      "categories": [
+        "viewpoint",
+        "church",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price_eur": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:30"
+        ],
+        "tue": [
+          "09:00",
+          "18:30"
+        ],
+        "wed": [
+          "09:00",
+          "18:30"
+        ],
+        "thu": [
+          "09:00",
+          "18:30"
+        ],
+        "fri": [
+          "09:00",
+          "18:30"
+        ],
+        "sat": [
+          "09:00",
+          "19:30"
+        ],
+        "sun": [
+          "09:00",
+          "19:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-01-01",
+        "2027-02-09"
+      ],
+      "note": "爬塔約 300 階，只收現金，不能事先預約，現場買票。2027-02-09 是狂歡節星期二（Faschingsdienstag）",
+      "source": "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter",
+      "verified": false,
+      "ticket_url": null
+    },
+    {
+      "id": "viktualienmarkt",
+      "name": "穀物市場",
+      "name_de": "Viktualienmarkt",
+      "name_en": "Viktualienmarkt",
+      "lat": 48.1351,
+      "lng": 11.5763,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price_eur": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "15:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "用冬季的最低營業時間（11 月到 3 月）。週日公休。逛市場免費，吃東西算在餐費裡",
+      "source": "https://www.muenchen.de/en/sights/viktualienmarkt",
+      "verified": false,
+      "ticket_url": null
+    },
+    {
+      "id": "residenz",
+      "name": "慕尼黑王宮博物館",
+      "name_de": "Residenzmuseum",
+      "name_en": "Residenz Museum (Munich Residence)",
+      "lat": 48.141,
+      "lng": 11.5788,
+      "categories": [
+        "palace",
+        "museum",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price_eur": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2027-01-01",
+        "2027-02-09"
+      ],
+      "note": "冬季（10/19 到 3 月）10:00 到 17:00，最後入場 16:00。只算王宮博物館，不含珍寶館",
+      "source": "https://www.muenchen.de/sehenswuerdigkeiten/residenz",
+      "verified": false,
+      "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm"
+    },
+    {
+      "id": "englischer_garten",
+      "name": "英國花園",
+      "name_de": "Englischer Garten",
+      "name_en": "English Garden",
+      "lat": 48.1501,
+      "lng": 11.5916,
+      "categories": [
+        "nature",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price_eur": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "公園全天開放，座標用 Monopteros 附近。冬天天黑早，建議 16:30 前",
+      "source": "公共空間，無需查證",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "deutsches_museum",
+      "name": "德意志博物館",
+      "name_de": "Deutsches Museum",
+      "name_en": "Deutsches Museum",
+      "lat": 48.1299,
+      "lng": 11.5834,
+      "categories": [
+        "museum",
+        "science",
+        "technology"
+      ],
+      "indoor": true,
+      "duration_min": 180,
+      "price_eur": 18,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-01-01",
+        "2027-02-09"
+      ],
+      "note": "每天 9:00 到 17:00，最後入場 16:30。成人票 18 歐元（使用者已確認）。2027 年的狂歡節星期二休館日待確認",
+      "source": "https://www.deutsches-museum.de/en/museum-island/visit/admission-and-tickets",
+      "verified": true,
+      "ticket_url": "https://tickets.deutsches-museum.de/en/Event/Kachel/deutsches-museum-muenchen/26247"
+    },
+    {
+      "id": "alte_pinakothek",
+      "name": "老繪畫陳列館",
+      "name_de": "Alte Pinakothek",
+      "name_en": "Alte Pinakothek (Old Pinakothek)",
+      "lat": 48.1482,
+      "lng": 11.57,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price_eur": 9,
+      "price_rules": [
+        {
+          "weekday": "sun",
+          "price_eur": 1
+        }
+      ],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "20:00"
+        ],
+        "wed": [
+          "10:00",
+          "20:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一休館。官網有兩種票價：常設展 9 歐元（週日 1 歐元），含特展 12 歐元（週日 4 歐元），這裡用常設展。最後入場時間官網沒寫，先抓關門前 30 分鐘",
+      "source": "https://www.pinakothek.de/en/visit",
+      "verified": false,
+      "ticket_url": "https://pinakothek.shop/#/tickets/time?museum_id=1"
+    },
+    {
+      "id": "nymphenburg",
+      "name": "寧芬堡宮",
+      "name_de": "Schloss Nymphenburg",
+      "name_en": "Nymphenburg Palace",
+      "lat": 48.1583,
+      "lng": 11.5033,
+      "categories": [
+        "palace",
+        "history",
+        "architecture",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price_eur": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:00"
+        ],
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-01-01",
+        "2027-02-09"
+      ],
+      "note": "冬季（10/16 到 3 月）10:00 到 16:00，最後入場約關門前 30 分鐘。只算宮殿本館 10 歐元（使用者已確認）。離市中心較遠",
+      "source": "https://www.schloss.bayern.de/deutsch/service/infomat/screen-pdf/nymphenburg_dt.pdf",
+      "verified": true,
+      "ticket_url": "https://www.schlossnymphenburg.de"
+    },
+    {
+      "id": "bmw_museum",
+      "name": "BMW 博物館",
+      "name_de": "BMW Museum",
+      "name_en": "BMW Museum",
+      "lat": 48.1769,
+      "lng": 11.5594,
+      "categories": [
+        "museum",
+        "technology",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price_eur": 17,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-01-01"
+      ],
+      "note": "週一休館，最後入場 17:30。不收現金。官方票價 17 歐元，第三方平台含快速通關的套票約 27 歐元，這裡用官方價",
+      "source": "https://bmwgroup-classic.com/en/museum.html",
+      "verified": true,
+      "ticket_url": "https://tkts.bmw-welt.com/en/articles?type=museum_admission&location=99ff4622-b905-403e-82dd-f239dbcacbb8&article=9a01b860-59c6-4fab-bd94-1f0b916d0fab"
+    }
+  ]
+}
