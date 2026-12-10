@@ -1,0 +1,212 @@
+"""排程、偏好檢查、修正三種 Prompt 和對應的 JSON Schema"""
+
+import json
+
+from planner.data import ticket_price, to_hhmm, to_minutes, weekday_of
+from planner.travel import estimate_leg
+from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
+
+# ---------- JSON Schema ----------
+
+TIME_PATTERN = "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+
+ITINERARY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "date": {"type": "string"},
+        "stops": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "type": {"type": "string", "enum": ["place", "meal"]},
+                    "place_id": {"type": "string"},
+                    "meal": {"type": "string", "enum": ["breakfast", "lunch", "dinner"]},
+                    "start": {"type": "string", "pattern": TIME_PATTERN},
+                    "end": {"type": "string", "pattern": TIME_PATTERN},
+                },
+                "required": ["type", "start", "end"],
+            },
+        },
+        "summary": {"type": "string"},
+    },
+    "required": ["date", "stops", "summary"],
+}
+
+PREFERENCE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "ok": {"type": "boolean"},
+        "issues": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "rule": {"type": "string", "enum": ["interests", "pace", "must_visit", "avoid"]},
+                    "message": {"type": "string"},
+                },
+                "required": ["rule", "message"],
+            },
+        },
+    },
+    "required": ["ok", "issues"],
+}
+
+PACE_RULES = {
+    "relaxed": "輕鬆：2 到 3 個景點",
+    "normal": "普通：3 到 4 個景點",
+    "packed": "緊湊：5 個以上景點",
+}
+
+# ---------- System prompts ----------
+
+PLANNER_SYSTEM = """你是慕尼黑一日行程規劃助手
+你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方
+你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好
+輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點"""
+
+CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程是否符合使用者的偏好
+你不需要檢查預算、時間、開放時間，那些由程式檢查
+只要有任何一條偏好沒有符合就把 ok 設成 false，並在 issues 用繁體中文具體說明是哪個景點、哪條偏好、建議怎麼改
+全部符合時 ok 設成 true，issues 留空"""
+
+REVISER_SYSTEM = """你是慕尼黑一日行程規劃助手，負責修正一份有問題的行程
+你會收到原本的行程，以及程式檢查和偏好檢查找到的問題
+請修正所有問題，盡量保留原本沒問題的部分
+你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方
+輸出的 summary 用繁體中文、台灣用語，說明這次改了什麼"""
+
+# ---------- 共用的情境資訊 ----------
+
+
+def _places_block(request, places):
+    date_str = request["date"]
+    day = weekday_of(date_str)
+    lines = []
+    for p in places.values():
+        hours = p["hours"].get(day)
+        if hours is None or date_str in p.get("closed_dates", []):
+            hours_text = "當天休館"
+        elif hours == ["00:00", "23:59"]:
+            hours_text = "全天開放"
+        else:
+            hours_text = f"{hours[0]} 到 {hours[1]}"
+            before = p.get("last_entry_before_close_min", 0)
+            if before:
+                hours_text += f"，最後入場 {to_hhmm(to_minutes(hours[1]) - before)}"
+        lines.append(
+            f"- {p['id']}｜{p['name']}（{p['name_en']}）｜類別：{', '.join(p['categories'])}"
+            f"｜門票 {ticket_price(p, date_str):g} 歐元｜建議停留 {p['duration_min']} 分鐘｜{hours_text}"
+        )
+    return "\n".join(lines)
+
+
+def _travel_block(request, places, transport):
+    """事先算好的移動時間表，扮演「查距離的工具」"""
+    start_id = request.get("start_location") or DEFAULT_START_LOCATION
+    ids = list(places)
+    if start_id not in ids:
+        ids.insert(0, start_id)
+    mode_zh = {"walk": "步行", "transit": "大眾運輸"}
+    lines = []
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            leg = estimate_leg(places[a], places[b], transport)
+            lines.append(f"- {a} ↔ {b}：{leg['minutes']} 分鐘（{mode_zh[leg['mode']]}）")
+    return "\n".join(lines)
+
+
+def _rules_block(request, transport):
+    fares = transport["fares"]
+    meals = "\n".join(
+        f"  - {key}（{r['name']}）：{r['window'][0]} 到 {r['window'][1]} 之間，至少 {r['min_duration']} 分鐘"
+        for key, r in MEAL_RULES.items()
+    )
+    return f"""硬性規則（程式會逐條檢查，違反就會被退回）：
+1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算
+2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門
+3. 當天休館的景點不能排
+4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間
+5. 第一站不能早於出發時間，最後一站不能晚於結束時間
+6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：
+{meals}
+7. 同一個景點只能排一次
+8. 只能用清單裡的 place_id
+交通費：每段「大眾運輸」算一次單程票 {fares['single_ride_eur']:g} 歐元，總額超過一日票 {fares['day_ticket_eur']:g} 歐元時以一日票計算，步行免費"""
+
+
+def _request_block(request, places):
+    def names(ids):
+        return "、".join(f"{i}（{places[i]['name']}）" if i in places else i for i in ids) or "無"
+
+    day_zh = WEEKDAY_ZH[weekday_of(request["date"])]
+    start_id = request.get("start_location") or DEFAULT_START_LOCATION
+    return f"""使用者需求：
+- 日期：{request['date']}（{day_zh}）
+- 活動時間：{request['start_time']} 到 {request['end_time']}
+- 出發地點：{start_id}
+- 總預算：{request['budget_eur']:g} 歐元
+- 餐費：早餐 {request.get('breakfast_budget_eur', 0):g}、午餐 {request.get('lunch_budget_eur', 0):g}、晚餐 {request.get('dinner_budget_eur', 0):g} 歐元
+- 住宿：{request.get('accommodation_eur', 0):g} 歐元
+- 興趣：{'、'.join(request.get('interests', [])) or '無'}
+- 步調：{PACE_RULES.get(request.get('pace', 'normal'))}
+- 一定要去：{names(request.get('must_visit', []))}
+- 不想去（景點或類別）：{'、'.join(request.get('avoid', [])) or '無'}"""
+
+
+def _context(request, places, transport):
+    return f"""{_request_block(request, places)}
+
+景點清單（place_id｜名稱｜類別｜當天門票｜建議停留｜當天開放時間）：
+{_places_block(request, places)}
+
+移動時間表（兩個方向相同）：
+{_travel_block(request, places, transport)}
+
+{_rules_block(request, transport)}"""
+
+
+# ---------- 三種 Prompt ----------
+
+
+def planner_prompt(request, places, transport):
+    return f"""{_context(request, places, transport)}
+
+請排出 {request['date']} 的一日行程，stops 依時間先後排列，date 填 {request['date']}"""
+
+
+def checker_prompt(request, itinerary, places):
+    lines = []
+    for s in sorted(itinerary.get("stops", []), key=lambda x: x.get("start", "")):
+        if s.get("type") == "place":
+            p = places.get(s.get("place_id"))
+            label = f"{p['id']}（{p['name']}，類別：{', '.join(p['categories'])}）" if p else f"{s.get('place_id')}（不在清單中）"
+        else:
+            label = f"用餐：{s.get('meal')}"
+        lines.append(f"- {s.get('start')} 到 {s.get('end')}：{label}")
+    n_places = sum(1 for s in itinerary.get("stops", []) if s.get("type") == "place")
+
+    return f"""{_request_block(request, places)}
+
+要檢查的行程（共 {n_places} 個景點）：
+{chr(10).join(lines)}
+
+請逐條檢查這 4 條偏好：
+1. interests：景點類別大致符合使用者興趣（不用每個都符合，但多數要符合）
+2. pace：景點數量符合步調（{PACE_RULES.get(request.get('pace', 'normal'))}）
+3. must_visit：一定要去的景點全部都有排
+4. avoid：不想去的景點或類別都沒有出現"""
+
+
+def reviser_prompt(request, itinerary, hard_errors, pref_issues, places, transport):
+    problems = [f"- [程式檢查] {e['message']}" for e in hard_errors]
+    problems += [f"- [偏好檢查：{i['rule']}] {i['message']}" for i in pref_issues]
+    return f"""{_context(request, places, transport)}
+
+原本的行程：
+{json.dumps(itinerary, ensure_ascii=False, indent=2)}
+
+找到的問題：
+{chr(10).join(problems)}
+
+請修正上面所有問題，輸出修正後的完整行程"""
