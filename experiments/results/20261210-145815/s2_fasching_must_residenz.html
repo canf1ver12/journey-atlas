@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>journey-atlas｜2027-02-09 慕尼黑一日行程</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --lake: #2f8f9d; --deep: #1d5c63; --mist: #e6f2f1; --paper: #fbf8f1;
+    --kraft: #c9a877; --ink: #24313a; --muted: #6b7b83; --alert: #b5523b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: radial-gradient(circle at 20% 10%, #d8efec 0, transparent 40%),
+                radial-gradient(circle at 80% 90%, #cfe6ea 0, transparent 45%),
+                linear-gradient(160deg, #e9f5f3, #dcecef);
+    min-height: 100vh;
+  }
+  header { padding: 28px 32px 8px; }
+  header .brand { letter-spacing: .25em; font-size: 12px; color: var(--deep); text-transform: uppercase; }
+  header h1 { margin: 6px 0 4px; font-size: 28px; color: var(--deep); }
+  header .meta { color: var(--muted); font-size: 14px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; margin-left: 8px;
+           background: #f6dcd3; color: var(--alert); }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 24px; padding: 16px 32px 40px; }
+  #map { height: 640px; border-radius: 6px; border: 10px solid #fff; box-shadow: 0 6px 22px rgba(29,92,99,.18); }
+  .paper { background: var(--paper); border-radius: 6px; padding: 22px 22px 18px; box-shadow: 0 6px 22px rgba(29,92,99,.14); }
+  ol.timeline { list-style: none; margin: 0; padding: 0; }
+  .stop { display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; margin: 0 0 4px; background: #fff;
+          /* 郵票齒孔邊框 */
+          border: 2px dotted #cfd8d6; border-radius: 4px; }
+  .stop.meal { background: #fffdf7; border-color: #e5d6bb; }
+  .stop.has-problem { border-color: var(--alert); }
+  .num { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--lake); color: #fff;
+         display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .num.icon { background: var(--kraft); }
+  .stop h3 { margin: 2px 0 0; font-size: 16px; }
+  .stop .time { font-size: 12px; color: var(--deep); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .stop .en { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .problem { margin: 6px 0 0; color: var(--alert); font-size: 13px; }
+  .leg { margin: 0 0 4px 28px; padding: 4px 0 4px 18px; border-left: 2px dashed var(--lake); color: var(--muted); font-size: 12px; }
+  .stub { margin-top: 18px; padding: 14px 16px; background: #fff; border-left: 6px solid var(--kraft);
+          font-size: 14px; display: grid; grid-template-columns: 1fr auto; row-gap: 4px; }
+  .stub .total { font-weight: 700; font-size: 16px; color: var(--deep); }
+  .links { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; }
+  .links a { color: var(--deep); text-decoration: none; border-bottom: 1px solid var(--lake); }
+  .links a:hover { color: var(--lake); }
+  .ticket { padding: 1px 8px; border-radius: 3px; background: #f3ead9; color: #7a5a2b; font-weight: 600; }
+  .ticket.free { background: #e3f1ee; color: var(--deep); }
+  .onsite { color: var(--muted); }
+  .highlights ul { padding-left: 20px; }
+  .highlights li { margin: 2px 0; }
+  .highlights li::marker { color: var(--lake); }
+  .note { position: relative; margin-top: 18px; padding: 18px 16px 10px; background: #fff; border-radius: 4px; font-size: 14px; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.6; }
+  .tape { position: absolute; top: -10px; left: 14px; padding: 2px 12px; background: var(--kraft); color: #fff;
+          font-size: 12px; transform: rotate(-2deg); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .conflict { border: 1px solid #ecc5b8; }
+  .warn .tape { background: var(--lake); }
+  footer { padding: 0 32px 28px; color: var(--muted); font-size: 12px; }
+  .pin { width: 28px; height: 28px; border-radius: 50%; background: var(--lake); color: #fff; border: 3px solid #fff;
+         display: grid; place-items: center; font: 700 13px sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .pin.start { background: var(--kraft); width: 44px; border-radius: 14px; white-space: nowrap; font-size: 12px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } #map { height: 420px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">journey-atlas</div>
+  <h1>慕尼黑一日行程<span class="badge">有需要你決定的地方</span></h1>
+  <div class="meta">2027-02-09（星期二）｜08:00 到 21:00｜修正 0 次｜呼叫 Claude 2 次</div>
+</header>
+<main>
+  <div id="map"></div>
+  <div class="paper">
+    <ol class="timeline">
+<li class="stop place"><span class="num">1</span><div><span class="time">08:00 – 08:30</span><h3>瑪利亞廣場與新市政廳</h3><p class="en">Marienplatz &amp; New Town Hall</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li class="stop meal"><span class="num icon">☕</span><div><span class="time">08:30 – 09:00</span><h3>早餐</h3></div></li>
+<li class="leg">步行 4 分鐘</li>
+<li class="stop place"><span class="num">2</span><div><span class="time">09:05 – 09:35</span><h3>聖母教堂</h3><p class="en">Frauenkirche (Cathedral of Our Lady)</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Frauenkirche%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li class="leg">步行 20 分鐘</li>
+<li class="stop place"><span class="num">3</span><div><span class="time">10:00 – 12:00</span><h3>老繪畫陳列館</h3><p class="en">Alte Pinakothek (Old Pinakothek)</p><p class="links"><span class="ticket">門票 9 €</span><a href="https://pinakothek.shop/#/tickets/time?museum_id=1" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alte%20Pinakothek%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li class="stop meal"><span class="num icon">🍽</span><div><span class="time">12:00 – 12:45</span><h3>午餐</h3></div></li>
+<li class="leg">搭車 23 分鐘</li>
+<li class="stop place"><span class="num">4</span><div><span class="time">13:10 – 14:40</span><h3>BMW 博物館</h3><p class="en">BMW Museum</p><p class="links"><span class="ticket">門票 17 €</span><a href="https://tkts.bmw-welt.com/en/articles?type=museum_admission&amp;location=99ff4622-b905-403e-82dd-f239dbcacbb8&amp;article=9a01b860-59c6-4fab-bd94-1f0b916d0fab" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=BMW%20Museum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li class="stop meal"><span class="num icon">🍷</span><div><span class="time">18:00 – 19:00</span><h3>晚餐</h3></div></li>
+    </ol>
+    <div class="stub">
+      <span>門票</span><span>26 €</span>
+      <span>交通</span><span>4.2 €</span>
+      <span>餐費</span><span>50 €</span>
+      <span>住宿</span><span>90 €</span>
+      <span class="total">總計（預算 180 €）</span><span class="total">170.2 €</span>
+    </div>
+    <section class="note highlights"><span class="tape">行程重點</span><ul><li>今天排了四個景點，從 Marienplatz 出發，依序參觀聖母教堂、老繪畫陳列館和 BMW 博物館，兼顧歷史與博物館的興趣</li><li>Alter Peter、Residenz、Deutsches Museum 和寧芬堡宮當天休館，因此不排入，宮殿類只能以人文建築為主</li></ul></section>
+    <section class="note conflict"><span class="tape">需要你決定</span><ul><li>一定要去的慕尼黑王宮博物館在 2027-02-09（星期二）休館，已先排其他景點，請決定要換日期還是放棄這個景點</li></ul></section>
+    <section class="note warn"><span class="tape">小提醒</span><ul><li>14:40 到 18:00 之間有 200 分鐘空檔，可以多排一個景點或休息</li></ul></section>
+  </div>
+</main>
+<footer>地圖資料 © OpenStreetMap contributors｜移動時間為直線距離估算</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const points = [{"lat": 48.1374, "lng": 11.5755, "label": "出發", "name": "瑪利亞廣場與新市政廳", "start": true}, {"lat": 48.1374, "lng": 11.5755, "label": "1", "name": "瑪利亞廣場與新市政廳", "time": "08:00 – 08:30", "start": false, "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen"}, {"lat": 48.1386, "lng": 11.5736, "label": "2", "name": "聖母教堂", "time": "09:05 – 09:35", "start": false, "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen"}, {"lat": 48.1482, "lng": 11.57, "label": "3", "name": "老繪畫陳列館", "time": "10:00 – 12:00", "start": false, "gmap": "https://www.google.com/maps/search/?api=1&query=Alte%20Pinakothek%2C%20M%C3%BCnchen"}, {"lat": 48.1769, "lng": 11.5594, "label": "4", "name": "BMW 博物館", "time": "13:10 – 14:40", "start": false, "gmap": "https://www.google.com/maps/search/?api=1&query=BMW%20Museum%2C%20M%C3%BCnchen"}];
+  const map = L.map('map', { scrollWheelZoom: false });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  const latlngs = points.map(p => [p.lat, p.lng]);
+  L.polyline(latlngs, { color: '#2f8f9d', weight: 4, dashArray: '8 8', opacity: .85 }).addTo(map);
+  points.forEach(p => {
+    const w = p.start ? 44 : 28;
+    const icon = L.divIcon({ className: '', html: `<div class="pin${p.start ? ' start' : ''}">${p.label}</div>`,
+                             iconSize: [w, 28], iconAnchor: [w / 2, 14] });
+    let text = p.time ? `<b>${p.name}</b><br>${p.time}` : `<b>${p.name}</b>`;
+    if (p.gmap) text += `<br><a href="${p.gmap}" target="_blank" rel="noopener">Google 地圖</a>`;
+    L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup(text);
+  });
+  map.fitBounds(L.latLngBounds(latlngs).pad(0.25));
+</script>
+</body>
+</html>
