@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from planner.agent import plan_trip  # noqa: E402
 from planner.data import load_places, load_transport, to_minutes  # noqa: E402
+from planner.render import highlights_of, render_html  # noqa: E402
 from planner.validator import MEAL_RULES  # noqa: E402
 
 STEP_ZH = {"plan": "排出草稿", "check_preference": "偏好檢查", "validate": "程式檢查"}
@@ -66,7 +67,9 @@ def print_itinerary(result, places):
     c = result["validation"]["cost"]
     print(f"\n花費：門票 {c['tickets']:g} + 交通 {c['transport']:g} + 餐費 {c['meals']:g} + 住宿 {c['accommodation']:g}"
           f" = {c['total']:g} 歐元（預算 {c['budget']:g}）")
-    print(f"說明：{result['itinerary'].get('summary', '')}")
+    print("行程重點：")
+    for h in highlights_of(result["itinerary"]):
+        print(f"  ・{h}")
 
     if result["unresolved"]:
         print("\n=== 無法自動解決，需要你決定 ===")
@@ -75,7 +78,7 @@ def print_itinerary(result, places):
     for w in result["validation"]["warnings"]:
         print(f"  提醒：{w['message']}")
 
-    reason = {"passed": "全部通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止"}[result["stop_reason"]]
+    reason = {"passed": "檢查都通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止"}[result["stop_reason"]]
     print(f"\n狀態：{result['status']}（{reason}）｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次｜總共 {result['seconds']} 秒")
 
 
@@ -98,7 +101,10 @@ def main():
     out_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{Path(args.request).stem}.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"request": request, "max_revisions": args.max_revisions, **result}, f, ensure_ascii=False, indent=2)
+    html_path = out_path.with_suffix(".html")
+    html_path.write_text(render_html(result, request, places), encoding="utf-8")
     print(f"完整紀錄（含每一步的 Prompt）：{out_path.relative_to(ROOT)}")
+    print(f"地圖和時間軸：{html_path.relative_to(ROOT)}（用瀏覽器打開）")
 
 
 if __name__ == "__main__":
