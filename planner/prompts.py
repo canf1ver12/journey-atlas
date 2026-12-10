@@ -28,10 +28,18 @@ ITINERARY_SCHEMA = {
                 "required": ["type", "start", "end"],
             },
         },
-        "summary": {"type": "string"},
+        "highlights": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 2,
+            "maxItems": 4,
+        },
     },
-    "required": ["date", "stops", "summary"],
+    "required": ["date", "stops", "highlights"],
 }
+
+HIGHLIGHTS_RULE = """highlights 用 2 到 4 點條列，每點一句話、25 個字以內，用繁體中文、台灣用語
+不要重複時間、花費、預算的數字，這些畫面上已經有了，只寫安排的理由，例如為什麼先去哪裡、避開了什麼"""
 
 PREFERENCE_RULES = ["interests", "pace", "must_visit", "avoid"]
 
@@ -66,7 +74,7 @@ PACE_RULES = {
 PLANNER_SYSTEM = """你是慕尼黑一日行程規劃助手
 你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方
 你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好
-輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點"""
+""" + HIGHLIGHTS_RULE
 
 CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程是否符合使用者的偏好
 你不需要檢查預算、時間、開放時間，那些由程式檢查
@@ -78,7 +86,7 @@ REVISER_SYSTEM = """你是慕尼黑一日行程規劃助手，負責修正一份
 你會收到原本的行程，以及程式檢查和偏好檢查找到的問題
 請修正所有問題，盡量保留原本沒問題的部分
 你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方
-輸出的 summary 用繁體中文、台灣用語，說明這次改了什麼"""
+""" + HIGHLIGHTS_RULE + "\n第一點寫這次改了什麼"
 
 # ---------- 共用的情境資訊 ----------
 

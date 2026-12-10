@@ -37,7 +37,7 @@ class FakeLLM:
             out = self.itineraries.pop(0)
         else:
             out = self.preferences.pop(0)
-        return copy.deepcopy({**out, "summary": "測試"} if "stops" in out else out), {"seconds": 0}
+        return copy.deepcopy({**out, "highlights": ["測試重點一", "測試重點二"]} if "stops" in out else out), {"seconds": 0}
 
 
 def run(fake, **kwargs):
@@ -170,3 +170,29 @@ def test_checker_prompt_lists_open_places():
     text = prompts.checker_prompt({**BASE_REQUEST, "date": "2027-02-09"}, VALID_ITINERARY, PLACES)
     open_line = [l for l in text.splitlines() if l.startswith("當天有開的景點")][0]
     assert "residenz" not in open_line and "frauenkirche" in open_line
+
+
+def test_itinerary_schema_asks_for_bullet_highlights():
+    assert "highlights" in prompts.ITINERARY_SCHEMA["required"]
+    assert "不要重複時間、花費" in prompts.PLANNER_SYSTEM
+
+
+def test_render_has_links_prices_and_bullets():
+    from planner.render import highlights_of, render_html
+    from planner.validator import validate
+    request = {**BASE_REQUEST, "date": "2027-01-10"}  # 星期日，老繪畫陳列館 1 歐元
+    it = {**copy.deepcopy(VALID_ITINERARY), "date": "2027-01-10", "highlights": ["先逛舊城區", "下午看畫"]}
+    result = {"itinerary": it, "validation": validate(it, request, PLACES, TRANSPORT),
+              "unresolved": [], "status": "ok", "revisions": 0, "llm_calls": 2}
+    page = render_html(result, request, PLACES)
+    assert "google.com/maps/search" in page
+    assert "門票 1 €" in page                       # 週日特價
+    assert "pinakothek.shop" in page                # 購票連結
+    assert "免費" in page                            # 聖母教堂
+    assert "<li>先逛舊城區</li>" in page
+
+
+def test_old_summary_is_split_into_bullets_without_cost():
+    from planner.render import highlights_of
+    old = {"summary": "先逛教堂，再去王宮；下午看畫。總花費約 164 歐元，低於預算。"}
+    assert highlights_of(old) == ["先逛教堂，再去王宮", "下午看畫"]
