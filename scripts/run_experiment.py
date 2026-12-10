@@ -88,7 +88,7 @@ def run_one(scenario, base, places, transport, max_revisions, with_tools=True, d
     }
 
 
-STOP_ZH = {"passed": "全部通過", "max_revisions": "次數用完", "no_progress": "沒有進展"}
+STOP_ZH = {"passed": "檢查都通過", "max_revisions": "次數用完", "no_progress": "沒有進展"}
 
 
 def write_draft_only_summary(rows, path, with_tools):
