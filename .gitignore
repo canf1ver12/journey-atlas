@@ -4,3 +4,6 @@ __pycache__/
 .env
 .DS_Store
 .pytest_cache/
+
+# 寫作業用的開發日誌和截圖，不放進 repo
+devlog/
