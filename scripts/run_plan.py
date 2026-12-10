@@ -31,11 +31,15 @@ def show_step(record):
             print(f"  程式檢查：{len(v['errors'])} 個問題")
             for e in v["errors"]:
                 print(f"    - {e['message']}")
+    elif step == "precheck":
+        print("需求檢查：發現矛盾")
+        for m in record["output"]:
+            print(f"    - {m}")
     elif step == "check_preference":
-        p = record["output"]
-        verdict = "通過" if p["ok"] else f"{len(p['issues'])} 個問題"
+        issues = [r for r in record["output"].get("results", []) if not r.get("pass")]
+        verdict = "通過" if not issues else f"{len(issues)} 個問題"
         print(f"  偏好檢查：{verdict}（{record['meta']['seconds']} 秒）")
-        for i in p["issues"]:
+        for i in issues:
             print(f"    - [{i['rule']}] {i['message']}")
     else:
         name = STEP_ZH.get(step, f"第 {step.split('_')[-1]} 次修正")
@@ -71,7 +75,8 @@ def print_itinerary(result, places):
     for w in result["validation"]["warnings"]:
         print(f"  提醒：{w['message']}")
 
-    print(f"\n狀態：{result['status']}｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次｜總共 {result['seconds']} 秒")
+    reason = {"passed": "全部通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止"}[result["stop_reason"]]
+    print(f"\n狀態：{result['status']}（{reason}）｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次｜總共 {result['seconds']} 秒")
 
 
 def main():
