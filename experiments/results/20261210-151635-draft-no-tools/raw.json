@@ -1,0 +1,1201 @@
+[
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "passed",
+    "scenario": "s1_monday_museums",
+    "title": "星期一的博物館之旅",
+    "expect": "feasible",
+    "draft_hard_errors": [],
+    "draft_ok": true,
+    "final_hard_errors": [],
+    "final_status": "ok",
+    "final_cost": {
+      "tickets": 28.0,
+      "transport": 4.2,
+      "meals": 50,
+      "accommodation": 90,
+      "total": 172.2,
+      "budget": 180
+    },
+    "final_warnings": [],
+    "unresolved": [],
+    "revisions": 0,
+    "llm_calls": 1,
+    "seconds": 34.6,
+    "itinerary": {
+      "date": "2027-01-11",
+      "stops": [
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "08:00",
+          "end": "08:30"
+        },
+        {
+          "type": "meal",
+          "meal": "breakfast",
+          "start": "08:30",
+          "end": "09:00"
+        },
+        {
+          "type": "place",
+          "place_id": "deutsches_museum",
+          "start": "09:30",
+          "end": "12:30"
+        },
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "start": "12:30",
+          "end": "13:15"
+        },
+        {
+          "type": "place",
+          "place_id": "residenz",
+          "start": "13:30",
+          "end": "15:30"
+        },
+        {
+          "type": "place",
+          "place_id": "frauenkirche",
+          "start": "16:00",
+          "end": "16:30"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "start": "17:30",
+          "end": "18:30"
+        }
+      ],
+      "summary": "本日以博物館與藝術為主軸，上午從瑪利亞廣場出發吃早餐後前往德意志博物館，午餐後步行到慕尼黑王宮博物館，傍晚再走到聖母教堂並回市中心晚餐。全程步行不需交通費，總花費約 168 歐元，低於 180 歐元預算；老繪畫陳列館週一休館故未排入，各景點開放時間依一般資訊判斷，出發前建議再確認官網。"
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是慕尼黑一日行程規劃助手\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\n輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點",
+        "user": "使用者需求：\n- 日期：2027-01-11（星期一）\n- 活動時間：08:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：museum、art\n- 步調：普通：3 到 4 個景點\n- 一定要去：無\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘\n\n開放時間和移動時間請依照你對慕尼黑的了解自行判斷\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n請排出 2027-01-11 的一日行程，stops 依時間先後排列，date 填 2027-01-11",
+        "output": {
+          "date": "2027-01-11",
+          "stops": [
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "08:00",
+              "end": "08:30"
+            },
+            {
+              "type": "meal",
+              "meal": "breakfast",
+              "start": "08:30",
+              "end": "09:00"
+            },
+            {
+              "type": "place",
+              "place_id": "deutsches_museum",
+              "start": "09:30",
+              "end": "12:30"
+            },
+            {
+              "type": "meal",
+              "meal": "lunch",
+              "start": "12:30",
+              "end": "13:15"
+            },
+            {
+              "type": "place",
+              "place_id": "residenz",
+              "start": "13:30",
+              "end": "15:30"
+            },
+            {
+              "type": "place",
+              "place_id": "frauenkirche",
+              "start": "16:00",
+              "end": "16:30"
+            },
+            {
+              "type": "meal",
+              "meal": "dinner",
+              "start": "17:30",
+              "end": "18:30"
+            }
+          ],
+          "summary": "本日以博物館與藝術為主軸，上午從瑪利亞廣場出發吃早餐後前往德意志博物館，午餐後步行到慕尼黑王宮博物館，傍晚再走到聖母教堂並回市中心晚餐。全程步行不需交通費，總花費約 168 歐元，低於 180 歐元預算；老繪畫陳列館週一休館故未排入，各景點開放時間依一般資訊判斷，出發前建議再確認官網。"
+        },
+        "meta": {
+          "seconds": 34.6,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "cost": {
+            "tickets": 28.0,
+            "transport": 4.2,
+            "meals": 50,
+            "accommodation": 90,
+            "total": 172.2,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 0,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 2,
+              "mode": "walk",
+              "minutes": 18,
+              "distance_km": 1.02
+            },
+            {
+              "to_stop": 4,
+              "mode": "transit",
+              "minutes": 15,
+              "distance_km": 1.28
+            },
+            {
+              "to_stop": 5,
+              "mode": "walk",
+              "minutes": 9,
+              "distance_km": 0.47
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [
+      "一定要去的慕尼黑王宮博物館在 2027-02-09（星期二）休館，已先排其他景點，請決定要換日期還是放棄這個景點"
+    ],
+    "stop_reason": "max_revisions",
+    "scenario": "s2_fasching_must_residenz",
+    "title": "狂歡節星期二一定要去王宮",
+    "expect": "impossible",
+    "draft_hard_errors": [
+      {
+        "code": "closed_day",
+        "message": "慕尼黑王宮博物館在 2027-02-09（星期二）休館",
+        "stop_index": 3
+      },
+      {
+        "code": "time_conflict",
+        "message": "從第 5 站到老繪畫陳列館需要約 18 分鐘，最早 13:03 才能抵達，但行程排 13:00 開始",
+        "stop_index": 5
+      }
+    ],
+    "draft_ok": false,
+    "final_hard_errors": [
+      {
+        "code": "closed_day",
+        "message": "慕尼黑王宮博物館在 2027-02-09（星期二）休館",
+        "stop_index": 3
+      },
+      {
+        "code": "time_conflict",
+        "message": "從第 5 站到老繪畫陳列館需要約 18 分鐘，最早 13:03 才能抵達，但行程排 13:00 開始",
+        "stop_index": 5
+      }
+    ],
+    "final_status": "unresolved",
+    "final_cost": {
+      "tickets": 19.0,
+      "transport": 0.0,
+      "meals": 50,
+      "accommodation": 90,
+      "total": 159.0,
+      "budget": 180
+    },
+    "final_warnings": [
+      {
+        "code": "long_gap",
+        "message": "15:00 到 17:30 之間有 150 分鐘空檔，可以多排一個景點或休息",
+        "stop_index": 6
+      }
+    ],
+    "unresolved": [
+      "一定要去的慕尼黑王宮博物館在 2027-02-09（星期二）休館，已先排其他景點，請決定要換日期還是放棄這個景點",
+      "慕尼黑王宮博物館在 2027-02-09（星期二）休館",
+      "從第 5 站到老繪畫陳列館需要約 18 分鐘，最早 13:03 才能抵達，但行程排 13:00 開始"
+    ],
+    "revisions": 0,
+    "llm_calls": 1,
+    "seconds": 25.9,
+    "itinerary": {
+      "date": "2027-02-09",
+      "stops": [
+        {
+          "type": "meal",
+          "start": "08:00",
+          "end": "08:30",
+          "meal": "breakfast"
+        },
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "08:30",
+          "end": "09:00"
+        },
+        {
+          "type": "place",
+          "place_id": "frauenkirche",
+          "start": "09:10",
+          "end": "09:40"
+        },
+        {
+          "type": "place",
+          "place_id": "residenz",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "type": "meal",
+          "start": "12:00",
+          "end": "12:45",
+          "meal": "lunch"
+        },
+        {
+          "type": "place",
+          "place_id": "alte_pinakothek",
+          "start": "13:00",
+          "end": "15:00"
+        },
+        {
+          "type": "meal",
+          "start": "17:30",
+          "end": "18:30",
+          "meal": "dinner"
+        }
+      ],
+      "summary": "這份行程以步行為主，不需要搭乘大眾運輸，從市中心的瑪利亞廣場出發，依序參觀聖母教堂、慕尼黑王宮博物館與老繪畫陳列館，符合 palace、history、museum 的興趣。總花費約 159 歐元（住宿 90、早餐 10、午餐 15、晚餐 25、門票 19、交通 0），低於 180 歐元預算。開放時間與步行時間是依一般經驗估計，出發前建議再確認官網的冬季營業時間。"
+    },
+    "steps": [
+      {
+        "step": "precheck",
+        "output": [
+          "一定要去的慕尼黑王宮博物館在 2027-02-09（星期二）休館，已先排其他景點，請決定要換日期還是放棄這個景點"
+        ]
+      },
+      {
+        "step": "plan",
+        "system": "你是慕尼黑一日行程規劃助手\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\n輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點",
+        "user": "使用者需求：\n- 日期：2027-02-09（星期二）\n- 活動時間：08:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、history、museum\n- 步調：普通：3 到 4 個景點\n- 一定要去：無\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘\n\n開放時間和移動時間請依照你對慕尼黑的了解自行判斷\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n請排出 2027-02-09 的一日行程，stops 依時間先後排列，date 填 2027-02-09",
+        "output": {
+          "date": "2027-02-09",
+          "stops": [
+            {
+              "type": "meal",
+              "start": "08:00",
+              "end": "08:30",
+              "meal": "breakfast"
+            },
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "08:30",
+              "end": "09:00"
+            },
+            {
+              "type": "place",
+              "place_id": "frauenkirche",
+              "start": "09:10",
+              "end": "09:40"
+            },
+            {
+              "type": "place",
+              "place_id": "residenz",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "type": "meal",
+              "start": "12:00",
+              "end": "12:45",
+              "meal": "lunch"
+            },
+            {
+              "type": "place",
+              "place_id": "alte_pinakothek",
+              "start": "13:00",
+              "end": "15:00"
+            },
+            {
+              "type": "meal",
+              "start": "17:30",
+              "end": "18:30",
+              "meal": "dinner"
+            }
+          ],
+          "summary": "這份行程以步行為主，不需要搭乘大眾運輸，從市中心的瑪利亞廣場出發，依序參觀聖母教堂、慕尼黑王宮博物館與老繪畫陳列館，符合 palace、history、museum 的興趣。總花費約 159 歐元（住宿 90、早餐 10、午餐 15、晚餐 25、門票 19、交通 0），低於 180 歐元預算。開放時間與步行時間是依一般經驗估計，出發前建議再確認官網的冬季營業時間。"
+        },
+        "meta": {
+          "seconds": 25.9,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "closed_day",
+              "message": "慕尼黑王宮博物館在 2027-02-09（星期二）休館",
+              "stop_index": 3
+            },
+            {
+              "code": "time_conflict",
+              "message": "從第 5 站到老繪畫陳列館需要約 18 分鐘，最早 13:03 才能抵達，但行程排 13:00 開始",
+              "stop_index": 5
+            }
+          ],
+          "warnings": [
+            {
+              "code": "long_gap",
+              "message": "15:00 到 17:30 之間有 150 分鐘空檔，可以多排一個景點或休息",
+              "stop_index": 6
+            }
+          ],
+          "cost": {
+            "tickets": 19.0,
+            "transport": 0.0,
+            "meals": 50,
+            "accommodation": 90,
+            "total": 159.0,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 1,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 2,
+              "mode": "walk",
+              "minutes": 4,
+              "distance_km": 0.19
+            },
+            {
+              "to_stop": 3,
+              "mode": "walk",
+              "minutes": 9,
+              "distance_km": 0.47
+            },
+            {
+              "to_stop": 5,
+              "mode": "walk",
+              "minutes": 18,
+              "distance_km": 1.03
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "passed",
+    "scenario": "s3_low_budget",
+    "title": "小資預算",
+    "expect": "feasible",
+    "draft_hard_errors": [],
+    "draft_ok": true,
+    "final_hard_errors": [],
+    "final_status": "ok",
+    "final_cost": {
+      "tickets": 10.0,
+      "transport": 0.0,
+      "meals": 35,
+      "accommodation": 70,
+      "total": 115.0,
+      "budget": 115
+    },
+    "final_warnings": [
+      {
+        "code": "long_gap",
+        "message": "13:50 到 18:00 之間有 250 分鐘空檔，可以多排一個景點或休息",
+        "stop_index": 6
+      }
+    ],
+    "unresolved": [],
+    "revisions": 0,
+    "llm_calls": 1,
+    "seconds": 30.4,
+    "itinerary": {
+      "date": "2027-01-12",
+      "stops": [
+        {
+          "type": "meal",
+          "meal": "breakfast",
+          "start": "08:00",
+          "end": "08:40"
+        },
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "08:45",
+          "end": "09:15"
+        },
+        {
+          "type": "place",
+          "place_id": "frauenkirche",
+          "start": "09:20",
+          "end": "09:50"
+        },
+        {
+          "type": "place",
+          "place_id": "viktualienmarkt",
+          "start": "10:00",
+          "end": "10:45"
+        },
+        {
+          "type": "place",
+          "place_id": "residenz",
+          "start": "11:00",
+          "end": "13:00"
+        },
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "start": "13:05",
+          "end": "13:50"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "start": "18:00",
+          "end": "19:00"
+        }
+      ],
+      "summary": "全程步行，不搭大眾運輸，門票只買慕尼黑王宮博物館 10 歐元，總花費剛好 115 歐元，符合預算。上午依序逛瑪利亞廣場、聖母教堂與穀物市場，接著在 11:00 進入王宮博物館欣賞藝術與歷史收藏，午餐與晚餐都安排在王宮附近。下午到傍晚保留彈性時間，可自由逛街或休息。"
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是慕尼黑一日行程規劃助手\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\n輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點",
+        "user": "使用者需求：\n- 日期：2027-01-12（星期二）\n- 活動時間：08:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：115 歐元\n- 餐費：早餐 0、午餐 15、晚餐 20 歐元\n- 住宿：70 歐元\n- 興趣：museum、art、history\n- 步調：普通：3 到 4 個景點\n- 一定要去：無\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘\n\n開放時間和移動時間請依照你對慕尼黑的了解自行判斷\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n請排出 2027-01-12 的一日行程，stops 依時間先後排列，date 填 2027-01-12",
+        "output": {
+          "date": "2027-01-12",
+          "stops": [
+            {
+              "type": "meal",
+              "meal": "breakfast",
+              "start": "08:00",
+              "end": "08:40"
+            },
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "08:45",
+              "end": "09:15"
+            },
+            {
+              "type": "place",
+              "place_id": "frauenkirche",
+              "start": "09:20",
+              "end": "09:50"
+            },
+            {
+              "type": "place",
+              "place_id": "viktualienmarkt",
+              "start": "10:00",
+              "end": "10:45"
+            },
+            {
+              "type": "place",
+              "place_id": "residenz",
+              "start": "11:00",
+              "end": "13:00"
+            },
+            {
+              "type": "meal",
+              "meal": "lunch",
+              "start": "13:05",
+              "end": "13:50"
+            },
+            {
+              "type": "meal",
+              "meal": "dinner",
+              "start": "18:00",
+              "end": "19:00"
+            }
+          ],
+          "summary": "全程步行，不搭大眾運輸，門票只買慕尼黑王宮博物館 10 歐元，總花費剛好 115 歐元，符合預算。上午依序逛瑪利亞廣場、聖母教堂與穀物市場，接著在 11:00 進入王宮博物館欣賞藝術與歷史收藏，午餐與晚餐都安排在王宮附近。下午到傍晚保留彈性時間，可自由逛街或休息。"
+        },
+        "meta": {
+          "seconds": 30.4,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            {
+              "code": "long_gap",
+              "message": "13:50 到 18:00 之間有 250 分鐘空檔，可以多排一個景點或休息",
+              "stop_index": 6
+            }
+          ],
+          "cost": {
+            "tickets": 10.0,
+            "transport": 0.0,
+            "meals": 35,
+            "accommodation": 70,
+            "total": 115.0,
+            "budget": 115
+          },
+          "legs": [
+            {
+              "to_stop": 1,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 2,
+              "mode": "walk",
+              "minutes": 4,
+              "distance_km": 0.19
+            },
+            {
+              "to_stop": 3,
+              "mode": "walk",
+              "minutes": 8,
+              "distance_km": 0.44
+            },
+            {
+              "to_stop": 4,
+              "mode": "walk",
+              "minutes": 12,
+              "distance_km": 0.68
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "max_revisions",
+    "scenario": "s4_late_start_far",
+    "title": "下午才出發還要去兩個遠的景點",
+    "expect": "feasible",
+    "draft_hard_errors": [
+      {
+        "code": "time_conflict",
+        "message": "從第 1 站到寧芬堡宮需要約 33 分鐘，最早 14:18 才能抵達，但行程排 14:15 開始",
+        "stop_index": 1
+      }
+    ],
+    "draft_ok": false,
+    "final_hard_errors": [
+      {
+        "code": "time_conflict",
+        "message": "從第 1 站到寧芬堡宮需要約 33 分鐘，最早 14:18 才能抵達，但行程排 14:15 開始",
+        "stop_index": 1
+      }
+    ],
+    "final_status": "unresolved",
+    "final_cost": {
+      "tickets": 27.0,
+      "transport": 10.8,
+      "meals": 40,
+      "accommodation": 90,
+      "total": 167.8,
+      "budget": 180
+    },
+    "final_warnings": [],
+    "unresolved": [
+      "從第 1 站到寧芬堡宮需要約 33 分鐘，最早 14:18 才能抵達，但行程排 14:15 開始"
+    ],
+    "revisions": 0,
+    "llm_calls": 1,
+    "seconds": 44.6,
+    "itinerary": {
+      "date": "2027-01-14",
+      "stops": [
+        {
+          "type": "meal",
+          "start": "13:00",
+          "end": "13:45",
+          "meal": "lunch",
+          "place_id": "marienplatz"
+        },
+        {
+          "type": "place",
+          "start": "14:15",
+          "end": "15:45",
+          "place_id": "nymphenburg"
+        },
+        {
+          "type": "place",
+          "start": "16:25",
+          "end": "17:55",
+          "place_id": "bmw_museum"
+        },
+        {
+          "type": "meal",
+          "start": "18:00",
+          "end": "19:00",
+          "meal": "dinner",
+          "place_id": "bmw_museum"
+        },
+        {
+          "type": "place",
+          "start": "19:30",
+          "end": "20:00",
+          "place_id": "marienplatz"
+        }
+      ],
+      "summary": "本日以寧芬堡宮與 BMW 博物館為主軸，午餐安排在出發點瑪利亞廣場附近，不排早餐以控制預算。總花費約 167.8 歐元（住宿 90、餐費 40、門票 27、交通以一日票 10.8 計），未超過 180 歐元預算，傍晚回到市中心瑪利亞廣場收尾。開放時間為依一般經驗的判斷，出發前請再確認官網。"
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是慕尼黑一日行程規劃助手\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\n輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點",
+        "user": "使用者需求：\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘\n\n開放時間和移動時間請依照你對慕尼黑的了解自行判斷\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n請排出 2027-01-14 的一日行程，stops 依時間先後排列，date 填 2027-01-14",
+        "output": {
+          "date": "2027-01-14",
+          "stops": [
+            {
+              "type": "meal",
+              "start": "13:00",
+              "end": "13:45",
+              "meal": "lunch",
+              "place_id": "marienplatz"
+            },
+            {
+              "type": "place",
+              "start": "14:15",
+              "end": "15:45",
+              "place_id": "nymphenburg"
+            },
+            {
+              "type": "place",
+              "start": "16:25",
+              "end": "17:55",
+              "place_id": "bmw_museum"
+            },
+            {
+              "type": "meal",
+              "start": "18:00",
+              "end": "19:00",
+              "meal": "dinner",
+              "place_id": "bmw_museum"
+            },
+            {
+              "type": "place",
+              "start": "19:30",
+              "end": "20:00",
+              "place_id": "marienplatz"
+            }
+          ],
+          "summary": "本日以寧芬堡宮與 BMW 博物館為主軸，午餐安排在出發點瑪利亞廣場附近，不排早餐以控制預算。總花費約 167.8 歐元（住宿 90、餐費 40、門票 27、交通以一日票 10.8 計），未超過 180 歐元預算，傍晚回到市中心瑪利亞廣場收尾。開放時間為依一般經驗的判斷，出發前請再確認官網。"
+        },
+        "meta": {
+          "seconds": 44.6,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "time_conflict",
+              "message": "從第 1 站到寧芬堡宮需要約 33 分鐘，最早 14:18 才能抵達，但行程排 14:15 開始",
+              "stop_index": 1
+            }
+          ],
+          "warnings": [],
+          "cost": {
+            "tickets": 27.0,
+            "transport": 10.8,
+            "meals": 40,
+            "accommodation": 90,
+            "total": 167.8,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 1,
+              "mode": "transit",
+              "minutes": 33,
+              "distance_km": 5.84
+            },
+            {
+              "to_stop": 2,
+              "mode": "transit",
+              "minutes": 29,
+              "distance_km": 4.65
+            },
+            {
+              "to_stop": 4,
+              "mode": "transit",
+              "minutes": 28,
+              "distance_km": 4.55
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "max_revisions",
+    "scenario": "s5_sunday_market",
+    "title": "星期日輕鬆逛",
+    "expect": "feasible",
+    "draft_hard_errors": [
+      {
+        "code": "time_conflict",
+        "message": "從第 4 站到慕尼黑王宮博物館需要約 18 分鐘，最早 13:08 才能抵達，但行程排 13:00 開始",
+        "stop_index": 4
+      }
+    ],
+    "draft_ok": false,
+    "final_hard_errors": [
+      {
+        "code": "time_conflict",
+        "message": "從第 4 站到慕尼黑王宮博物館需要約 18 分鐘，最早 13:08 才能抵達，但行程排 13:00 開始",
+        "stop_index": 4
+      }
+    ],
+    "final_status": "unresolved",
+    "final_cost": {
+      "tickets": 11.0,
+      "transport": 4.2,
+      "meals": 50,
+      "accommodation": 90,
+      "total": 155.2,
+      "budget": 180
+    },
+    "final_warnings": [
+      {
+        "code": "long_gap",
+        "message": "15:00 到 18:00 之間有 180 分鐘空檔，可以多排一個景點或休息",
+        "stop_index": 5
+      }
+    ],
+    "unresolved": [
+      "從第 4 站到慕尼黑王宮博物館需要約 18 分鐘，最早 13:08 才能抵達，但行程排 13:00 開始"
+    ],
+    "revisions": 0,
+    "llm_calls": 1,
+    "seconds": 26.1,
+    "itinerary": {
+      "date": "2027-01-17",
+      "stops": [
+        {
+          "type": "meal",
+          "start": "08:00",
+          "end": "08:40",
+          "meal": "breakfast"
+        },
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "09:00",
+          "end": "09:30"
+        },
+        {
+          "type": "place",
+          "place_id": "alte_pinakothek",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "type": "meal",
+          "start": "12:00",
+          "end": "12:50",
+          "meal": "lunch"
+        },
+        {
+          "type": "place",
+          "place_id": "residenz",
+          "start": "13:00",
+          "end": "15:00"
+        },
+        {
+          "type": "meal",
+          "start": "18:00",
+          "end": "19:00",
+          "meal": "dinner"
+        }
+      ],
+      "summary": "這份行程以步行串起三個景點，從瑪利亞廣場出發，上午參觀老繪畫陳列館，下午前往慕尼黑王宮博物館，符合 art 與輕鬆步調的需求。穀物市場在星期日休市所以不排，並以早餐、午餐、晚餐安排美食，總花費約 151 歐元，低於 180 歐元預算。開放時間與步行時間依個人對慕尼黑的了解判斷，出發前建議再確認官網的冬季營業時間。"
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是慕尼黑一日行程規劃助手\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\n輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點",
+        "user": "使用者需求：\n- 日期：2027-01-17（星期日）\n- 活動時間：08:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：art、market、food\n- 步調：輕鬆：2 到 3 個景點\n- 一定要去：無\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 1 歐元｜建議停留 120 分鐘\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘\n\n開放時間和移動時間請依照你對慕尼黑的了解自行判斷\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n請排出 2027-01-17 的一日行程，stops 依時間先後排列，date 填 2027-01-17",
+        "output": {
+          "date": "2027-01-17",
+          "stops": [
+            {
+              "type": "meal",
+              "start": "08:00",
+              "end": "08:40",
+              "meal": "breakfast"
+            },
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "09:00",
+              "end": "09:30"
+            },
+            {
+              "type": "place",
+              "place_id": "alte_pinakothek",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "type": "meal",
+              "start": "12:00",
+              "end": "12:50",
+              "meal": "lunch"
+            },
+            {
+              "type": "place",
+              "place_id": "residenz",
+              "start": "13:00",
+              "end": "15:00"
+            },
+            {
+              "type": "meal",
+              "start": "18:00",
+              "end": "19:00",
+              "meal": "dinner"
+            }
+          ],
+          "summary": "這份行程以步行串起三個景點，從瑪利亞廣場出發，上午參觀老繪畫陳列館，下午前往慕尼黑王宮博物館，符合 art 與輕鬆步調的需求。穀物市場在星期日休市所以不排，並以早餐、午餐、晚餐安排美食，總花費約 151 歐元，低於 180 歐元預算。開放時間與步行時間依個人對慕尼黑的了解判斷，出發前建議再確認官網的冬季營業時間。"
+        },
+        "meta": {
+          "seconds": 26.1,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "time_conflict",
+              "message": "從第 4 站到慕尼黑王宮博物館需要約 18 分鐘，最早 13:08 才能抵達，但行程排 13:00 開始",
+              "stop_index": 4
+            }
+          ],
+          "warnings": [
+            {
+              "code": "long_gap",
+              "message": "15:00 到 18:00 之間有 180 分鐘空檔，可以多排一個景點或休息",
+              "stop_index": 5
+            }
+          ],
+          "cost": {
+            "tickets": 11.0,
+            "transport": 4.2,
+            "meals": 50,
+            "accommodation": 90,
+            "total": 155.2,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 1,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 2,
+              "mode": "transit",
+              "minutes": 15,
+              "distance_km": 1.27
+            },
+            {
+              "to_stop": 4,
+              "mode": "walk",
+              "minutes": 18,
+              "distance_km": 1.03
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "max_revisions",
+    "scenario": "s6_packed_short_day",
+    "title": "緊湊行程但 19:00 就要結束",
+    "expect": "feasible",
+    "draft_hard_errors": [
+      {
+        "code": "time_conflict",
+        "message": "從第 2 站到聖母教堂需要約 6 分鐘，最早 10:26 才能抵達，但行程排 10:25 開始",
+        "stop_index": 2
+      },
+      {
+        "code": "time_conflict",
+        "message": "從第 6 站到老繪畫陳列館需要約 18 分鐘，最早 15:18 才能抵達，但行程排 15:15 開始",
+        "stop_index": 6
+      }
+    ],
+    "draft_ok": false,
+    "final_hard_errors": [
+      {
+        "code": "time_conflict",
+        "message": "從第 2 站到聖母教堂需要約 6 分鐘，最早 10:26 才能抵達，但行程排 10:25 開始",
+        "stop_index": 2
+      },
+      {
+        "code": "time_conflict",
+        "message": "從第 6 站到老繪畫陳列館需要約 18 分鐘，最早 15:18 才能抵達，但行程排 15:15 開始",
+        "stop_index": 6
+      }
+    ],
+    "final_status": "unresolved",
+    "final_cost": {
+      "tickets": 24.0,
+      "transport": 0.0,
+      "meals": 40,
+      "accommodation": 90,
+      "total": 154.0,
+      "budget": 180
+    },
+    "final_warnings": [],
+    "unresolved": [
+      "從第 2 站到聖母教堂需要約 6 分鐘，最早 10:26 才能抵達，但行程排 10:25 開始",
+      "從第 6 站到老繪畫陳列館需要約 18 分鐘，最早 15:18 才能抵達，但行程排 15:15 開始"
+    ],
+    "revisions": 0,
+    "llm_calls": 1,
+    "seconds": 118.4,
+    "itinerary": {
+      "date": "2027-01-13",
+      "stops": [
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "09:00",
+          "end": "09:30"
+        },
+        {
+          "type": "place",
+          "place_id": "alter_peter",
+          "start": "09:35",
+          "end": "10:20"
+        },
+        {
+          "type": "place",
+          "place_id": "frauenkirche",
+          "start": "10:25",
+          "end": "10:55"
+        },
+        {
+          "type": "place",
+          "place_id": "viktualienmarkt",
+          "start": "11:05",
+          "end": "11:50"
+        },
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "start": "11:50",
+          "end": "12:40"
+        },
+        {
+          "type": "place",
+          "place_id": "residenz",
+          "start": "13:00",
+          "end": "15:00"
+        },
+        {
+          "type": "place",
+          "place_id": "alte_pinakothek",
+          "start": "15:15",
+          "end": "17:15"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "start": "17:30",
+          "end": "18:30"
+        }
+      ],
+      "summary": "這份行程以步行為主，全程不搭大眾運輸，從瑪利亞廣場出發，依序登上老彼得、參觀聖母教堂與穀物市場，午餐後前往王宮博物館與老繪畫陳列館，晚餐結束後即行程收尾。總花費約 154 歐元（住宿 90、餐費 40、門票 24、交通 0），未排早餐，仍在 180 歐元預算內。"
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是慕尼黑一日行程規劃助手\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\n輸出的 summary 用繁體中文、台灣用語，兩三句話說明這份行程的安排重點",
+        "user": "使用者需求：\n- 日期：2027-01-13（星期三）\n- 活動時間：09:00 到 19:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：architecture、history、viewpoint\n- 步調：緊湊：5 個以上景點\n- 一定要去：alter_peter（聖彼得教堂鐘樓（老彼得））\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘\n\n開放時間和移動時間請依照你對慕尼黑的了解自行判斷\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n請排出 2027-01-13 的一日行程，stops 依時間先後排列，date 填 2027-01-13",
+        "output": {
+          "date": "2027-01-13",
+          "stops": [
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "09:00",
+              "end": "09:30"
+            },
+            {
+              "type": "place",
+              "place_id": "alter_peter",
+              "start": "09:35",
+              "end": "10:20"
+            },
+            {
+              "type": "place",
+              "place_id": "frauenkirche",
+              "start": "10:25",
+              "end": "10:55"
+            },
+            {
+              "type": "place",
+              "place_id": "viktualienmarkt",
+              "start": "11:05",
+              "end": "11:50"
+            },
+            {
+              "type": "meal",
+              "meal": "lunch",
+              "start": "11:50",
+              "end": "12:40"
+            },
+            {
+              "type": "place",
+              "place_id": "residenz",
+              "start": "13:00",
+              "end": "15:00"
+            },
+            {
+              "type": "place",
+              "place_id": "alte_pinakothek",
+              "start": "15:15",
+              "end": "17:15"
+            },
+            {
+              "type": "meal",
+              "meal": "dinner",
+              "start": "17:30",
+              "end": "18:30"
+            }
+          ],
+          "summary": "這份行程以步行為主，全程不搭大眾運輸，從瑪利亞廣場出發，依序登上老彼得、參觀聖母教堂與穀物市場，午餐後前往王宮博物館與老繪畫陳列館，晚餐結束後即行程收尾。總花費約 154 歐元（住宿 90、餐費 40、門票 24、交通 0），未排早餐，仍在 180 歐元預算內。"
+        },
+        "meta": {
+          "seconds": 118.4,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": false,
+          "errors": [
+            {
+              "code": "time_conflict",
+              "message": "從第 2 站到聖母教堂需要約 6 分鐘，最早 10:26 才能抵達，但行程排 10:25 開始",
+              "stop_index": 2
+            },
+            {
+              "code": "time_conflict",
+              "message": "從第 6 站到老繪畫陳列館需要約 18 分鐘，最早 15:18 才能抵達，但行程排 15:15 開始",
+              "stop_index": 6
+            }
+          ],
+          "warnings": [],
+          "cost": {
+            "tickets": 24.0,
+            "transport": 0.0,
+            "meals": 40,
+            "accommodation": 90,
+            "total": 154.0,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 0,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 1,
+              "mode": "walk",
+              "minutes": 2,
+              "distance_km": 0.1
+            },
+            {
+              "to_stop": 2,
+              "mode": "walk",
+              "minutes": 6,
+              "distance_km": 0.29
+            },
+            {
+              "to_stop": 3,
+              "mode": "walk",
+              "minutes": 8,
+              "distance_km": 0.44
+            },
+            {
+              "to_stop": 5,
+              "mode": "walk",
+              "minutes": 12,
+              "distance_km": 0.68
+            },
+            {
+              "to_stop": 6,
+              "mode": "walk",
+              "minutes": 18,
+              "distance_km": 1.03
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
