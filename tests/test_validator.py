@@ -161,9 +161,20 @@ def test_meal_too_short():
 
 
 def test_required_meals():
-    assert required_meals("08:00", "21:00") == ["lunch", "dinner"]   # 早餐不強制
-    assert required_meals("15:00", "21:00") == ["dinner"]             # 15:00 才出發不排午餐
-    assert required_meals("08:00", "17:00") == ["lunch", "dinner"]    # 晚餐一定要
+    # 早餐可以不吃，午餐和晚餐一定要吃
+    assert required_meals("08:00", "21:00") == ["lunch", "dinner"]
+    assert required_meals("15:00", "21:00") == ["lunch", "dinner"]
+
+
+def test_lunch_required_even_if_starting_late():
+    it = {"date": "2027-01-12", "stops": [
+        {"type": "place", "place_id": "frauenkirche", "start": "15:10", "end": "15:40"},
+        {"type": "meal", "meal": "dinner", "start": "18:00", "end": "19:00"},
+    ]}
+    result = run(it, start_time="15:00")
+    errors = [e for e in result["errors"] if e["code"] == "missing_meal"]
+    assert len(errors) == 1 and "午餐" in errors[0]["message"]
+    assert "排不下" in errors[0]["message"]
 
 
 def test_skipping_breakfast_is_allowed():
@@ -184,7 +195,7 @@ def test_dinner_required_even_if_day_ends_early():
     it["stops"] = it["stops"][:-2]
     result = run(it, end_time="16:00")
     assert "missing_meal" in codes(result)
-    assert "18:30" in [e for e in result["errors"] if e["code"] == "missing_meal"][0]["message"]
+    assert "排不下晚餐" in [e for e in result["errors"] if e["code"] == "missing_meal"][0]["message"]
 
 
 # ---------- 7. 不重複 ----------
@@ -211,7 +222,7 @@ def test_bad_time_format():
 def test_short_stay_is_warning_not_error():
     result = run(with_stop(2, start="10:00", end="10:20"))
     assert result["ok"]
-    assert [w["code"] for w in result["warnings"]] == ["short_stay"]
+    assert "short_stay" in [w["code"] for w in result["warnings"]]
 
 
 def test_stops_out_of_order_are_sorted():
@@ -240,3 +251,14 @@ def test_walk_vs_transit():
 def test_sunday_price_rule(date_str, expected):
     # 老繪畫陳列館週日 1 歐元
     assert ticket_price(PLACES["alte_pinakothek"], date_str) == expected
+
+
+def test_long_gap_is_warning():
+    # 英國花園 17:00 結束，晚餐延到 19:00，中間空 120 分鐘
+    result = run(with_stop(6, start="19:00", end="20:00"))
+    assert result["ok"]
+    assert "long_gap" in [w["code"] for w in result["warnings"]]
+
+
+def test_valid_itinerary_has_no_warnings():
+    assert run()["warnings"] == []

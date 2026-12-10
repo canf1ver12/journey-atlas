@@ -30,6 +30,8 @@ MEAL_BUDGET_KEYS = {
 
 DEFAULT_START_LOCATION = "marienplatz"
 
+LONG_GAP_MIN = 90
+
 WEEKDAY_ZH = {"mon": "星期一", "tue": "星期二", "wed": "星期三", "thu": "星期四",
               "fri": "星期五", "sat": "星期六", "sun": "星期日"}
 
@@ -40,20 +42,18 @@ def _eur(x):
 
 
 def required_meals(start_time, end_time):
-    """哪些餐一定要排
+    """哪些餐一定要排：早餐可以不吃，午餐和晚餐一定要吃
 
-    - 早餐：可以不吃，不強制。有排的話才檢查時段和算錢
-    - 午餐：當天活動時間容納得下就要排，例如 15:00 才出發就不排
-    - 晚餐：一定要吃。活動時間太早結束排不下時，也會被判定缺少晚餐
+    參數保留 start_time / end_time，之後如果規則改成依時間判斷不用改呼叫的地方
     """
-    day_start, day_end = to_minutes(start_time), to_minutes(end_time)
-    meals = []
-    lunch = MEAL_RULES["lunch"]
-    win_start, win_end = (to_minutes(t) for t in lunch["window"])
-    if min(day_end, win_end) - max(day_start, win_start) >= lunch["min_duration"]:
-        meals.append("lunch")
-    meals.append("dinner")
-    return meals
+    return ["lunch", "dinner"]
+
+
+def _meal_fits(meal, start_time, end_time):
+    rule = MEAL_RULES[meal]
+    win_start, win_end = (to_minutes(t) for t in rule["window"])
+    overlap = min(to_minutes(end_time), win_end) - max(to_minutes(start_time), win_start)
+    return overlap >= rule["min_duration"]
 
 
 def _error(code, message, stop_index=None):
@@ -200,6 +200,13 @@ def validate(itinerary, request, places, transport):
         else:
             errors.append(_error("bad_format", f"第 {i + 1} 站的類型「{stop_type}」無法辨識，只能是 place 或 meal", i))
 
+        # 兩站之間空太久只給警告，例如下午逛完沒事做、一直等到晚餐
+        if prev_i is not None:
+            travel_min = legs[-1]["minutes"] if stop_type == "place" and legs and legs[-1]["to_stop"] == i else 0
+            idle = start - prev_end - travel_min
+            if idle > LONG_GAP_MIN:
+                warnings.append(_error("long_gap", f"{to_hhmm(prev_end)} 到 {to_hhmm(start)} 之間有 {idle} 分鐘空檔，可以多排一個景點或休息", i))
+
         prev_end, prev_i = max(prev_end, end), i
 
     # 6. 必須的餐都要有
@@ -207,8 +214,8 @@ def validate(itinerary, request, places, transport):
         if meal not in meals_seen:
             rule = MEAL_RULES[meal]
             message = f"缺少{rule['name']}（{rule['window'][0]} 到 {rule['window'][1]}，至少 {rule['min_duration']} 分鐘）"
-            if meal == "dinner" and to_minutes(request["end_time"]) < to_minutes("18:30"):
-                message += f"，結束時間 {request['end_time']} 太早，至少要到 18:30 才排得下晚餐"
+            if not _meal_fits(meal, request["start_time"], request["end_time"]):
+                message += f"。活動時間 {request['start_time']} 到 {request['end_time']} 排不下{rule['name']}，要調整出發或結束時間"
             errors.append(_error("missing_meal", message))
 
     # 1. 預算
