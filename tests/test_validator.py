@@ -33,8 +33,8 @@ VALID_ITINERARY = {
         {"type": "place", "place_id": "frauenkirche", "start": "08:40", "end": "09:10"},
         {"type": "place", "place_id": "residenz", "start": "10:00", "end": "12:00"},
         {"type": "meal", "meal": "lunch", "start": "12:15", "end": "13:00"},
-        {"type": "place", "place_id": "alte_pinakothek", "start": "13:30", "end": "15:30"},
-        {"type": "place", "place_id": "englischer_garten", "start": "16:00", "end": "17:00"},
+        {"type": "place", "place_id": "alte_pinakothek", "start": "13:30", "end": "15:15"},
+        {"type": "place", "place_id": "englischer_garten", "start": "15:35", "end": "16:30"},
         {"type": "meal", "meal": "dinner", "start": "18:00", "end": "19:00"},
     ],
 }
@@ -125,8 +125,8 @@ def test_fasching_tuesday_closed():
 # ---------- 4. 移動時間造成的衝突 ----------
 
 def test_travel_time_conflict():
-    # 老繪畫陳列館到英國花園要搭車，15:30 結束後不可能 15:35 到
-    result = run(with_stop(5, start="15:35", end="16:35"))
+    # 老繪畫陳列館到英國花園要搭車 17 分鐘，15:15 結束後不可能 15:20 到
+    result = run(with_stop(5, start="15:20", end="16:20"))
     assert "time_conflict" in codes(result)
 
 
@@ -254,7 +254,7 @@ def test_sunday_price_rule(date_str, expected):
 
 
 def test_long_gap_is_warning():
-    # 英國花園 17:00 結束，晚餐延到 19:00，中間空 120 分鐘
+    # 英國花園 16:30 結束，晚餐延到 19:00，中間空 150 分鐘
     result = run(with_stop(6, start="19:00", end="20:00"))
     assert result["ok"]
     assert "long_gap" in [w["code"] for w in result["warnings"]]
