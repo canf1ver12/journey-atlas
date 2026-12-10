@@ -33,23 +33,26 @@ ITINERARY_SCHEMA = {
     "required": ["date", "stops", "summary"],
 }
 
+PREFERENCE_RULES = ["interests", "pace", "must_visit", "avoid"]
+
+# 每條偏好都要回報 pass，ok 由程式依照 4 條結果算出來，不讓 Claude 自己判斷總結
 PREFERENCE_SCHEMA = {
     "type": "object",
     "properties": {
-        "ok": {"type": "boolean"},
-        "issues": {
+        "results": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
-                    "rule": {"type": "string", "enum": ["interests", "pace", "must_visit", "avoid"]},
+                    "rule": {"type": "string", "enum": PREFERENCE_RULES},
+                    "pass": {"type": "boolean"},
                     "message": {"type": "string"},
                 },
-                "required": ["rule", "message"],
+                "required": ["rule", "pass", "message"],
             },
         },
     },
-    "required": ["ok", "issues"],
+    "required": ["results"],
 }
 
 PACE_RULES = {
@@ -67,8 +70,9 @@ PLANNER_SYSTEM = """你是慕尼黑一日行程規劃助手
 
 CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程是否符合使用者的偏好
 你不需要檢查預算、時間、開放時間，那些由程式檢查
-只要有任何一條偏好沒有符合就把 ok 設成 false，並在 issues 用繁體中文具體說明是哪個景點、哪條偏好、建議怎麼改
-全部符合時 ok 設成 true，issues 留空"""
+4 條偏好都要各回報一筆結果：符合就把 pass 設成 true，不符合就設成 false
+不符合時，message 用繁體中文具體說明是哪個景點、哪條偏好、建議怎麼改
+建議替換的景點只能從「當天有開的景點」裡面選"""
 
 REVISER_SYSTEM = """你是慕尼黑一日行程規劃助手，負責修正一份有問題的行程
 你會收到原本的行程，以及程式檢查和偏好檢查找到的問題
@@ -79,11 +83,18 @@ REVISER_SYSTEM = """你是慕尼黑一日行程規劃助手，負責修正一份
 # ---------- 共用的情境資訊 ----------
 
 
-def _places_block(request, places):
+def _places_block(request, places, with_tools=True):
     date_str = request["date"]
     day = weekday_of(date_str)
     lines = []
     for p in places.values():
+        if not with_tools:
+            # 對照組：不提供程式查好的當天開放時間，讓 Claude 自己判斷
+            lines.append(
+                f"- {p['id']}｜{p['name']}（{p['name_en']}）｜類別：{', '.join(p['categories'])}"
+                f"｜門票 {ticket_price(p, date_str):g} 歐元｜建議停留 {p['duration_min']} 分鐘"
+            )
+            continue
         hours = p["hours"].get(day)
         if hours is None or date_str in p.get("closed_dates", []):
             hours_text = "當天休館"
@@ -154,7 +165,16 @@ def _request_block(request, places):
 - 不想去（景點或類別）：{'、'.join(request.get('avoid', [])) or '無'}"""
 
 
-def _context(request, places, transport):
+def _context(request, places, transport, with_tools=True):
+    if not with_tools:
+        return f"""{_request_block(request, places)}
+
+景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：
+{_places_block(request, places, with_tools=False)}
+
+開放時間和移動時間請依照你對慕尼黑的了解自行判斷
+
+{_rules_block(request, transport)}"""
     return f"""{_request_block(request, places)}
 
 景點清單（place_id｜名稱｜類別｜當天門票｜建議停留｜當天開放時間）：
@@ -169,8 +189,8 @@ def _context(request, places, transport):
 # ---------- 三種 Prompt ----------
 
 
-def planner_prompt(request, places, transport):
-    return f"""{_context(request, places, transport)}
+def planner_prompt(request, places, transport, with_tools=True):
+    return f"""{_context(request, places, transport, with_tools)}
 
 請排出 {request['date']} 的一日行程，stops 依時間先後排列，date 填 {request['date']}"""
 
@@ -185,11 +205,16 @@ def checker_prompt(request, itinerary, places):
             label = f"用餐：{s.get('meal')}"
         lines.append(f"- {s.get('start')} 到 {s.get('end')}：{label}")
     n_places = sum(1 for s in itinerary.get("stops", []) if s.get("type") == "place")
+    date_str, day = request["date"], weekday_of(request["date"])
+    open_ids = [p["id"] for p in places.values()
+                if p["hours"].get(day) is not None and date_str not in p.get("closed_dates", [])]
 
     return f"""{_request_block(request, places)}
 
 要檢查的行程（共 {n_places} 個景點）：
 {chr(10).join(lines)}
+
+當天有開的景點：{', '.join(open_ids)}
 
 請逐條檢查這 4 條偏好：
 1. interests：景點類別大致符合使用者興趣（不用每個都符合，但多數要符合）
@@ -198,15 +223,18 @@ def checker_prompt(request, itinerary, places):
 4. avoid：不想去的景點或類別都沒有出現"""
 
 
-def reviser_prompt(request, itinerary, hard_errors, pref_issues, places, transport):
+def reviser_prompt(request, itinerary, hard_errors, pref_issues, places, transport, warnings=(), with_tools=True):
     problems = [f"- [程式檢查] {e['message']}" for e in hard_errors]
     problems += [f"- [偏好檢查：{i['rule']}] {i['message']}" for i in pref_issues]
-    return f"""{_context(request, places, transport)}
+    tips = ""
+    if warnings:
+        tips = "\n\n可以順便改善（不是必要）：\n" + "\n".join(f"- {w['message']}" for w in warnings)
+    return f"""{_context(request, places, transport, with_tools)}
 
 原本的行程：
 {json.dumps(itinerary, ensure_ascii=False, indent=2)}
 
 找到的問題：
-{chr(10).join(problems)}
+{chr(10).join(problems)}{tips}
 
 請修正上面所有問題，輸出修正後的完整行程"""

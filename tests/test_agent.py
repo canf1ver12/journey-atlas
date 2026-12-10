@@ -14,8 +14,13 @@ TRANSPORT = load_transport()
 BROKEN_ITINERARY = copy.deepcopy(VALID_ITINERARY)
 BROKEN_ITINERARY["stops"][2].update(start="09:30", end="11:30")
 
-PREF_OK = {"ok": True, "issues": []}
-PREF_BAD = {"ok": False, "issues": [{"rule": "must_visit", "message": "沒有排德意志博物館"}]}
+PREF_OK = {"results": [{"rule": r, "pass": True, "message": "符合"} for r in prompts.PREFERENCE_RULES]}
+PREF_BAD = {"results": [
+    {"rule": "interests", "pass": True, "message": "符合"},
+    {"rule": "pace", "pass": True, "message": "符合"},
+    {"rule": "must_visit", "pass": False, "message": "沒有排德意志博物館"},
+    {"rule": "avoid", "pass": True, "message": "符合"},
+]}
 
 
 class FakeLLM:
@@ -64,7 +69,9 @@ def test_revision_prompt_contains_validator_message():
 
 
 def test_preference_issue_gets_revised():
-    fake = FakeLLM([VALID_ITINERARY, VALID_ITINERARY], [PREF_BAD, PREF_OK])
+    revised = copy.deepcopy(VALID_ITINERARY)
+    revised["stops"][6].update(start="18:15", end="19:15")
+    fake = FakeLLM([VALID_ITINERARY, revised], [PREF_BAD, PREF_OK])
     result = run(fake)
     assert result["status"] == "ok"
     assert result["revisions"] == 1
@@ -73,11 +80,66 @@ def test_preference_issue_gets_revised():
 
 
 def test_gives_up_after_max_revisions_and_lists_conflicts():
-    fake = FakeLLM([BROKEN_ITINERARY] * 4, [])
+    # 每次修正都換一個錯法，才不會被「沒有進展」提早停止
+    broken = []
+    for start in ["09:30", "09:35", "09:40", "09:45"]:
+        it = copy.deepcopy(VALID_ITINERARY)
+        it["stops"][2].update(start=start, end="11:30")
+        broken.append(it)
+    fake = FakeLLM(broken, [])
     result = run(fake)
     assert result["status"] == "unresolved"
     assert result["revisions"] == 3
+    assert result["stop_reason"] == "max_revisions"
     assert any("10:00 才開門" in m for m in result["unresolved"])
+
+
+def test_stops_early_when_revision_makes_no_progress():
+    fake = FakeLLM([BROKEN_ITINERARY, BROKEN_ITINERARY], [])
+    result = run(fake)
+    assert result["stop_reason"] == "no_progress"
+    assert result["revisions"] == 1
+    assert result["llm_calls"] == 2
+
+
+def test_preference_ok_is_decided_by_program():
+    # 4 條都 pass 才算通過，不看 Claude 自己的總結
+    revised = copy.deepcopy(VALID_ITINERARY)
+    revised["stops"][6].update(start="18:15", end="19:15")
+    fake = FakeLLM([VALID_ITINERARY, revised], [PREF_BAD, PREF_OK])
+    result = run(fake)
+    first_check = next(s for s in result["steps"] if s["step"] == "check_preference")
+    assert first_check["output"]["results"][2]["pass"] is False
+    assert result["revisions"] == 1
+
+
+def test_precheck_finds_closed_must_visit():
+    # 2027-02-09 狂歡節星期二王宮休館
+    from planner.agent import precheck
+    request = {**BASE_REQUEST, "date": "2027-02-09", "must_visit": ["residenz", "frauenkirche"]}
+    conflicts, plan_request = precheck(request, PLACES)
+    assert len(conflicts) == 1 and "休館" in conflicts[0]
+    assert plan_request["must_visit"] == ["frauenkirche"]
+
+
+def test_closed_must_visit_is_reported_and_not_requested_from_claude():
+    request = {**BASE_REQUEST, "must_visit": ["residenz"], "date": "2027-02-09"}
+    it = copy.deepcopy(VALID_ITINERARY)
+    it["date"] = "2027-02-09"
+    it["stops"] = [s for s in it["stops"] if s.get("place_id") != "residenz"]
+    fake = FakeLLM([it], [PREF_OK])
+    result = plan_trip(request, PLACES, TRANSPORT, llm=fake)
+    assert result["status"] == "unresolved"
+    assert "休館" in result["unresolved"][0]
+    plan_step = next(s for s in result["steps"] if s["step"] == "plan")
+    assert "一定要去：無" in plan_step["user"]
+
+
+def test_draft_only_without_preference_check():
+    fake = FakeLLM([VALID_ITINERARY], [])
+    result = run(fake, max_revisions=0, check_preferences=False)
+    assert result["llm_calls"] == 1
+    assert result["status"] == "ok"
 
 
 def test_one_shot_mode_never_revises():
@@ -94,3 +156,17 @@ def test_planner_prompt_has_key_context():
     assert "alte_pinakothek" in text and "當天休館" in text
     assert "最後入場 16:00" in text         # 王宮博物館
     assert "marienplatz ↔ nymphenburg" in text
+
+
+def test_no_tools_prompt_hides_hours_and_travel_table():
+    text = prompts.planner_prompt({**BASE_REQUEST, "date": "2027-01-11"}, PLACES, TRANSPORT, with_tools=False)
+    residenz_line = [l for l in text.splitlines() if l.startswith("- residenz｜")][0]
+    assert "10:00" not in residenz_line and "最後入場" not in residenz_line
+    assert "↔" not in text
+    assert "自行判斷" in text
+
+
+def test_checker_prompt_lists_open_places():
+    text = prompts.checker_prompt({**BASE_REQUEST, "date": "2027-02-09"}, VALID_ITINERARY, PLACES)
+    open_line = [l for l in text.splitlines() if l.startswith("當天有開的景點")][0]
+    assert "residenz" not in open_line and "frauenkirche" in open_line
