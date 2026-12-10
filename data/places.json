@@ -172,7 +172,8 @@
       "note": "爬塔約 300 階，只收現金，不能事先預約，現場買票。2027-02-09 是狂歡節星期二（Faschingsdienstag）",
       "source": "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter",
       "verified": false,
-      "ticket_url": null
+      "ticket_url": null,
+      "ticket_note": "現場購票，只收現金"
     },
     {
       "id": "viktualienmarkt",
