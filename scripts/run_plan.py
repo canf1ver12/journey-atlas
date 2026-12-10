@@ -1,0 +1,100 @@
+"""用真的 Claude 排一次行程，並把每一步的紀錄存到 runs/
+
+執行方式（在專案根目錄）：
+    python3 scripts/run_plan.py examples/request_basic.json
+    python3 scripts/run_plan.py examples/request_basic.json --max-revisions 0   # 只生成一次，不修正
+"""
+
+import argparse
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from planner.agent import plan_trip  # noqa: E402
+from planner.data import load_places, load_transport, to_minutes  # noqa: E402
+from planner.validator import MEAL_RULES  # noqa: E402
+
+STEP_ZH = {"plan": "排出草稿", "check_preference": "偏好檢查", "validate": "程式檢查"}
+
+
+def show_step(record):
+    step = record["step"]
+    if step == "validate":
+        v = record["output"]
+        if v["ok"]:
+            print("  程式檢查：通過")
+        else:
+            print(f"  程式檢查：{len(v['errors'])} 個問題")
+            for e in v["errors"]:
+                print(f"    - {e['message']}")
+    elif step == "check_preference":
+        p = record["output"]
+        verdict = "通過" if p["ok"] else f"{len(p['issues'])} 個問題"
+        print(f"  偏好檢查：{verdict}（{record['meta']['seconds']} 秒）")
+        for i in p["issues"]:
+            print(f"    - [{i['rule']}] {i['message']}")
+    else:
+        name = STEP_ZH.get(step, f"第 {step.split('_')[-1]} 次修正")
+        print(f"→ {name}（{record['meta']['seconds']} 秒）")
+
+
+def print_itinerary(result, places):
+    legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
+    mode_zh = {"walk": "步行", "transit": "搭車", "none": ""}
+    print("\n=== 最後的行程 ===")
+    stops = result["itinerary"]["stops"]
+    order = sorted(range(len(stops)), key=lambda i: to_minutes(stops[i]["start"]) if ":" in stops[i].get("start", "") else 0)
+    for i in order:
+        s = stops[i]
+        if i in legs and legs[i]["minutes"]:
+            print(f"        （{mode_zh[legs[i]['mode']]} {legs[i]['minutes']} 分鐘）")
+        if s["type"] == "place":
+            p = places.get(s.get("place_id"))
+            label = f"{p['name']}（{p['name_en']}）" if p else f"{s.get('place_id')}（不在資料裡）"
+        else:
+            label = MEAL_RULES.get(s.get("meal"), {}).get("name", s.get("meal"))
+        print(f"  {s['start']} 到 {s['end']}  {label}")
+
+    c = result["validation"]["cost"]
+    print(f"\n花費：門票 {c['tickets']:g} + 交通 {c['transport']:g} + 餐費 {c['meals']:g} + 住宿 {c['accommodation']:g}"
+          f" = {c['total']:g} 歐元（預算 {c['budget']:g}）")
+    print(f"說明：{result['itinerary'].get('summary', '')}")
+
+    if result["unresolved"]:
+        print("\n=== 無法自動解決，需要你決定 ===")
+        for m in result["unresolved"]:
+            print(f"  - {m}")
+    for w in result["validation"]["warnings"]:
+        print(f"  提醒：{w['message']}")
+
+    print(f"\n狀態：{result['status']}｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次｜總共 {result['seconds']} 秒")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("request", help="使用者需求的 JSON 檔")
+    parser.add_argument("--max-revisions", type=int, default=3)
+    args = parser.parse_args()
+
+    with open(args.request, encoding="utf-8") as f:
+        request = json.load(f)
+    places, transport = load_places(), load_transport()
+
+    print(f"開始排程：{request['date']}，最多修正 {args.max_revisions} 次")
+    result = plan_trip(request, places, transport, max_revisions=args.max_revisions, on_step=show_step)
+    print_itinerary(result, places)
+
+    out_dir = ROOT / "runs"
+    out_dir.mkdir(exist_ok=True)
+    out_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{Path(args.request).stem}.json"
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump({"request": request, "max_revisions": args.max_revisions, **result}, f, ensure_ascii=False, indent=2)
+    print(f"完整紀錄（含每一步的 Prompt）：{out_path.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

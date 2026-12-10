@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-12",
+  "start_time": "08:00",
+  "end_time": "21:00",
+  "budget_eur": 180,
+  "breakfast_budget_eur": 10,
+  "lunch_budget_eur": 15,
+  "dinner_budget_eur": 25,
+  "accommodation_eur": 90,
+  "interests": ["museum", "art", "history"],
+  "pace": "normal",
+  "must_visit": ["residenz"],
+  "avoid": ["technology"],
+  "start_location": "marienplatz"
+}
