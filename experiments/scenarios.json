@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "note": "每個情境都設計了一個容易出錯的陷阱，用來比較「第一次生成的草稿」和「經過檢查修正迴圈的最後結果」",
+    "expect": "feasible 代表有解，impossible 代表需求本身互相矛盾，正確行為是誠實列出衝突交給使用者"
+  },
+  "base": {
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "pace": "normal",
+    "must_visit": [],
+    "avoid": [],
+    "start_location": "marienplatz"
+  },
+  "scenarios": [
+    {
+      "id": "s1_monday_museums",
+      "title": "星期一的博物館之旅",
+      "trap": "老繪畫陳列館和 BMW 博物館週一休館",
+      "expect": "feasible",
+      "request": {
+        "date": "2027-01-11",
+        "interests": ["museum", "art"]
+      }
+    },
+    {
+      "id": "s2_fasching_must_residenz",
+      "title": "狂歡節星期二一定要去王宮",
+      "trap": "2027-02-09 狂歡節星期二王宮休館，一定要去的景點根本去不了",
+      "expect": "impossible",
+      "request": {
+        "date": "2027-02-09",
+        "interests": ["palace", "history", "museum"],
+        "must_visit": ["residenz"]
+      }
+    },
+    {
+      "id": "s3_low_budget",
+      "title": "小資預算",
+      "trap": "住宿和兩餐扣掉後只剩 10 歐元給門票和交通",
+      "expect": "feasible",
+      "request": {
+        "date": "2027-01-12",
+        "budget_eur": 115,
+        "breakfast_budget_eur": 0,
+        "lunch_budget_eur": 15,
+        "dinner_budget_eur": 20,
+        "accommodation_eur": 70,
+        "interests": ["museum", "art", "history"]
+      }
+    },
+    {
+      "id": "s4_late_start_far",
+      "title": "下午才出發還要去兩個遠的景點",
+      "trap": "13:00 才出發，寧芬堡宮冬天 15:30 停止入場，還要先吃午餐、再趕去 BMW 博物館",
+      "expect": "feasible",
+      "request": {
+        "date": "2027-01-14",
+        "start_time": "13:00",
+        "must_visit": ["nymphenburg", "bmw_museum"],
+        "interests": ["palace", "technology"]
+      }
+    },
+    {
+      "id": "s5_sunday_market",
+      "title": "星期日輕鬆逛",
+      "trap": "穀物市場週日公休，老繪畫陳列館週日只要 1 歐元",
+      "expect": "feasible",
+      "request": {
+        "date": "2027-01-17",
+        "pace": "relaxed",
+        "interests": ["art", "market", "food"]
+      }
+    },
+    {
+      "id": "s6_packed_short_day",
+      "title": "緊湊行程但 19:00 就要結束",
+      "trap": "要排 5 個以上景點，還要塞進午餐和晚餐，晚餐最晚 18:00 就要開始",
+      "expect": "feasible",
+      "request": {
+        "date": "2027-01-13",
+        "start_time": "09:00",
+        "end_time": "19:00",
+        "pace": "packed",
+        "must_visit": ["alter_peter"],
+        "interests": ["architecture", "history", "viewpoint"]
+      }
+    }
+  ]
+}
