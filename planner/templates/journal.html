@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  :root {
+    --accent: #2c4a6e; --ink: #262a2e; --muted: #7a7f85; --paper: #f8f5ee; --dot: #d9d3c6; --card: #fffdf8;
+    --tape: color-mix(in srgb, var(--accent) 28%, transparent);
+    --soft: color-mix(in srgb, var(--accent) 10%, #fff);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #ecebe7;
+         font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .hand { font-family: "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", cursive, serif; }
+
+  /* 工具列（預覽模式和列印時隱藏） */
+  #toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+             padding: 10px 20px; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #ddd8ce; font-size: 13px; }
+  #toolbar .group { display: flex; gap: 6px; align-items: center; }
+  #toolbar button { font: inherit; padding: 4px 10px; border: 1px solid #cfc9bd; border-radius: 4px; background: #fff; cursor: pointer; }
+  #toolbar button:hover { border-color: var(--accent); }
+  .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cfc9bd; cursor: pointer; padding: 0; }
+  .swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+  #customColor { width: 26px; height: 24px; border: none; padding: 0; background: none; cursor: pointer; }
+  #toolbar .hint { color: var(--muted); margin-left: auto; }
+  body.preview #toolbar { display: none; }
+  body.preview { background: var(--paper); }
+  body.preview #page { margin: 0; box-shadow: none; }
+  body.preview .el, body.preview [contenteditable] { pointer-events: none; }
+
+  /* 手帳紙：米白點格 */
+  #page { width: 1000px; margin: 24px auto 60px; border-radius: 4px; box-shadow: 0 10px 36px rgba(0,0,0,.14);
+          background: radial-gradient(circle, var(--dot) 1.1px, transparent 1.3px) 0 0 / 18px 18px, var(--paper);
+          padding: 36px 40px 60px; }
+
+  /* 頁首：護照入境章 + 標題 */
+  header { display: flex; align-items: center; gap: 28px; margin-bottom: 26px; }
+  .passport { color: var(--accent); border: 3px solid currentColor; border-radius: 10px; padding: 8px 20px 10px; text-align: center;
+              transform: rotate(-6deg); opacity: .9; flex: none;
+              -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0,0,0,.75) 100%),
+                                  repeating-radial-gradient(circle at 17% 23%, #000 0 1.4px, rgba(0,0,0,.55) 1.6px 3px);
+              -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .passport .row { font: 700 11px/1.4 "Courier New", monospace; letter-spacing: .3em; }
+  .passport .pp-city { font: 800 34px/1.1 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; margin: 2px 0;
+                       border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 2px 0; }
+  .passport .date { font: 700 15px/1.4 "Courier New", monospace; letter-spacing: .12em; }
+  header .titles h1 { margin: 0; font-size: 30px; font-weight: 700; }
+  header .titles .meta { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  header .titles .ai { display: inline-block; margin-top: 8px; font-size: 11px; color: var(--accent); background: var(--soft); padding: 2px 8px; border-radius: 999px; }
+
+  /* 半結構：左邊固定時間軸、右邊拼貼區 */
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 47px; top: 6px; bottom: 6px; border-left: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+  .timeline li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 8px 0; }
+  .timeline .t { font: 600 12px/1.3 -apple-system, sans-serif; color: var(--muted); text-align: right; padding-top: 3px; font-variant-numeric: tabular-nums; }
+  .timeline .dot { position: absolute; left: 42px; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+  .timeline .meal .dot { background: var(--paper); border: 2px solid var(--accent); }
+  .timeline .body { padding-left: 4px; }
+  .timeline .name { font-weight: 700; font-size: 15px; }
+  .timeline .meal .name { font-weight: 400; color: var(--muted); }
+  .timeline .en { font-size: 11px; color: var(--muted); }
+  .timeline .links { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; align-items: center; }
+  .timeline .links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .timeline .price { padding: 0 6px; border-radius: 3px; background: var(--soft); color: var(--accent); font-weight: 700; }
+  .timeline .leg { padding: 0 0 0 56px; font-size: 11px; color: var(--muted); }
+  .side-box { margin-top: 18px; padding: 12px 14px; background: var(--card); border-left: 4px solid var(--accent); font-size: 13px; line-height: 1.7; }
+  .side-box h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .15em; color: var(--accent); }
+  .side-box ul { margin: 0; padding-left: 18px; }
+
+  #collage { position: relative; min-height: 400px; }
+
+  /* 拼貼區的元素 */
+  .el { position: absolute; cursor: grab; user-select: none; touch-action: none; will-change: transform; transform: translateZ(0); }
+  .el.dragging { cursor: grabbing; z-index: 900 !important; }
+  .el .del { position: absolute; top: -10px; right: -10px; width: 22px; height: 22px; border-radius: 50%; border: none;
+             background: #8a3b2b; color: #fff; font-size: 14px; line-height: 22px; cursor: pointer; display: none; z-index: 5; }
+  .el:hover .del { display: block; }
+  [contenteditable] { cursor: text; outline: none; user-select: text; }
+  [contenteditable]:focus { background: var(--soft); border-radius: 3px; }
+
+  .tape::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(-4deg);
+                  background: var(--tape);
+                  clip-path: polygon(0 10%, 4% 0, 8% 12%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 90%, 0 100%, 3% 50%); }
+
+  .stamp { padding: 9px; width: 170px;
+           background: radial-gradient(circle, transparent 0 4.5px, var(--card) 5px) -8px -8px / 16px 16px;
+           filter: drop-shadow(0 2px 3px rgba(0,0,0,.16)); }
+  .stamp .inner { background: var(--card); border: 1px solid rgba(0,0,0,.07); padding: 10px 8px 8px; text-align: center; position: relative; }
+  .stamp svg { width: 78px; height: 78px; stroke: var(--accent); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stamp .name { font-weight: 700; font-size: 14px; margin-top: 2px; }
+  .stamp .en { font-size: 10px; color: var(--muted); }
+  .stamp .num { position: absolute; top: 6px; left: 8px; font: 700 11px sans-serif; color: var(--accent); }
+
+  .note { width: 230px; padding: 16px 16px 12px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+  .note .body { font-size: 16px; line-height: 1.7; min-height: 44px; white-space: pre-line;
+                background: repeating-linear-gradient(transparent 0 26px, color-mix(in srgb, var(--accent) 22%, transparent) 26px 27px); }
+  .note .label { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  .ticket { display: flex; width: 236px; height: 86px; color: #4a3a22;
+            background: radial-gradient(circle at 170px 0, transparent 9px, #f4ead6 9.5px) top / 100% 51% no-repeat,
+                        radial-gradient(circle at 170px 100%, transparent 9px, #f4ead6 9.5px) bottom / 100% 51% no-repeat;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+  .ticket .main { width: 170px; padding: 9px 12px; border-right: 2px dashed rgba(122,90,43,.4); }
+  .ticket .main b { display: block; font-size: 10px; letter-spacing: .25em; color: #a0773e; }
+  .ticket .main .t-name { font-weight: 700; font-size: 12px; margin-top: 4px; }
+  .ticket .main .t-date { font-size: 11px; margin-top: 5px; }
+  .ticket .side { flex: 1; display: grid; place-items: center; font: 700 17px sans-serif; color: #8a5a2b; writing-mode: vertical-rl; }
+
+  .meals { width: 210px; padding: 14px 16px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+  .meals h4 { margin: 0 0 6px; font-size: 12px; color: var(--accent); letter-spacing: .15em; }
+  .meals ul { margin: 0; padding: 0; }
+  .meals li { list-style: none; display: flex; gap: 8px; font-size: 13px; margin: 5px 0; }
+  .meals li .memo { color: var(--muted); min-width: 40px; }
+
+  .route { width: 260px; padding: 12px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+  .route h4 { margin: 0 0 4px; font-size: 11px; letter-spacing: .2em; color: var(--accent); }
+  .route svg { width: 236px; height: 170px; background: radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 12px 12px; }
+
+  .film { padding: 18px 14px; background: #1f1f1f; display: flex; gap: 10px; width: max-content; }
+  .film::before, .film::after { content: ""; position: absolute; left: 6px; right: 6px; height: 8px;
+                                background: repeating-linear-gradient(90deg, #f4f1ea 0 8px, transparent 8px 18px); }
+  .film::before { top: 5px; } .film::after { bottom: 5px; }
+  .frame { width: 140px; height: 100px; background: #3a3a3a; display: grid; place-items: center; color: #aaa; font-size: 12px;
+           cursor: pointer; overflow: hidden; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame input { display: none; }
+
+  .sticker-label { padding: 5px 12px; background: var(--accent); color: #fff; font-weight: 700; border-radius: 2px; transform: rotate(-3deg); }
+  .sticker-star svg, .sticker-heart svg { width: 50px; height: 50px; }
+  .mini-stamp { color: var(--accent); border: 2px solid currentColor; border-radius: 8px; padding: 4px 12px; text-align: center;
+                font: 800 18px/1.2 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; opacity: .85; }
+
+  /* 蠟筆貼紙（crayon-pantry 風格） */
+  .cp-title  { font-family: 'Yellowtail', 'Brush Script MT', cursive; }
+  .cp-label  { font-family: 'Gochi Hand', 'Comic Sans MS', cursive; }
+  .cp-type   { font-family: 'Special Elite', 'Courier New', monospace; }
+  .cp-script { font-family: 'Homemade Apple', cursive; }
+  .cp-ticket { font-family: 'Playfair Display', Georgia, serif; }
+  .crayon svg { display: block; }
+  #tray { position: fixed; top: 52px; right: 20px; z-index: 1100; width: 360px; max-height: 70vh; overflow-y: auto; background: #fff;
+          border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px; display: none; }
+  #tray.open { display: block; }
+  #tray h4 { margin: 0 0 4px; font-size: 14px; }
+  #tray p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  #tray .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #tray button.item { border: 1px solid #e3ded4; border-radius: 6px; background: #F8F7F3; padding: 6px; cursor: pointer; height: 96px;
+                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 11px -apple-system, sans-serif; color: var(--muted); }
+  #tray button.item:hover { border-color: var(--accent); }
+  #tray button.item svg { max-width: 90px; max-height: 62px; width: auto; height: auto; }
+  @media print { #toolbar, #tray, .del { display: none !important; } body { background: #fff; } #page { margin: 0 auto; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <div class="group">主題色 <span id="swatches" class="group"></span><input type="color" id="customColor" title="自訂顏色"></div>
+  <div class="group">加貼紙
+    <button data-add="stamp">入境章</button>
+    <button data-add="label">標籤</button>
+    <button data-add="note">便條</button>
+    <button data-add="star">星星</button>
+    <button data-add="heart">愛心</button>
+    <button id="trayBtn">蠟筆貼紙 ▾</button>
+  </div>
+  <div class="group"><button id="reset">重設拼貼區</button><button onclick="window.print()">列印或存成 PDF</button></div>
+  <span class="hint">右邊可以拖曳・點文字修改・滑過出現 × 刪除・照片只存在你的瀏覽器</span>
+</div>
+
+<div id="tray"><h4>蠟筆貼紙</h4><p>crayon-pantry 風格，點一下貼到右邊的拼貼區</p><div class="items" id="trayItems"></div></div>
+<div id="page">
+  <header>
+    <div class="passport"><div class="row">ENTRY ・ 入境</div><div class="pp-city" id="ppCity"></div><div class="date" id="ppDate"></div></div>
+    <div class="titles"><h1 id="title"></h1><div class="meta" id="meta"></div><div id="aiTag"></div></div>
+  </header>
+  <div class="layout">
+    <aside>
+      <ol class="timeline" id="timeline"></ol>
+      <div id="highlights"></div>
+    </aside>
+    <div id="collage"></div>
+  </div>
+</div>
+
+<script>
+__CRAYON__
+</script>
+<script>
+const J = __DATA__;
+document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
+const PREVIEW = new URLSearchParams(location.search).has("preview");
+const STORE_KEY = "journey-atlas:journal:" + J.id;
+const collage = document.getElementById("collage");
+if (PREVIEW) document.body.classList.add("preview");
+
+// ---------- 存檔（只存在這台電腦的瀏覽器） ----------
+function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+let state = Object.assign({ pos: {}, text: {}, removed: [], added: [], photos: {}, color: null }, loadState());
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch (e) { try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, state, { photos: {} }))); } catch (e2) {} }
+}
+
+function h(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function editable(node, key, fallback) {
+  node.textContent = state.text[key] !== undefined ? state.text[key] : fallback;
+  if (!PREVIEW) {
+    node.contentEditable = "true";
+    node.spellcheck = false;
+    node.addEventListener("input", () => { state.text[key] = node.textContent; save(); });
+  }
+  return node;
+}
+
+// ---------- 主題色 ----------
+function setColor(c) {
+  document.documentElement.style.setProperty("--accent", c);
+  document.querySelectorAll(".swatch").forEach(s => s.classList.toggle("on", s.dataset.c === c));
+  document.getElementById("customColor").value = c;
+}
+const swatches = document.getElementById("swatches");
+(J.theme_presets || []).forEach(c => {
+  const b = h("button", "swatch");
+  b.style.background = c; b.dataset.c = c; b.title = c;
+  b.addEventListener("click", () => { state.color = c; setColor(c); save(); });
+  swatches.appendChild(b);
+});
+document.getElementById("customColor").addEventListener("input", (e) => { state.color = e.target.value; setColor(state.color); save(); });
+
+// ---------- 頁首 ----------
+const diary = J.diary || {};
+const d = new Date(J.date + "T00:00:00");
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+document.getElementById("ppCity").textContent = J.city.toUpperCase();
+document.getElementById("ppDate").textContent = `${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+document.getElementById("meta").textContent = `${J.date}（${J.weekday}）・${J.city}`;
+editable(document.getElementById("title"), "title", diary.title || J.title);
+if (diary.generated_by) document.getElementById("aiTag").appendChild(h("span", "ai", "範例日記（AI 生成，可以直接修改）"));
+
+// ---------- 左邊：固定的時間軸 ----------
+const timeline = document.getElementById("timeline");
+J.items.forEach(item => {
+  const li = h("li", item.kind);
+  li.appendChild(h("span", "t", item.start));
+  li.appendChild(h("span", "dot"));
+  const body = h("div", "body");
+  body.appendChild(h("div", "name", item.name));
+  if (item.kind === "place") {
+    body.appendChild(h("div", "en", `${item.name_en}・到 ${item.end}`));
+  } else {
+    body.appendChild(h("div", "en", `到 ${item.end}`));
+  }
+  li.appendChild(body);
+  timeline.appendChild(li);
+});
+if (J.highlights && J.highlights.length) {
+  const box = h("div", "side-box");
+  box.appendChild(h("h4", "", "行程重點"));
+  const ul = h("ul");
+  J.highlights.forEach(t => ul.appendChild(h("li", "", t)));
+  box.appendChild(ul);
+  document.getElementById("highlights").appendChild(box);
+}
+
+// ---------- 右邊：自由拼貼區 ----------
+const ICONS = {
+  church: '<path d="M46 8v14M40 14h12M46 22l-14 16v46h28V38z"/><path d="M32 84h28M40 84V64a6 6 0 0 1 12 0v20"/><path d="M60 50l16 10v24H60"/>',
+  palace: '<path d="M14 84h64M20 84V46h52v38M46 46V30M46 30c-8 0-12-6-12-12 6 0 12 4 12 4s6-4 12-4c0 6-4 12-12 12z"/><path d="M30 84V64h8v20M54 84V64h8v20M20 46l26-12 26 12"/>',
+  museum: '<path d="M12 36L46 16l34 20zM16 36h60M20 78V42M34 78V42M58 78V42M72 78V42M12 84h68M14 78h64"/>',
+  frame: '<rect x="16" y="18" width="60" height="56" rx="2"/><rect x="24" y="26" width="44" height="40"/><path d="M28 60l12-14 9 9 7-6 10 11"/><circle cx="55" cy="36" r="4"/>',
+  gear: '<circle cx="46" cy="48" r="12"/><path d="M46 18v10M46 68v10M16 48h10M66 48h10M25 27l7 7M60 62l7 7M25 69l7-7M60 34l7-7"/><circle cx="46" cy="48" r="22"/>',
+  tree: '<path d="M46 84V58"/><path d="M46 14c-14 0-22 12-20 24-8 4-10 18 0 22 6 4 14 2 20-2 6 4 14 6 20 2 10-4 8-18 0-22 2-12-6-24-20-24z"/><path d="M38 84h16"/>',
+  market: '<path d="M14 36l6-18h52l6 18z"/><path d="M14 36c0 6 6 8 9 8s9-2 9-8c0 6 6 8 9 8s9-2 9-8c0 6 6 8 9 8s9-2 9-8"/><path d="M20 44v40h52V44M34 84V62h24v22"/>',
+  tower: '<path d="M38 84l4-56h8l4 56zM34 28h24M40 18h12v10H40zM46 10v8"/><path d="M28 84h36"/><circle cx="46" cy="44" r="4"/>',
+  landmark: '<path d="M18 84V40h56v44M12 84h68M30 40V26h32v14M46 26V12"/><circle cx="46" cy="33" r="4"/><path d="M30 84V60h10v24M52 84V60h10v24"/>',
+};
+
+function place(el, key, x, y, rot) {
+  el.dataset.key = key;
+  const p = state.pos[key] || [x, y, rot || 0];
+  el.style.left = p[0] + "px"; el.style.top = p[1] + "px";
+  el.style.transform = `translate3d(0,0,0) rotate(${p[2]}deg)`; el.dataset.rot = p[2];
+  if (!PREVIEW) {
+    const del = h("button", "del", "×");
+    del.title = "刪除";
+    del.addEventListener("click", (ev) => {
+      ev.stopPropagation(); el.remove();
+      state.added = state.added.filter(a => a.key !== key);
+      if (!state.removed.includes(key)) state.removed.push(key);
+      save(); grow();
+    });
+    el.appendChild(del);
+    drag(el);
+  }
+  collage.appendChild(el);
+  return el;
+}
+
+function drag(el) {
+  let sx, sy, ox, oy, moving = false;
+  el.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("[contenteditable], button, input, .frame")) return;
+    moving = true; sx = ev.clientX; sy = ev.clientY;
+    ox = parseFloat(el.style.left); oy = parseFloat(el.style.top);
+    el.classList.add("dragging"); el.setPointerCapture(ev.pointerId);
+  });
+  let dx = 0, dy = 0;
+  const rot = () => parseFloat(el.dataset.rot) || 0;
+  el.addEventListener("pointermove", (ev) => {
+    if (!moving) return;
+    dx = ev.clientX - sx; dy = ev.clientY - sy;
+    // 只改 transform，瀏覽器用 GPU 移動整個圖層，不會留下殘影
+    el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot()}deg) scale(1.03)`;
+  });
+  const finish = () => {
+    if (!moving) return;
+    moving = false; el.classList.remove("dragging");
+    el.style.left = (ox + dx) + "px"; el.style.top = (oy + dy) + "px";
+    el.style.transform = `translate3d(0,0,0) rotate(${rot()}deg)`;
+    dx = dy = 0;
+    state.pos[el.dataset.key] = [parseFloat(el.style.left), parseFloat(el.style.top), rot()];
+    grow(); save();
+  };
+  el.addEventListener("pointerup", finish);
+  el.addEventListener("pointercancel", finish);
+}
+
+function stampCard(item, n) {
+  const el = h("div", "el stamp tape");
+  const inner = h("div", "inner");
+  inner.appendChild(h("span", "num", String(n).padStart(2, "0")));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 92 92");
+  svg.innerHTML = ICONS[item.icon] || ICONS.landmark;
+  inner.appendChild(svg);
+  inner.appendChild(h("div", "name", item.name));
+  inner.appendChild(h("div", "en", item.name_en));
+  el.appendChild(inner);
+  return el;
+}
+function noteCard(key, text, label) {
+  const el = h("div", "el note tape");
+  el.appendChild(editable(h("div", "body hand"), key, text));
+  if (label) el.appendChild(h("div", "label", label));
+  return el;
+}
+function ticketCard(item) {
+  const el = h("div", "el ticket");
+  const main = h("div", "main");
+  main.appendChild(h("b", "", "ADMIT ONE"));
+  main.appendChild(h("div", "t-name", item.name_en));
+  main.appendChild(h("div", "t-date", `${J.date}　${item.start}`));
+  el.appendChild(main);
+  el.appendChild(h("div", "side", item.start));
+  return el;
+}
+function mealsCard(meals) {
+  const el = h("div", "el meals tape");
+  el.appendChild(h("h4", "", "今天吃了"));
+  const ul = h("ul");
+  meals.forEach(m => {
+    const li = h("li");
+    li.appendChild(h("span", "", m.name));
+    li.appendChild(editable(h("span", "memo hand"), "meal-" + m.meal, "吃了什麼？"));
+    ul.appendChild(li);
+  });
+  el.appendChild(ul);
+  return el;
+}
+function routeCard(points) {
+  const el = h("div", "el route tape");
+  el.appendChild(h("h4", "", "ROUTE"));
+  const W = 236, H = 170, pad = 20;
+  const lats = points.map(p => p.lat), lngs = points.map(p => p.lng);
+  const span = Math.max(Math.max(...lats) - Math.min(...lats), (Math.max(...lngs) - Math.min(...lngs)) * 0.67, 0.004);
+  const cx = (Math.min(...lngs) + Math.max(...lngs)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
+  const xy = p => [W / 2 + (p.lng - cx) * 0.67 / span * (W - 2 * pad), H / 2 - (p.lat - cy) / span * (H - 2 * pad)];
+  let svg = `<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 6" points="${points.map(p => xy(p).join(",")).join(" ")}"/>`;
+  points.forEach((p, i) => {
+    const [x, y] = xy(p);
+    svg += `<circle cx="${x}" cy="${y}" r="9" fill="${i ? "var(--accent)" : "#fff"}" stroke="var(--accent)" stroke-width="2"/>`;
+    svg += `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="${i ? "#fff" : "var(--accent)"}">${i || "S"}</text>`;
+  });
+  el.insertAdjacentHTML("beforeend", svg + "</svg>");
+  return el;
+}
+function filmCard(count) {
+  const el = h("div", "el film");
+  for (let i = 0; i < count; i++) {
+    const key = "photo-" + i;
+    const frame = h("label", "frame");
+    const input = h("input"); input.type = "file"; input.accept = "image/*";
+    frame.appendChild(input);
+    const show = (src) => { frame.textContent = ""; frame.appendChild(input); const img = h("img"); img.src = src; frame.appendChild(img); };
+    if (state.photos[key]) show(state.photos[key]); else frame.appendChild(h("span", "", "點這裡放照片"));
+    input.addEventListener("change", () => {
+      const file = input.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { show(reader.result); state.photos[key] = reader.result; save(); };
+      reader.readAsDataURL(file);
+    });
+    el.appendChild(frame);
+  }
+  return el;
+}
+function extraSticker(a) {
+  let el;
+  if (a.type === "crayon") { el = h("div", "el crayon"); el.innerHTML = crayonStickerSVG(a.sticker, J); }
+  else if (a.type === "stamp") { el = h("div", "el mini-stamp"); el.appendChild(editable(h("span"), a.key, a.text)); }
+  else if (a.type === "label") { el = h("div", "el sticker-label"); el.appendChild(editable(h("span"), a.key, a.text)); }
+  else if (a.type === "note") { el = noteCard(a.key, a.text, ""); }
+  else {
+    el = h("div", "el sticker-" + a.type);
+    const path = a.type === "star"
+      ? '<path d="M27 4l7 15 16 2-12 11 3 16-14-8-14 8 3-16L4 21l16-2z" fill="#f2c94c" stroke="#c99a1c" stroke-width="2"/>'
+      : '<path d="M27 47S6 34 6 19a10 10 0 0 1 21-4 10 10 0 0 1 21 4c0 15-21 28-21 28z" fill="#e88a8a" stroke="#c45d5d" stroke-width="2"/>';
+    el.innerHTML = `<svg viewBox="0 0 54 54">${path}</svg>`;
+  }
+  return place(el, a.key, a.x, a.y, a.rot);
+}
+
+function build() {
+  collage.innerHTML = "";
+  const removed = new Set(state.removed);
+  const add = (key, make, x, y, rot) => { if (!removed.has(key)) place(make(), key, x, y, rot); };
+  const entries = diary.entries || {};
+  const places = J.items.filter(i => i.kind === "place");
+  const meals = J.items.filter(i => i.kind === "meal");
+
+  add("intro", () => noteCard("intro", diary.intro || "這一天想記下的第一句話"), 0, 10, -2);
+  add("route", () => routeCard([J.start].concat(places)), 300, 0, 2);
+
+  let y = 250;
+  places.forEach((item, i) => {
+    const left = i % 2 === 0;
+    add("stamp-" + item.id, () => stampCard(item, i + 1), left ? 0 : 365, y, left ? -3 : 3);
+    add("note-" + item.id, () => noteCard("diary-" + item.id, entries[item.id] || "寫點什麼……"), left ? 190 : 150, y + (left ? 20 : 150), left ? 2 : -2);
+    if (item.price > 0) add("ticket-" + item.id, () => ticketCard(item), left ? 200 : 140, y + (left ? 150 : 40), left ? -4 : 4);
+    y += 240;
+  });
+
+  add("meals", () => mealsCard(meals), 0, y, -2);
+  add("film", () => filmCard(2), 250, y + 10, 1);
+  add("outro", () => noteCard("outro", diary.outro || "今天的最後一句話"), 300, y + 180, -2);
+
+  state.added.forEach(extraSticker);
+  grow();
+}
+
+function grow() {
+  let bottom = 0;
+  collage.querySelectorAll(".el").forEach(el => { bottom = Math.max(bottom, el.offsetTop + el.offsetHeight); });
+  collage.style.height = (bottom + 30) + "px";
+}
+
+document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
+  const type = btn.dataset.add;
+  const text = { stamp: J.city.toUpperCase(), label: "寫一個標籤", note: "多寫一點……" }[type] || "";
+  const a = { key: "added-" + Date.now(), type, text, x: 220, y: Math.max(0, 140 - collage.getBoundingClientRect().top), rot: Math.round(Math.random() * 10 - 5) };
+  state.added.push(a); extraSticker(a); grow(); save();
+}));
+const tray = document.getElementById("tray");
+document.getElementById("trayBtn").addEventListener("click", (e) => { e.stopPropagation(); tray.classList.toggle("open"); });
+document.addEventListener("click", (e) => { if (!e.target.closest("#tray")) tray.classList.remove("open"); });
+CRAYON_STICKERS.forEach(s => {
+  const b = h("button", "item");
+  b.innerHTML = crayonStickerSVG(s.id, J);
+  b.appendChild(h("span", "", s.name));
+  b.addEventListener("click", () => {
+    const a = { key: "added-" + Date.now(), type: "crayon", sticker: s.id, x: 200, y: Math.max(0, 160 - collage.getBoundingClientRect().top),
+                rot: Math.round(Math.random() * 8 - 4) };
+    state.added.push(a); extraSticker(a); grow(); save();
+  });
+  document.getElementById("trayItems").appendChild(b);
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("要把拼貼區恢復成預設嗎？你寫的字和照片會保留，加的貼紙會移除")) return;
+  state.pos = {}; state.removed = []; state.added = []; save(); build();
+});
+
+setColor(state.color || J.theme_color);
+build();
+</script>
+</body>
+</html>

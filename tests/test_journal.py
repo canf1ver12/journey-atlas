@@ -1,0 +1,91 @@
+import copy
+
+from planner.atlas import collect, render_atlas_html
+from planner.data import load_places
+from planner.journal import DIARY_SCHEMA, auto_theme_color, build_journal, render_journal_html, slugify, write_diary
+from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
+
+PLACES = load_places()
+
+
+def make(date="2027-01-12", journal_id="2027-01-12-basic", **kwargs):
+    it = copy.deepcopy(VALID_ITINERARY)
+    it["date"] = date
+    j = build_journal({**BASE_REQUEST, "date": date}, it, PLACES, journal_id, **kwargs)
+    j["html"] = f"{journal_id}.html"
+    return j
+
+
+def test_build_journal_items_in_time_order():
+    j = make()
+    kinds = [i["kind"] for i in j["items"]]
+    assert kinds == ["meal", "place", "place", "meal", "place", "place", "meal"]
+    assert j["weekday"] == "星期二"
+    residenz = next(i for i in j["items"] if i.get("id") == "residenz")
+    assert residenz["price"] == 10 and residenz["icon"] == "palace"
+    assert "google.com/maps" in residenz["gmap"]
+
+
+def test_sunday_ticket_price_in_journal():
+    j = make(date="2027-01-10", journal_id="2027-01-10-sunday")
+    pinakothek = next(i for i in j["items"] if i.get("id") == "alte_pinakothek")
+    assert pinakothek["price"] == 1
+
+
+def test_journal_html_embeds_data_safely():
+    j = make(title="</script><b>測試</b>")
+    page = render_journal_html(j)
+    assert "</script><b>" not in page          # 不會被標題截斷 script
+    assert "München" in page and "ENTRY" in page
+    assert "__DATA__" not in page
+
+
+def test_write_diary_keeps_only_known_places():
+    j = make()
+
+    def fake(system, user, schema):
+        assert schema is DIARY_SCHEMA
+        assert "residenz" in user
+        return {"title": "冬天的王宮", "intro": "早上好冷", "outro": "晚餐很好吃",
+                "entries": [{"place_id": "residenz", "text": "天花板好華麗"},
+                            {"place_id": "hofbraeuhaus", "text": "這個不在行程裡"}]}, {"seconds": 0}
+
+    diary = write_diary(j, llm=fake)
+    assert diary["entries"] == {"residenz": "天花板好華麗"}
+    assert "範例日記" in diary["generated_by"]
+
+
+def test_atlas_groups_by_city_and_sorts_trips():
+    a = make(date="2027-01-12", journal_id="b")
+    b = make(date="2027-07-10", journal_id="a")
+    trips, cities, places = collect([a, b])
+    assert [t["date"] for t in trips] == ["2027-01-12", "2027-07-10"]
+    assert len(cities) == 1 and cities[0]["trips"] == ["b", "a"]
+    residenz = next(p for p in places if p["id"] == "residenz")
+    assert residenz["trips"] == ["b", "a"]
+    assert trips[0]["color"] != trips[1]["color"]   # 冬天和夏天配到不同的主題色
+    assert len(trips[0]["route"]) == 5              # 出發地 + 4 個景點
+
+
+def test_atlas_html_renders():
+    page = render_atlas_html([make()])
+    assert "__DATA__" not in page and "<b>1</b> 趟旅行" in page and "<b>1</b> 座城市" in page
+
+
+def test_slugify():
+    assert slugify("s1_monday_museums") == "s1-monday-museums"
+    assert slugify("請求") == "trip"
+
+
+def test_theme_color_is_automatic_but_overridable():
+    assert make()["theme_color"] == auto_theme_color("München", "2027-01-12")
+    assert auto_theme_color("München", "2027-01-12") == auto_theme_color("München", "2027-02-20")  # 同一季同一色
+    assert make(theme_color="#123456")["theme_color"] == "#123456"
+
+
+def test_journal_items_carry_ticket_links():
+    residenz = next(i for i in make()["items"] if i.get("id") == "residenz")
+    assert residenz["ticket_url"].startswith("https://")
+    peter = build_journal({**BASE_REQUEST}, {"stops": [
+        {"type": "place", "place_id": "alter_peter", "start": "09:00", "end": "09:45"}]}, PLACES, "x")["items"][0]
+    assert peter["ticket_note"] == "現場購票，只收現金"

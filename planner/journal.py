@@ -1,0 +1,178 @@
+"""把排好的行程變成一頁旅行手帳
+
+- build_journal()：從行程整理出手帳需要的資料（景點、時間、門票、路線）
+- write_diary()：請 Claude 寫範例日記（選用，會花一次訂閱額度）
+- render_journal_html()：輸出十六湖風格的拼貼手帳頁，可以拖曳、改字、加照片、換主題
+
+手帳頁不需要網路：路線小圖用 SVG 畫，不載入地圖圖磚
+"""
+
+import html
+import json
+import re
+from pathlib import Path
+
+from planner.data import ticket_price, to_minutes, weekday_of
+from planner.llm import call_claude
+from planner.render import google_maps_url
+from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
+
+TEMPLATE = Path(__file__).resolve().parent / "templates" / "journal.html"
+CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
+
+# 景點類別對應手帳貼紙的圖示，依照順序找第一個符合的
+ICON_BY_CATEGORY = [
+    ("church", "church"), ("palace", "palace"), ("art", "frame"), ("science", "gear"),
+    ("technology", "gear"), ("museum", "museum"), ("nature", "tree"), ("park", "tree"),
+    ("market", "market"), ("food", "market"), ("viewpoint", "tower"),
+]
+
+DIARY_SYSTEM = """你是旅行手帳的寫作助手，幫使用者寫一份「範例日記」，讓他知道手帳可以怎麼寫
+用第一人稱、繁體中文、台灣用語、輕鬆口語的語氣，像真人寫在手帳上的短句
+每一句 30 個字以內，不要用破折號和分號
+這是示範用的虛構內容，只根據行程寫感受和小細節，不要編造具體的人名或店名"""
+
+DIARY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        "intro": {"type": "string"},
+        "entries": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"place_id": {"type": "string"}, "text": {"type": "string"}},
+                "required": ["place_id", "text"],
+            },
+        },
+        "outro": {"type": "string"},
+    },
+    "required": ["title", "intro", "entries", "outro"],
+}
+
+
+# 依季節給一組顏色，再用城市名稱固定挑其中一個，同一座城市同一季每次都是同一個顏色
+SEASON_COLORS = {
+    "winter": ["#2c4a6e", "#5b5f8a", "#3d5a5c", "#6b4f6e"],
+    "spring": ["#b86b7a", "#6a8f5a", "#c7864a", "#5f86a8"],
+    "summer": ["#3f7d6e", "#c08a2e", "#2f7fa3", "#c0603f"],
+    "autumn": ["#a8513a", "#8a6a2e", "#7a4e6e", "#4f6e48"],
+}
+
+THEME_PRESETS = ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"]
+
+
+def season_of(date_str):
+    month = int(date_str[5:7])
+    return {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
+            6: "summer", 7: "summer", 8: "summer"}.get(month, "autumn")
+
+
+def auto_theme_color(city, date_str):
+    palette = SEASON_COLORS[season_of(date_str)]
+    return palette[sum(map(ord, city.lower())) % len(palette)]
+
+
+def _icon_for(place):
+    for category, icon in ICON_BY_CATEGORY:
+        if category in place["categories"]:
+            return icon
+    return "landmark"
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "trip"
+
+
+def build_journal(request, itinerary, places, journal_id, title=None, diary=None, theme_color=None,
+                  city="München", city_en="MUNICH"):
+    """整理成手帳資料（純資料，不呼叫 Claude）"""
+    date_str = request["date"]
+    stops = sorted(itinerary.get("stops", []), key=lambda s: to_minutes(s["start"]))
+
+    items = []
+    for s in stops:
+        if s.get("type") == "place" and s.get("place_id") in places:
+            p = places[s["place_id"]]
+            items.append({
+                "kind": "place",
+                "id": p["id"],
+                "name": p["name"],
+                "name_en": p["name_en"],
+                "start": s["start"],
+                "end": s["end"],
+                "icon": _icon_for(p),
+                "price": ticket_price(p, date_str),
+                "lat": p["lat"],
+                "lng": p["lng"],
+                "gmap": google_maps_url(p),
+                "ticket_url": p.get("ticket_url"),
+                "ticket_note": p.get("ticket_note"),
+            })
+        elif s.get("type") == "meal":
+            items.append({
+                "kind": "meal",
+                "meal": s.get("meal"),
+                "name": MEAL_RULES.get(s.get("meal"), {}).get("name", s.get("meal")),
+                "start": s["start"],
+                "end": s["end"],
+            })
+
+    start = places.get(request.get("start_location") or DEFAULT_START_LOCATION)
+    return {
+        "id": journal_id,
+        "title": title or "慕尼黑一日",
+        "city": city,
+        "city_en": city_en,
+        "date": date_str,
+        "weekday": WEEKDAY_ZH[weekday_of(date_str)],
+        "season": season_of(date_str),
+        "theme_color": theme_color or auto_theme_color(city, date_str),
+        "theme_presets": THEME_PRESETS,
+        "start": {"name": start["name"], "lat": start["lat"], "lng": start["lng"]},
+        "items": items,
+        "highlights": itinerary.get("highlights", []),
+        "diary": diary or {},
+    }
+
+
+def diary_prompt(journal):
+    lines = []
+    for it in journal["items"]:
+        if it["kind"] == "place":
+            lines.append(f"- {it['start']} 到 {it['end']}：{it['id']}（{it['name']}）")
+        else:
+            lines.append(f"- {it['start']} 到 {it['end']}：{it['name']}")
+    return f"""旅行日期：{journal['date']}（{journal['weekday']}），城市：慕尼黑，冬天
+
+當天行程：
+{chr(10).join(lines)}
+
+請寫：
+- title：這一天的手帳標題，10 個字以內
+- intro：開頭一句話
+- entries：每個景點一句，place_id 要和行程一樣
+- outro：結尾一句話"""
+
+
+def write_diary(journal, llm=call_claude):
+    """請 Claude 寫範例日記，回傳 {"title", "intro", "entries": {place_id: text}, "outro"}"""
+    out, _meta = llm(DIARY_SYSTEM, diary_prompt(journal), DIARY_SCHEMA)
+    valid_ids = {it["id"] for it in journal["items"] if it["kind"] == "place"}
+    return {
+        "title": out["title"],
+        "intro": out["intro"],
+        "entries": {e["place_id"]: e["text"] for e in out["entries"] if e["place_id"] in valid_ids},
+        "outro": out["outro"],
+        "generated_by": "Claude（範例日記，可以直接修改）",
+    }
+
+
+def render_journal_html(journal):
+    data = json.dumps(journal, ensure_ascii=False).replace("</", "<\\/")
+    title = journal["diary"].get("title") or journal["title"]
+    page = TEMPLATE.read_text(encoding="utf-8")
+    crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
+    return (page.replace("__TITLE__", html.escape(f"{title}｜{journal['date']}"))
+                .replace("__CRAYON__", crayon)
+                .replace("__DATA__", data))
