@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>journey-atlas｜我的旅行地球</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css">
+<style>
+  :root { --ink: #262a2e; --muted: #7a7f85; --paper: #f8f5ee; --dot: #d9d3c6; --line: #ddd8ce; --space: #0f1726; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; color: var(--ink); display: flex; flex-direction: column;
+         font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+         background: radial-gradient(circle, var(--dot) 1.1px, transparent 1.3px) 0 0 / 18px 18px, var(--paper); }
+  header { display: flex; align-items: center; gap: 22px; padding: 18px 28px 12px; }
+  .passport { color: #2c4a6e; border: 3px solid currentColor; border-radius: 10px; padding: 6px 16px 8px; text-align: center;
+              transform: rotate(-5deg); opacity: .9; }
+  .passport .row { font: 700 10px/1.4 "Courier New", monospace; letter-spacing: .3em; }
+  .passport .big { font: 800 24px/1.1 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .1em;
+                   border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 2px 0; margin: 2px 0; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  header b { color: var(--ink); }
+
+  .stage { position: relative; flex: 1; min-height: 560px; margin: 0 28px; border-radius: 6px; overflow: hidden;
+           border: 8px solid #fff; box-shadow: 0 6px 22px rgba(0,0,0,.12);
+           background: radial-gradient(ellipse at 50% 45%, #1d2b44 0, var(--space) 70%); }
+  #map { position: absolute; inset: 0 0 64px 0; }
+
+  /* 地圖上的按鈕和提示 */
+  .controls { position: absolute; left: 12px; top: 12px; z-index: 450; display: flex; gap: 6px; }
+  .controls button { font: 13px -apple-system, sans-serif; padding: 5px 12px; border: 0; border-radius: 999px; cursor: pointer;
+                     background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  .zoom-hint { position: absolute; left: 12px; bottom: 76px; z-index: 450; background: rgba(255,255,255,.9); padding: 4px 10px;
+               border-radius: 999px; font-size: 12px; color: var(--muted); }
+
+  /* 標記 */
+  .city { border-radius: 50%; color: #fff; border: 3px solid #fff; display: grid; place-items: center; text-align: center; cursor: pointer;
+          font: 700 12px/1.15 -apple-system, sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,.4); padding: 4px; overflow-wrap: anywhere; }
+  .city small { display: block; font-weight: 400; font-size: 10px; }
+  .pin { border-radius: 50%; color: #fff; border: 2px solid #fff; display: grid; place-items: center; cursor: pointer;
+         font: 700 11px sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+
+  /* 右邊滑出的卡片 */
+  .drawer { position: absolute; top: 0; right: 0; bottom: 64px; width: 300px; background: #fff; z-index: 600; padding: 16px;
+            overflow-y: auto; box-shadow: -8px 0 20px rgba(0,0,0,.2); transform: translateX(105%); transition: transform .25s; }
+  .drawer.open { transform: none; }
+  .drawer .close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+  .drawer h2 { margin: 0; font-size: 18px; }
+  .drawer .sub { margin: 2px 0 14px; color: var(--muted); font-size: 13px; }
+  .cover { display: block; text-decoration: none; color: inherit; border-radius: 6px; overflow: hidden; margin-bottom: 14px;
+           border: 1px solid var(--line); background: #fff; transition: box-shadow .15s; }
+  .cover:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  .cover .band { padding: 10px 12px; color: #fff; }
+  .cover .band b { display: block; font-size: 15px; }
+  .cover .band small { opacity: .85; font-size: 12px; }
+  .cover .thumb { position: relative; height: 210px; overflow: hidden; background: var(--paper); }
+  .cover .thumb iframe { position: absolute; top: 0; left: 0; width: 1000px; height: 1400px; border: 0;
+                         transform: scale(.268); transform-origin: 0 0; pointer-events: none; }
+  .cover .foot { padding: 8px 12px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+  .cover .foot span:last-child { color: var(--ink); font-weight: 600; }
+
+  /* 地圖下方的橫向時間軸 */
+  .timeline { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 550; background: #fff;
+              padding: 10px 24px 6px; border-top: 1px solid var(--line); }
+  .track { position: relative; height: 24px; }
+  .track .base { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: #d6dbe0; }
+  .track .fill { position: absolute; left: 0; top: 11px; height: 2px; background: var(--ink); }
+  .track .tdot { position: absolute; top: 5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid #fff;
+                 box-shadow: 0 0 0 1px #9aa; cursor: pointer; transition: transform .15s, opacity .15s; }
+  .track .tdot:hover { transform: scale(1.3); }
+  .track .tdot.off { opacity: .25; }
+  .track .tdot.picked { transform: scale(1.45); box-shadow: 0 0 0 2px var(--ink); }
+  .tlabels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .tlabels .now { color: var(--ink); font-weight: 600; }
+  footer { padding: 10px 28px 18px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 760px) { .drawer { width: 100%; } header { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="passport"><div class="row">MY TRAVELS</div><div class="big">JOURNEY ATLAS</div><div class="row">旅行地圖</div></div>
+  <p><b>__COUNT__</b> 趟旅行・<b>__CITIES__</b> 座城市｜拖曳轉動地球，拉近看景點和路線，點一下打開手帳</p>
+</header>
+<div class="stage">
+  <div id="map"></div>
+  <div class="controls"><button id="globeBtn">回到地球</button><button id="spinBtn">停止轉動</button></div>
+  <div class="zoom-hint" id="zoomHint"></div>
+  <aside class="drawer" id="drawer"><button class="close" id="close">×</button><div id="drawerBody"></div></aside>
+  <div class="timeline">
+    <div class="track" id="track"><div class="base"></div><div class="fill" id="fill"></div></div>
+    <div class="tlabels"><span id="tFirst"></span><span class="now" id="tNow"></span><span id="tLast"></span></div>
+  </div>
+</div>
+<footer>地圖資料 © OpenStreetMap contributors｜點時間軸上的點，地球會轉到那一趟旅行，只顯示到那一天為止的足跡</footer>
+
+<script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
+<script>
+const DATA = __DATA__;
+const { trips, cities, places } = DATA;
+const tripById = Object.fromEntries(trips.map(t => [t.id, t]));
+const CITY_ZOOM = 9;      // 比這個拉遠就顯示城市圓點
+const GLOBE_ZOOM = 1.6;   // 一開始看到整顆地球的縮放
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+// 所有足跡的中心，地球一開始轉到這裡
+const allPts = places.length ? places.map(p => [p.lng, p.lat]) : [[11.575, 48.137]];
+const center = [allPts.reduce((a, p) => a + p[0], 0) / allPts.length, allPts.reduce((a, p) => a + p[1], 0) / allPts.length];
+
+const map = new maplibregl.Map({
+  container: "map",
+  center, zoom: GLOBE_ZOOM,
+  attributionControl: { compact: true },
+  style: {
+    version: 8,
+    projection: { type: "globe" },
+    sources: {
+      osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19,
+             attribution: "&copy; OpenStreetMap contributors" },
+    },
+    layers: [
+      { id: "ocean", type: "background", paint: { "background-color": "#aad3df" } },
+      { id: "osm", type: "raster", source: "osm" },
+    ],
+  },
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
+
+let upto = trips.length - 1;   // 時間軸選到第幾趟（含）
+const visible = () => new Set(trips.slice(0, upto + 1).map(t => t.id));
+
+// ---------- 慢慢自轉，使用者一碰就停 ----------
+let spinning = true;
+function spin() {
+  if (!spinning || map.getZoom() > 3 || map.isMoving()) return;
+  const c = map.getCenter();
+  map.easeTo({ center: [c.lng - 12, c.lat], duration: 2000, easing: t => t });
+}
+map.on("moveend", spin);
+function stopSpin() { spinning = false; document.getElementById("spinBtn").textContent = "開始轉動"; }
+["mousedown", "touchstart", "wheel"].forEach(ev => map.getCanvasContainer().addEventListener(ev, stopSpin, { passive: true }));
+document.getElementById("spinBtn").addEventListener("click", () => {
+  spinning = !spinning;
+  document.getElementById("spinBtn").textContent = spinning ? "停止轉動" : "開始轉動";
+  if (spinning) { if (map.getZoom() > 3) map.easeTo({ zoom: GLOBE_ZOOM, duration: 1200 }); else spin(); }
+});
+document.getElementById("globeBtn").addEventListener("click", () => {
+  highlight(null);
+  drawer.classList.remove("open");
+  map.flyTo({ center, zoom: GLOBE_ZOOM, pitch: 0, bearing: 0, duration: 2200 });
+});
+
+// ---------- 標記 ----------
+let cityMarkers = [], placeMarkers = [];
+
+function marker(el, lng, lat, onClick) {
+  el.addEventListener("click", (e) => { e.stopPropagation(); stopSpin(); onClick(); });
+  return new maplibregl.Marker({ element: el }).setLngLat([lng, lat]);
+}
+
+function drawMarkers() {
+  cityMarkers.forEach(m => m.remove());
+  placeMarkers.forEach(m => m.remove());
+  cityMarkers = []; placeMarkers = [];
+  const shown = visible();
+
+  cities.forEach(c => {
+    const ts = c.trips.filter(id => shown.has(id));
+    if (!ts.length) return;
+    const size = 64 + Math.min(ts.length - 1, 6) * 6;
+    const el = document.createElement("div");
+    el.className = "city";
+    Object.assign(el.style, { width: size + "px", height: size + "px", background: tripById[ts[ts.length - 1]].color });
+    el.innerHTML = `${esc(c.name)}<small>${ts.length} 趟</small>`;
+    cityMarkers.push(marker(el, c.lng, c.lat, () => {
+      map.flyTo({ center: [c.lng, c.lat], zoom: 12.5, duration: 2200 });
+      openDrawer(c.name, ts);
+    }));
+  });
+
+  places.forEach(p => {
+    const ts = p.trips.filter(id => shown.has(id));
+    if (!ts.length) return;
+    const size = 22 + Math.min(ts.length - 1, 4) * 4;
+    const el = document.createElement("div");
+    el.className = "pin";
+    el.title = p.name;
+    Object.assign(el.style, { width: size + "px", height: size + "px", background: tripById[ts[ts.length - 1]].color });
+    el.textContent = ts.length;
+    placeMarkers.push(marker(el, p.lng, p.lat, () => openDrawer(p.name, ts, p)));
+  });
+  updateZoomLayers(true);
+}
+
+let lastZoomedOut = null;
+function updateZoomLayers(force) {
+  const zoomedOut = map.getZoom() < CITY_ZOOM;
+  if (!force && zoomedOut === lastZoomedOut) return;
+  lastZoomedOut = zoomedOut;
+  cityMarkers.forEach(m => zoomedOut ? m.addTo(map) : m.remove());
+  placeMarkers.forEach(m => zoomedOut ? m.remove() : m.addTo(map));
+  if (map.getLayer("routes")) map.setLayoutProperty("routes", "visibility", zoomedOut ? "none" : "visible");
+  document.getElementById("zoomHint").textContent = zoomedOut
+    ? "拖曳轉動地球，點城市飛過去" : "目前顯示景點和路線，數字是去過幾次";
+}
+map.on("zoom", () => updateZoomLayers(false));
+
+// ---------- 路線 ----------
+function routesGeoJSON() {
+  const shown = visible();
+  return { type: "FeatureCollection", features: trips.filter(t => shown.has(t.id)).map(t => ({
+    type: "Feature", properties: { color: t.color, id: t.id },
+    geometry: { type: "LineString", coordinates: t.route.map(([lat, lng]) => [lng, lat]) },
+  })) };
+}
+
+map.on("load", () => {
+  map.addSource("routes", { type: "geojson", data: routesGeoJSON() });
+  map.addLayer({ id: "routes", type: "line", source: "routes",
+    paint: { "line-color": ["get", "color"], "line-width": 4, "line-opacity": .85, "line-dasharray": [2, 2] } });
+  highlight(null);
+  if (trips.length) setUpto(trips.length - 1); else drawMarkers();
+  setTimeout(spin, 600);
+});
+
+// ---------- 選到某一趟：路線加粗，其他變淡 ----------
+let selected = null;
+function highlight(id) {
+  selected = id;
+  if (!map.getLayer("routes")) return;
+  map.setPaintProperty("routes", "line-width", id ? ["case", ["==", ["get", "id"], id], 6, 3] : 4);
+  map.setPaintProperty("routes", "line-opacity", id ? ["case", ["==", ["get", "id"], id], 1, .3] : .85);
+  dots.forEach((d, k) => d.classList.toggle("picked", trips[k].id === id));
+}
+
+// ---------- 時間軸點下去：地球轉過去、拉近、傾斜展開 ----------
+function flyToTrip(t) {
+  stopSpin();
+  drawer.classList.remove("open");
+  const coords = t.route.map(([lat, lng]) => [lng, lat]);
+  const bounds = coords.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
+  const cam = map.cameraForBounds(bounds, { padding: { top: 70, bottom: 110, left: 70, right: 360 } });
+  map.flyTo({
+    center: cam.center, zoom: Math.min(cam.zoom, 15),
+    pitch: 50, bearing: -18,           // 傾斜和轉一點角度，落地時有「展開」的感覺
+    duration: 3800, curve: 1.7, essential: true,
+  });
+  map.once("moveend", () => {
+    highlight(t.id);
+    openDrawer(t.city, [t.id]);
+    map.easeTo({ pitch: 30, bearing: 0, duration: 1600 });
+  });
+}
+
+// ---------- 右邊的卡片 ----------
+const drawer = document.getElementById("drawer");
+function openDrawer(name, tripIds, placeInfo) {
+  const sub = placeInfo ? `${esc(placeInfo.name_en)}・去過 ${tripIds.length} 次` : `${tripIds.length} 趟旅行`;
+  let html = `<h2>${esc(name)}</h2><p class="sub">${sub}${placeInfo ?
+    `・<a href="${esc(placeInfo.gmap)}" target="_blank" rel="noopener">Google 地圖</a>` : ""}</p>`;
+  tripIds.slice().reverse().forEach(id => {
+    const t = tripById[id];
+    html += `<a class="cover" href="${esc(t.href)}">
+      <div class="band" style="background:${t.color}"><b>${esc(t.title)}</b><small>${esc(t.date)}（${esc(t.weekday)}）</small></div>
+      <div class="thumb"><iframe loading="lazy" tabindex="-1" src="${esc(t.href)}?preview=1"></iframe></div>
+      <div class="foot"><span>${t.count} 個景點</span><span>打開手帳 →</span></div></a>`;
+  });
+  document.getElementById("drawerBody").innerHTML = html;
+  drawer.classList.add("open");
+}
+document.getElementById("close").addEventListener("click", () => { drawer.classList.remove("open"); highlight(null); });
+
+// ---------- 下方的時間軸 ----------
+const track = document.getElementById("track");
+const first = new Date(trips[0]?.date || Date.now()), last = new Date(trips[trips.length - 1]?.date || Date.now());
+const span = last - first || 1;
+const pos = t => trips.length === 1 ? 50 : (new Date(t.date) - first) / span * 100;
+const dots = trips.map((t, i) => {
+  const dot = document.createElement("span");
+  dot.className = "tdot";
+  dot.style.left = pos(t) + "%";
+  dot.style.background = t.color;
+  dot.title = `${t.date} ${t.title}`;
+  dot.addEventListener("click", () => { setUpto(i); flyToTrip(t); });
+  track.appendChild(dot);
+  return dot;
+});
+document.getElementById("tFirst").textContent = trips[0]?.date || "";
+document.getElementById("tLast").textContent = trips.length > 1 ? trips[trips.length - 1].date : "";
+
+function setUpto(i) {
+  upto = i;
+  dots.forEach((d, k) => d.classList.toggle("off", k > i));
+  document.getElementById("fill").style.width = pos(trips[i]) + "%";
+  document.getElementById("tNow").textContent = `到 ${trips[i].date} 為止・${i + 1} 趟`;
+  if (map.getSource("routes")) map.getSource("routes").setData(routesGeoJSON());
+  drawMarkers();
+}
+</script>
+</body>
+</html>
