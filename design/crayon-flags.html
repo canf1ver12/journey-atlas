@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>journey-atlas｜蠟筆紙膠帶旗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Special+Elite&display=swap">
+<script src="../planner/templates/crayon-stickers.js"></script>
+<style>
+  :root { --ink: #262a2e; --muted: #7a7f85; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ecebe7; color: var(--ink); font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 20px; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { min-width: 0; overflow: hidden; background: #fff; border-radius: 6px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); line-height: 1.5; min-height: 54px; }
+  .board { position: relative; height: 250px; border-radius: 4px; overflow: hidden;
+           background: linear-gradient(115deg, transparent 0 46%, #aad3df 46% 54%, transparent 54%),
+                       radial-gradient(ellipse at 20% 80%, #c8e6b4 0 18%, transparent 19%),
+                       repeating-linear-gradient(0deg, transparent 0 38px, #fff 38px 41px),
+                       repeating-linear-gradient(90deg, transparent 0 52px, #fff 52px 55px), #f2efe9; }
+  .board + .board { margin-top: 10px; }
+  .board .mode { position: absolute; left: 8px; top: 6px; font-size: 11px; color: #777; background: rgba(255,255,255,.8); padding: 1px 6px; border-radius: 3px; z-index: 30; }
+  .zoom { display: flex; gap: 26px; align-items: flex-end; padding: 16px 6px 4px; min-height: 130px; background: #F8F7F3; margin-top: 10px; border-radius: 4px; }
+  .zoom .f { position: relative; transform: none; }
+  .f { position: absolute; transform: translate(-5px, -100%); }
+  .f svg { display: block; overflow: visible; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>紙膠帶旗：crayon-pantry 蠟筆版</h1>
+  <p class="lead">直接套 crayon-pantry 的規則：膠帶是蠟筆色塊加同色系斜線、字用手寫字體加顆粒、牙籤是彩色抖動線（不用黑色）、
+  旗面和字故意錯開幾 px（印刷錯位感），沒有漸層、陰影和完美幾何。顏色用 crayon-pantry 色盤。不寫趟數，改用旗子數量或大小表示去過幾次</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">示範資料：München 去過 7 趟、Bergen 1 趟（城市名稱只是示範）。牙籤底部就是實際位置。
+  A 每趟插一支旗子，顏色是那一趟手帳的主題色，最多畫 5 支，最前面最高的那支寫城市名。B 趟數越多旗子越大，最多放大到 1.6 倍。
+  景點的小旗子還是寫第幾站</p>
+</main>
+<script>
+document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
+
+const PAL = [[CP.cobalt, CP.cobaltD], [CP.tomato, CP.tomatoD], [CP.olive, CP.oliveD], [CP.orange, CP.orangeD]];
+const ctx = document.createElement("canvas").getContext("2d");
+const textW = (t, font) => Math.ceil(ctx.measureText((ctx.font = font, t)).width);
+
+function hatch(clipId, d, color, W, H) {
+  let l = "";
+  for (let x = -H; x < W + H; x += 14) l += `<line x1="${x}" y1="${H}" x2="${x + H}" y2="0"/>`;
+  return `<clipPath id="${clipId}"><path d="${d}"/></clipPath><g clip-path="url(#${clipId})" stroke="${color}" stroke-width="6" opacity=".3">${l}</g>`;
+}
+
+let uid = 0;
+/* kind: torn（手撕）、swallow（燕尾）、label（膠帶加錯位小標籤） */
+function crayonFlag(o) {
+  const id = "cf" + (uid++);
+  const [c, cd] = o.pal;
+  const big = o.big, K = 2;
+  const fs = (big ? 17 : 15) * K, subFs = (big ? 11 : 0) * K;
+  const tw = textW(o.label, `${fs}px 'Gochi Hand', cursive`) + (o.sub ? textW(o.sub, `${subFs}px 'Special Elite', monospace`) + 6 : 0);
+  const h = (big ? 24 : 21) * K, top = 4 * K, x0 = 6 * K;
+  const w = Math.max(tw, (o.blank || 0) * K) + (big ? 20 : 14) * K;
+  const xr = x0 + w;
+  const pole = (o.pole || (big ? 62 : 42)) * K, H = pole + 4 * K;
+  let end;
+  if (o.kind === "swallow") end = `L${xr + 9 * K} ${top} L${xr + K} ${top + h / 2} L${xr + 9 * K} ${top + h}`;
+  else end = `L${xr + 2 * K} ${top} L${xr + 5 * K} ${top + h * .25} L${xr + K} ${top + h * .45} L${xr + 6 * K} ${top + h * .7} L${xr + 2 * K} ${top + h}`;
+  const d = `M${x0 - 2 * K} ${top + K} Q${x0 + w / 2} ${top - 1.5 * K} ${xr} ${top} ${end} Q${x0 + w / 2} ${top + h + 1.5 * K} ${x0 - 2 * K} ${top + h - K} Z`;
+  const W = xr + 40 * K;
+  // 字和膠帶故意錯開，像蠟筆印刷沒對準
+  const tx = x0 + (big ? 10 : 6) * K + 2 * K, ty = top + h / 2 + fs * .34 + 1.5 * K;
+  const label = false && o.sub
+    ? `<g filter="url(#cp-crayon)"><path d="M${xr - 8 * K} ${top + h - 5 * K} L${xr + 30 * K} ${top + h - 8 * K} L${xr + 32 * K} ${top + h + 10 * K} L${xr - 6 * K} ${top + h + 12 * K} Z" fill="${CP.butter}"/></g>
+       <text x="${xr - 2 * K}" y="${top + h + 7 * K}" font-family="'Gochi Hand', cursive" font-size="${12 * K}" fill="${cd}" filter="url(#cp-grainText)">${o.sub}</text>`
+    : "";
+  const sub = o.sub && o.kind !== "label" ? `<tspan font-family="'Special Elite', monospace" font-size="${subFs}" dx="6" opacity=".9">${o.sub}</tspan>` : "";
+  const cut = o.kind === "swallow"
+    ? `<path d="${d}" fill="none" stroke="${CP.cobalt}" stroke-width="${1.6 * K}" stroke-dasharray="${4 * K} ${4 * K}" opacity=".55" filter="url(#cp-wobble)" transform="translate(${-3 * K} ${-3 * K})"/>` : "";
+  const sc = o.scale || 1;
+  return `<svg width="${W / K * sc}" height="${(H + 14 * K) / K * sc}" viewBox="0 0 ${W} ${H + 14 * K}">
+    <g filter="url(#cp-wobble)" stroke-linecap="round">
+      <path d="M${5 * K} ${2 * K} L${5.6 * K} ${H}" stroke="${CP.orangeD}" stroke-width="${3 * K}"/>
+      <path d="M${K} ${H + K} Q${5 * K} ${H - 2 * K} ${10 * K} ${H + K}" stroke="${cd}" stroke-width="${2 * K}" fill="none" opacity=".6"/>
+    </g>
+    ${cut}
+    <g filter="url(#cp-crayon)"><path d="${d}" fill="${c}"/>${hatch(id + "h", d, cd, W, H)}</g>
+    ${label}
+    <text x="${tx}" y="${ty}" font-family="'Gochi Hand', cursive" font-size="${fs}" fill="${CP.paper}" ${big ? 'filter="url(#cp-grainText)"' : ""}>${o.label}${sub}</text>
+  </svg>`;
+}
+
+const VARIANTS = [
+  { title: "1. 蠟筆手撕膠帶", desc: "最直接的蠟筆版：手撕尾端、斜線紋理、手寫字", kind: "torn" },
+  { title: "2. 蠟筆燕尾貼紙", desc: "燕尾剪口，外面多一圈藍色虛線裁切線（crayon-pantry 貼紙的招牌），像一張剛撕下來的貼紙", kind: "swallow" },
+  { title: "3. 錯位小標籤", desc: "城市名寫在旁邊錯位貼上的奶油黃小標籤，膠帶本身空白，和 Brezel、bakery 那種貼紙同一系列", kind: "label" },
+];
+
+// 示範資料：München 去過 7 趟（每趟一個主題色），Bergen 1 趟
+const MUC = [0, 1, 2, 3, 0, 2, 1].map(i => PAL[i]);
+const BGN = [PAL[1]];
+
+function put(board, x, y, o, z) {
+  const el = document.createElement("div");
+  el.className = "f"; el.style.left = x; el.style.top = y;
+  if (z) el.style.zIndex = z;
+  el.innerHTML = crayonFlag(o);
+  board.appendChild(el);
+  return el;
+}
+
+// 城市旗子：叢集（每趟一支，最多 5 支）或大小（趟數越多旗子越大）
+function cityFlag(board, x, y, name, trips, kind, mode) {
+  const label = kind === "label" ? "" : name;
+  if (mode === "cluster") {
+    const n = Math.min(trips.length, 5);
+    // 後面的旗子往左右散開、矮一點，最前面那支最高、寫城市名
+    const spots = [[0, 0], [-20, 3], [18, 4], [-38, 7], [34, 8]];
+    for (let k = n - 1; k >= 0; k--) {
+      const [dx, dy] = spots[k];
+      const front = k === 0;
+      put(board, `calc(${x} + ${dx}px)`, `calc(${y} + ${dy}px)`,
+        { kind: front ? kind : "torn", label: front ? label : "", blank: front ? 22 : 14, pal: trips[k], big: front, pole: front ? 62 : [0, 44, 50, 36, 40][k] }, 10 - k)
+        .querySelector("svg").style.opacity = 1;
+    }
+    if (kind === "label") tag(board, x, y, name, 0);
+    return;
+  }
+  const scale = Math.min(1 + (trips.length - 1) * 0.1, 1.6);
+  put(board, x, y, { kind, label, blank: 22, pal: trips[0], big: true, scale });
+  if (kind === "label") tag(board, x, y, name, scale);
+}
+
+// 第 3 款：城市名寫在錯位的小標籤上
+function tag(board, x, y, name, scale) {
+  const s = scale || 1;
+  const el = document.createElement("div");
+  el.className = "f"; el.style.left = x; el.style.top = y; el.style.zIndex = 20;
+  const K = 2, w = textW(name, `${14 * K}px 'Gochi Hand', cursive`) + 16 * K, h = 22 * K;
+  el.innerHTML = `<svg width="${w / K * s}" height="${h / K * s}" viewBox="0 0 ${w} ${h}">
+    <g filter="url(#cp-crayon)"><path d="M${3 * K} ${4 * K} L${w - 2 * K} ${K} L${w} ${h - 3 * K} L${K} ${h} Z" fill="${CP.butter}"/></g>
+    <text x="${9 * K}" y="${h * .68}" font-family="'Gochi Hand', cursive" font-size="${14 * K}" fill="${CP.cobaltD}" filter="url(#cp-grainText)">${name}</text></svg>`;
+  el.style.transform = `translate(${12 * s}px, calc(-100% - ${36 * s}px)) rotate(-4deg)`;
+  board.appendChild(el);
+}
+
+function board(card, mode, kind) {
+  const b = document.createElement("div");
+  b.className = "board";
+  b.innerHTML = `<span class="mode">${mode === "cluster" ? "A. 每趟插一支旗子" : "B. 趟數越多旗子越大"}</span>`;
+  card.appendChild(b);
+  const cy = mode === "size" ? "60%" : "50%";
+  cityFlag(b, "22%", cy, "München", MUC, kind, mode);
+  cityFlag(b, "66%", mode === "size" ? "54%" : "46%", "Bergen", BGN, kind, mode);
+  put(b, "16%", "95%", { kind: kind === "label" ? "torn" : kind, label: "3", pal: PAL[0] });
+  put(b, "44%", "89%", { kind: kind === "label" ? "torn" : kind, label: "1", pal: PAL[2] });
+  put(b, "72%", "96%", { kind: kind === "label" ? "torn" : kind, label: "2", pal: PAL[3] });
+}
+
+function draw() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = ""; uid = 0;
+  VARIANTS.forEach(v => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h3>${v.title}</h3><p>${v.desc}</p>`;
+    grid.appendChild(card);
+    board(card, "cluster", v.kind);
+    board(card, "size", v.kind);
+  });
+}
+draw();
+if (document.fonts) document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
