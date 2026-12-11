@@ -1,0 +1,106 @@
+{
+  "id": "2027-01-17-s5-sunday-market",
+  "title": "星期日輕鬆逛",
+  "city": "München",
+  "city_en": "MUNICH",
+  "date": "2027-01-17",
+  "weekday": "星期日",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "瑪利亞廣場與新市政廳",
+    "lat": 48.1374,
+    "lng": 11.5755
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "marienplatz",
+      "name": "瑪利亞廣場與新市政廳",
+      "name_en": "Marienplatz & New Town Hall",
+      "start": "08:00",
+      "end": "08:30",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 48.1374,
+      "lng": 11.5755,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:30",
+      "end": "09:00"
+    },
+    {
+      "kind": "place",
+      "id": "residenz",
+      "name": "慕尼黑王宮博物館",
+      "name_en": "Residenz Museum (Munich Residence)",
+      "start": "10:00",
+      "end": "12:00",
+      "icon": "palace",
+      "price": 10,
+      "lat": 48.141,
+      "lng": 11.5788,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen",
+      "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:00",
+      "end": "12:45"
+    },
+    {
+      "kind": "place",
+      "id": "alte_pinakothek",
+      "name": "老繪畫陳列館",
+      "name_en": "Alte Pinakothek (Old Pinakothek)",
+      "start": "13:05",
+      "end": "15:05",
+      "icon": "frame",
+      "price": 1,
+      "lat": 48.1482,
+      "lng": 11.57,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Alte%20Pinakothek%2C%20M%C3%BCnchen",
+      "ticket_url": "https://pinakothek.shop/#/tickets/time?museum_id=1",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "highlights": [],
+  "diary": {
+    "title": "慕尼黑冬日散步日",
+    "intro": "一月的慕尼黑很冷，但今天行程排得滿滿的好充實",
+    "entries": {
+      "marienplatz": "一早就到瑪利亞廣場，新市政廳好壯觀，手快凍僵了",
+      "residenz": "王宮房間金碧輝煌，看到眼睛都花了，但真的很值得",
+      "alte_pinakothek": "老繪畫館的名畫看到脖子痠，腳也走到發麻了"
+    },
+    "outro": "冬天的慕尼黑雖然冷，但一整天下來心裡暖暖的",
+    "generated_by": "Claude（範例日記，可以直接修改）"
+  },
+  "html": "2027-01-17-s5-sunday-market.html"
+}

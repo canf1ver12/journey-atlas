@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慕尼黑冬日散步日｜2027-01-17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  :root {
+    --accent: #2c4a6e; --ink: #262a2e; --muted: #7a7f85; --paper: #f8f5ee; --dot: #d9d3c6; --card: #fffdf8;
+    --tape: color-mix(in srgb, var(--accent) 28%, transparent);
+    --soft: color-mix(in srgb, var(--accent) 10%, #fff);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #ecebe7;
+         font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .hand { font-family: "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", cursive, serif; }
+
+  /* 工具列（預覽模式和列印時隱藏） */
+  #toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+             padding: 10px 20px; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #ddd8ce; font-size: 13px; }
+  #toolbar .group { display: flex; gap: 6px; align-items: center; }
+  #toolbar button { font: inherit; padding: 4px 10px; border: 1px solid #cfc9bd; border-radius: 4px; background: #fff; cursor: pointer; }
+  #toolbar button:hover { border-color: var(--accent); }
+  .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cfc9bd; cursor: pointer; padding: 0; }
+  .swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+  #customColor { width: 26px; height: 24px; border: none; padding: 0; background: none; cursor: pointer; }
+  #toolbar .hint { color: var(--muted); margin-left: auto; }
+  body.preview #toolbar { display: none; }
+  body.preview { background: var(--paper); }
+  body.preview #page { margin: 0; box-shadow: none; }
+  body.preview .el, body.preview [contenteditable] { pointer-events: none; }
+
+  /* 手帳紙：米白點格 */
+  #page { width: 1000px; margin: 24px auto 60px; border-radius: 4px; box-shadow: 0 10px 36px rgba(0,0,0,.14);
+          background: radial-gradient(circle, var(--dot) 1.1px, transparent 1.3px) 0 0 / 18px 18px, var(--paper);
+          padding: 36px 40px 60px; }
+
+  /* 頁首：護照入境章 + 標題 */
+  header { display: flex; align-items: center; gap: 28px; margin-bottom: 26px; }
+  .passport { color: var(--accent); border: 3px solid currentColor; border-radius: 10px; padding: 8px 20px 10px; text-align: center;
+              transform: rotate(-6deg); opacity: .9; flex: none;
+              -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0,0,0,.75) 100%),
+                                  repeating-radial-gradient(circle at 17% 23%, #000 0 1.4px, rgba(0,0,0,.55) 1.6px 3px);
+              -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .passport .row { font: 700 11px/1.4 "Courier New", monospace; letter-spacing: .3em; }
+  .passport .pp-city { font: 800 34px/1.1 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; margin: 2px 0;
+                       border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 2px 0; }
+  .passport .date { font: 700 15px/1.4 "Courier New", monospace; letter-spacing: .12em; }
+  header .titles h1 { margin: 0; font-size: 30px; font-weight: 700; }
+  header .titles .meta { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  header .titles .ai { display: inline-block; margin-top: 8px; font-size: 11px; color: var(--accent); background: var(--soft); padding: 2px 8px; border-radius: 999px; }
+
+  /* 半結構：左邊固定時間軸、右邊拼貼區 */
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 47px; top: 6px; bottom: 6px; border-left: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+  .timeline li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 8px 0; }
+  .timeline .t { font: 600 12px/1.3 -apple-system, sans-serif; color: var(--muted); text-align: right; padding-top: 3px; font-variant-numeric: tabular-nums; }
+  .timeline .dot { position: absolute; left: 42px; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+  .timeline .meal .dot { background: var(--paper); border: 2px solid var(--accent); }
+  .timeline .body { padding-left: 4px; }
+  .timeline .name { font-weight: 700; font-size: 15px; }
+  .timeline .meal .name { font-weight: 400; color: var(--muted); }
+  .timeline .en { font-size: 11px; color: var(--muted); }
+  .timeline .links { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; align-items: center; }
+  .timeline .links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .timeline .price { padding: 0 6px; border-radius: 3px; background: var(--soft); color: var(--accent); font-weight: 700; }
+  .timeline .leg { padding: 0 0 0 56px; font-size: 11px; color: var(--muted); }
+  .side-box { margin-top: 18px; padding: 12px 14px; background: var(--card); border-left: 4px solid var(--accent); font-size: 13px; line-height: 1.7; }
+  .side-box h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .15em; color: var(--accent); }
+  .side-box ul { margin: 0; padding-left: 18px; }
+
+  #collage { position: relative; min-height: 400px; }
+
+  /* 拼貼區的元素 */
+  .el { position: absolute; cursor: grab; user-select: none; touch-action: none; will-change: transform; transform: translateZ(0); }
+  .el.dragging { cursor: grabbing; z-index: 900 !important; }
+  .el .del { position: absolute; top: -10px; right: -10px; width: 22px; height: 22px; border-radius: 50%; border: none;
+             background: #8a3b2b; color: #fff; font-size: 14px; line-height: 22px; cursor: pointer; display: none; z-index: 5; }
+  .el:hover .del { display: block; }
+  [contenteditable] { cursor: text; outline: none; user-select: text; }
+  [contenteditable]:focus { background: var(--soft); border-radius: 3px; }
+
+  .tape::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(-4deg);
+                  background: var(--tape);
+                  clip-path: polygon(0 10%, 4% 0, 8% 12%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 90%, 0 100%, 3% 50%); }
+
+  .stamp { padding: 9px; width: 170px;
+           background: radial-gradient(circle, transparent 0 4.5px, var(--card) 5px) -8px -8px / 16px 16px;
+           filter: drop-shadow(0 2px 3px rgba(0,0,0,.16)); }
+  .stamp .inner { background: var(--card); border: 1px solid rgba(0,0,0,.07); padding: 10px 8px 8px; text-align: center; position: relative; }
+  .stamp svg { width: 78px; height: 78px; stroke: var(--accent); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stamp .name { font-weight: 700; font-size: 14px; margin-top: 2px; }
+  .stamp .en { font-size: 10px; color: var(--muted); }
+  .stamp .num { position: absolute; top: 6px; left: 8px; font: 700 11px sans-serif; color: var(--accent); }
+
+  .note { width: 230px; padding: 16px 16px 12px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+  .note .body { font-size: 16px; line-height: 1.7; min-height: 44px; white-space: pre-line;
+                background: repeating-linear-gradient(transparent 0 26px, color-mix(in srgb, var(--accent) 22%, transparent) 26px 27px); }
+  .note .label { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  .ticket { display: flex; width: 236px; height: 86px; color: #4a3a22;
+            background: radial-gradient(circle at 170px 0, transparent 9px, #f4ead6 9.5px) top / 100% 51% no-repeat,
+                        radial-gradient(circle at 170px 100%, transparent 9px, #f4ead6 9.5px) bottom / 100% 51% no-repeat;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+  .ticket .main { width: 170px; padding: 9px 12px; border-right: 2px dashed rgba(122,90,43,.4); }
+  .ticket .main b { display: block; font-size: 10px; letter-spacing: .25em; color: #a0773e; }
+  .ticket .main .t-name { font-weight: 700; font-size: 12px; margin-top: 4px; }
+  .ticket .main .t-date { font-size: 11px; margin-top: 5px; }
+  .ticket .side { flex: 1; display: grid; place-items: center; font: 700 17px sans-serif; color: #8a5a2b; writing-mode: vertical-rl; }
+
+  .meals { width: 210px; padding: 14px 16px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+  .meals h4 { margin: 0 0 6px; font-size: 12px; color: var(--accent); letter-spacing: .15em; }
+  .meals ul { margin: 0; padding: 0; }
+  .meals li { list-style: none; display: flex; gap: 8px; font-size: 13px; margin: 5px 0; }
+  .meals li .memo { color: var(--muted); min-width: 40px; }
+
+  .route { width: 260px; padding: 12px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+  .route h4 { margin: 0 0 4px; font-size: 11px; letter-spacing: .2em; color: var(--accent); }
+  .route svg { width: 236px; height: 170px; background: radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 12px 12px; }
+
+  .film { padding: 18px 14px; background: #1f1f1f; display: flex; gap: 10px; width: max-content; }
+  .film::before, .film::after { content: ""; position: absolute; left: 6px; right: 6px; height: 8px;
+                                background: repeating-linear-gradient(90deg, #f4f1ea 0 8px, transparent 8px 18px); }
+  .film::before { top: 5px; } .film::after { bottom: 5px; }
+  .frame { width: 140px; height: 100px; background: #3a3a3a; display: grid; place-items: center; color: #aaa; font-size: 12px;
+           cursor: pointer; overflow: hidden; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame input { display: none; }
+
+  .sticker-label { padding: 5px 12px; background: var(--accent); color: #fff; font-weight: 700; border-radius: 2px; transform: rotate(-3deg); }
+  .sticker-star svg, .sticker-heart svg { width: 50px; height: 50px; }
+  .mini-stamp { color: var(--accent); border: 2px solid currentColor; border-radius: 8px; padding: 4px 12px; text-align: center;
+                font: 800 18px/1.2 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; opacity: .85; }
+
+  /* 蠟筆貼紙（crayon-pantry 風格） */
+  .cp-title  { font-family: 'Yellowtail', 'Brush Script MT', cursive; }
+  .cp-label  { font-family: 'Gochi Hand', 'Comic Sans MS', cursive; }
+  .cp-type   { font-family: 'Special Elite', 'Courier New', monospace; }
+  .cp-script { font-family: 'Homemade Apple', cursive; }
+  .cp-ticket { font-family: 'Playfair Display', Georgia, serif; }
+  .crayon svg { display: block; }
+  #tray { position: fixed; top: 52px; right: 20px; z-index: 1100; width: 360px; max-height: 70vh; overflow-y: auto; background: #fff;
+          border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px; display: none; }
+  #tray.open { display: block; }
+  #tray h4 { margin: 0 0 4px; font-size: 14px; }
+  #tray p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  #tray .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #tray button.item { border: 1px solid #e3ded4; border-radius: 6px; background: #F8F7F3; padding: 6px; cursor: pointer; height: 96px;
+                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 11px -apple-system, sans-serif; color: var(--muted); }
+  #tray button.item:hover { border-color: var(--accent); }
+  #tray button.item svg { max-width: 90px; max-height: 62px; width: auto; height: auto; }
+  @media print { #toolbar, #tray, .del { display: none !important; } body { background: #fff; } #page { margin: 0 auto; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <div class="group">主題色 <span id="swatches" class="group"></span><input type="color" id="customColor" title="自訂顏色"></div>
+  <div class="group">加貼紙
+    <button data-add="stamp">入境章</button>
+    <button data-add="label">標籤</button>
+    <button data-add="note">便條</button>
+    <button data-add="star">星星</button>
+    <button data-add="heart">愛心</button>
+    <button id="trayBtn">蠟筆貼紙 ▾</button>
+  </div>
+  <div class="group"><button id="reset">重設拼貼區</button><button onclick="window.print()">列印或存成 PDF</button></div>
+  <span class="hint">右邊可以拖曳・點文字修改・滑過出現 × 刪除・照片只存在你的瀏覽器</span>
+</div>
+
+<div id="tray"><h4>蠟筆貼紙</h4><p>crayon-pantry 風格，點一下貼到右邊的拼貼區</p><div class="items" id="trayItems"></div></div>
+<div id="page">
+  <header>
+    <div class="passport"><div class="row">ENTRY ・ 入境</div><div class="pp-city" id="ppCity"></div><div class="date" id="ppDate"></div></div>
+    <div class="titles"><h1 id="title"></h1><div class="meta" id="meta"></div><div id="aiTag"></div></div>
+  </header>
+  <div class="layout">
+    <aside>
+      <ol class="timeline" id="timeline"></ol>
+      <div id="highlights"></div>
+    </aside>
+    <div id="collage"></div>
+  </div>
+</div>
+
+<script>
+// 蠟筆手帳風貼紙：沿用 crayon-pantry 的固定濾鏡、色盤和字型
+// 濾鏡參數和 crayon-pantry/templates/defs.svg 完全相同，只把 id 加上 cp- 前綴，避免和頁面其他元素撞名
+// 題材限定食物和日常小物，不畫人、動物、臉
+
+const CP = {
+  paper: "#F8F7F3", ink: "#1E1E1E",
+  tomato: "#B23A2A", tomatoD: "#8E2A1E",
+  pink: "#D4878F", pinkD: "#B56A73",
+  cobalt: "#6B78B8", cobaltD: "#535F9A",
+  butter: "#E3C46E", butterD: "#C7A64F",
+  orange: "#D9954A", orangeD: "#B87835",
+  olive: "#7B9450", oliveD: "#61773C",
+};
+
+const CP_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="cp-crayon" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7 0.25" numOctaves="3" seed="2" result="grain"/>
+    <feGaussianBlur in="shape" stdDeviation="5" result="soft"/>
+    <feColorMatrix in="soft" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="softA"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.8 0 0 0 0" result="grainA"/>
+    <feComposite in="softA" in2="grainA" operator="arithmetic" k2="1" k3="1" k4="-0.4" result="edgeMix"/>
+    <feColorMatrix in="edgeMix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 8 -4" result="edgeMask"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -12 0 0 0 10.2" result="fleckMask"/>
+    <feComposite in="shape" in2="edgeMask" operator="in" result="b1"/>
+    <feComposite in="b1" in2="fleckMask" operator="in" result="body"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="3" seed="9" result="mott"/>
+    <feColorMatrix in="mott" type="matrix" values="0 0 0 0 0.92  0 0 0 0 0.92  0 0 0 0 0.91  0.7 0 0 0 -0.38" result="light"/>
+    <feComposite in="light" in2="body" operator="in" result="light2"/>
+    <feMerge><feMergeNode in="body"/><feMergeNode in="light2"/><\/feMerge>
+  <\/filter>
+  <filter id="cp-grainText" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="g" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="r"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="13" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.4" result="m"/>
+    <feComposite in="r" in2="m" operator="in" result="body"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.08" numOctaves="2" seed="9" result="mott"/>
+    <feColorMatrix in="mott" type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0.8 0 0 0 -0.38" result="light"/>
+    <feComposite in="light" in2="body" operator="in" result="light2"/>
+    <feMerge><feMergeNode in="body"/><feMergeNode in="light2"/><\/feMerge>
+  <\/filter>
+  <filter id="cp-wobble" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  <\/filter>
+  <pattern id="cp-dotsBlue" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.4" fill="#6B78B8"/><\/pattern>
+<\/defs><\/svg>`;
+
+// 蠟筆色塊裡的平行斜線：用 clipPath 限制在形狀裡面
+function cpHatch(clipId, shape, color, w, h) {
+  let lines = "";
+  for (let x = -h; x < w + h; x += 16) lines += `<line x1="${x}" y1="${h}" x2="${x + h}" y2="0"/>`;
+  return `<clipPath id="${clipId}">${shape}<\/clipPath>
+    <g clip-path="url(#${clipId})" stroke="${color}" stroke-width="8" opacity=".3">${lines}<\/g>`;
+}
+function cpEsc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+const CRAYON_STICKERS = [
+  {
+    id: "pretzel", name: "椒鹽卷餅", width: 150, viewBox: "0 0 300 270",
+    svg: () => {
+      const p = "M95 215 C55 205 30 150 62 104 C92 60 152 62 150 122 C149 166 176 186 205 215 M205 215 C245 205 270 150 238 104 C208 60 148 62 150 122 C151 166 124 186 95 215";
+      let hatch = "";
+      for (let x = -270; x < 300; x += 16) hatch += `<line x1="${x}" y1="270" x2="${x + 270}" y2="0"/>`;
+      const salt = [[70, 120, 20], [95, 82, -30], [122, 78, 10], [212, 88, 40], [238, 132, -10], [182, 80, 15], [80, 170, 30], [226, 182, -20], [150, 150, 0]]
+        .map(([x, y, r]) => `<rect x="${x - 4}" y="${y - 2.5}" width="8" height="5" rx="2" fill="${CP.paper}" transform="rotate(${r} ${x} ${y})"/>`).join("");
+      return `<mask id="cp-pretzel-m"><path d="${p}" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><\/mask>
+        <g filter="url(#cp-crayon)">
+          <path d="${p}" fill="none" stroke="${CP.orange}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+          <g mask="url(#cp-pretzel-m)" stroke="${CP.orangeD}" stroke-width="8" opacity=".3">${hatch}<\/g>
+        <\/g>${salt}
+        <g filter="url(#cp-crayon)"><path d="M168 228 L262 222 L266 258 L172 262 Z" fill="${CP.cobalt}"/><\/g>
+        <text x="182" y="252" class="cp-label" font-size="24" fill="${CP.paper}" filter="url(#cp-grainText)" transform="rotate(-3 218 246)">Brezel<\/text>`;
+    },
+  },
+  {
+    id: "coffee", name: "外帶咖啡", width: 105, viewBox: "0 0 220 310",
+    svg: () => {
+      const body = `<path d="M50 110 L170 106 L154 272 C152 284 72 286 68 272 Z"/>`;
+      return `<g filter="url(#cp-crayon)">
+          <path d="M50 110 L170 106 L154 272 C152 284 72 286 68 272 Z" fill="${CP.cobalt}"/>
+          ${cpHatch("cp-coffee-c", body, CP.cobaltD, 220, 310)}
+        <\/g>
+        <g filter="url(#cp-crayon)"><path d="M44 86 C46 72 176 70 180 84 L186 108 C186 116 40 118 38 108 Z" fill="${CP.butter}" transform="translate(6 -4)"/><\/g>
+        <g filter="url(#cp-crayon)"><path d="M62 162 L160 158 L154 214 L68 216 Z" fill="${CP.butter}"/><\/g>
+        <text x="76" y="196" class="cp-label" font-size="26" fill="${CP.cobaltD}" filter="url(#cp-grainText)">Kaffee<\/text>
+        <g filter="url(#cp-wobble)" fill="none" stroke="${CP.cobalt}" stroke-width="3" stroke-linecap="round">
+          <path d="M88 58 C78 46 98 38 88 24 M112 60 C102 46 122 36 112 18 M136 58 C126 46 146 38 136 24"/>
+          <path d="M70 240 L150 236" stroke="${CP.paper}"/>
+        <\/g>`;
+    },
+  },
+  {
+    id: "croissant", name: "可頌", width: 150, viewBox: "0 0 300 210",
+    svg: () => {
+      // 可頌是五段胖胖的捲層，中間最大、兩端變細往下彎
+      const blob = (cx, cy, rx, ry, a, k) => {
+        const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+        const P = (x, y) => `${(cx + x * c - y * s).toFixed(1)} ${(cy + x * s + y * c).toFixed(1)}`;
+        return `M${P(-rx, 0)} C${P(-rx, -ry * k)} ${P(-rx * .5, -ry)} ${P(0, -ry)} C${P(rx * .6, -ry)} ${P(rx, -ry * .7)} ${P(rx, 0)}
+                C${P(rx, ry * .8)} ${P(rx * .4, ry)} ${P(0, ry * .95)} C${P(-rx * .6, ry)} ${P(-rx, ry * .6)} ${P(-rx, 0)} Z`;
+      };
+      const lobes = [blob(44, 150, 26, 20, 58, .7), blob(88, 112, 38, 34, 32, .8), blob(150, 92, 48, 46, 0, .9),
+                     blob(212, 112, 38, 34, -32, .8), blob(256, 150, 26, 20, -58, .7)];
+      const shape = lobes.map(d => `<path d="${d}"/>`).join("");
+      return `<g filter="url(#cp-crayon)"><g fill="${CP.orange}">${shape}<\/g>${cpHatch("cp-croissant-c", shape, CP.orangeD, 300, 210)}<\/g>
+        <g filter="url(#cp-wobble)" fill="none" stroke="${CP.paper}" stroke-width="4" stroke-linecap="round">
+          <path d="M62 136 C70 126 74 118 76 106"/><path d="M114 96 C112 82 114 70 120 60"/>
+          <path d="M186 96 C188 82 186 70 180 60"/><path d="M238 136 C230 126 226 118 224 106"/>
+          <path d="M132 120 C146 126 160 124 170 118" stroke-width="3"/>
+        <\/g>
+        <g filter="url(#cp-crayon)"><path d="M108 168 L202 162 L206 196 L112 200 Z" fill="${CP.cobalt}" transform="translate(8 2)"/><\/g>
+        <text x="128" y="190" class="cp-label" font-size="22" fill="${CP.paper}" filter="url(#cp-grainText)">bakery<\/text>
+        <g stroke="${CP.cobalt}" stroke-width="3" stroke-linecap="round" filter="url(#cp-wobble)"><path d="M30 70 h14 M37 63 v14 M262 60 h12 M268 54 v12"/><\/g>`;
+    },
+  },
+  {
+    id: "suitcase", name: "行李箱", width: 150, viewBox: "0 0 300 270",
+    svg: () => {
+      const shape = "M40 82 C38 70 50 66 60 66 L245 62 C258 62 264 70 262 82 L258 222 C258 232 250 236 240 236 L62 238 C50 238 44 232 44 222 Z";
+      return `<g filter="url(#cp-crayon)"><path d="M118 70 L120 40 C122 30 180 28 184 38 L186 68" fill="none" stroke="${CP.cobalt}" stroke-width="16" stroke-linecap="round" transform="translate(8 -4)"/><\/g>
+        <g filter="url(#cp-crayon)"><path d="${shape}" fill="${CP.tomato}"/>${cpHatch("cp-suitcase-c", `<path d="${shape}"/>`, CP.tomatoD, 300, 270)}<\/g>
+        <g filter="url(#cp-wobble)" fill="none" stroke="${CP.paper}" stroke-width="4" stroke-linecap="round"><path d="M96 74 L98 230 M206 72 L204 228"/><\/g>
+        <g filter="url(#cp-crayon)"><path d="M126 112 C150 96 190 104 192 134 C194 162 158 176 134 164 C110 152 104 128 126 112 Z" fill="${CP.butter}"/><\/g>
+        <text x="128" y="146" class="cp-label" font-size="24" fill="${CP.tomatoD}" filter="url(#cp-grainText)" transform="rotate(-8 150 140)">trip!<\/text>
+        <g filter="url(#cp-crayon)" fill="${CP.cobalt}"><path d="M66 238 C66 228 86 228 86 240 C86 252 66 252 66 238 Z M216 236 C216 226 236 226 236 238 C236 250 216 250 216 236 Z"/><\/g>`;
+    },
+  },
+  {
+    id: "lemon", name: "市場檸檬", width: 120, viewBox: "0 0 240 220",
+    svg: () => {
+      const shape = "M30 116 C25 96 40 92 48 88 C70 50 160 40 195 85 C205 88 218 92 212 112 C215 128 205 138 195 140 C165 186 70 180 46 140 C36 138 28 132 30 116 Z";
+      const pores = [[80, 100], [110, 82], [150, 92], [170, 120], [120, 140], [88, 132], [140, 118]]
+        .map(([x, y]) => `<path d="M${x - 2} ${y} q2 -3 4 0 q-2 3 -4 0z" fill="${CP.paper}"/>`).join("");
+      return `<g filter="url(#cp-crayon)"><path d="${shape}" fill="${CP.butter}"/>${cpHatch("cp-lemon-c", `<path d="${shape}"/>`, CP.butterD, 240, 220)}<\/g>${pores}
+        <g filter="url(#cp-crayon)"><path d="M150 52 C160 18 202 12 218 22 C208 46 182 62 150 52 Z" fill="${CP.olive}" transform="translate(6 4)"/><\/g>
+        <g filter="url(#cp-wobble)" fill="none" stroke="${CP.oliveD}" stroke-width="3" stroke-linecap="round"><path d="M158 56 C176 44 192 36 210 26"/><\/g>
+        <text x="60" y="206" class="cp-label" font-size="26" fill="${CP.tomato}" filter="url(#cp-grainText)" transform="rotate(-4 110 200)">Zitrone<\/text>`;
+    },
+  },
+  {
+    id: "camera", name: "相機（線稿）", width: 125, viewBox: "0 0 260 200",
+    svg: () => `<g filter="url(#cp-crayon)"><path d="M170 76 C170 62 196 62 196 78 C196 92 170 92 170 76 Z" fill="${CP.tomato}" transform="translate(8 6)"/><\/g>
+      <g filter="url(#cp-wobble)" fill="none" stroke="${CP.cobalt}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 70 C30 60 38 56 48 56 L92 55 L104 36 L156 35 L168 54 L214 54 C226 54 232 60 232 70 L230 168 C230 176 224 180 214 180 L46 181 C36 181 30 176 30 168 Z"/>
+        <path d="M131 82 C168 82 178 120 168 144 C156 172 104 172 92 144 C82 120 94 82 131 82 Z"/>
+        <path d="M131 102 C150 102 156 122 150 134 C142 150 118 150 112 134 C106 122 112 102 131 102 Z"/>
+        <path d="M44 74 L74 74 L74 90 L44 90 Z"/><path d="M30 104 L82 104 M182 104 L230 104"/>
+      <\/g>`,
+  },
+  {
+    id: "notes", name: "可寫字標籤", width: 140, viewBox: "0 0 240 160",
+    svg: () => {
+      const shape = "M20 26 L214 18 L220 136 L24 142 Z";
+      return `<g filter="url(#cp-crayon)"><path d="${shape}" fill="${CP.butter}"/>${cpHatch("cp-notes-c", `<path d="${shape}"/>`, CP.butterD, 240, 160)}<\/g>
+        <text x="40" y="62" class="cp-label" font-size="30" fill="${CP.cobalt}" filter="url(#cp-grainText)">notes<\/text>
+        <g filter="url(#cp-wobble)" fill="none" stroke="${CP.cobalt}" stroke-width="2.5" stroke-linecap="round">
+          <path d="M44 84 L60 84 L60 98 L44 98 Z M72 92 L190 90"/><path d="M44 112 L60 112 L60 126 L44 126 Z M72 120 L170 118"/>
+        <\/g>`;
+    },
+  },
+  {
+    id: "star", name: "蠟筆星星", width: 62, viewBox: "0 0 120 120",
+    svg: () => `<g filter="url(#cp-crayon)"><path d="M60 8 L74 44 L112 46 L82 70 L94 108 L60 86 L26 108 L38 70 L8 46 L46 44 Z" fill="${CP.tomato}"/><\/g>`,
+  },
+  {
+    id: "star-line", name: "空心星星", width: 50, viewBox: "0 0 120 120",
+    svg: () => `<g filter="url(#cp-wobble)"><path d="M60 10 L73 45 L110 47 L81 70 L92 107 L60 86 L28 107 L39 70 L10 47 L47 45 Z" fill="none" stroke="${CP.cobalt}" stroke-width="4" stroke-linejoin="round"/><\/g>`,
+  },
+  {
+    id: "dots", name: "網點光暈", width: 110, viewBox: "0 0 200 200",
+    svg: () => `<radialGradient id="cp-fade-g"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/><\/radialGradient>
+      <mask id="cp-fade-m"><circle cx="100" cy="100" r="96" fill="url(#cp-fade-g)"/><\/mask>
+      <circle cx="100" cy="100" r="96" fill="url(#cp-dotsBlue)" mask="url(#cp-fade-m)"/>`,
+  },
+  {
+    id: "ticket", name: "票根", width: 210, viewBox: "0 0 340 170",
+    svg: (j) => {
+      const city = cpEsc((j.city_en || j.city || "").toUpperCase());
+      const date = cpEsc(j.date.replaceAll("-", "."));
+      return `<g transform="rotate(-2 170 85)">
+        <rect x="12" y="14" width="316" height="142" fill="${CP.paper}" stroke="${CP.ink}" stroke-width="1.6"/>
+        <rect x="20" y="22" width="300" height="126" fill="none" stroke="${CP.ink}" stroke-width="1"/>
+        <text x="170" y="66" text-anchor="middle" class="cp-ticket" font-size="30" font-weight="700" fill="${CP.ink}">${city}<\/text>
+        <path d="M40 82 L300 82 M40 122 L300 122" stroke="${CP.ink}" stroke-width="1"/>
+        <text x="44" y="108" class="cp-type" font-size="16" fill="${CP.ink}" letter-spacing="2">ADMIT ONE<\/text>
+        <text x="296" y="108" text-anchor="end" class="cp-ticket" font-style="italic" font-size="18" fill="${CP.ink}">No. ${j.date.slice(-2)}<\/text>
+        <text x="170" y="142" text-anchor="middle" class="cp-type" font-size="15" fill="${CP.ink}" opacity=".85">${date}<\/text><\/g>`;
+    },
+  },
+  {
+    id: "title-hello", name: "標題 Guten Tag", width: 210, viewBox: "0 0 380 170",
+    svg: (j) => `<text x="22" y="92" class="cp-title" font-size="74" fill="${CP.tomato}" filter="url(#cp-grainText)" transform="rotate(-4 190 80)">Guten Tag!<\/text>
+      <text x="40" y="146" class="cp-type" font-size="20" fill="${CP.ink}" text-decoration="underline">${cpEsc(j.date.replaceAll("-", "."))}<\/text>`,
+  },
+  {
+    id: "title-voyage", name: "標題 Bon Voyage", width: 210, viewBox: "0 0 380 190",
+    svg: () => `<g filter="url(#cp-grainText)" transform="rotate(-3 190 90)">
+        <text x="20" y="82" class="cp-title" font-size="72" fill="${CP.cobalt}">Bon<\/text>
+        <text x="96" y="158" class="cp-title" font-size="72" fill="${CP.cobalt}">Voyage<\/text><\/g>
+      <text x="24" y="176" class="cp-script" font-size="15" fill="${CP.olive}">little trips, big days<\/text>`,
+  },
+];
+
+function crayonStickerSVG(id, journal) {
+  const s = CRAYON_STICKERS.find(x => x.id === id);
+  if (!s) return "";
+  return `<svg viewBox="${s.viewBox}" width="${s.width}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">${s.svg(journal)}<\/svg>`;
+}
+
+</script>
+<script>
+const J = {"id": "2027-01-17-s5-sunday-market", "title": "星期日輕鬆逛", "city": "München", "city_en": "MUNICH", "date": "2027-01-17", "weekday": "星期日", "season": "winter", "theme_color": "#5b5f8a", "theme_presets": ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"], "start": {"name": "瑪利亞廣場與新市政廳", "lat": 48.1374, "lng": 11.5755}, "items": [{"kind": "place", "id": "marienplatz", "name": "瑪利亞廣場與新市政廳", "name_en": "Marienplatz & New Town Hall", "start": "08:00", "end": "08:30", "icon": "landmark", "price": 0, "lat": 48.1374, "lng": 11.5755, "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "meal", "meal": "breakfast", "name": "早餐", "start": "08:30", "end": "09:00"}, {"kind": "place", "id": "residenz", "name": "慕尼黑王宮博物館", "name_en": "Residenz Museum (Munich Residence)", "start": "10:00", "end": "12:00", "icon": "palace", "price": 10, "lat": 48.141, "lng": 11.5788, "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen", "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm", "ticket_note": null}, {"kind": "meal", "meal": "lunch", "name": "午餐", "start": "12:00", "end": "12:45"}, {"kind": "place", "id": "alte_pinakothek", "name": "老繪畫陳列館", "name_en": "Alte Pinakothek (Old Pinakothek)", "start": "13:05", "end": "15:05", "icon": "frame", "price": 1, "lat": 48.1482, "lng": 11.57, "gmap": "https://www.google.com/maps/search/?api=1&query=Alte%20Pinakothek%2C%20M%C3%BCnchen", "ticket_url": "https://pinakothek.shop/#/tickets/time?museum_id=1", "ticket_note": null}, {"kind": "meal", "meal": "dinner", "name": "晚餐", "start": "18:00", "end": "19:00"}], "highlights": [], "diary": {"title": "慕尼黑冬日散步日", "intro": "一月的慕尼黑很冷，但今天行程排得滿滿的好充實", "entries": {"marienplatz": "一早就到瑪利亞廣場，新市政廳好壯觀，手快凍僵了", "residenz": "王宮房間金碧輝煌，看到眼睛都花了，但真的很值得", "alte_pinakothek": "老繪畫館的名畫看到脖子痠，腳也走到發麻了"}, "outro": "冬天的慕尼黑雖然冷，但一整天下來心裡暖暖的", "generated_by": "Claude（範例日記，可以直接修改）"}, "html": "2027-01-17-s5-sunday-market.html"};
+document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
+const PREVIEW = new URLSearchParams(location.search).has("preview");
+const STORE_KEY = "journey-atlas:journal:" + J.id;
+const collage = document.getElementById("collage");
+if (PREVIEW) document.body.classList.add("preview");
+
+// ---------- 存檔（只存在這台電腦的瀏覽器） ----------
+function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+let state = Object.assign({ pos: {}, text: {}, removed: [], added: [], photos: {}, color: null }, loadState());
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch (e) { try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, state, { photos: {} }))); } catch (e2) {} }
+}
+
+function h(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function editable(node, key, fallback) {
+  node.textContent = state.text[key] !== undefined ? state.text[key] : fallback;
+  if (!PREVIEW) {
+    node.contentEditable = "true";
+    node.spellcheck = false;
+    node.addEventListener("input", () => { state.text[key] = node.textContent; save(); });
+  }
+  return node;
+}
+
+// ---------- 主題色 ----------
+function setColor(c) {
+  document.documentElement.style.setProperty("--accent", c);
+  document.querySelectorAll(".swatch").forEach(s => s.classList.toggle("on", s.dataset.c === c));
+  document.getElementById("customColor").value = c;
+}
+const swatches = document.getElementById("swatches");
+(J.theme_presets || []).forEach(c => {
+  const b = h("button", "swatch");
+  b.style.background = c; b.dataset.c = c; b.title = c;
+  b.addEventListener("click", () => { state.color = c; setColor(c); save(); });
+  swatches.appendChild(b);
+});
+document.getElementById("customColor").addEventListener("input", (e) => { state.color = e.target.value; setColor(state.color); save(); });
+
+// ---------- 頁首 ----------
+const diary = J.diary || {};
+const d = new Date(J.date + "T00:00:00");
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+document.getElementById("ppCity").textContent = J.city.toUpperCase();
+document.getElementById("ppDate").textContent = `${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+document.getElementById("meta").textContent = `${J.date}（${J.weekday}）・${J.city}`;
+editable(document.getElementById("title"), "title", diary.title || J.title);
+if (diary.generated_by) document.getElementById("aiTag").appendChild(h("span", "ai", "範例日記（AI 生成，可以直接修改）"));
+
+// ---------- 左邊：固定的時間軸 ----------
+const timeline = document.getElementById("timeline");
+J.items.forEach(item => {
+  const li = h("li", item.kind);
+  li.appendChild(h("span", "t", item.start));
+  li.appendChild(h("span", "dot"));
+  const body = h("div", "body");
+  body.appendChild(h("div", "name", item.name));
+  if (item.kind === "place") {
+    body.appendChild(h("div", "en", `${item.name_en}・到 ${item.end}`));
+  } else {
+    body.appendChild(h("div", "en", `到 ${item.end}`));
+  }
+  li.appendChild(body);
+  timeline.appendChild(li);
+});
+if (J.highlights && J.highlights.length) {
+  const box = h("div", "side-box");
+  box.appendChild(h("h4", "", "行程重點"));
+  const ul = h("ul");
+  J.highlights.forEach(t => ul.appendChild(h("li", "", t)));
+  box.appendChild(ul);
+  document.getElementById("highlights").appendChild(box);
+}
+
+// ---------- 右邊：自由拼貼區 ----------
+const ICONS = {
+  church: '<path d="M46 8v14M40 14h12M46 22l-14 16v46h28V38z"/><path d="M32 84h28M40 84V64a6 6 0 0 1 12 0v20"/><path d="M60 50l16 10v24H60"/>',
+  palace: '<path d="M14 84h64M20 84V46h52v38M46 46V30M46 30c-8 0-12-6-12-12 6 0 12 4 12 4s6-4 12-4c0 6-4 12-12 12z"/><path d="M30 84V64h8v20M54 84V64h8v20M20 46l26-12 26 12"/>',
+  museum: '<path d="M12 36L46 16l34 20zM16 36h60M20 78V42M34 78V42M58 78V42M72 78V42M12 84h68M14 78h64"/>',
+  frame: '<rect x="16" y="18" width="60" height="56" rx="2"/><rect x="24" y="26" width="44" height="40"/><path d="M28 60l12-14 9 9 7-6 10 11"/><circle cx="55" cy="36" r="4"/>',
+  gear: '<circle cx="46" cy="48" r="12"/><path d="M46 18v10M46 68v10M16 48h10M66 48h10M25 27l7 7M60 62l7 7M25 69l7-7M60 34l7-7"/><circle cx="46" cy="48" r="22"/>',
+  tree: '<path d="M46 84V58"/><path d="M46 14c-14 0-22 12-20 24-8 4-10 18 0 22 6 4 14 2 20-2 6 4 14 6 20 2 10-4 8-18 0-22 2-12-6-24-20-24z"/><path d="M38 84h16"/>',
+  market: '<path d="M14 36l6-18h52l6 18z"/><path d="M14 36c0 6 6 8 9 8s9-2 9-8c0 6 6 8 9 8s9-2 9-8c0 6 6 8 9 8s9-2 9-8"/><path d="M20 44v40h52V44M34 84V62h24v22"/>',
+  tower: '<path d="M38 84l4-56h8l4 56zM34 28h24M40 18h12v10H40zM46 10v8"/><path d="M28 84h36"/><circle cx="46" cy="44" r="4"/>',
+  landmark: '<path d="M18 84V40h56v44M12 84h68M30 40V26h32v14M46 26V12"/><circle cx="46" cy="33" r="4"/><path d="M30 84V60h10v24M52 84V60h10v24"/>',
+};
+
+function place(el, key, x, y, rot) {
+  el.dataset.key = key;
+  const p = state.pos[key] || [x, y, rot || 0];
+  el.style.left = p[0] + "px"; el.style.top = p[1] + "px";
+  el.style.transform = `translate3d(0,0,0) rotate(${p[2]}deg)`; el.dataset.rot = p[2];
+  if (!PREVIEW) {
+    const del = h("button", "del", "×");
+    del.title = "刪除";
+    del.addEventListener("click", (ev) => {
+      ev.stopPropagation(); el.remove();
+      state.added = state.added.filter(a => a.key !== key);
+      if (!state.removed.includes(key)) state.removed.push(key);
+      save(); grow();
+    });
+    el.appendChild(del);
+    drag(el);
+  }
+  collage.appendChild(el);
+  return el;
+}
+
+function drag(el) {
+  let sx, sy, ox, oy, moving = false;
+  el.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("[contenteditable], button, input, .frame")) return;
+    moving = true; sx = ev.clientX; sy = ev.clientY;
+    ox = parseFloat(el.style.left); oy = parseFloat(el.style.top);
+    el.classList.add("dragging"); el.setPointerCapture(ev.pointerId);
+  });
+  let dx = 0, dy = 0;
+  const rot = () => parseFloat(el.dataset.rot) || 0;
+  el.addEventListener("pointermove", (ev) => {
+    if (!moving) return;
+    dx = ev.clientX - sx; dy = ev.clientY - sy;
+    // 只改 transform，瀏覽器用 GPU 移動整個圖層，不會留下殘影
+    el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot()}deg) scale(1.03)`;
+  });
+  const finish = () => {
+    if (!moving) return;
+    moving = false; el.classList.remove("dragging");
+    el.style.left = (ox + dx) + "px"; el.style.top = (oy + dy) + "px";
+    el.style.transform = `translate3d(0,0,0) rotate(${rot()}deg)`;
+    dx = dy = 0;
+    state.pos[el.dataset.key] = [parseFloat(el.style.left), parseFloat(el.style.top), rot()];
+    grow(); save();
+  };
+  el.addEventListener("pointerup", finish);
+  el.addEventListener("pointercancel", finish);
+}
+
+function stampCard(item, n) {
+  const el = h("div", "el stamp tape");
+  const inner = h("div", "inner");
+  inner.appendChild(h("span", "num", String(n).padStart(2, "0")));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 92 92");
+  svg.innerHTML = ICONS[item.icon] || ICONS.landmark;
+  inner.appendChild(svg);
+  inner.appendChild(h("div", "name", item.name));
+  inner.appendChild(h("div", "en", item.name_en));
+  el.appendChild(inner);
+  return el;
+}
+function noteCard(key, text, label) {
+  const el = h("div", "el note tape");
+  el.appendChild(editable(h("div", "body hand"), key, text));
+  if (label) el.appendChild(h("div", "label", label));
+  return el;
+}
+function ticketCard(item) {
+  const el = h("div", "el ticket");
+  const main = h("div", "main");
+  main.appendChild(h("b", "", "ADMIT ONE"));
+  main.appendChild(h("div", "t-name", item.name_en));
+  main.appendChild(h("div", "t-date", `${J.date}　${item.start}`));
+  el.appendChild(main);
+  el.appendChild(h("div", "side", item.start));
+  return el;
+}
+function mealsCard(meals) {
+  const el = h("div", "el meals tape");
+  el.appendChild(h("h4", "", "今天吃了"));
+  const ul = h("ul");
+  meals.forEach(m => {
+    const li = h("li");
+    li.appendChild(h("span", "", m.name));
+    li.appendChild(editable(h("span", "memo hand"), "meal-" + m.meal, "吃了什麼？"));
+    ul.appendChild(li);
+  });
+  el.appendChild(ul);
+  return el;
+}
+function routeCard(points) {
+  const el = h("div", "el route tape");
+  el.appendChild(h("h4", "", "ROUTE"));
+  const W = 236, H = 170, pad = 20;
+  const lats = points.map(p => p.lat), lngs = points.map(p => p.lng);
+  const span = Math.max(Math.max(...lats) - Math.min(...lats), (Math.max(...lngs) - Math.min(...lngs)) * 0.67, 0.004);
+  const cx = (Math.min(...lngs) + Math.max(...lngs)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
+  const xy = p => [W / 2 + (p.lng - cx) * 0.67 / span * (W - 2 * pad), H / 2 - (p.lat - cy) / span * (H - 2 * pad)];
+  let svg = `<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 6" points="${points.map(p => xy(p).join(",")).join(" ")}"/>`;
+  points.forEach((p, i) => {
+    const [x, y] = xy(p);
+    svg += `<circle cx="${x}" cy="${y}" r="9" fill="${i ? "var(--accent)" : "#fff"}" stroke="var(--accent)" stroke-width="2"/>`;
+    svg += `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="${i ? "#fff" : "var(--accent)"}">${i || "S"}</text>`;
+  });
+  el.insertAdjacentHTML("beforeend", svg + "</svg>");
+  return el;
+}
+function filmCard(count) {
+  const el = h("div", "el film");
+  for (let i = 0; i < count; i++) {
+    const key = "photo-" + i;
+    const frame = h("label", "frame");
+    const input = h("input"); input.type = "file"; input.accept = "image/*";
+    frame.appendChild(input);
+    const show = (src) => { frame.textContent = ""; frame.appendChild(input); const img = h("img"); img.src = src; frame.appendChild(img); };
+    if (state.photos[key]) show(state.photos[key]); else frame.appendChild(h("span", "", "點這裡放照片"));
+    input.addEventListener("change", () => {
+      const file = input.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { show(reader.result); state.photos[key] = reader.result; save(); };
+      reader.readAsDataURL(file);
+    });
+    el.appendChild(frame);
+  }
+  return el;
+}
+function extraSticker(a) {
+  let el;
+  if (a.type === "crayon") { el = h("div", "el crayon"); el.innerHTML = crayonStickerSVG(a.sticker, J); }
+  else if (a.type === "stamp") { el = h("div", "el mini-stamp"); el.appendChild(editable(h("span"), a.key, a.text)); }
+  else if (a.type === "label") { el = h("div", "el sticker-label"); el.appendChild(editable(h("span"), a.key, a.text)); }
+  else if (a.type === "note") { el = noteCard(a.key, a.text, ""); }
+  else {
+    el = h("div", "el sticker-" + a.type);
+    const path = a.type === "star"
+      ? '<path d="M27 4l7 15 16 2-12 11 3 16-14-8-14 8 3-16L4 21l16-2z" fill="#f2c94c" stroke="#c99a1c" stroke-width="2"/>'
+      : '<path d="M27 47S6 34 6 19a10 10 0 0 1 21-4 10 10 0 0 1 21 4c0 15-21 28-21 28z" fill="#e88a8a" stroke="#c45d5d" stroke-width="2"/>';
+    el.innerHTML = `<svg viewBox="0 0 54 54">${path}</svg>`;
+  }
+  return place(el, a.key, a.x, a.y, a.rot);
+}
+
+function build() {
+  collage.innerHTML = "";
+  const removed = new Set(state.removed);
+  const add = (key, make, x, y, rot) => { if (!removed.has(key)) place(make(), key, x, y, rot); };
+  const entries = diary.entries || {};
+  const places = J.items.filter(i => i.kind === "place");
+  const meals = J.items.filter(i => i.kind === "meal");
+
+  add("intro", () => noteCard("intro", diary.intro || "這一天想記下的第一句話"), 0, 10, -2);
+  add("route", () => routeCard([J.start].concat(places)), 300, 0, 2);
+
+  let y = 250;
+  places.forEach((item, i) => {
+    const left = i % 2 === 0;
+    add("stamp-" + item.id, () => stampCard(item, i + 1), left ? 0 : 365, y, left ? -3 : 3);
+    add("note-" + item.id, () => noteCard("diary-" + item.id, entries[item.id] || "寫點什麼……"), left ? 190 : 150, y + (left ? 20 : 150), left ? 2 : -2);
+    if (item.price > 0) add("ticket-" + item.id, () => ticketCard(item), left ? 200 : 140, y + (left ? 150 : 40), left ? -4 : 4);
+    y += 240;
+  });
+
+  add("meals", () => mealsCard(meals), 0, y, -2);
+  add("film", () => filmCard(2), 250, y + 10, 1);
+  add("outro", () => noteCard("outro", diary.outro || "今天的最後一句話"), 300, y + 180, -2);
+
+  state.added.forEach(extraSticker);
+  grow();
+}
+
+function grow() {
+  let bottom = 0;
+  collage.querySelectorAll(".el").forEach(el => { bottom = Math.max(bottom, el.offsetTop + el.offsetHeight); });
+  collage.style.height = (bottom + 30) + "px";
+}
+
+document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
+  const type = btn.dataset.add;
+  const text = { stamp: J.city.toUpperCase(), label: "寫一個標籤", note: "多寫一點……" }[type] || "";
+  const a = { key: "added-" + Date.now(), type, text, x: 220, y: Math.max(0, 140 - collage.getBoundingClientRect().top), rot: Math.round(Math.random() * 10 - 5) };
+  state.added.push(a); extraSticker(a); grow(); save();
+}));
+const tray = document.getElementById("tray");
+document.getElementById("trayBtn").addEventListener("click", (e) => { e.stopPropagation(); tray.classList.toggle("open"); });
+document.addEventListener("click", (e) => { if (!e.target.closest("#tray")) tray.classList.remove("open"); });
+CRAYON_STICKERS.forEach(s => {
+  const b = h("button", "item");
+  b.innerHTML = crayonStickerSVG(s.id, J);
+  b.appendChild(h("span", "", s.name));
+  b.addEventListener("click", () => {
+    const a = { key: "added-" + Date.now(), type: "crayon", sticker: s.id, x: 200, y: Math.max(0, 160 - collage.getBoundingClientRect().top),
+                rot: Math.round(Math.random() * 8 - 4) };
+    state.added.push(a); extraSticker(a); grow(); save();
+  });
+  document.getElementById("trayItems").appendChild(b);
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("要把拼貼區恢復成預設嗎？你寫的字和照片會保留，加的貼紙會移除")) return;
+  state.pos = {}; state.removed = []; state.added = []; save(); build();
+});
+
+setColor(state.color || J.theme_color);
+build();
+</script>
+</body>
+</html>

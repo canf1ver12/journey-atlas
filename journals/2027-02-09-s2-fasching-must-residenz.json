@@ -1,0 +1,122 @@
+{
+  "id": "2027-02-09-s2-fasching-must-residenz",
+  "title": "狂歡節星期二一定要去王宮",
+  "city": "München",
+  "city_en": "MUNICH",
+  "date": "2027-02-09",
+  "weekday": "星期二",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "瑪利亞廣場與新市政廳",
+    "lat": 48.1374,
+    "lng": 11.5755
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "marienplatz",
+      "name": "瑪利亞廣場與新市政廳",
+      "name_en": "Marienplatz & New Town Hall",
+      "start": "08:00",
+      "end": "08:30",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 48.1374,
+      "lng": 11.5755,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:30",
+      "end": "09:00"
+    },
+    {
+      "kind": "place",
+      "id": "frauenkirche",
+      "name": "聖母教堂",
+      "name_en": "Frauenkirche (Cathedral of Our Lady)",
+      "start": "09:05",
+      "end": "09:35",
+      "icon": "church",
+      "price": 0,
+      "lat": 48.1386,
+      "lng": 11.5736,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "alte_pinakothek",
+      "name": "老繪畫陳列館",
+      "name_en": "Alte Pinakothek (Old Pinakothek)",
+      "start": "10:00",
+      "end": "12:00",
+      "icon": "frame",
+      "price": 9,
+      "lat": 48.1482,
+      "lng": 11.57,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Alte%20Pinakothek%2C%20M%C3%BCnchen",
+      "ticket_url": "https://pinakothek.shop/#/tickets/time?museum_id=1",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:00",
+      "end": "12:45"
+    },
+    {
+      "kind": "place",
+      "id": "bmw_museum",
+      "name": "BMW 博物館",
+      "name_en": "BMW Museum",
+      "start": "13:10",
+      "end": "14:40",
+      "icon": "gear",
+      "price": 17,
+      "lat": 48.1769,
+      "lng": 11.5594,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=BMW%20Museum%2C%20M%C3%BCnchen",
+      "ticket_url": "https://tkts.bmw-welt.com/en/articles?type=museum_admission&location=99ff4622-b905-403e-82dd-f239dbcacbb8&article=9a01b860-59c6-4fab-bd94-1f0b916d0fab",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "highlights": [],
+  "diary": {
+    "title": "慕尼黑冬日的一天",
+    "intro": "二月的慕尼黑很冷，但一早就出門，手都凍紅了還是很開心",
+    "entries": {
+      "marienplatz": "八點的廣場很安靜，抬頭看新市政廳的尖塔，呼吸都變成白煙",
+      "frauenkirche": "聖母教堂的洋蔥頂在灰天下很醒目，進去時暖氣讓我眼鏡起霧",
+      "alte_pinakothek": "在老繪畫陳列館待了兩個小時，脖子都站酸了，還是捨不得走",
+      "bmw_museum": "下午去BMW博物館看那些老車款，像在看一整排會呼吸的歷史"
+    },
+    "outro": "晚餐吃得很飽，回飯店的路上我還在想，冬天的慕尼黑也很可愛",
+    "generated_by": "Claude（範例日記，可以直接修改）"
+  },
+  "html": "2027-02-09-s2-fasching-must-residenz.html"
+}

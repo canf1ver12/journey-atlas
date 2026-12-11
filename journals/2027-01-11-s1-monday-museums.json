@@ -1,0 +1,106 @@
+{
+  "id": "2027-01-11-s1-monday-museums",
+  "title": "星期一的博物館之旅",
+  "city": "München",
+  "city_en": "MUNICH",
+  "date": "2027-01-11",
+  "weekday": "星期一",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "瑪利亞廣場與新市政廳",
+    "lat": 48.1374,
+    "lng": 11.5755
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "marienplatz",
+      "name": "瑪利亞廣場與新市政廳",
+      "name_en": "Marienplatz & New Town Hall",
+      "start": "08:30",
+      "end": "09:00",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 48.1374,
+      "lng": 11.5755,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "deutsches_museum",
+      "name": "德意志博物館",
+      "name_en": "Deutsches Museum",
+      "start": "09:18",
+      "end": "12:18",
+      "icon": "gear",
+      "price": 18,
+      "lat": 48.1299,
+      "lng": 11.5834,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Deutsches%20Museum%2C%20M%C3%BCnchen",
+      "ticket_url": "https://tickets.deutsches-museum.de/en/Event/Kachel/deutsches-museum-muenchen/26247",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:20",
+      "end": "13:05"
+    },
+    {
+      "kind": "place",
+      "id": "residenz",
+      "name": "慕尼黑王宮博物館",
+      "name_en": "Residenz Museum (Munich Residence)",
+      "start": "13:20",
+      "end": "15:20",
+      "icon": "palace",
+      "price": 10,
+      "lat": 48.141,
+      "lng": 11.5788,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen",
+      "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "highlights": [],
+  "diary": {
+    "title": "慕尼黑的冬日小旅行",
+    "intro": "今天天氣冷冷的，但行程排得滿滿的，準備好出發囉！",
+    "entries": {
+      "marienplatz": "一早就到瑪利亞廣場，冷風吹得手好冰，新市政廳的鐘好好看",
+      "deutsches_museum": "在德意志博物館待了三個小時，腿有點痠但超好玩，想再去一次",
+      "residenz": "下午來王宮博物館，金色房間好華麗，看到眼睛都花了"
+    },
+    "outro": "回到旅館泡個熱茶，今天的腳步真的好充實！",
+    "generated_by": "Claude（範例日記，可以直接修改）"
+  },
+  "html": "2027-01-11-s1-monday-museums.html"
+}

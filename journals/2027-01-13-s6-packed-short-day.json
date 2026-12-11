@@ -1,0 +1,147 @@
+{
+  "id": "2027-01-13-s6-packed-short-day",
+  "title": "緊湊行程但 19:00 就要結束",
+  "city": "München",
+  "city_en": "MUNICH",
+  "date": "2027-01-13",
+  "weekday": "星期三",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "瑪利亞廣場與新市政廳",
+    "lat": 48.1374,
+    "lng": 11.5755
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "marienplatz",
+      "name": "瑪利亞廣場與新市政廳",
+      "name_en": "Marienplatz & New Town Hall",
+      "start": "09:00",
+      "end": "09:30",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 48.1374,
+      "lng": 11.5755,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "alter_peter",
+      "name": "聖彼得教堂鐘樓（老彼得）",
+      "name_en": "St. Peter's Church Tower (Alter Peter)",
+      "start": "09:32",
+      "end": "10:17",
+      "icon": "church",
+      "price": 5,
+      "lat": 48.1365,
+      "lng": 11.5759,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=St.%20Peter%20/%20Alter%20Peter%20Turm%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": "現場購票，只收現金"
+    },
+    {
+      "kind": "place",
+      "id": "frauenkirche",
+      "name": "聖母教堂",
+      "name_en": "Frauenkirche (Cathedral of Our Lady)",
+      "start": "10:23",
+      "end": "10:53",
+      "icon": "church",
+      "price": 0,
+      "lat": 48.1386,
+      "lng": 11.5736,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "viktualienmarkt",
+      "name": "穀物市場",
+      "name_en": "Viktualienmarkt",
+      "start": "11:01",
+      "end": "11:46",
+      "icon": "market",
+      "price": 0,
+      "lat": 48.1351,
+      "lng": 11.5763,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Viktualienmarkt%2C%20M%C3%BCnchen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:46",
+      "end": "12:36"
+    },
+    {
+      "kind": "place",
+      "id": "residenz",
+      "name": "慕尼黑王宮博物館",
+      "name_en": "Residenz Museum (Munich Residence)",
+      "start": "12:48",
+      "end": "14:48",
+      "icon": "palace",
+      "price": 10,
+      "lat": 48.141,
+      "lng": 11.5788,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen",
+      "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "alte_pinakothek",
+      "name": "老繪畫陳列館",
+      "name_en": "Alte Pinakothek (Old Pinakothek)",
+      "start": "15:06",
+      "end": "17:06",
+      "icon": "frame",
+      "price": 9,
+      "lat": 48.1482,
+      "lng": 11.57,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Alte%20Pinakothek%2C%20M%C3%BCnchen",
+      "ticket_url": "https://pinakothek.shop/#/tickets/time?museum_id=1",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "highlights": [],
+  "diary": {
+    "title": "慕尼黑冷冷的一天",
+    "intro": "今天從市中心開始逛 一路冷到手都快凍僵了",
+    "entries": {
+      "marienplatz": "新市政廳好壯觀 站在廣場中間拍了好多照",
+      "alter_peter": "爬鐘樓的階梯好長 喘到不行但上面風景超讚",
+      "frauenkirche": "教堂裡很安靜 進去待一下 身體終於暖和了",
+      "viktualienmarkt": "攤位擺滿起司和麵包 逛到肚子咕嚕叫",
+      "residenz": "王宮房間金碧輝煌 看到眼花 腳也有點痠",
+      "alte_pinakothek": "名畫看到脖子都痠了 下次要規劃更多時間"
+    },
+    "outro": "今天走了好多路 晚上回飯店 倒頭就睡",
+    "generated_by": "Claude（範例日記，可以直接修改）"
+  },
+  "html": "2027-01-13-s6-packed-short-day.html"
+}
