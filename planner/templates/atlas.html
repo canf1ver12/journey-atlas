@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>journey-atlas｜我的旅行地球</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Special+Elite&display=swap">
 <style>
   :root { --ink: #262a2e; --muted: #7a7f85; --paper: #f8f5ee; --dot: #d9d3c6; --line: #ddd8ce; --space: #0f1726; }
   * { box-sizing: border-box; }
@@ -34,11 +36,10 @@
                border-radius: 999px; font-size: 12px; color: var(--muted); }
 
   /* 標記 */
-  .city { border-radius: 50%; color: #fff; border: 3px solid #fff; display: grid; place-items: center; text-align: center; cursor: pointer;
-          font: 700 12px/1.15 -apple-system, sans-serif; box-shadow: 0 3px 12px rgba(0,0,0,.4); padding: 4px; overflow-wrap: anywhere; }
-  .city small { display: block; font-weight: 400; font-size: 10px; }
-  .pin { border-radius: 50%; color: #fff; border: 2px solid #fff; display: grid; place-items: center; cursor: pointer;
-         font: 700 11px sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  /* 蠟筆燕尾旗：牙籤底部就是實際位置，城市去越多次旗子越大，並標 ×N */
+  .flag { cursor: pointer; transition: transform .15s; }
+  .flag:hover { z-index: 5; }
+  .flag:hover svg { transform: translateY(-2px); }
 
   /* 右邊滑出的卡片 */
   .drawer { position: absolute; top: 0; right: 0; bottom: 64px; width: 300px; background: #fff; z-index: 600; padding: 16px;
@@ -95,6 +96,10 @@
 
 <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
 <script>
+__CRAYON__
+</script>
+<script>
+document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
 const DATA = __DATA__;
 const { trips, cities, places } = DATA;
 const tripById = Object.fromEntries(trips.map(t => [t.id, t]));
@@ -153,9 +158,18 @@ document.getElementById("globeBtn").addEventListener("click", () => {
 // ---------- 標記 ----------
 let cityMarkers = [], placeMarkers = [];
 
-function marker(el, lng, lat, onClick) {
+function marker(el, lng, lat, onClick, poleX) {
   el.addEventListener("click", (e) => { e.stopPropagation(); stopSpin(); onClick(); });
-  return new maplibregl.Marker({ element: el }).setLngLat([lng, lat]);
+  return new maplibregl.Marker({ element: el, anchor: "bottom-left", offset: [-(poleX || 0), 0] }).setLngLat([lng, lat]);
+}
+
+function flagEl(opts, title) {
+  const f = crayonFlagSVG(opts);
+  const el = document.createElement("div");
+  el.className = "flag";
+  el.title = title;
+  el.innerHTML = f.svg;
+  return [el, f.poleX];
 }
 
 function drawMarkers() {
@@ -167,27 +181,23 @@ function drawMarkers() {
   cities.forEach(c => {
     const ts = c.trips.filter(id => shown.has(id));
     if (!ts.length) return;
-    const size = 64 + Math.min(ts.length - 1, 6) * 6;
-    const el = document.createElement("div");
-    el.className = "city";
-    Object.assign(el.style, { width: size + "px", height: size + "px", background: tripById[ts[ts.length - 1]].color });
-    el.innerHTML = `${esc(c.name)}<small>${ts.length} 趟</small>`;
+    // 每多去一次放大 10%，最多 1.6 倍
+    const scale = Math.min(1 + (ts.length - 1) * 0.1, 1.6);
+    const [el, poleX] = flagEl({ label: c.name, times: ts.length, color: tripById[ts[ts.length - 1]].color, big: true, scale },
+                               `${c.name}・去過 ${ts.length} 次`);
     cityMarkers.push(marker(el, c.lng, c.lat, () => {
       map.flyTo({ center: [c.lng, c.lat], zoom: 12.5, duration: 2200 });
       openDrawer(c.name, ts);
-    }));
+    }, poleX));
   });
 
   places.forEach(p => {
     const ts = p.trips.filter(id => shown.has(id));
     if (!ts.length) return;
-    const size = 22 + Math.min(ts.length - 1, 4) * 4;
-    const el = document.createElement("div");
-    el.className = "pin";
-    el.title = p.name;
-    Object.assign(el.style, { width: size + "px", height: size + "px", background: tripById[ts[ts.length - 1]].color });
-    el.textContent = ts.length;
-    placeMarkers.push(marker(el, p.lng, p.lat, () => openDrawer(p.name, ts, p)));
+    const scale = Math.min(1 + (ts.length - 1) * 0.1, 1.4);
+    const [el, poleX] = flagEl({ times: ts.length, color: tripById[ts[ts.length - 1]].color, scale },
+                               `${p.name}・去過 ${ts.length} 次`);
+    placeMarkers.push(marker(el, p.lng, p.lat, () => openDrawer(p.name, ts, p), poleX));
   });
   updateZoomLayers(true);
 }
@@ -201,7 +211,7 @@ function updateZoomLayers(force) {
   placeMarkers.forEach(m => zoomedOut ? m.remove() : m.addTo(map));
   if (map.getLayer("routes")) map.setLayoutProperty("routes", "visibility", zoomedOut ? "none" : "visible");
   document.getElementById("zoomHint").textContent = zoomedOut
-    ? "拖曳轉動地球，點城市飛過去" : "目前顯示景點和路線，數字是去過幾次";
+    ? "拖曳轉動地球，點城市飛過去" : "目前顯示景點和路線，×N 是去過幾次";
 }
 map.on("zoom", () => updateZoomLayers(false));
 

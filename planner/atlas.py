@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "atlas.html"
+CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
 
 
 def collect(journals):
@@ -54,6 +55,8 @@ def render_atlas_html(journals):
     trips, cities, places = collect(journals)
     data = json.dumps({"trips": trips, "cities": cities, "places": places}, ensure_ascii=False).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
-    return (page.replace("__COUNT__", html.escape(str(len(trips))))
+    crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
+    return (page.replace("__CRAYON__", crayon)
+                .replace("__COUNT__", html.escape(str(len(trips))))
                 .replace("__CITIES__", html.escape(str(len(cities))))
                 .replace("__DATA__", data))

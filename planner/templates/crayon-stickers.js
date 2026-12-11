@@ -209,3 +209,58 @@ function crayonStickerSVG(id, journal) {
   if (!s) return "";
   return `<svg viewBox="${s.viewBox}" width="${s.width}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">${s.svg(journal)}</svg>`;
 }
+
+// ---------- 地圖用的蠟筆燕尾旗（design/crayon-flags.html 第 2 款） ----------
+// 先用 2 倍座標畫再縮小顯示，蠟筆紋理才不會在小旗子上糊掉
+const CP_PAIRS = [[CP.cobalt, CP.cobaltD], [CP.tomato, CP.tomatoD], [CP.olive, CP.oliveD],
+                  [CP.orange, CP.orangeD], [CP.pink, CP.pinkD], [CP.butter, CP.butterD]];
+
+// 手帳主題色可以自訂，換成蠟筆色盤裡最接近的顏色，整張地圖色調才一致
+function cpNearest(hex) {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const a = rgb(hex || CP.cobalt);
+  let best = CP_PAIRS[0], bd = Infinity;
+  CP_PAIRS.forEach(p => {
+    const b = rgb(p[0]);
+    const d = (a[0] - b[0]) ** 2 * 2 + (a[1] - b[1]) ** 2 * 4 + (a[2] - b[2]) ** 2 * 3;
+    if (d < bd) { bd = d; best = p; }
+  });
+  return best;
+}
+
+let cpFlagUid = 0;
+const cpCtx = document.createElement("canvas").getContext("2d");
+function cpTextW(t, font) { cpCtx.font = font; return Math.ceil(cpCtx.measureText(t).width); }
+
+/* o: label（旗面文字）、times（去過幾次，大於 1 才顯示 ×N）、color（主題色）、big（城市旗）、scale（放大倍率）
+   回傳 { svg, width, height, poleX }，poleX 是牙籤在畫面上的 x，用來對準地圖位置 */
+function crayonFlagSVG(o) {
+  const id = "cpf" + (cpFlagUid++);
+  const K = 2, big = !!o.big, sc = o.scale || 1;
+  const [c, cd] = cpNearest(o.color);
+  const fs = (big ? 17 : 13) * K, tfs = (big ? 12 : 10) * K;
+  const label = cpEsc(o.label || ""), times = o.times > 1 ? `×${o.times}` : "";
+  const tw = (label ? cpTextW(o.label, `${fs}px 'Gochi Hand', cursive`) : 0)
+           + (times ? cpTextW(times, `${tfs}px 'Special Elite', monospace`) + (label ? 6 * K : 0) : 0);
+  const h = (big ? 24 : 18) * K, top = 4 * K, x0 = 7 * K;
+  const w = Math.max(tw, (big ? 26 : 8) * K) + (big ? 20 : 12) * K;
+  const xr = x0 + w, pole = (big ? 62 : 38) * K, H = pole + 3 * K, W = xr + 14 * K;
+  const end = `L${xr + 9 * K} ${top} L${xr + K} ${top + h / 2} L${xr + 9 * K} ${top + h}`;
+  const d = `M${x0 - 2 * K} ${top + K} Q${x0 + w / 2} ${top - 1.5 * K} ${xr} ${top} ${end} Q${x0 + w / 2} ${top + h + 1.5 * K} ${x0 - 2 * K} ${top + h - K} Z`;
+  let lines = "";
+  for (let x = -H; x < W + H; x += 14) lines += `<line x1="${x}" y1="${H}" x2="${x + H}" y2="0"/>`;
+  const tx = x0 + (big ? 10 : 6) * K, ty = top + h / 2 + fs * .34 + 1.5 * K;
+  const text = `<text x="${tx}" y="${ty}" font-family="'Gochi Hand', cursive" font-size="${fs}" fill="${CP.paper}" ${big ? 'filter="url(#cp-grainText)"' : ""}>${label}${times
+      ? `<tspan font-family="'Special Elite', monospace" font-size="${tfs}" ${label ? `dx="${6 * K}"` : ""}>${times}</tspan>` : ""}</text>`;
+  const svg = `<svg width="${W / K * sc}" height="${H / K * sc}" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible">
+    <g filter="url(#cp-wobble)" stroke-linecap="round" fill="none">
+      <path d="M${5 * K} ${2 * K} L${5.6 * K} ${H - K}" stroke="${CP.orangeD}" stroke-width="${3 * K}"/>
+      <path d="M${K} ${H} Q${5 * K} ${H - 3 * K} ${10 * K} ${H}" stroke="${cd}" stroke-width="${2 * K}" opacity=".6"/>
+    </g>
+    <path d="${d}" fill="none" stroke="${CP.cobalt}" stroke-width="${1.6 * K}" stroke-dasharray="${4 * K} ${4 * K}" opacity=".55" filter="url(#cp-wobble)" transform="translate(${-3 * K} ${-3 * K})"/>
+    <g filter="url(#cp-crayon)"><path d="${d}" fill="${c}"/>
+      <clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})" stroke="${cd}" stroke-width="6" opacity=".3">${lines}</g></g>
+    ${text}
+  </svg>`;
+  return { svg, width: W / K * sc, height: H / K * sc, poleX: 5.3 * sc };
+}
