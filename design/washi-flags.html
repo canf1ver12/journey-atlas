@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>journey-atlas｜紙膠帶旗美化版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Special+Elite&display=swap">
+<style>
+  :root { --ink: #262a2e; --muted: #7a7f85; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ecebe7; color: var(--ink); font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 20px; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: #fff; border-radius: 6px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .board { position: relative; height: 260px; border-radius: 4px; overflow: hidden;
+           background: linear-gradient(115deg, transparent 0 46%, #aad3df 46% 54%, transparent 54%),
+                       radial-gradient(ellipse at 20% 80%, #c8e6b4 0 18%, transparent 19%),
+                       repeating-linear-gradient(0deg, transparent 0 38px, #fff 38px 41px),
+                       repeating-linear-gradient(90deg, transparent 0 52px, #fff 52px 55px), #f2efe9; }
+  .zoom { display: flex; gap: 28px; align-items: flex-end; padding: 14px 6px 4px; min-height: 120px; }
+  .zoom .f { position: relative; transform: none; }
+  .f { position: absolute; transform: translate(-4px, -100%); filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.25)); }
+  .f svg { display: block; overflow: visible; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>紙膠帶旗：美化版</h1>
+  <p class="lead">以第 3 款為基礎改了這些地方：牙籤改成木頭色、有尖頭，膠帶是半透明的而且繞過牙籤對折，尾端改成手撕或剪開的樣子，膠帶上加圖案。
+  每一款上面是地圖上的實際大小，下面是放大兩倍看細節。顏色跟著手帳的主題色走</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">城市名稱 Bergen 只是示範。牙籤尖端就是實際的位置</p>
+</main>
+<script>
+const COLORS = ["#2c4a6e", "#a8513a", "#5d7a4a", "#c2913a"];
+
+// 文字寬度
+const ctx = document.createElement("canvas").getContext("2d");
+function textW(t, font) { ctx.font = font; return Math.ceil(ctx.measureText(t).width); }
+
+// 尾端形狀：手撕（不規則鋸齒）、燕尾（V 形剪口）、斜剪
+function endPath(kind, x, y0, h, seed) {
+  if (kind === "torn") {
+    const n = 5, pts = [];
+    let r = seed;
+    for (let i = 0; i <= n; i++) { r = (r * 9301 + 49297) % 233280; pts.push([x + (i % 2 ? 3 : 0) + (r / 233280) * 2.5, y0 + h * i / n]); }
+    return pts.map(p => `L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  }
+  if (kind === "swallow") return `L${x + 7} ${y0} L${x} ${y0 + h / 2} L${x + 7} ${y0 + h}`;
+  return `L${x + 6} ${y0} L${x} ${y0 + h}`; // slant
+}
+
+// 膠帶上的圖案
+function patternDef(id, kind, color) {
+  if (kind === "dots") return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#fff" opacity=".55"/></pattern>`;
+  if (kind === "stripes") return `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#fff" opacity=".28"/></pattern>`;
+  if (kind === "grid") return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6M0 0V6" stroke="#fff" stroke-width=".8" opacity=".45"/></pattern>`;
+  return `<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="none"/></pattern>`;
+}
+
+let uid = 0;
+/*
+  opts: label, sub, color, big, end (torn/swallow/slant), pattern (dots/stripes/grid/none),
+        font (sans/hand/type), fold (true 會畫出繞過牙籤的對折), tilt (旗面角度)
+*/
+function washiFlag(o) {
+  const id = "w" + (uid++);
+  const big = o.big;
+  const fontFamily = o.font === "hand" ? "'Gochi Hand', cursive" : o.font === "type" ? "'Special Elite', monospace" : "-apple-system, 'PingFang TC', sans-serif";
+  const fs = big ? (o.font === "hand" ? 16 : 12) : (o.font === "hand" ? 14 : 11);
+  const weight = o.font === "sans" ? 700 : 400;
+  const subFs = big ? 10 : 9;
+  const tw = textW(o.label, `${weight} ${fs}px ${fontFamily}`) + (o.sub ? textW(o.sub, `400 ${subFs}px -apple-system, sans-serif`) + 6 : 0);
+  const h = big ? 22 : 17, pole = big ? 58 : 36, top = 3;
+  const fold = o.fold ? 5 : 0;
+  const x0 = 5, w = tw + (big ? 18 : 14);
+  const xr = x0 + fold + w;
+  const W = xr + 12, H = pole + 4;
+  // 膠帶上下邊緣有一點點不平，像手貼上去
+  const body = `M${x0} ${top} Q${x0 + w * .5} ${top - 0.8} ${xr} ${top + .4} ${endPath(o.end, xr, top + .4, h - .4, uid * 37)} Q${x0 + w * .5} ${top + h + .8} ${x0} ${top + h} Z`;
+  const tx = x0 + fold + (big ? 8 : 6), ty = top + h / 2 + fs * .36;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <defs>
+      ${patternDef(id + "p", o.pattern, o.color)}
+      <linearGradient id="${id}wood" x1="0" x2="1"><stop offset="0" stop-color="#e6d2a8"/><stop offset=".55" stop-color="#cdb07c"/><stop offset="1" stop-color="#a98a5a"/></linearGradient>
+    </defs>
+    <ellipse cx="5" cy="${H - 2}" rx="5" ry="1.8" fill="#000" opacity=".2"/>
+    <path d="M3.4 1.5 Q5 0 6.6 1.5 L6.6 ${H - 7} L5 ${H - 2} L3.4 ${H - 7} Z" fill="url(#${id}wood)"/>
+    <g transform="rotate(${o.tilt || 0} 5 ${top + h / 2})">
+      ${o.fold ? `<path d="M${x0 - 3} ${top + .5} L${x0 + fold} ${top} L${x0 + fold} ${top + h} L${x0 - 3} ${top + h - .5} Z" fill="${o.color}" opacity=".95"/>
+                  <path d="M${x0 - 3} ${top + .5} L${x0 + fold} ${top} L${x0 + fold} ${top + h} L${x0 - 3} ${top + h - .5} Z" fill="#000" opacity=".18"/>` : ""}
+      <path d="${body.replace(`M${x0} `, `M${x0 + fold} `)}" fill="${o.color}" opacity=".9"/>
+      <path d="${body.replace(`M${x0} `, `M${x0 + fold} `)}" fill="url(#${id}p)"/>
+      <path d="M${x0 + fold} ${top + 1.2} L${xr - 2} ${top + 1.6}" stroke="#fff" stroke-width="1" opacity=".25"/>
+      <text x="${tx}" y="${ty}" font-family="${fontFamily}" font-size="${fs}" font-weight="${weight}" fill="#fff" ${o.font === "type" ? 'letter-spacing=".5"' : ""}>${o.label}${o.sub ? `<tspan font-family="-apple-system, sans-serif" font-weight="400" font-size="${subFs}" dx="6" opacity=".85">${o.sub}</tspan>` : ""}</text>
+    </g>
+  </svg>`;
+}
+
+const VARIANTS = [
+  { title: "A. 手撕膠帶", desc: "尾端像用手撕斷的鋸齒，膠帶上是白色小圓點，最接近原本的第 3 款，只是整個變精緻",
+    style: { end: "torn", pattern: "dots", font: "sans", fold: true, tilt: 0 } },
+  { title: "B. 燕尾對折", desc: "膠帶繞過牙籤對折，尾巴剪成 V 字形，像便利貼小旗。斜紋圖案，看起來最像真的旗子",
+    style: { end: "swallow", pattern: "stripes", font: "sans", fold: true, tilt: 0 } },
+  { title: "C. 手寫字膠帶", desc: "和 A 一樣是手撕，但字改成手寫字體、格子圖案，旗面微微往上翹，和蠟筆貼紙最搭",
+    style: { end: "torn", pattern: "grid", font: "hand", fold: true, tilt: -4 } },
+  { title: "D. 打字機膠帶", desc: "斜剪尾端加打字機字體，乾淨、有點復古，和手帳裡的票根同一個感覺",
+    style: { end: "slant", pattern: "none", font: "type", fold: true, tilt: 0 } },
+];
+
+function place(board, x, y, opts) {
+  const d = document.createElement("div");
+  d.className = "f"; d.style.left = x; d.style.top = y;
+  d.innerHTML = washiFlag(opts);
+  board.appendChild(d);
+}
+
+const grid = document.getElementById("grid");
+function draw() {
+grid.innerHTML = ""; uid = 0;
+VARIANTS.forEach(v => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h3>${v.title}</h3><p>${v.desc}</p><div class="board"></div><div class="zoom"></div>`;
+  grid.appendChild(card);
+  const b = card.querySelector(".board");
+  place(b, "22%", "48%", { ...v.style, label: "München", sub: "7 趟", color: COLORS[0], big: true });
+  place(b, "62%", "46%", { ...v.style, label: "Bergen", sub: "1 趟", color: COLORS[1], big: true });
+  place(b, "18%", "94%", { ...v.style, label: "3", color: COLORS[0] });
+  place(b, "44%", "88%", { ...v.style, label: "1", color: COLORS[2] });
+  place(b, "70%", "95%", { ...v.style, label: "2", color: COLORS[3] });
+  const z = card.querySelector(".zoom");
+  [{ label: "München", sub: "7 趟", color: COLORS[0], big: true }, { label: "2", color: COLORS[1] }].forEach(o => {
+    const d = document.createElement("div");
+    d.className = "f"; d.style.zoom = 2;
+    d.innerHTML = washiFlag({ ...v.style, ...o });
+    z.appendChild(d);
+  });
+});
+}
+draw();
+// 手寫字型載入後重畫一次，文字寬度才會對
+if (document.fonts) document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
