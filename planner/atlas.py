@@ -11,6 +11,8 @@
 import json
 from pathlib import Path
 
+from planner.style import PAPER_BG
+
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "atlas.html"
 CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
 

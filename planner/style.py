@@ -1,0 +1,37 @@
+"""Shared crayon look for every page of the site."""
+
+# Warm drawing paper: fine grain plus soft butter crayon strokes.
+# Both textures are SVG noise inside data URIs, so no image files are needed.
+_GRAIN = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E"
+    "%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='11' "
+    "stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .9 -.38'/%3E"
+    "%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"
+)
+_STROKES = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E"
+    "%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='2' seed='4' "
+    "stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89 0 0 0 0 .77 0 0 0 0 .43 0 0 0 1.6 -.72'/%3E"
+    "%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"
+)
+
+# CSS declarations, ready to drop inside a rule.
+PAPER_BG = f"background-color: #F6F2E9; background-image: url(\"{_GRAIN}\"), url(\"{_STROKES}\");"
+
+# Journal pages are toothier and warmer than the site background, like old sketchbook paper.
+_PAGE_GRAIN = _GRAIN.replace("0 0 0 .9 -.38", "0 0 0 1.2 -.5")
+_PAGE_STROKES = _STROKES.replace("0 0 0 1.6 -.72", "0 0 0 1.5 -.6")
+PAGE_BG = f"background-color: #F5EBD4; background-image: url(\"{_PAGE_GRAIN}\"), url(\"{_PAGE_STROKES}\");"
+
+# 蠟筆塗色的單選和多選按鈕，規劃行程表單和行程頁的決定都用這個
+PICK_CSS = """  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick span { position: relative; isolation: isolate; display: inline-block; padding: 3px 12px 4px; cursor: pointer;
+               font-size: 14px; border: 2px dashed var(--line); border-radius: 10px 6px 11px 7px; transition: transform .12s; }
+  .pick span::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; opacity: 0;
+                       background: var(--c, var(--cobalt)); filter: url(#cp-crayon); transition: opacity .12s; }
+  .pick input:checked + span { color: #fff; border-color: transparent; }
+  .pick input:checked + span::before { opacity: 1; }
+  .pick input:focus-visible + span { outline: 2px solid var(--cobaltD); outline-offset: 2px; }
+  .pick span:hover { transform: rotate(-1.5deg); }
+"""
