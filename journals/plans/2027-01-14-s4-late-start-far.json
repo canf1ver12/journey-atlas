@@ -1,0 +1,66 @@
+{
+  "id": "2027-01-14-s4-late-start-far",
+  "title": "下午才出發還要去兩個遠的景點",
+  "request": {
+    "start_time": "13:00",
+    "end_time": "21:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "pace": "normal",
+    "must_visit": [
+      "nymphenburg",
+      "bmw_museum"
+    ],
+    "avoid": [],
+    "start_location": "marienplatz",
+    "date": "2027-01-14",
+    "interests": [
+      "palace",
+      "technology"
+    ]
+  },
+  "itinerary": {
+    "date": "2027-01-14",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "marienplatz",
+        "start": "13:00",
+        "end": "13:30"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "13:30",
+        "end": "14:15"
+      },
+      {
+        "type": "place",
+        "place_id": "nymphenburg",
+        "start": "14:48",
+        "end": "16:00"
+      },
+      {
+        "type": "place",
+        "place_id": "bmw_museum",
+        "start": "16:29",
+        "end": "17:59"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "summary": "這天以寧芬堡宮與 BMW 博物館為主軸，中間從瑪利亞廣場出發，午餐先在市中心吃，下午前往寧芬堡宮，再搭車到 BMW 博物館。晚餐安排在 BMW 博物館附近，全程約 165.4 歐元，低於 180 歐元預算，且不吃早餐。寧芬堡宮停留時間較短（約 72 分鐘），因為 13:00 出發後必須先吃午餐，才能在 16:00 關門前到達。"
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

@@ -18,15 +18,27 @@
   .hand { font-family: "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", cursive, serif; }
 
   /* 工具列（預覽模式和列印時隱藏） */
-  #toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
-             padding: 10px 20px; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #ddd8ce; font-size: 13px; }
-  #toolbar .group { display: flex; gap: 6px; align-items: center; }
-  #toolbar button { font: inherit; padding: 4px 10px; border: 1px solid #cfc9bd; border-radius: 4px; background: #fff; cursor: pointer; }
-  #toolbar button:hover { border-color: var(--accent); }
-  .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cfc9bd; cursor: pointer; padding: 0; }
-  .swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+  #toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+             padding: 10px 20px; background: rgba(248,247,243,.95); backdrop-filter: blur(6px);
+             border-bottom: 2px dashed #cfc9bd; font-family: "Gochi Hand", cursive; font-size: 17px; }
+  #toolbar .group { display: flex; gap: 8px; align-items: center; }
+  #toolbar button, #toolbar a.nav {
+    position: relative; isolation: isolate; font: inherit; font-size: 16px; color: var(--ink); text-decoration: none;
+    padding: 3px 12px 5px; border: 0; background: none; cursor: pointer; transition: transform .15s;
+  }
+  #toolbar button::before, #toolbar a.nav::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10px 14px 9px 13px;
+    background: #fff; box-shadow: 0 0 0 1.5px #cfc9bd; filter: url(#cp-crayon);
+  }
+  #toolbar button:hover, #toolbar a.nav:hover { transform: translateY(-1px) rotate(-1deg); }
+  #toolbar a.nav { color: #fff; }
+  #toolbar a.nav::before { background: var(--accent); box-shadow: none; }
+  #toolbar a.nav.home::before { background: #6B78B8; }
+  #toolbar .nav-group { margin-left: auto; }
+  #toolbar button.swatch { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cfc9bd; }
+  #toolbar button.swatch::before { display: none; }
+  #toolbar button.swatch.on { box-shadow: 0 0 0 2px var(--ink); }
   #customColor { width: 26px; height: 24px; border: none; padding: 0; background: none; cursor: pointer; }
-  #toolbar .hint { color: var(--muted); margin-left: auto; }
   body.preview #toolbar { display: none; }
   body.preview { background: var(--paper); }
   body.preview #page { margin: 0; box-shadow: none; }
@@ -143,35 +155,42 @@
   .cp-script { font-family: 'Homemade Apple', cursive; }
   .cp-ticket { font-family: 'Playfair Display', Georgia, serif; }
   .crayon svg { display: block; }
-  #tray { position: fixed; top: 52px; right: 20px; z-index: 1100; width: 360px; max-height: 70vh; overflow-y: auto; background: #fff;
-          border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px; display: none; }
+  #tray { position: fixed; top: 58px; right: 20px; z-index: 1100; width: 360px; max-height: 70vh; overflow-y: auto; background: #F8F7F3;
+          border-radius: 16px 20px 14px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px; display: none;
+          background-image: radial-gradient(#d9d3c6 1px, transparent 1.2px); background-size: 16px 16px; }
   #tray.open { display: block; }
-  #tray h4 { margin: 0 0 4px; font-size: 14px; }
-  #tray p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  #tray h4 { margin: 0 0 10px; font-family: "Gochi Hand", cursive; font-weight: 400; font-size: 22px; }
   #tray .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  #tray button.item { border: 1px solid #e3ded4; border-radius: 6px; background: #F8F7F3; padding: 6px; cursor: pointer; height: 96px;
-                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 11px -apple-system, sans-serif; color: var(--muted); }
+  #tray button.item { border: 1.5px dashed #d9d3c6; border-radius: 12px 9px 13px 10px; background: #fff; padding: 6px; cursor: pointer; height: 96px;
+                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+                      font: 14px "Gochi Hand", cursive; color: var(--muted); transition: transform .15s; }
+  #tray button.item:hover { transform: rotate(-2deg) scale(1.04); }
   #tray button.item:hover { border-color: var(--accent); }
   #tray button.item svg { max-width: 90px; max-height: 62px; width: auto; height: auto; }
+  /* the book cover from the homepage swings open on arrival */
+  #bookCover { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; color: #fff;
+               font-family: "Gochi Hand", cursive; font-size: 40px; text-align: center; transform-origin: left center;
+               transition: transform .9s cubic-bezier(.5,0,.2,1), opacity .9s ease-in; backface-visibility: hidden; }
+  #bookCover.open { transform: perspective(1600px) rotateY(-100deg); opacity: 0; }
   @media print { #toolbar, #tray, .del { display: none !important; } body { background: #fff; } #page { margin: 0 auto; box-shadow: none; } }
 </style>
 </head>
 <body>
 <div id="toolbar">
   <div class="group">主題色 <span id="swatches" class="group"></span><input type="color" id="customColor" title="自訂顏色"></div>
-  <div class="group">加貼紙
+  <div class="group">
     <button data-add="stamp">入境章</button>
     <button data-add="label">標籤</button>
     <button data-add="note">便條</button>
     <button data-add="star">星星</button>
     <button data-add="heart">愛心</button>
-    <button id="trayBtn">蠟筆貼紙 ▾</button>
+    <button id="trayBtn">蠟筆貼紙</button>
   </div>
-  <div class="group"><button id="reset">重設拼貼區</button><button onclick="window.print()">列印或存成 PDF</button></div>
-  <span class="hint">右邊可以拖曳・點文字修改・滑過出現 × 刪除・照片只存在你的瀏覽器</span>
+  <div class="group"><button id="reset">重設拼貼區</button><button onclick="window.print()">列印</button></div>
+  <div class="group nav-group"><a class="nav home" href="index.html">回到地球</a><a class="nav" href="plan.html">規劃行程</a></div>
 </div>
 
-<div id="tray"><h4>蠟筆貼紙</h4><p>crayon-pantry 風格，點一下貼到右邊的拼貼區</p><div class="items" id="trayItems"></div></div>
+<div id="tray"><h4>蠟筆貼紙</h4><div class="items" id="trayItems"></div></div>
 <div id="page">
   <header>
     <div class="passport"><div class="row">ENTRY ・ 入境</div><div class="pp-city" id="ppCity"></div><div class="date" id="ppDate"></div></div>
@@ -462,6 +481,21 @@ const PREVIEW = new URLSearchParams(location.search).has("preview");
 const STORE_KEY = "journey-atlas:journal:" + J.id;
 const collage = document.getElementById("collage");
 if (PREVIEW) document.body.classList.add("preview");
+
+// ---------- opening transition from the homepage ----------
+(function openBook() {
+  let o = null;
+  try { o = JSON.parse(sessionStorage.getItem("journey-atlas:opening")); sessionStorage.removeItem("journey-atlas:opening"); } catch (_) {}
+  if (!o || PREVIEW || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("div");
+  c.id = "bookCover";
+  c.style.background = o.color;
+  c.textContent = o.title;
+  document.body.appendChild(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("open")));
+  c.addEventListener("transitionend", () => c.remove(), { once: true });
+  setTimeout(() => c.remove(), 1500);
+})();
 
 // ---------- 存檔（只存在這台電腦的瀏覽器） ----------
 function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
