@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from planner.data import ticket_price, to_minutes, weekday_of
+from planner.style import PAPER_BG, PICK_CSS
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
 
 CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
@@ -85,7 +86,7 @@ def _timeline(result, places, date_str):
                 links = (f'<p class="links">{_ticket_html(p, date_str)}'
                          f'<a href="{_e(google_maps_url(p))}" target="_blank" rel="noopener">Google 地圖</a></p>')
             items.append(
-                f'<li class="stop place{" has-problem" if problem else ""}">'
+                f'<li id="stop-{_e(s.get("place_id"))}" class="stop place{" has-problem" if problem else ""}">'
                 f'<span class="num">{number}</span>'
                 f'<div><span class="time">{time_text}</span>'
                 f'<h3>{_e(name)}</h3><p class="en">{_e(sub)}</p>{links}{problem}</div></li>'
@@ -94,7 +95,7 @@ def _timeline(result, places, date_str):
             meal = s.get("meal")
             name = MEAL_RULES.get(meal, {}).get("name", meal)
             items.append(
-                f'<li class="stop meal{" has-problem" if problem else ""}">'
+                f'<li id="stop-{_e(meal)}" class="stop meal{" has-problem" if problem else ""}">'
                 f'<span class="num meal-mark">{MEAL_MARK.get(meal, "餐")}</span>'
                 f'<div><span class="time">{time_text}</span><h3>{_e(name)}</h3>{problem}</div></li>'
             )
@@ -116,22 +117,104 @@ def _map_points(result, request, places):
     return points
 
 
-def render_html(result, request, places, home=None):
-    """home 是首頁所在資料夾的相對路徑（例如 "../"），有給才顯示回到地球、規劃行程的連結"""
+DECIDE_CSS = """  .decide fieldset { border: 0; margin: 0; padding: 4px 0 14px; min-width: 0; }
+  .decide fieldset + fieldset { border-top: 2px dashed var(--line); padding-top: 14px; }
+  .decide p { margin: 0 0 10px; line-height: 1.6; }
+  .decide .pick { --c: var(--orange); }
+  .decide .sub { display: none; flex-basis: 100%; margin: 2px 0 4px; padding: 8px 10px; background: #fff; border-radius: 8px 5px 9px 6px; }
+  .decide .sub.on { display: flex; }
+  .decide .sub .pick { --c: var(--olive); }
+  .decide .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 2px 0 8px; }
+  .decide .go .chip { border: 0; background: none; cursor: pointer; font-size: 19px; padding: 4px 18px 6px; }
+  .decide .go .chip:disabled { opacity: .6; cursor: progress; }
+  .decide [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
+  .decide [role=status].error { color: var(--tomato); }
+"""
+
+DECIDE_JS = """<script>
+  const decide = document.getElementById("decideForm"), decideBtn = decide.querySelector("button"), decideMsg = decide.querySelector("[role=status]");
+  const picked = () => [...decide.querySelectorAll("input[type=radio]:checked")];
+  const refresh = () => {
+    decide.querySelectorAll(".sub").forEach(s => s.classList.toggle("on", document.getElementById(s.dataset.for).checked));
+    decideBtn.textContent = picked().some(r => r.dataset.replan) ? "重新排行程" : "就這樣決定";
+  };
+  decide.addEventListener("change", refresh);
+  refresh();
+  decide.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const choices = {};
+    for (const r of picked()) {
+      const sub = decide.querySelector(`.sub[data-for="${r.id}"]`);
+      choices[r.name] = { option: r.value, picks: sub ? [...sub.querySelectorAll("input:checked")].map(i => i.value) : [] };
+    }
+    decideBtn.disabled = true;
+    decideMsg.className = "";
+    decideMsg.textContent = picked().some(r => r.dataset.replan) ? "Claude 重新排程中……" : "";
+    try {
+      const res = await fetch("../api/decide", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan_id: decide.dataset.plan, choices }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!data) throw new Error("目前是靜態網頁，無法儲存決定");
+      if (!res.ok) throw new Error(data.error || "沒有存成功");
+      location.reload();
+    } catch (err) {
+      decideMsg.className = "error";
+      decideMsg.textContent = err instanceof TypeError ? "連不上本機伺服器" : err.message;
+      decideBtn.disabled = false;
+    }
+  });
+</script>"""
+
+
+def _decision_form(decisions, plan_id):
+    """每個問題一組單選，有些選項底下還有可以勾選的項目"""
+    groups = []
+    for n, d in enumerate(decisions):
+        options, subs = "", ""
+        for m, o in enumerate(d["options"]):
+            oid = f"opt-{n}-{m}"
+            options += (f'<label class="pick"><input type="radio" id="{oid}" name="{_e(d["id"])}" value="{_e(o["id"])}"'
+                        f'{" data-replan=1" if o["replan"] else ""} required><span>{_e(o["label"])}</span></label>')
+            if o.get("picks"):
+                items = "".join(f'<label class="pick"><input type="checkbox" value="{_e(i)}"><span>{_e(name)}</span></label>'
+                                for i, name in o["picks"]["items"])
+                subs += f'<div class="sub picks" data-for="{oid}">{items}</div>'
+        text = "".join(f"<p>{_e(m)}</p>" for m in d["messages"])
+        groups.append(f'<fieldset>{text}<div class="picks">{options}{subs}</div></fieldset>')
+    return (f'<form class="note conflict decide" id="decideForm" data-plan="{_e(plan_id)}"><span class="tape">需要你決定</span>'
+            f'{"".join(groups)}<div class="go"><button class="chip orange" type="submit">就這樣決定</button>'
+            f'<span role="status" aria-live="polite"></span></div></form>')
+
+
+def render_html(result, request, places, home=None, journal_href=None, plan_id=None):
+    """home 是首頁所在資料夾的相對路徑（例如 "../"），有給才顯示回到地球、規劃行程的連結
+
+    journal_href 是對應的手帳（相對於首頁），有給才顯示回到手帳
+    plan_id 是存檔的行程，有給的話「需要你決定」會變成可以選的表單
+    """
     cost = result["validation"]["cost"]
     day_zh = WEEKDAY_ZH[weekday_of(request["date"])]
     status_ok = result["status"] == "ok"
 
     conflicts = ""
-    if result["unresolved"]:
+    if plan_id and result.get("decisions"):
+        conflicts = _decision_form(result["decisions"], plan_id)
+    elif result["unresolved"]:
         rows = "".join(f"<li>{_e(m)}</li>" for m in result["unresolved"])
         conflicts = f'<section class="note conflict"><span class="tape">需要你決定</span><ul>{rows}</ul></section>'
+
+    if result.get("decided"):
+        rows = "".join(f"<li>{_e(m)}</li>" for m in result["decided"])
+        conflicts = f'<section class="note decided"><span class="tape">你的決定</span><ul>{rows}</ul></section>' + conflicts
 
     warnings = ""
     if result["validation"]["warnings"]:
         rows = "".join(f"<li>{_e(w['message'])}</li>" for w in result["validation"]["warnings"])
         warnings = f'<section class="note warn"><span class="tape">小提醒</span><ul>{rows}</ul></section>'
 
+    status_text = "有需要你決定的地方" if not status_ok else "照你的決定排好" if result.get("accepted") else "全部檢查通過"
     over = cost["total"] > cost["budget"]
     highlight_items = "".join(f"<li>{_e(h)}</li>" for h in highlights_of(result["itinerary"]))
     highlights = (f'<section class="note highlights"><span class="tape">行程重點</span><ul>{highlight_items}</ul></section>'
@@ -140,7 +223,8 @@ def render_html(result, request, places, home=None):
     crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
     nav = ""
     if home is not None:
-        nav = (f'<nav><a class="chip cobalt" href="{_e(home)}index.html">回到地球</a>'
+        journal = f'<a class="chip pink" href="{_e(home + journal_href)}">回到手帳</a>' if journal_href else ""
+        nav = (f'<nav>{journal}<a class="chip cobalt" href="{_e(home)}index.html">回到地球</a>'
                f'<a class="chip orange" href="{_e(home)}plan.html">規劃行程</a></nav>')
 
     return f"""<!DOCTYPE html>
@@ -162,9 +246,7 @@ def render_html(result, request, places, home=None):
   body {{
     margin: 0; color: var(--ink); min-height: 100vh;
     font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--paper);
-    background-image: radial-gradient(#d9d3c6 1px, transparent 1.3px);
-    background-size: 18px 18px;
+    {PAPER_BG}
   }}
   .cp-title {{ font-family: "Yellowtail", cursive; }}
   .cp-label {{ font-family: "Gochi Hand", cursive; }}
@@ -173,13 +255,13 @@ def render_html(result, request, places, home=None):
   header .brand {{ font-family: "Yellowtail", cursive; font-size: 30px; color: var(--cobalt); line-height: 1; transform: rotate(-3deg); }}
   header h1 {{ margin: 0; font-size: 26px; }}
   header .meta {{ flex-basis: 100%; color: var(--muted); font: 14px "Special Elite", monospace; }}
-  nav {{ margin-left: auto; display: flex; gap: 10px; }}
+  nav {{ margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }}
   .chip {{ position: relative; isolation: isolate; display: inline-block; padding: 3px 14px 5px; color: #fff; text-decoration: none;
           font: 17px "Gochi Hand", cursive; transition: transform .15s; }}
   .chip::before {{ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 11px 15px 10px 14px;
                   background: var(--c, var(--cobalt)); filter: url(#cp-crayon); }}
   a.chip:hover {{ transform: translateY(-1px) rotate(-1.5deg); }}
-  .chip.cobalt {{ --c: var(--cobalt); }} .chip.orange {{ --c: var(--orange); }}
+  .chip.cobalt {{ --c: var(--cobalt); }} .chip.orange {{ --c: var(--orange); }} .chip.pink {{ --c: var(--pink); }}
   .chip.ok {{ --c: var(--olive); }} .chip.bad {{ --c: var(--tomato); }}
   h1 .chip {{ font-size: 15px; margin-left: 10px; vertical-align: 4px; }}
   main {{ display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 28px; padding: 16px 32px 36px; }}
@@ -194,6 +276,8 @@ def render_html(result, request, places, home=None):
   .stop {{ display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; margin: 0 0 4px; background: var(--paper);
           border: 2px dashed var(--line); border-radius: 10px 6px 12px 7px; }}
   .stop.meal {{ background: #fffaf0; }}
+  .stop {{ scroll-margin: 30vh 0; }}
+  .stop:target {{ background: #f8ebc2; border: 2px solid var(--cobalt); }}  /* arrived from the journal */
   .stop.has-problem {{ border-color: var(--tomato); }}
   .num {{ flex: 0 0 34px; height: 34px; display: grid; place-items: center; position: relative; isolation: isolate;
          color: #fff; font: 19px "Gochi Hand", cursive; }}
@@ -220,12 +304,14 @@ def render_html(result, request, places, home=None):
           border-radius: 6px 9px 5px 8px; font-size: 14px; }}
   .note ul {{ margin: 4px 0 0; padding-left: 18px; line-height: 1.6; }}
   .highlights li::marker {{ color: var(--cobalt); }}
-  .tape {{ position: absolute; top: -12px; left: 14px; padding: 2px 14px 3px; color: #fff; isolation: isolate;
-          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg); }}
-  .tape::before {{ content: ""; position: absolute; inset: 0; z-index: -1; background: var(--olive); filter: url(#cp-crayon); }}
+  .tape {{ position: absolute; top: -13px; left: 14px; padding: 3px 18px 4px; color: var(--ink);
+          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg);
+          background: color-mix(in srgb, var(--tc, var(--olive)) 62%, transparent);
+          clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%); }}
   .conflict {{ border: 2px dashed #e2b0a6; }}
-  .conflict .tape::before {{ background: var(--tomato); }}
-  .warn .tape::before {{ background: var(--orange); }}
+  .conflict .tape {{ --tc: var(--tomato); }}
+  .decided .tape {{ --tc: var(--cobalt); }}
+{PICK_CSS}{DECIDE_CSS}  .warn .tape {{ --tc: var(--orange); }}
   footer {{ padding: 0 32px 28px; color: var(--muted); font: 12px "Special Elite", monospace; }}
   .pin {{ display: block; overflow: visible; }}
   .leaflet-popup-content {{ font-family: -apple-system, "PingFang TC", sans-serif; }}
@@ -235,7 +321,7 @@ def render_html(result, request, places, home=None):
 <body>
 <header>
   <div class="brand">journey atlas</div>
-  <h1>慕尼黑一日行程<span class="chip {'ok' if status_ok else 'bad'}">{'全部檢查通過' if status_ok else '有需要你決定的地方'}</span></h1>
+  <h1>慕尼黑一日行程<span class="chip {'ok' if status_ok else 'bad'}">{status_text}</span></h1>
   {nav}
   <div class="meta">{_e(request['date'])}（{day_zh}）｜{_e(request['start_time'])} 到 {_e(request['end_time'])}｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次</div>
 </header>
@@ -288,6 +374,7 @@ def render_html(result, request, places, home=None):
   }});
   map.fitBounds(L.latLngBounds(latlngs).pad(0.25));
 </script>
+{DECIDE_JS if plan_id and result.get('decisions') else ''}
 </body>
 </html>
 """

@@ -1,9 +1,10 @@
 import copy
+import json
 import re
 
 from planner.atlas import render_atlas_html
 from planner.data import load_places, load_transport
-from planner.plan_page import DEFAULT_REQUEST, list_plans, parse_request, render_plan_page, save_plan
+from planner.plan_page import DEFAULT_REQUEST, find_plan, list_plans, parse_request, render_plan_page, rerender_plan, save_plan
 from planner.render import render_html
 from tests.test_journal import make
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
@@ -72,3 +73,37 @@ def test_itinerary_page_nav_only_with_home(tmp_path):
 def test_atlas_has_app_buttons():
     page = render_atlas_html([make()])
     assert "進入手帳" in page and "規劃行程" in page and "plan.html" in page
+
+
+def test_journal_links_to_the_plan_with_the_same_stops(tmp_path):
+    saved = {"itinerary": copy.deepcopy(VALID_ITINERARY)}
+    next(s for s in saved["itinerary"]["stops"] if s["type"] == "meal")["place_id"] = "marienplatz"  # Claude sometimes adds this
+    journal = make(journal_id="2027-01-12-request-basic")
+    assert find_plan(tmp_path, journal) is None
+
+    other = copy.deepcopy(saved)
+    other["itinerary"]["stops"].pop()
+    save_plan(tmp_path, "2027-01-12-a-other", BASE_REQUEST, other, PLACES, TRANSPORT)
+    assert find_plan(tmp_path, journal) is None
+
+    href = save_plan(tmp_path, "2027-01-12-basic", BASE_REQUEST, saved, PLACES, TRANSPORT)
+    assert find_plan(tmp_path, journal) == href
+    assert find_plan(tmp_path, {**journal, "date": "2027-01-13"}) is None
+
+    save_plan(tmp_path, journal["id"], BASE_REQUEST, saved, PLACES, TRANSPORT)
+    assert find_plan(tmp_path, journal) == f"plans/{journal['id']}.html"
+
+    page = (tmp_path / href).read_text(encoding="utf-8")
+    for item in journal["items"]:  # every link target exists on the plan page
+        assert f'id="stop-{item.get("id") or item.get("meal")}"' in page
+
+
+def test_plan_page_links_back_to_its_journal(tmp_path):
+    saved = {"itinerary": copy.deepcopy(VALID_ITINERARY)}
+    href = save_plan(tmp_path, "2027-01-12-basic", BASE_REQUEST, saved, PLACES, TRANSPORT)
+    assert "回到手帳" not in (tmp_path / href).read_text(encoding="utf-8")
+
+    journal = make(journal_id="2027-01-12-request-basic")
+    (tmp_path / f"{journal['id']}.json").write_text(json.dumps(journal), encoding="utf-8")
+    assert rerender_plan(tmp_path, href, PLACES, TRANSPORT) == href
+    assert 'href="../2027-01-12-request-basic.html">回到手帳' in (tmp_path / href).read_text(encoding="utf-8")

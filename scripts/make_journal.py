@@ -10,6 +10,7 @@
     journals/<日期>-<名稱>.json   手帳資料
     journals/<日期>-<名稱>.html   手帳頁
     journals/index.html          旅行地圖首頁
+    journals/shelf.js            所有手帳的清單，手帳頁的「其他手帳」用
 """
 
 import argparse
@@ -20,10 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from planner.atlas import render_atlas_html  # noqa: E402
-from planner.data import load_places  # noqa: E402
+from planner.atlas import render_atlas_html, render_shelf_js  # noqa: E402
+from planner.data import load_places, load_transport  # noqa: E402
 from planner.journal import build_journal, render_journal_html, slugify, write_diary  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
+from planner.plan_page import default_title, find_journal, find_plan, load_plan, rerender_plan  # noqa: E402
 
 JOURNAL_DIR = ROOT / "journals"
 
@@ -48,14 +50,37 @@ def save_journal(journal):
     JOURNAL_DIR.mkdir(exist_ok=True)
     journal["html"] = f"{journal['id']}.html"
     (JOURNAL_DIR / f"{journal['id']}.json").write_text(json.dumps(journal, ensure_ascii=False, indent=2), encoding="utf-8")
-    (JOURNAL_DIR / journal["html"]).write_text(render_journal_html(journal), encoding="utf-8")
+    plan_href = find_plan(JOURNAL_DIR, journal)
+    (JOURNAL_DIR / journal["html"]).write_text(render_journal_html(journal, plan_href), encoding="utf-8")
+    if plan_href:
+        rerender_plan(JOURNAL_DIR, plan_href, load_places(), load_transport())
     return JOURNAL_DIR / journal["html"]
+
+
+def journal_of(plan_id):
+    """這份行程目前的手帳，還沒做就回傳 None"""
+    href = find_journal(JOURNAL_DIR, load_plan(JOURNAL_DIR, plan_id))
+    return json.loads((JOURNAL_DIR / href).with_suffix(".json").read_text(encoding="utf-8")) if href else None
+
+
+def sync_journal(plan_id, places, old=None):
+    """照排好的行程開一本手帳，old 是改行程之前的手帳，有給就更新同一本，保留標題和日記"""
+    record = load_plan(JOURNAL_DIR, plan_id)
+    request, old = record["request"], old or {}
+    title = old.get("title") or record.get("title") or default_title(request)
+    journal = build_journal(request, record["itinerary"], places, old.get("id") or plan_id, title=title)
+    if old.get("diary"):
+        planned = {it["id"] for it in journal["items"] if it["kind"] == "place"}
+        entries = {p: text for p, text in old["diary"].get("entries", {}).items() if p in planned}
+        journal["diary"] = {**old["diary"], "entries": entries}
+    return save_journal(journal)
 
 
 def rebuild_atlas():
     journals = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(JOURNAL_DIR.glob("*.json"))]
     out = JOURNAL_DIR / "index.html"
     out.write_text(render_atlas_html(journals), encoding="utf-8")
+    (JOURNAL_DIR / "shelf.js").write_text(render_shelf_js(journals), encoding="utf-8")
     return out, len(journals)
 
 

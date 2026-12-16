@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from planner.data import load_places, load_transport  # noqa: E402
 from planner.journal import render_journal_html, slugify  # noqa: E402
-from planner.plan_page import save_plan, write_plan_page  # noqa: E402
+from planner.plan_page import find_plan, load_plan, save_plan, write_plan_page  # noqa: E402
 
 SITE = ROOT / "journals"
 EXPERIMENT = ROOT / "experiments" / "results" / "20261210-145815" / "raw.json"
@@ -35,6 +35,9 @@ def seed_plans(places, transport):
             continue
         s = scenarios[row["scenario"]]
         request = {**config["base"], **s["request"]}
+        saved = load_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}")
+        if saved and saved.get("decided"):  # keep what the user decided on the page
+            continue
         yield save_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}", request, row, places, transport, title=s["title"])
     if EXAMPLE_RUN.exists():  # runs/ is not in git
         data = json.loads(EXAMPLE_RUN.read_text(encoding="utf-8"))
@@ -57,13 +60,17 @@ def main():
     done |= set(rerender_saved_plans(places, transport, done))
     print(f"排好的行程：{len(done)} 份")
 
+    from make_journal import journal_of, rebuild_atlas, sync_journal  # same scripts/ folder
+
+    for path in sorted((SITE / "plans").glob("*.json")):  # every plan gets a journal
+        if journal_of(path.stem) is None:
+            print(f"新手帳：{sync_journal(path.stem, places).relative_to(ROOT)}")
+
     for path in sorted(SITE.glob("*.json")):
         journal = json.loads(path.read_text(encoding="utf-8"))
-        (SITE / journal["html"]).write_text(render_journal_html(journal), encoding="utf-8")
+        (SITE / journal["html"]).write_text(render_journal_html(journal, find_plan(SITE, journal)), encoding="utf-8")
 
     print(f"規劃行程頁：{write_plan_page(SITE, places).relative_to(ROOT)}")
-
-    from make_journal import rebuild_atlas  # same scripts/ folder
 
     atlas, n = rebuild_atlas()
     print(f"旅行地圖首頁（{n} 本手帳）：{atlas.relative_to(ROOT)}")

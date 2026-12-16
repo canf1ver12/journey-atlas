@@ -11,16 +11,10 @@ import re
 from datetime import date
 from pathlib import Path
 
+from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
+from planner.style import PAPER_BG, PICK_CSS
 from planner.validator import DEFAULT_START_LOCATION, validate
-
-CATEGORY_ZH = {
-    "architecture": "建築", "history": "歷史", "landmark": "地標", "church": "教堂",
-    "viewpoint": "觀景", "market": "市集", "food": "美食", "local_life": "在地生活",
-    "palace": "宮殿", "museum": "博物館", "art": "藝術", "nature": "自然", "park": "公園",
-    "science": "科學", "technology": "科技", "design": "設計", "shopping": "購物",
-}
-PACE_ZH = {"relaxed": "悠閒", "normal": "剛好", "packed": "緊湊"}
 
 DEFAULT_REQUEST = {
     "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget_eur": 180,
@@ -37,16 +31,49 @@ def _e(text):
 def revalidate(request, saved, places, transport):
     """用目前的規則重新檢查一次行程，補齊畫圖需要的資料"""
     validation = validate(saved["itinerary"], request, places, transport)
-    unresolved = saved.get("unresolved")
-    if unresolved is None:
-        unresolved = list(saved.get("conflicts", [])) + [e["message"] for e in validation["errors"]]
+    decisions = build_decisions(request, saved, validation, places)
     return {
         "itinerary": saved["itinerary"],
         "validation": validation,
-        "unresolved": unresolved,
-        "status": "ok" if not unresolved else "unresolved",
+        "decisions": decisions,
+        "decided": saved.get("decided", []),
+        "accepted": saved.get("accepted", []),
+        "unresolved": [m for d in decisions for m in d["messages"]],
+        "status": "ok" if not decisions else "unresolved",
         "revisions": saved.get("revisions", 0),
         "llm_calls": saved.get("llm_calls", 0),
+    }
+
+
+def decide(site_dir, plan_id, choices, places, transport, replan):
+    """套用使用者在行程頁選的決定，更新同一份行程，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
+
+    replan(request, accepted_rules) 會請 Claude 重新排，只有選到需要重排的選項才會呼叫
+    """
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    current = revalidate(record["request"], record, places, transport)
+    chosen, error = apply_choices(record["request"], current["decisions"], choices)
+    if error:
+        return None, error
+    accepted = list(dict.fromkeys(record.get("accepted", []) + chosen["accepted"]))
+    if chosen["replan"]:
+        rules = [a.split(":", 1)[1] for a in accepted if a.startswith("pref:")]
+        saved = plan_result(replan(chosen["request"], rules))
+    else:
+        saved = {**record, "conflicts": [], "pref_issues": []}
+        saved.pop("unresolved", None)
+    saved = {**saved, "accepted": accepted, "decided": record.get("decided", []) + chosen["decided"]}
+    save_plan(site_dir, plan_id, chosen["request"], saved, places, transport, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
+
+
+def plan_result(result):
+    """plan_trip() 的結果裡，行程頁需要存下來的部分"""
+    return {
+        **{k: result[k] for k in ("itinerary", "conflicts", "unresolved", "revisions", "llm_calls")},
+        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in (result.get("preference") or {}).get("issues", [])],
     }
 
 
@@ -115,12 +142,61 @@ def save_plan(site_dir, plan_id, request, saved, places, transport, title=None):
         "id": plan_id,
         "title": title or default_title(request),
         "request": request,
-        **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "revisions", "llm_calls") if k in saved},
+        **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "pref_issues", "accepted", "decided",
+                                 "revisions", "llm_calls") if k in saved},
         "status": result["status"],
     }
     (plan_dir / f"{plan_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
-    (plan_dir / f"{plan_id}.html").write_text(render_html(result, request, places, home="../"), encoding="utf-8")
+    (plan_dir / f"{plan_id}.html").write_text(
+        render_html(result, request, places, home="../", journal_href=find_journal(site_dir, record),
+                    plan_id=plan_id), encoding="utf-8")
     return f"plans/{plan_id}.html"
+
+
+def load_plan(site_dir, plan_id):
+    """讀一份存好的行程，沒有就回傳 None"""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", str(plan_id)):
+        return None
+    path = Path(site_dir) / "plans" / f"{plan_id}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _stop_keys(stops):
+    """行程的內容摘要，用來比對手帳和行程頁是不是同一趟（有些用餐會附帶 place_id，所以先看餐別）"""
+    return sorted((s["start"], s["end"], s.get("meal") or s.get("place_id") or s.get("id")) for s in stops)
+
+
+def find_plan(site_dir, journal):
+    """找出這本手帳對應的一日行程頁連結，沒有就回傳 None
+
+    同名的就是同一趟，檔名不一樣的（例如範例需求）才比對日期和每一站
+    """
+    if load_plan(site_dir, journal["id"]):
+        return f"plans/{journal['id']}.html"
+    wanted, matches = _stop_keys(journal["items"]), []
+    for path in sorted((Path(site_dir) / "plans").glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record["request"]["date"] == journal["date"] and _stop_keys(record["itinerary"].get("stops", [])) == wanted:
+            matches.append(record["id"])
+    return f"plans/{matches[0]}.html" if matches else None
+
+
+def find_journal(site_dir, record):
+    """找出這份行程對應的手帳連結，沒有就回傳 None，比對方式和 find_plan 一樣"""
+    if (Path(site_dir) / f"{record['id']}.json").exists():
+        return f"{record['id']}.html"
+    wanted = _stop_keys(record["itinerary"].get("stops", []))
+    for path in sorted(Path(site_dir).glob("*.json")):
+        journal = json.loads(path.read_text(encoding="utf-8"))
+        if journal["date"] == record["request"]["date"] and _stop_keys(journal["items"]) == wanted:
+            return journal["html"]
+    return None
+
+
+def rerender_plan(site_dir, href, places, transport):
+    """用存好的 JSON 重畫一份行程頁，做好新手帳之後呼叫，行程頁才會有回到手帳的連結"""
+    record = load_plan(site_dir, Path(href).stem)
+    return save_plan(site_dir, record["id"], record["request"], record, places, transport, title=record.get("title"))
 
 
 def list_plans(site_dir):
@@ -195,9 +271,7 @@ def render_plan_page(places, plans, request=None):
   body {{
     margin: 0; color: var(--ink); min-height: 100vh;
     font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--paper);
-    background-image: radial-gradient(#d9d3c6 1px, transparent 1.3px);
-    background-size: 18px 18px;
+    {PAPER_BG}
   }}
   header {{ display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 24px; padding: 26px 32px 6px; }}
   header .brand {{ font-family: "Yellowtail", cursive; font-size: 30px; color: var(--cobalt); line-height: 1; transform: rotate(-3deg); }}
@@ -212,9 +286,10 @@ def render_plan_page(places, plans, request=None):
   .chip.ok {{ --c: var(--olive); }} .chip.bad {{ --c: var(--tomato); }}
   main {{ display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 28px; padding: 18px 32px 40px; align-items: start; }}
   .paper {{ position: relative; background: #fff; border-radius: 6px 10px 7px 9px; padding: 28px 24px 22px; box-shadow: 0 6px 20px rgba(30,30,30,.12); }}
-  .tape {{ position: absolute; top: -12px; left: 14px; padding: 2px 14px 3px; color: #fff; isolation: isolate;
-          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg); }}
-  .tape::before {{ content: ""; position: absolute; inset: 0; z-index: -1; background: var(--olive); filter: url(#cp-crayon); }}
+  .tape {{ position: absolute; top: -13px; left: 14px; padding: 3px 18px 4px; color: var(--ink);
+          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg);
+          background: color-mix(in srgb, var(--tc, var(--olive)) 62%, transparent);
+          clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%); }}
   fieldset {{ border: 0; margin: 0 0 18px; padding: 0; }}
   legend {{ padding: 0; margin-bottom: 8px; font: 18px "Gochi Hand", cursive; color: var(--cobaltD); }}
   .row {{ display: flex; flex-wrap: wrap; gap: 10px 14px; }}
@@ -223,17 +298,7 @@ def render_plan_page(places, plans, request=None):
           background: var(--paper); border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }}
   .field input[type=number] {{ width: 110px; }}
   .field input:focus, .field select:focus {{ outline: none; border-color: var(--cobalt); }}
-  .picks {{ display: flex; flex-wrap: wrap; gap: 8px; }}
-  .pick input {{ position: absolute; opacity: 0; pointer-events: none; }}
-  .pick span {{ position: relative; isolation: isolate; display: inline-block; padding: 3px 12px 4px; cursor: pointer;
-               font-size: 14px; border: 2px dashed var(--line); border-radius: 10px 6px 11px 7px; transition: transform .12s; }}
-  .pick span::before {{ content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; opacity: 0;
-                       background: var(--c, var(--cobalt)); filter: url(#cp-crayon); transition: opacity .12s; }}
-  .pick input:checked + span {{ color: #fff; border-color: transparent; }}
-  .pick input:checked + span::before {{ opacity: 1; }}
-  .pick input:focus-visible + span {{ outline: 2px solid var(--cobaltD); outline-offset: 2px; }}
-  .pick span:hover {{ transform: rotate(-1.5deg); }}
-  .must {{ --c: var(--olive); }} .avoid {{ --c: var(--tomato); }} .pace {{ --c: var(--orange); }}
+{PICK_CSS}  .must {{ --c: var(--olive); }} .avoid {{ --c: var(--tomato); }} .pace {{ --c: var(--orange); }}
   .actions {{ display: flex; align-items: center; gap: 16px; margin-top: 8px; }}
   .actions .chip {{ font-size: 21px; padding: 5px 22px 7px; }}
   .actions .chip[disabled] {{ cursor: progress; opacity: .7; }}
