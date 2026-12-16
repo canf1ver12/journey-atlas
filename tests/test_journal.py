@@ -1,6 +1,7 @@
 import copy
+import json
 
-from planner.atlas import collect, render_atlas_html
+from planner.atlas import collect, render_atlas_html, render_shelf_js
 from planner.data import load_places
 from planner.journal import DIARY_SCHEMA, auto_theme_color, build_journal, render_journal_html, slugify, write_diary
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
@@ -90,3 +91,10 @@ def test_journal_items_carry_ticket_links():
     peter = build_journal({**BASE_REQUEST}, {"stops": [
         {"type": "place", "place_id": "alter_peter", "start": "09:00", "end": "09:45"}]}, PLACES, "x")["items"][0]
     assert peter["ticket_note"] == "現場購票，只收現金"
+
+
+def test_shelf_lists_every_journal_newest_first():
+    js = render_shelf_js([make(), make("2027-02-09", "2027-02-09-b", title="二月")])
+    shelf = json.loads(js.removeprefix("window.SHELF = ").rstrip(";\n"))
+    assert [t["id"] for t in shelf] == ["2027-02-09-b", "2027-01-12-basic"]
+    assert shelf[0]["title"] == "二月" and shelf[0]["href"] == "2027-02-09-b.html"

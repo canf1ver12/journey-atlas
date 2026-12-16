@@ -54,10 +54,21 @@ def collect(journals):
     return trips, city_list, list(places.values())
 
 
+def render_shelf_js(journals):
+    """所有手帳的清單（shelf.js），手帳頁的「其他手帳」用
+
+    獨立成一個檔案，多一本手帳時不用重畫每一本。用 script 載入，直接開檔案也能用
+    """
+    keys = ("id", "title", "city", "date", "weekday", "color", "href")
+    shelf = [{k: t[k] for k in keys} for t in reversed(collect(journals)[0])]
+    return f"window.SHELF = {json.dumps(shelf, ensure_ascii=False)};\n"
+
+
 def render_atlas_html(journals):
     trips, cities, places = collect(journals)
     data = json.dumps({"trips": trips, "cities": cities, "places": places}, ensure_ascii=False).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
     crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
     return (page.replace("__CRAYON__", crayon)
+                .replace("__PAPER__", PAPER_BG)
                 .replace("__DATA__", data))

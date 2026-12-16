@@ -15,6 +15,7 @@ from pathlib import Path
 from planner.data import ticket_price, to_minutes, weekday_of
 from planner.llm import call_claude
 from planner.render import google_maps_url
+from planner.style import PAGE_BG
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
 
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "journal.html"
@@ -168,11 +169,13 @@ def write_diary(journal, llm=call_claude):
     }
 
 
-def render_journal_html(journal):
-    data = json.dumps(journal, ensure_ascii=False).replace("</", "<\\/")
+def render_journal_html(journal, plan_href=None):
+    """plan_href 是對應的一日行程頁，有給的話路線小圖和時間軸可以點過去"""
+    data = json.dumps({**journal, "plan": plan_href}, ensure_ascii=False).replace("</", "<\\/")
     title = journal["diary"].get("title") or journal["title"]
     page = TEMPLATE.read_text(encoding="utf-8")
     crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
     return (page.replace("__TITLE__", html.escape(f"{title}｜{journal['date']}"))
                 .replace("__CRAYON__", crayon)
+                .replace("__PAGE__", PAGE_BG)
                 .replace("__DATA__", data))
