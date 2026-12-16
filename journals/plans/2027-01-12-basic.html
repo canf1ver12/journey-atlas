@@ -17,9 +17,7 @@
   body {
     margin: 0; color: var(--ink); min-height: 100vh;
     font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--paper);
-    background-image: radial-gradient(#d9d3c6 1px, transparent 1.3px);
-    background-size: 18px 18px;
+    background-color: #F6F2E9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .9 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89 0 0 0 0 .77 0 0 0 0 .43 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
   }
   .cp-title { font-family: "Yellowtail", cursive; }
   .cp-label { font-family: "Gochi Hand", cursive; }
@@ -28,13 +26,13 @@
   header .brand { font-family: "Yellowtail", cursive; font-size: 30px; color: var(--cobalt); line-height: 1; transform: rotate(-3deg); }
   header h1 { margin: 0; font-size: 26px; }
   header .meta { flex-basis: 100%; color: var(--muted); font: 14px "Special Elite", monospace; }
-  nav { margin-left: auto; display: flex; gap: 10px; }
+  nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }
   .chip { position: relative; isolation: isolate; display: inline-block; padding: 3px 14px 5px; color: #fff; text-decoration: none;
           font: 17px "Gochi Hand", cursive; transition: transform .15s; }
   .chip::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 11px 15px 10px 14px;
                   background: var(--c, var(--cobalt)); filter: url(#cp-crayon); }
   a.chip:hover { transform: translateY(-1px) rotate(-1.5deg); }
-  .chip.cobalt { --c: var(--cobalt); } .chip.orange { --c: var(--orange); }
+  .chip.cobalt { --c: var(--cobalt); } .chip.orange { --c: var(--orange); } .chip.pink { --c: var(--pink); }
   .chip.ok { --c: var(--olive); } .chip.bad { --c: var(--tomato); }
   h1 .chip { font-size: 15px; margin-left: 10px; vertical-align: 4px; }
   main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 28px; padding: 16px 32px 36px; }
@@ -49,6 +47,8 @@
   .stop { display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; margin: 0 0 4px; background: var(--paper);
           border: 2px dashed var(--line); border-radius: 10px 6px 12px 7px; }
   .stop.meal { background: #fffaf0; }
+  .stop { scroll-margin: 30vh 0; }
+  .stop:target { background: #f8ebc2; border: 2px solid var(--cobalt); }  /* arrived from the journal */
   .stop.has-problem { border-color: var(--tomato); }
   .num { flex: 0 0 34px; height: 34px; display: grid; place-items: center; position: relative; isolation: isolate;
          color: #fff; font: 19px "Gochi Hand", cursive; }
@@ -75,12 +75,36 @@
           border-radius: 6px 9px 5px 8px; font-size: 14px; }
   .note ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.6; }
   .highlights li::marker { color: var(--cobalt); }
-  .tape { position: absolute; top: -12px; left: 14px; padding: 2px 14px 3px; color: #fff; isolation: isolate;
-          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg); }
-  .tape::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--olive); filter: url(#cp-crayon); }
+  .tape { position: absolute; top: -13px; left: 14px; padding: 3px 18px 4px; color: var(--ink);
+          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg);
+          background: color-mix(in srgb, var(--tc, var(--olive)) 62%, transparent);
+          clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%); }
   .conflict { border: 2px dashed #e2b0a6; }
-  .conflict .tape::before { background: var(--tomato); }
-  .warn .tape::before { background: var(--orange); }
+  .conflict .tape { --tc: var(--tomato); }
+  .decided .tape { --tc: var(--cobalt); }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick span { position: relative; isolation: isolate; display: inline-block; padding: 3px 12px 4px; cursor: pointer;
+               font-size: 14px; border: 2px dashed var(--line); border-radius: 10px 6px 11px 7px; transition: transform .12s; }
+  .pick span::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; opacity: 0;
+                       background: var(--c, var(--cobalt)); filter: url(#cp-crayon); transition: opacity .12s; }
+  .pick input:checked + span { color: #fff; border-color: transparent; }
+  .pick input:checked + span::before { opacity: 1; }
+  .pick input:focus-visible + span { outline: 2px solid var(--cobaltD); outline-offset: 2px; }
+  .pick span:hover { transform: rotate(-1.5deg); }
+  .decide fieldset { border: 0; margin: 0; padding: 4px 0 14px; min-width: 0; }
+  .decide fieldset + fieldset { border-top: 2px dashed var(--line); padding-top: 14px; }
+  .decide p { margin: 0 0 10px; line-height: 1.6; }
+  .decide .pick { --c: var(--orange); }
+  .decide .sub { display: none; flex-basis: 100%; margin: 2px 0 4px; padding: 8px 10px; background: #fff; border-radius: 8px 5px 9px 6px; }
+  .decide .sub.on { display: flex; }
+  .decide .sub .pick { --c: var(--olive); }
+  .decide .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 2px 0 8px; }
+  .decide .go .chip { border: 0; background: none; cursor: pointer; font-size: 19px; padding: 4px 18px 6px; }
+  .decide .go .chip:disabled { opacity: .6; cursor: progress; }
+  .decide [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
+  .decide [role=status].error { color: var(--tomato); }
+  .warn .tape { --tc: var(--orange); }
   footer { padding: 0 32px 28px; color: var(--muted); font: 12px "Special Elite", monospace; }
   .pin { display: block; overflow: visible; }
   .leaflet-popup-content { font-family: -apple-system, "PingFang TC", sans-serif; }
@@ -91,24 +115,24 @@
 <header>
   <div class="brand">journey atlas</div>
   <h1>慕尼黑一日行程<span class="chip ok">全部檢查通過</span></h1>
-  <nav><a class="chip cobalt" href="../index.html">回到地球</a><a class="chip orange" href="../plan.html">規劃行程</a></nav>
+  <nav><a class="chip pink" href="../2027-01-12-request-basic.html">回到手帳</a><a class="chip cobalt" href="../index.html">回到地球</a><a class="chip orange" href="../plan.html">規劃行程</a></nav>
   <div class="meta">2027-01-12（星期二）｜08:00 到 21:00｜修正 1 次｜呼叫 Claude 3 次</div>
 </header>
 <main>
   <div class="mapwrap"><div id="map"></div></div>
   <div class="paper">
     <ol class="timeline">
-<li class="stop meal"><span class="num meal-mark">早</span><div><span class="time">08:00 – 08:40</span><h3>早餐</h3></div></li>
+<li id="stop-breakfast" class="stop meal"><span class="num meal-mark">早</span><div><span class="time">08:00 – 08:40</span><h3>早餐</h3></div></li>
 <li class="leg">步行 4 分鐘</li>
-<li class="stop place"><span class="num">1</span><div><span class="time">08:44 – 09:14</span><h3>聖母教堂</h3><p class="en">Frauenkirche (Cathedral of Our Lady)</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Frauenkirche%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-frauenkirche" class="stop place"><span class="num">1</span><div><span class="time">08:44 – 09:14</span><h3>聖母教堂</h3><p class="en">Frauenkirche (Cathedral of Our Lady)</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Frauenkirche%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li class="leg">步行 6 分鐘</li>
-<li class="stop place"><span class="num">2</span><div><span class="time">09:20 – 10:05</span><h3>聖彼得教堂鐘樓（老彼得）</h3><p class="en">St. Peter&#x27;s Church Tower (Alter Peter)</p><p class="links"><span class="ticket">門票 5 €</span><span class="onsite">現場購票，只收現金</span><a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Peter%20/%20Alter%20Peter%20Turm%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-alter_peter" class="stop place"><span class="num">2</span><div><span class="time">09:20 – 10:05</span><h3>聖彼得教堂鐘樓（老彼得）</h3><p class="en">St. Peter&#x27;s Church Tower (Alter Peter)</p><p class="links"><span class="ticket">門票 5 €</span><span class="onsite">現場購票，只收現金</span><a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Peter%20/%20Alter%20Peter%20Turm%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li class="leg">步行 10 分鐘</li>
-<li class="stop place"><span class="num">3</span><div><span class="time">10:15 – 12:15</span><h3>慕尼黑王宮博物館</h3><p class="en">Residenz Museum (Munich Residence)</p><p class="links"><span class="ticket">門票 10 €</span><a href="https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Residenzmuseum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
-<li class="stop meal"><span class="num meal-mark">午</span><div><span class="time">12:15 – 13:00</span><h3>午餐</h3></div></li>
+<li id="stop-residenz" class="stop place"><span class="num">3</span><div><span class="time">10:15 – 12:15</span><h3>慕尼黑王宮博物館</h3><p class="en">Residenz Museum (Munich Residence)</p><p class="links"><span class="ticket">門票 10 €</span><a href="https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Residenzmuseum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-lunch" class="stop meal"><span class="num meal-mark">午</span><div><span class="time">12:15 – 13:00</span><h3>午餐</h3></div></li>
 <li class="leg">步行 18 分鐘</li>
-<li class="stop place"><span class="num">4</span><div><span class="time">13:18 – 15:18</span><h3>老繪畫陳列館</h3><p class="en">Alte Pinakothek (Old Pinakothek)</p><p class="links"><span class="ticket">門票 9 €</span><a href="https://pinakothek.shop/#/tickets/time?museum_id=1" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alte%20Pinakothek%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
-<li class="stop meal"><span class="num meal-mark">晚</span><div><span class="time">18:00 – 19:15</span><h3>晚餐</h3></div></li>
+<li id="stop-alte_pinakothek" class="stop place"><span class="num">4</span><div><span class="time">13:18 – 15:18</span><h3>老繪畫陳列館</h3><p class="en">Alte Pinakothek (Old Pinakothek)</p><p class="links"><span class="ticket">門票 9 €</span><a href="https://pinakothek.shop/#/tickets/time?museum_id=1" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alte%20Pinakothek%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-dinner" class="stop meal"><span class="num meal-mark">晚</span><div><span class="time">18:00 – 19:15</span><h3>晚餐</h3></div></li>
     </ol>
     <div class="stub">
       <span>門票</span><span>24 €</span>
@@ -137,7 +161,7 @@ const CP = {
   olive: "#7B9450", oliveD: "#61773C",
 };
 
-const CP_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+const CP_DEFS = `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs>
   <filter id="cp-crayon" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
@@ -181,6 +205,18 @@ function cpHatch(clipId, shape, color, w, h) {
     <g clip-path="url(#${clipId})" stroke="${color}" stroke-width="8" opacity=".3">${lines}<\/g>`;
 }
 function cpEsc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+// 填色蠟筆塊加斜線，大部分貼紙都由這兩種筆觸組成
+function cpFill(id, d, c, cd, w, h, attr = "") {
+  return `<g filter="url(#cp-crayon)"${attr}><path d="${d}" fill="${c}"/>${cpHatch(id, `<path d="${d}"/>`, cd, w, h)}<\/g>`;
+}
+function cpLine(color, inner, sw = 3, attr = "", filter = "cp-wobble") {
+  return `<g filter="url(#${filter})" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${attr}>${inner}<\/g>`;
+}
+function cpCircle(cx, cy, r) {
+  const k = r * .552;
+  return `M${cx} ${cy - r} C${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} C${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} C${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} C${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} Z`;
+}
 
 const CRAYON_STICKERS = [
   {
@@ -327,6 +363,184 @@ const CRAYON_STICKERS = [
         <text x="96" y="158" class="cp-title" font-size="72" fill="${CP.cobalt}">Voyage<\/text><\/g>
       <text x="24" y="176" class="cp-script" font-size="15" fill="${CP.olive}">little trips, big days<\/text>`,
   },
+  // ---------- 通用的旅行、手帳和日常小物（不限國家） ----------
+  {
+    id: "plane", name: "飛機", width: 125, viewBox: "0 0 240 190",
+    svg: () => `<g transform="rotate(-14 120 92)">
+        ${cpFill("cp-plane-w", "M118 84 L90 26 L112 24 L158 82 Z M118 100 L90 158 L112 160 L158 102 Z", CP.butter, CP.butterD, 240, 190)}
+        ${cpFill("cp-plane-t", "M46 84 L32 52 L46 50 L70 82 Z", CP.tomato, CP.tomatoD, 240, 190)}
+        ${cpFill("cp-plane-b", "M30 92 C30 80 60 78 120 78 L196 80 C214 82 222 88 222 92 C222 98 214 104 196 104 L60 106 C40 106 30 102 30 92 Z", CP.cobalt, CP.cobaltD, 240, 190)}
+        <g fill="${CP.paper}">${[150, 168, 186].map(x => `<rect x="${x}" y="86" width="9" height="8" rx="3"/>`).join("")}<\/g><\/g>
+      ${cpLine(CP.tomato, `<path d="M14 170 C50 186 80 150 120 172 C150 188 176 168 196 178" stroke-dasharray="9 9"/>`)}`,
+  },
+  {
+    id: "map", name: "摺頁地圖", width: 125, viewBox: "0 0 240 200",
+    svg: () => `${cpFill("cp-map-a", "M20 40 L86 24 L86 170 L20 186 Z M154 40 L220 24 L220 170 L154 186 Z", CP.butter, CP.butterD, 240, 200)}
+      ${cpFill("cp-map-b", "M86 24 L154 40 L154 186 L86 170 Z", CP.olive, CP.oliveD, 240, 200)}
+      ${cpLine(CP.tomato, `<path d="M40 160 C70 120 100 140 120 100 C140 70 170 92 190 66" stroke-dasharray="8 8"/>`, 4)}
+      ${cpLine(CP.tomato, `<path d="M186 46 l18 18 M204 46 l-18 18"/>`, 6)}`,
+  },
+  {
+    id: "compass", name: "指南針", width: 100, viewBox: "0 0 200 200",
+    svg: () => `${cpFill("cp-compass-r", cpCircle(100, 100, 82), CP.cobalt, CP.cobaltD, 200, 200)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(100, 102, 60)}" fill="${CP.paper}"/><\/g>
+      ${cpLine(CP.ink, `<path d="M100 48 v8 M100 148 v8 M48 102 h8 M144 102 h8"/>`)}
+      ${cpFill("cp-compass-n", "M100 50 L116 102 L84 102 Z", CP.tomato, CP.tomatoD, 200, 200)}
+      ${cpFill("cp-compass-s", "M84 102 L116 102 L100 154 Z", CP.ink, CP.cobalt, 200, 200)}
+      <text x="91" y="37" class="cp-label" font-size="22" fill="${CP.paper}" filter="url(#cp-grainText)">N<\/text>`,
+  },
+  {
+    id: "postcard", name: "明信片", width: 150, viewBox: "0 0 260 180",
+    svg: () => `<path d="M14 20 L246 14 L250 164 L18 168 Z" fill="${CP.paper}"/>
+      ${cpLine(CP.ink, `<path d="M14 20 L246 14 L250 164 L18 168 Z" stroke-width="2"/><path d="M140 40 L142 150" stroke-width="1.6"/><path d="M154 112 L232 110 M154 132 L232 130 M154 152 L220 150" stroke-width="1.6"/>`)}
+      ${cpFill("cp-postcard-s", "M194 28 L234 26 L236 76 L196 78 Z", CP.tomato, CP.tomatoD, 260, 180)}
+      ${cpLine(CP.cobalt, `<path d="${cpCircle(186, 76, 20)}"/><path d="M150 70 C160 62 170 78 180 70 M150 84 C160 76 170 92 180 84"/>`, 2.5)}
+      <text x="30" y="72" class="cp-script" font-size="19" fill="${CP.cobalt}" filter="url(#cp-grainText)">greetings<\/text>
+      <text x="44" y="108" class="cp-script" font-size="19" fill="${CP.cobalt}" filter="url(#cp-grainText)">from here<\/text>`,
+  },
+  {
+    id: "passport", name: "護照", width: 82, viewBox: "0 0 180 230",
+    svg: () => `${cpFill("cp-passport-c", "M24 20 L156 16 C162 16 166 20 166 26 L164 208 C164 214 160 216 154 216 L26 218 C20 218 16 214 16 208 L18 26 C18 22 20 20 24 20 Z", CP.cobalt, CP.cobaltD, 180, 230)}
+      <text x="91" y="60" text-anchor="middle" class="cp-type" font-size="17" fill="${CP.butter}" letter-spacing="2">PASSPORT<\/text>
+      ${cpLine(CP.butter, `<path d="${cpCircle(91, 122, 36)}"/><path d="M91 86 C70 104 70 140 91 158 C112 140 112 104 91 86 M55 122 H127 M60 104 H122 M60 140 H122"/><path d="M66 188 H116" stroke-width="4"/>`)}`,
+  },
+  {
+    id: "pin", name: "地點標記", width: 58, viewBox: "0 0 140 200",
+    svg: () => `${cpFill("cp-pin-c", "M70 186 C56 160 20 120 20 76 C20 44 42 22 70 22 C98 22 120 44 120 76 C120 120 84 160 70 186 Z", CP.tomato, CP.tomatoD, 140, 200)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(70, 74, 20)}" fill="${CP.paper}"/><\/g>`,
+  },
+  {
+    id: "polaroid", name: "拍立得", width: 110, viewBox: "0 0 200 232",
+    svg: () => `<path d="M14 14 L186 10 L190 216 L16 220 Z" fill="#FFFEFA"/>
+      ${cpLine(CP.ink, `<path d="M14 14 L186 10 L190 216 L16 220 Z"/>`, 1.6, ' opacity=".55"')}
+      ${cpFill("cp-polaroid-s", "M28 28 L174 26 L176 166 L30 168 Z", CP.cobalt, CP.cobaltD, 200, 232)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(138, 66, 18)}" fill="${CP.butter}"/><\/g>
+      ${cpFill("cp-polaroid-h", "M30 168 L30 132 C60 100 90 110 112 132 C132 112 160 104 176 124 L176 166 Z", CP.olive, CP.oliveD, 200, 232)}
+      <text x="40" y="202" class="cp-script" font-size="16" fill="${CP.ink}" filter="url(#cp-grainText)">best day<\/text>`,
+  },
+  {
+    id: "pushpin", name: "大頭針", width: 44, viewBox: "0 0 120 160",
+    svg: () => `${cpLine(CP.ink, `<path d="M60 84 L62 150"/>`, 4)}
+      ${cpFill("cp-pushpin-c", "M32 40 C30 18 90 18 88 40 L78 58 L96 72 C98 88 22 88 24 72 L42 58 Z", CP.tomato, CP.tomatoD, 120, 160)}
+      ${cpLine(CP.paper, `<path d="M46 36 C50 30 56 28 62 28"/>`, 4)}`,
+  },
+  {
+    id: "washi", name: "紙膠帶（粉）", width: 150, viewBox: "0 0 240 70",
+    svg: () => cpFill("cp-washi-c", "M10 14 L16 22 L8 30 L16 38 L8 46 L14 56 L228 54 L234 46 L226 38 L234 30 L226 22 L232 14 Z", CP.pink, CP.paper, 240, 70, ' opacity=".88"'),
+  },
+  {
+    id: "washi-blue", name: "紙膠帶（藍點）", width: 150, viewBox: "0 0 240 70",
+    svg: () => `${cpFill("cp-washib-c", "M10 14 L16 22 L8 30 L16 38 L8 46 L14 56 L228 54 L234 46 L226 38 L234 30 L226 22 L232 14 Z", CP.cobalt, CP.cobaltD, 240, 70, ' opacity=".85"')}
+      <g fill="${CP.butter}">${[36, 72, 108, 144, 180, 210].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 26 : 42}" r="5"/>`).join("")}<\/g>`,
+  },
+  {
+    id: "clip", name: "迴紋針", width: 32, viewBox: "0 0 80 190",
+    svg: () => cpLine(CP.cobalt, `<path d="M40 46 L40 140 C40 154 22 154 22 140 L22 30 C22 6 62 6 62 30 L62 150 C62 176 10 176 10 150 L10 60"/>`, 6),
+  },
+  {
+    id: "heart", name: "愛心", width: 58, viewBox: "0 0 140 130",
+    svg: () => cpFill("cp-heart-c", "M70 118 C40 96 10 72 12 44 C14 20 44 10 62 28 L70 38 L78 28 C96 10 126 20 128 44 C130 72 100 96 70 118 Z", CP.pink, CP.pinkD, 140, 130),
+  },
+  {
+    id: "sparkle", name: "閃光", width: 40, viewBox: "0 0 100 100",
+    svg: () => cpFill("cp-sparkle-c", "M50 6 C54 38 62 46 94 50 C62 54 54 62 50 94 C46 62 38 54 6 50 C38 46 46 38 50 6 Z", CP.butter, CP.butterD, 100, 100),
+  },
+  {
+    id: "arrow", name: "手繪箭頭", width: 90, viewBox: "0 0 200 100",
+    svg: () => cpLine(CP.tomato, `<path d="M12 74 C50 22 120 20 170 52 M146 32 L172 54 L144 68"/>`, 5),
+  },
+  {
+    id: "cup", name: "咖啡杯", width: 88, viewBox: "0 0 200 180",
+    svg: () => `${cpLine(CP.cobalt, `<path d="M148 86 C178 84 178 124 144 120"/>`, 10, "", "cp-crayon")}
+      ${cpFill("cp-cup-c", "M40 70 L152 70 C152 120 132 150 96 150 C60 150 40 120 40 70 Z", CP.cobalt, CP.cobaltD, 200, 180)}
+      ${cpFill("cp-cup-s", "M18 156 C18 146 174 146 174 156 C174 168 18 168 18 156 Z", CP.butter, CP.butterD, 200, 180)}
+      ${cpLine(CP.orange, `<path d="M78 56 C68 44 88 36 78 22 M100 58 C90 44 110 34 100 16 M122 56 C112 44 132 36 122 22"/>`)}`,
+  },
+  {
+    id: "bottle", name: "水壺", width: 46, viewBox: "0 0 120 240",
+    svg: () => `${cpFill("cp-bottle-k", "M44 14 L76 14 L78 40 L42 40 Z", CP.ink, CP.cobalt, 120, 240)}
+      ${cpFill("cp-bottle-c", "M38 44 L82 44 C96 56 98 70 98 86 L96 214 C96 224 90 228 80 228 L40 228 C30 228 24 224 24 214 L22 86 C22 70 24 56 38 44 Z", CP.cobalt, CP.cobaltD, 120, 240)}
+      ${cpLine(CP.paper, `<path d="M30 104 C44 96 56 112 70 104 C80 98 88 104 92 102"/><path d="M36 130 L36 196" stroke-width="5"/>`, 4)}`,
+  },
+  {
+    id: "backpack", name: "背包", width: 92, viewBox: "0 0 200 230",
+    svg: () => `${cpLine(CP.oliveD, `<path d="M78 46 C78 18 122 18 122 46"/>`, 10, "", "cp-crayon")}
+      ${cpFill("cp-backpack-c", "M40 70 C40 40 160 40 160 70 L164 196 C164 210 154 214 140 214 L60 214 C46 214 36 210 36 196 Z", CP.olive, CP.oliveD, 200, 230)}
+      ${cpFill("cp-backpack-p", "M58 130 L142 128 L144 196 L58 198 Z", CP.butter, CP.butterD, 200, 230)}
+      ${cpLine(CP.oliveD, `<path d="M58 150 L144 148"/><path d="M100 150 L100 168" stroke-width="6"/>`)}
+      ${cpLine(CP.paper, `<path d="M56 84 C80 76 120 76 144 84"/>`)}`,
+  },
+  {
+    id: "umbrella", name: "雨傘", width: 96, viewBox: "0 0 220 230",
+    svg: () => `${cpLine(CP.orangeD, `<path d="M110 108 L110 194 C110 214 82 214 82 194"/>`, 7)}
+      ${cpFill("cp-umbrella-c", "M14 112 C20 50 70 20 110 20 C150 20 200 50 206 112 C192 100 176 100 162 112 C148 100 128 100 110 112 C92 100 72 100 58 112 C44 100 28 100 14 112 Z", CP.tomato, CP.tomatoD, 220, 230)}
+      ${cpLine(CP.paper, `<path d="M110 24 C80 50 64 80 58 110 M110 24 L110 110 M110 24 C140 50 156 80 162 110"/>`)}`,
+  },
+  {
+    id: "sunglasses", name: "太陽眼鏡", width: 112, viewBox: "0 0 240 120",
+    svg: () => `${cpLine(CP.ink, `<path d="M104 48 C114 36 126 36 136 48 M22 44 L6 34 M218 44 L234 34"/>`, 5)}
+      ${cpFill("cp-sun-l", "M20 40 L106 38 C108 70 96 94 64 94 C30 94 18 70 20 40 Z M134 38 L220 40 C222 70 210 94 176 94 C144 94 132 70 134 38 Z", CP.ink, CP.cobalt, 240, 120)}
+      ${cpLine(CP.paper, `<path d="M38 54 L54 48 M152 54 L168 48"/>`, 4)}`,
+  },
+  {
+    id: "hat", name: "草帽", width: 112, viewBox: "0 0 240 150",
+    svg: () => `${cpFill("cp-hat-b", "M10 104 C10 82 230 82 230 104 C230 126 10 126 10 104 Z", CP.butter, CP.butterD, 240, 150)}
+      ${cpFill("cp-hat-c", "M62 98 C60 50 82 30 120 30 C158 30 180 50 178 98 Z", CP.butter, CP.butterD, 240, 150)}
+      ${cpFill("cp-hat-r", "M62 78 L178 78 L178 98 L62 98 Z", CP.tomato, CP.tomatoD, 240, 150)}`,
+  },
+  {
+    id: "sneaker", name: "球鞋", width: 112, viewBox: "0 0 240 150",
+    svg: () => `${cpFill("cp-sneaker-u", "M20 112 L24 52 C24 40 40 36 56 42 C76 50 92 60 110 66 L170 80 C200 86 222 96 224 114 Z", CP.tomato, CP.tomatoD, 240, 150)}
+      ${cpFill("cp-sneaker-s", "M14 112 L230 112 C232 128 222 136 210 136 L26 136 C16 136 12 126 14 112 Z", CP.butter, CP.butterD, 240, 150)}
+      ${cpLine(CP.paper, `<path d="M60 52 L72 70 M76 58 L88 76 M92 64 L102 82"/><path d="M120 86 C140 98 164 102 196 100"/>`, 4)}`,
+  },
+  {
+    id: "key", name: "鑰匙", width: 92, viewBox: "0 0 220 110",
+    svg: () => `${cpFill("cp-key-c", cpCircle(50, 55, 36) + " M84 46 L204 44 L206 64 L190 64 L190 82 L174 82 L174 64 L160 64 L160 76 L146 76 L146 64 L84 64 Z", CP.butter, CP.butterD, 220, 110)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(46, 55, 13)}" fill="${CP.paper}"/><\/g>`,
+  },
+  {
+    id: "headphones", name: "耳機", width: 88, viewBox: "0 0 200 190",
+    svg: () => `${cpLine(CP.cobalt, `<path d="M40 118 L40 92 C40 20 160 20 160 92 L160 118"/>`, 14, "", "cp-crayon")}
+      ${cpFill("cp-head-c", "M22 104 C22 92 52 92 54 104 L56 156 C56 168 24 168 22 156 Z M146 104 C148 92 178 92 178 104 L176 156 C176 168 144 168 144 156 Z", CP.tomato, CP.tomatoD, 200, 190)}
+      ${cpLine(CP.ink, `<path d="M92 128 L92 160 M92 128 L112 124 L112 154"/>`, 3)}
+      <g fill="${CP.ink}"><ellipse cx="88" cy="161" rx="6" ry="5"/><ellipse cx="108" cy="155" rx="6" ry="5"/><\/g>`,
+  },
+  {
+    id: "film", name: "底片", width: 100, viewBox: "0 0 200 180",
+    svg: () => `${cpFill("cp-film-s", "M108 70 L190 64 L192 124 L110 128 Z", CP.ink, CP.cobalt, 200, 180)}
+      <g fill="${CP.paper}">${[118, 136, 154, 172].map(x => `<rect x="${x}" y="72" width="8" height="7" rx="1"/><rect x="${x + 1}" y="112" width="8" height="7" rx="1"/>`).join("")}<\/g>
+      ${cpFill("cp-film-k", "M58 12 L82 12 L82 30 L58 30 Z M26 30 L114 28 L114 44 L26 46 Z M28 156 L116 154 L116 170 L28 172 Z", CP.ink, CP.cobalt, 200, 180)}
+      ${cpFill("cp-film-c", "M30 44 L112 42 L114 156 L32 158 Z", CP.orange, CP.orangeD, 200, 180)}
+      <text x="46" y="112" class="cp-type" font-size="26" fill="${CP.paper}">400<\/text>`,
+  },
+  {
+    id: "envelope", name: "信封", width: 100, viewBox: "0 0 220 160",
+    svg: () => `${cpFill("cp-env-c", "M16 24 L204 18 L208 140 L20 146 Z", CP.orange, CP.orangeD, 220, 160)}
+      ${cpLine(CP.paper, `<path d="M18 28 L110 92 L202 22 M22 142 L88 80 M206 136 L134 80"/>`, 4)}
+      ${cpFill("cp-env-h", "M110 108 C98 98 88 90 90 80 C92 72 104 70 110 78 C116 70 128 72 130 80 C132 90 122 98 110 108 Z", CP.tomato, CP.tomatoD, 220, 160)}`,
+  },
+  {
+    id: "sun", name: "太陽", width: 84, viewBox: "0 0 200 200",
+    svg: () => `${cpLine(CP.orange, Array.from({ length: 10 }, (_, i) => {
+        const a = i * Math.PI / 5, c = Math.cos(a), s = Math.sin(a);
+        return `<path d="M${(100 + c * 60).toFixed(1)} ${(100 + s * 60).toFixed(1)} L${(100 + c * 86).toFixed(1)} ${(100 + s * 86).toFixed(1)}"/>`;
+      }).join(""), 6)}
+      ${cpFill("cp-sunny-c", cpCircle(100, 100, 46), CP.butter, CP.butterD, 200, 200)}`,
+  },
+  {
+    id: "cloud", name: "雲", width: 96, viewBox: "0 0 220 140",
+    svg: () => `${cpFill("cp-cloud-c", "M40 120 C14 120 12 84 38 80 C36 52 72 42 88 60 C98 32 148 30 156 64 C186 58 206 92 184 118 C182 120 178 120 176 120 Z", CP.cobalt, CP.cobaltD, 220, 140)}
+      ${cpLine(CP.paper, `<path d="M56 98 C66 90 80 90 88 96"/>`)}`,
+  },
+];
+
+// 這幾張是第一版為慕尼黑做的，舊手帳還找得到，但不再放進貼紙欄
+const CP_HIDDEN = ["pretzel", "coffee", "lemon", "title-hello"];
+const CP_GROUPS = [
+  ["旅行", ["suitcase", "plane", "passport", "map", "compass", "pin", "ticket", "postcard", "camera"]],
+  ["手帳", ["polaroid", "washi", "washi-blue", "pushpin", "clip", "notes", "title-voyage", "star", "star-line", "heart", "sparkle", "arrow", "dots"]],
+  ["日常", ["croissant", "cup", "bottle", "backpack", "umbrella", "sunglasses", "hat", "sneaker", "key", "headphones", "film", "envelope", "sun", "cloud"]],
 ];
 
 function crayonStickerSVG(id, journal) {
@@ -389,6 +603,33 @@ function crayonFlagSVG(o) {
   <\/svg>`;
   return { svg, width: W / K * sc, height: H / K * sc, poleX: 5.3 * sc };
 }
+
+// ---------- 手帳本的尺寸和封面 ----------
+// 內容座標固定是 1200x740（左右各一頁），紙張再往外延伸到整個畫面
+const CP_BOOK = { w: 1200, h: 740 };
+function cpBookFit(vw, vh, bare) {
+  // 上面留給按鈕列，下面留給翻頁
+  const t = bare ? 0 : 64, b = bare ? 0 : 56, ah = vh - t - b;
+  const fit = Math.min(vw / (CP_BOOK.w + 24), ah / CP_BOOK.h, 1.6);
+  const scale = bare ? fit : Math.max(.62, fit);
+  const w = CP_BOOK.w * scale, h = CP_BOOK.h * scale;
+  const left = Math.max(0, (vw - w) / 2), top = t + Math.max(0, (ah - h) / 2);
+  return { scale, scroll: scale > fit, left, top, w, h, below: Math.max(b, vh - top - h) };
+}
+
+/* 闔起來的封面，鋪滿整個畫面，樣式和首頁手帳清單的蠟筆手帳本一樣 */
+function cpCoverHTML(o) {
+  return `<div style="position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;background:${CP.paper}">
+    <i style="position:absolute;inset:-12px;z-index:-1;background:${cpEsc(o.color)};filter:url(#cp-crayon)"><\/i>
+    <i style="position:absolute;left:0;top:0;bottom:0;width:5vw;background:rgba(30,30,30,.18);border-right:4px dashed rgba(248,247,243,.7)"><\/i>
+    <i style="position:absolute;right:4vw;top:0;bottom:0;width:18px;background:rgba(30,30,30,.6)"><\/i>
+    <div style="position:relative;isolation:isolate;max-width:70vw;padding:34px 48px 36px;color:${CP.ink};transform:rotate(-1.2deg);text-align:center">
+      <i style="position:absolute;inset:0;z-index:-1;background:#FCF5E4;border-radius:6px;filter:url(#cp-crayon)"><\/i>
+      <b style="display:block;font:400 46px/1.25 'Gochi Hand','Kaiti TC','BiauKai',cursive">${cpEsc(o.title || "")}<\/b>
+      <span style="display:block;margin-top:12px;font:400 21px/1.4 'Special Elite',monospace;color:#6b665c">${cpEsc([o.city, o.date].filter(Boolean).join("・"))}<\/span>
+    <\/div>
+  <\/div>`;
+}
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -419,5 +660,6 @@ function crayonFlagSVG(o) {
   });
   map.fitBounds(L.latLngBounds(latlngs).pad(0.25));
 </script>
+
 </body>
 </html>

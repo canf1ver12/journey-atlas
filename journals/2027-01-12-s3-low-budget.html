@@ -4,209 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>冬日慕尼黑的一天｜2027-01-12</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #2c4a6e; --ink: #262a2e; --muted: #7a7f85; --paper: #f8f5ee; --dot: #d9d3c6; --card: #fffdf8;
-    --tape: color-mix(in srgb, var(--accent) 28%, transparent);
-    --soft: color-mix(in srgb, var(--accent) 10%, #fff);
+    --ink: #1E1E1E; --soft: #6b665c; --page: #F5EBD4; --card: #FBF4E2; --accent: #6B78B8;
+    --cobalt: #6B78B8; --tomato: #B23A2A; --butter: #E3C46E; --orange: #D9954A; --olive: #7B9450; --pink: #D4878F;
+    --hand: "Gochi Hand", "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", cursive;
+    --type: "Special Elite", "PingFang TC", monospace;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; color: var(--ink); background: #ecebe7;
-         font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
-  .hand { font-family: "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", cursive, serif; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background-color: #F5EBD4; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .34 0 0 0 0 .26 0 0 0 1.2 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89 0 0 0 0 .77 0 0 0 0 .43 0 0 0 1.5 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"); color: var(--ink); overflow: hidden; font-family: var(--hand); }
+  .cp-label { font-family: "Gochi Hand", cursive; } .cp-type { font-family: "Special Elite", monospace; }
+  .cp-title { font-family: "Yellowtail", cursive; } .cp-script { font-family: "Homemade Apple", cursive; }
+  .cp-ticket { font-family: "Playfair Display", serif; }
+  [contenteditable] { outline: none; border-radius: 4px; cursor: text; }
+  [contenteditable]:hover { background: rgba(227,196,110,.18); }
+  [contenteditable]:focus { background: rgba(227,196,110,.3); }
 
-  /* 工具列（預覽模式和列印時隱藏） */
-  #toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
-             padding: 10px 20px; background: rgba(248,247,243,.95); backdrop-filter: blur(6px);
-             border-bottom: 2px dashed #cfc9bd; font-family: "Gochi Hand", cursive; font-size: 17px; }
-  #toolbar .group { display: flex; gap: 8px; align-items: center; }
-  #toolbar button, #toolbar a.nav {
-    position: relative; isolation: isolate; font: inherit; font-size: 16px; color: var(--ink); text-decoration: none;
-    padding: 3px 12px 5px; border: 0; background: none; cursor: pointer; transition: transform .15s;
+  /* crayon buttons, same as the atlas page */
+  .cbtn {
+    position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px;
+    border: 0; background: none; color: #fff; cursor: pointer; text-decoration: none; white-space: nowrap;
+    font: 400 18px/1.2 var(--hand); letter-spacing: .04em; padding: 8px 18px 10px; transition: transform .15s;
   }
-  #toolbar button::before, #toolbar a.nav::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10px 14px 9px 13px;
-    background: #fff; box-shadow: 0 0 0 1.5px #cfc9bd; filter: url(#cp-crayon);
+  .cbtn::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px 16px 11px 18px;
+    background: var(--c, var(--cobalt)); filter: url(#cp-crayon);
   }
-  #toolbar button:hover, #toolbar a.nav:hover { transform: translateY(-1px) rotate(-1deg); }
-  #toolbar a.nav { color: #fff; }
-  #toolbar a.nav::before { background: var(--accent); box-shadow: none; }
-  #toolbar a.nav.home::before { background: #6B78B8; }
-  #toolbar .nav-group { margin-left: auto; }
-  #toolbar button.swatch { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cfc9bd; }
-  #toolbar button.swatch::before { display: none; }
-  #toolbar button.swatch.on { box-shadow: 0 0 0 2px var(--ink); }
-  #customColor { width: 26px; height: 24px; border: none; padding: 0; background: none; cursor: pointer; }
-  body.preview #toolbar { display: none; }
-  body.preview { background: var(--paper); }
-  body.preview #page { margin: 0; box-shadow: none; }
-  body.preview .el, body.preview [contenteditable] { pointer-events: none; }
+  .cbtn:hover { transform: translateY(-2px) rotate(-1deg); }
+  .cbtn:focus-visible, .cbtn:focus-within, .tray button:focus-visible { outline: 3px dashed var(--butter); outline-offset: 3px; }
+  .cbtn.plain { color: var(--ink); --c: var(--card); }
+  .cbtn:disabled { opacity: .3; cursor: default; transform: none; }
+  .cbtn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .cbtn .chip { width: 18px; height: 18px; border-radius: 6px 8px 5px 7px; background: var(--accent); border: 2px solid #fff; }
 
-  /* 手帳紙：米白點格 */
-  #page { width: 1000px; margin: 24px auto 60px; border-radius: 4px; box-shadow: 0 10px 36px rgba(0,0,0,.14);
-          background: radial-gradient(circle, var(--dot) 1.1px, transparent 1.3px) 0 0 / 18px 18px, var(--paper);
-          padding: 36px 40px 60px; }
+  .bar {
+    position: fixed; z-index: 5; inset: 0 0 auto 0; height: 64px; padding: 0 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .bar .gap { flex: 1; }
 
-  /* 頁首：護照入境章 + 標題 */
-  header { display: flex; align-items: center; gap: 28px; margin-bottom: 26px; }
-  .passport { color: var(--accent); border: 3px solid currentColor; border-radius: 10px; padding: 8px 20px 10px; text-align: center;
-              transform: rotate(-6deg); opacity: .9; flex: none;
-              -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0,0,0,.75) 100%),
-                                  repeating-radial-gradient(circle at 17% 23%, #000 0 1.4px, rgba(0,0,0,.55) 1.6px 3px);
-              -webkit-mask-composite: source-in; mask-composite: intersect; }
-  .passport .row { font: 700 11px/1.4 "Courier New", monospace; letter-spacing: .3em; }
-  .passport .pp-city { font: 800 34px/1.1 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; margin: 2px 0;
-                       border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 2px 0; }
-  .passport .date { font: 700 15px/1.4 "Courier New", monospace; letter-spacing: .12em; }
-  header .titles h1 { margin: 0; font-size: 30px; font-weight: 700; }
-  header .titles .meta { margin-top: 6px; color: var(--muted); font-size: 14px; }
-  header .titles .ai { display: inline-block; margin-top: 8px; font-size: 11px; color: var(--accent); background: var(--soft); padding: 2px 8px; border-radius: 999px; }
+  /* sticker drawer, folded away under the top bar until asked for */
+  .tray { position: fixed; z-index: 6; right: 16px; top: 62px; width: min(850px, calc(100vw - 32px)); isolation: isolate; filter: drop-shadow(0 6px 10px rgba(70,50,20,.22)); }
+  .tray[hidden] { display: none; }
+  .tray::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--card); border-radius: 16px 22px 14px 20px; filter: url(#cp-wobble); }
+  #trayIn { display: flex; flex-wrap: wrap; gap: 10px 26px; max-height: min(46vh, 340px); padding: 16px 22px 14px; overflow-y: auto; scrollbar-width: thin; }
+  .tray h3 { font: 400 18px/1 var(--hand); margin: 0 4px 4px; }
+  .tray .grid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tray button {
+    width: 54px; height: 54px; border: 0; background: none; cursor: pointer; padding: 4px; display: grid; place-items: center;
+    transition: transform .15s; font: 400 17px/1.1 var(--hand); color: var(--ink);
+  }
+  .tray button:hover { transform: scale(1.14) rotate(-4deg); }
+  .tray button svg { width: auto; height: auto; max-width: 46px; max-height: 46px; }
+  .tray .text { gap: 10px; padding: 7px 4px; }
+  .tray .text button { position: relative; isolation: isolate; width: auto; height: 40px; padding: 4px 16px; }
+  .tray .text button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--n, #F0CF78); border-radius: 8px; filter: url(#cp-crayon); }
 
-  /* 半結構：左邊固定時間軸、右邊拼貼區 */
-  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; }
+  /* the open book: content sits in a 1200x740 box, the paper runs on (--bx, --bt, --bb) to the window edges */
+  #desk { position: fixed; inset: 0; overflow: hidden; }
+  #desk.scroll { overflow: auto; }
+  #stage { position: absolute; }
+  #book { --bx: 0px; --bt: 0px; --bb: 0px; --grow: min(var(--bx) * .35, 130px); width: 1200px; height: 740px; transform-origin: 0 0; perspective: 2400px; position: relative; }
+  .spread { position: absolute; left: 0; top: 0; width: 1200px; height: 740px; visibility: hidden; }
+  .spread.on { visibility: visible; }
+  .page { background-color: #F5EBD4; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .34 0 0 0 0 .26 0 0 0 1.2 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89 0 0 0 0 .77 0 0 0 0 .43 0 0 0 1.5 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"); position: absolute; top: calc(-1 * var(--bt)); width: calc(600px + var(--bx)); height: calc(740px + var(--bt) + var(--bb)); overflow: hidden; }
+  .page .in { position: absolute; left: 0; top: var(--bt); width: calc(600px + var(--bx)); height: 740px; container-type: inline-size; }
+  .page.l { left: calc(-1 * var(--bx)); box-shadow: inset 4px 0 0 #d9c9a4, inset 7px 0 0 #f6edd8, inset 9px 0 0 #dccdab, inset 44px 0 50px -34px rgba(120,88,36,.3); }
+  .page.r { left: 600px; box-shadow: inset -4px 0 0 #d9c9a4, inset -7px 0 0 #f6edd8, inset -9px 0 0 #dccdab, inset -44px 0 50px -34px rgba(120,88,36,.3); }
+  .page::after { content: ""; position: absolute; top: 0; bottom: 0; width: 90px; pointer-events: none; }
+  .page.l::after { right: 0; background: linear-gradient(to left, rgba(90,62,24,.38), rgba(90,62,24,.1) 35%, transparent); }
+  .page.r::after { left: 0; background: linear-gradient(to right, rgba(90,62,24,.38), rgba(90,62,24,.1) 35%, transparent); }
+  .page.r::before { content: ""; position: absolute; z-index: 1; left: 0; top: 10px; bottom: calc(var(--bb) + 4px); border-left: 3px dashed var(--accent); opacity: .75; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
 
-  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 47px; top: 6px; bottom: 6px; border-left: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
-  .timeline li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 8px 0; }
-  .timeline .t { font: 600 12px/1.3 -apple-system, sans-serif; color: var(--muted); text-align: right; padding-top: 3px; font-variant-numeric: tabular-nums; }
-  .timeline .dot { position: absolute; left: 42px; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
-  .timeline .meal .dot { background: var(--paper); border: 2px solid var(--accent); }
-  .timeline .body { padding-left: 4px; }
-  .timeline .name { font-weight: 700; font-size: 15px; }
-  .timeline .meal .name { font-weight: 400; color: var(--muted); }
-  .timeline .en { font-size: 11px; color: var(--muted); }
-  .timeline .links { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; align-items: center; }
-  .timeline .links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
-  .timeline .price { padding: 0 6px; border-radius: 3px; background: var(--soft); color: var(--accent); font-weight: 700; }
-  .timeline .leg { padding: 0 0 0 56px; font-size: 11px; color: var(--muted); }
-  .side-box { margin-top: 18px; padding: 12px 14px; background: var(--card); border-left: 4px solid var(--accent); font-size: 13px; line-height: 1.7; }
-  .side-box h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .15em; color: var(--accent); }
-  .side-box ul { margin: 0; padding-left: 18px; }
+  /* the other journals, as little crayon notebooks */
+  #shelfBtn[hidden] { display: none; }
+  #shelf { left: 16px; right: auto; width: auto; max-width: min(704px, calc(100vw - 32px)); }
+  #shelfIn { display: flex; flex-wrap: wrap; gap: 16px; max-height: min(64vh, 440px); padding: 20px 22px; overflow-y: auto; scrollbar-width: thin; }
+  .book { position: relative; isolation: isolate; display: grid; place-items: center; width: 150px; height: 172px; padding: 12px 18px 12px 26px;
+          color: var(--ink); text-decoration: none; text-align: center; transition: transform .15s; }
+  .book::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--b); border-radius: 7px 14px 12px 8px; filter: url(#cp-crayon); }
+  .book::after { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; border-left: 2px dashed rgba(255,253,246,.75); }
+  .book:hover { transform: translateY(-3px) rotate(-1.5deg); }
+  .book:focus-visible { outline: 3px dashed var(--butter); outline-offset: 3px; }
+  .book span { position: relative; isolation: isolate; width: 100%; padding: 10px 8px 9px; }
+  .book span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FCF5E4; border-radius: 5px; filter: url(#cp-crayon); }
+  .book b { display: block; font: 400 17px/1.25 var(--hand); }
+  .book small { display: block; margin-top: 6px; font: 400 11px/1.35 var(--type); color: var(--soft); }
+  /* a turning sheet: half of one spread on the front, half of the next on the back */
+  .sheet { position: absolute; transform-origin: 0 50%; transform-style: preserve-3d; z-index: 5; will-change: transform; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face.back { transform: rotateY(180deg); }
+  .half { position: absolute; left: 0; top: 0; width: calc(600px + var(--bx)); height: calc(740px + var(--bt) + var(--bb)); overflow: hidden; }
+  .half .spread { visibility: visible; top: var(--bt); }
+  #cover { position: fixed; inset: 0; z-index: 10; perspective: 2400px; perspective-origin: 30% 50%; }
+  #cover > div { position: absolute; inset: 0; transform-origin: 0 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
-  #collage { position: relative; min-height: 400px; }
+  /* first spread, left page */
+  .pass { position: absolute; left: 26px; top: 24px; width: 156px; transform: rotate(-7deg); }
+  .pass svg { width: 100%; display: block; overflow: visible; }
+  .head { position: absolute; left: 200px; top: 44px; right: 34px; }
+  .head h1 { font: 400 35px/1.2 var(--hand); color: var(--accent-d, var(--ink)); }
+  .head .meta { margin-top: 8px; font: 400 15px/1.4 var(--type); color: var(--soft); }
+  .head .ai { display: inline-block; margin-top: 8px; padding: 3px 10px; font: 400 13px/1.4 var(--hand); background: rgba(227,196,110,.5); border-radius: 3px 7px 4px 8px; }
+  .tl { position: absolute; left: 40px; right: 40px; top: 204px; height: 348px; display: flex; flex-direction: column; }
+  .tl::before { content: ""; position: absolute; left: 78px; top: 14px; bottom: 14px; width: 5px; border-radius: 4px; background: var(--accent); filter: url(#cp-crayon); }
+  .tl .row { position: relative; flex: 1; max-height: 56px; display: flex; align-items: center; }
+  .tl time { width: 62px; text-align: right; font: 400 17px/1 var(--type); }
+  .tl .dot { position: absolute; left: 70px; top: 50%; width: 21px; height: 21px; margin-top: -10px; }
+  .tl .what { margin-left: 46px; min-width: 0; }
+  .tl .what b { font: 400 20px/1.1 var(--hand); margin-right: 8px; }
+  .tl .what small { font: 400 13px/1.2 var(--type); color: var(--soft); }
+  .tl .meal b { color: var(--soft); }
+  .tl a.row, .route a { color: inherit; text-decoration: none; cursor: pointer; pointer-events: auto; }
+  .tl a.row:hover b, .tl a.row:focus-visible b, .route h2 a:hover { text-decoration: underline wavy var(--accent) 1.5px; text-underline-offset: 5px; }
+  .route a.pt circle { transform-box: fill-box; transform-origin: center; transition: transform .15s; }
+  .route a.pt:hover circle, .route a.pt:focus-visible circle { transform: scale(1.25); }
+  .hl { position: absolute; left: 40px; right: 40px; top: 572px; }
+  .hl h2 { display: inline-block; font: 400 19px/1 var(--hand); padding: 5px 14px 7px; position: relative; isolation: isolate; }
+  .hl h2::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--butter); opacity: .75; filter: url(#cp-crayon); }
+  .hl ul { list-style: none; padding: 8px 0 0 4px; }
+  .hl li { font-size: 17px; line-height: 1.42; padding-left: 22px; position: relative; }
+  .hl li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 9px; height: 9px; border-radius: 4px 6px 3px 5px; background: var(--accent); }
+  /* a wide page has room for two columns: passport and highlights, then the timeline */
+  @container (min-width: 720px) {
+    .pass { left: 5cqw; top: 40px; width: 24cqw; }
+    .head { left: 36cqw; top: 48px; right: 5cqw; }
+    .head h1 { font-size: 42px; }
+    .tl { left: 36cqw; right: 5cqw; top: 214px; height: 490px; }
+    .tl .row { max-height: 80px; }
+    .tl .what b { font-size: 24px; }
+    .tl .what small { font-size: 15px; }
+    .hl { left: 5cqw; right: auto; width: 27cqw; top: calc(24cqw + 90px); }
+    .hl li { margin-bottom: 6px; }
+  }
 
-  /* 拼貼區的元素 */
-  .el { position: absolute; cursor: grab; user-select: none; touch-action: none; will-change: transform; transform: translateZ(0); }
-  .el.dragging { cursor: grabbing; z-index: 900 !important; }
-  .el .del { position: absolute; top: -10px; right: -10px; width: 22px; height: 22px; border-radius: 50%; border: none;
-             background: #8a3b2b; color: #fff; font-size: 14px; line-height: 22px; cursor: pointer; display: none; z-index: 5; }
-  .el:hover .del { display: block; }
-  [contenteditable] { cursor: text; outline: none; user-select: text; }
-  [contenteditable]:focus { background: var(--soft); border-radius: 3px; }
+  /* things glued on the page; dragging only touches transform */
+  .el { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .el.drag { cursor: grabbing; z-index: 20; will-change: transform; }
+  .el [contenteditable] { user-select: text; -webkit-user-select: text; min-height: 1.4em; }
+  .el .del {
+    position: absolute; right: -10px; top: -10px; z-index: 3; width: 24px; height: 24px; border: 0; border-radius: 50%;
+    background: var(--tomato); color: #fff; font: 700 15px/22px sans-serif; cursor: pointer; opacity: 0; transition: opacity .15s;
+  }
+  .el:hover > .del, .el:focus-within > .del { opacity: 1; }
+  @media (hover: none) { .el > .del { opacity: .55; } }
+  .tape { position: absolute; left: 50%; top: -11px; width: 84px; height: 21px; margin-left: -42px; transform: rotate(-3deg);
+          background: repeating-linear-gradient(115deg, rgba(255,255,255,.34) 0 5px, transparent 5px 12px), var(--t, var(--butter)); opacity: .88; filter: url(#cp-crayon); }
+  /* paper scraps are coloured in with crayon, so the page shows through the strokes */
+  .card, .note { isolation: isolate; }
+  .card::before, .note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--n, var(--card)); border-radius: inherit; filter: url(#cp-crayon); }
 
-  .tape::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(-4deg);
-                  background: var(--tape);
-                  clip-path: polygon(0 10%, 4% 0, 8% 12%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 90%, 0 100%, 3% 50%); }
+  .note { width: calc(198px + var(--grow)); margin-left: calc(var(--grow) / -2); padding: 18px 14px 12px; border-radius: 6px 10px 16px 7px; font-size: 18px; line-height: 1.5; }
+  .note small { display: block; font: 400 13px/1.2 var(--type); color: var(--soft); margin-bottom: 4px; }
+  .note.wide { width: calc(270px + var(--grow)); font-size: 20px; }
+  .stampcard { width: 146px; padding: 9px 9px 7px; background: var(--card); text-align: center; filter: drop-shadow(0 2px 3px rgba(70,50,20,.25)); }
+  .stampcard svg { display: block; width: 128px; height: 108px; overflow: visible; }
+  .stampcard .edge { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .stampcard b { display: block; margin-top: 7px; font: 400 18px/1.15 var(--hand); }
+  .stampcard small { display: block; margin-top: 2px; font: 400 10.5px/1.2 var(--type); color: var(--soft); overflow: hidden; text-overflow: ellipsis; }
+  .ticket { width: 172px; height: 92px; display: flex; color: var(--ink); isolation: isolate; }
+  .ticket::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--k); border-radius: 10px; filter: url(#cp-crayon); }
+  .ticket .main { flex: 1; min-width: 0; margin: 8px 0 8px 8px; padding: 9px 8px; background: rgba(255,253,246,.93); border-radius: 5px 0 0 5px; }
+  .ticket em { display: block; font: 400 11px/1 var(--type); color: var(--soft); }
+  .ticket b { display: block; margin: 7px 0 6px; font: 700 14px/1.12 "Playfair Display", serif; overflow: hidden; max-height: 32px; }
+  .ticket span { font: 400 11px/1 var(--type); }
+  .ticket .side { width: 34px; margin: 8px 8px 8px 0; background: rgba(255,253,246,.93); border-left: 2px dashed var(--k); border-radius: 0 5px 5px 0; display: grid; place-items: center; }
+  .ticket .side span { writing-mode: vertical-rl; }
+  .meals { width: 248px; padding: 18px 18px 14px; border-radius: 4px 12px 5px 10px; }
+  .meals h2, .route h2 { font: 400 21px/1 var(--hand); margin-bottom: 8px; }
+  .meals .m { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 2px dashed #d8c9a6; font-size: 17px; }
+  .meals .m i { font-style: normal; color: var(--soft); flex: none; }
+  .meals .m div { flex: 1; min-width: 0; }
+  .route { width: 236px; padding: 14px 12px 10px; border-radius: 5px 10px 4px 12px; }
+  .route svg { display: block; width: 212px; }
+  .polaroid { width: 196px; padding: 11px 11px 34px; border-radius: 2px; }
+  .polaroid .frame { display: grid; place-items: center; height: 164px; cursor: pointer; overflow: hidden; background: #E6D9BA; color: var(--soft); font-size: 16px; position: relative; }
+  .polaroid .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .polaroid .frame svg { width: 74px; height: auto; opacity: .85; }
+  .polaroid .frame input { display: none; }
+  .tag { padding: 7px 20px 9px 16px; font-size: 19px; isolation: isolate; color: #fff; }
+  .tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--k); border-radius: 5px 16px 16px 5px; filter: url(#cp-crayon); }
+  .entry { padding: 8px 18px; border: 4px double var(--accent); border-radius: 8px; color: var(--accent); text-align: center; font: 400 18px/1.25 var(--type); background: rgba(255,255,255,.4); }
+  .entry small { display: block; font-size: 11px; letter-spacing: .2em; }
 
-  .stamp { padding: 9px; width: 170px;
-           background: radial-gradient(circle, transparent 0 4.5px, var(--card) 5px) -8px -8px / 16px 16px;
-           filter: drop-shadow(0 2px 3px rgba(0,0,0,.16)); }
-  .stamp .inner { background: var(--card); border: 1px solid rgba(0,0,0,.07); padding: 10px 8px 8px; text-align: center; position: relative; }
-  .stamp svg { width: 78px; height: 78px; stroke: var(--accent); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .stamp .name { font-weight: 700; font-size: 14px; margin-top: 2px; }
-  .stamp .en { font-size: 10px; color: var(--muted); }
-  .stamp .num { position: absolute; top: 6px; left: 8px; font: 700 11px sans-serif; color: var(--accent); }
+  .turn { position: fixed; z-index: 4; left: 0; right: 0; bottom: 10px; pointer-events: none; display: flex; justify-content: center; align-items: center; gap: 18px; font: 400 16px/1 var(--type); color: var(--soft); }
+  .turn button { pointer-events: auto; }
+  .chrome { transition: opacity .5s; }
+  body.opening .chrome { opacity: 0; }
 
-  .note { width: 230px; padding: 16px 16px 12px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
-  .note .body { font-size: 16px; line-height: 1.7; min-height: 44px; white-space: pre-line;
-                background: repeating-linear-gradient(transparent 0 26px, color-mix(in srgb, var(--accent) 22%, transparent) 26px 27px); }
-  .note .label { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  body.preview .chrome, body.preview .del { display: none; }
+  body.preview .el { cursor: default; }
 
-  .ticket { display: flex; width: 236px; height: 86px; color: #4a3a22;
-            background: radial-gradient(circle at 170px 0, transparent 9px, #f4ead6 9.5px) top / 100% 51% no-repeat,
-                        radial-gradient(circle at 170px 100%, transparent 9px, #f4ead6 9.5px) bottom / 100% 51% no-repeat;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
-  .ticket .main { width: 170px; padding: 9px 12px; border-right: 2px dashed rgba(122,90,43,.4); }
-  .ticket .main b { display: block; font-size: 10px; letter-spacing: .25em; color: #a0773e; }
-  .ticket .main .t-name { font-weight: 700; font-size: 12px; margin-top: 4px; }
-  .ticket .main .t-date { font-size: 11px; margin-top: 5px; }
-  .ticket .side { flex: 1; display: grid; place-items: center; font: 700 17px sans-serif; color: #8a5a2b; writing-mode: vertical-rl; }
-
-  .meals { width: 210px; padding: 14px 16px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
-  .meals h4 { margin: 0 0 6px; font-size: 12px; color: var(--accent); letter-spacing: .15em; }
-  .meals ul { margin: 0; padding: 0; }
-  .meals li { list-style: none; display: flex; gap: 8px; font-size: 13px; margin: 5px 0; }
-  .meals li .memo { color: var(--muted); min-width: 40px; }
-
-  .route { width: 260px; padding: 12px; background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.1); }
-  .route h4 { margin: 0 0 4px; font-size: 11px; letter-spacing: .2em; color: var(--accent); }
-  .route svg { width: 236px; height: 170px; background: radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 12px 12px; }
-
-  .film { padding: 18px 14px; background: #1f1f1f; display: flex; gap: 10px; width: max-content; }
-  .film::before, .film::after { content: ""; position: absolute; left: 6px; right: 6px; height: 8px;
-                                background: repeating-linear-gradient(90deg, #f4f1ea 0 8px, transparent 8px 18px); }
-  .film::before { top: 5px; } .film::after { bottom: 5px; }
-  .frame { width: 140px; height: 100px; background: #3a3a3a; display: grid; place-items: center; color: #aaa; font-size: 12px;
-           cursor: pointer; overflow: hidden; }
-  .frame img { width: 100%; height: 100%; object-fit: cover; }
-  .frame input { display: none; }
-
-  .sticker-label { padding: 5px 12px; background: var(--accent); color: #fff; font-weight: 700; border-radius: 2px; transform: rotate(-3deg); }
-  .sticker-star svg, .sticker-heart svg { width: 50px; height: 50px; }
-  .mini-stamp { color: var(--accent); border: 2px solid currentColor; border-radius: 8px; padding: 4px 12px; text-align: center;
-                font: 800 18px/1.2 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; opacity: .85; }
-
-  /* 蠟筆貼紙（crayon-pantry 風格） */
-  .cp-title  { font-family: 'Yellowtail', 'Brush Script MT', cursive; }
-  .cp-label  { font-family: 'Gochi Hand', 'Comic Sans MS', cursive; }
-  .cp-type   { font-family: 'Special Elite', 'Courier New', monospace; }
-  .cp-script { font-family: 'Homemade Apple', cursive; }
-  .cp-ticket { font-family: 'Playfair Display', Georgia, serif; }
-  .crayon svg { display: block; }
-  #tray { position: fixed; top: 58px; right: 20px; z-index: 1100; width: 360px; max-height: 70vh; overflow-y: auto; background: #F8F7F3;
-          border-radius: 16px 20px 14px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px; display: none;
-          background-image: radial-gradient(#d9d3c6 1px, transparent 1.2px); background-size: 16px 16px; }
-  #tray.open { display: block; }
-  #tray h4 { margin: 0 0 10px; font-family: "Gochi Hand", cursive; font-weight: 400; font-size: 22px; }
-  #tray .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  #tray button.item { border: 1.5px dashed #d9d3c6; border-radius: 12px 9px 13px 10px; background: #fff; padding: 6px; cursor: pointer; height: 96px;
-                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-                      font: 14px "Gochi Hand", cursive; color: var(--muted); transition: transform .15s; }
-  #tray button.item:hover { transform: rotate(-2deg) scale(1.04); }
-  #tray button.item:hover { border-color: var(--accent); }
-  #tray button.item svg { max-width: 90px; max-height: 62px; width: auto; height: auto; }
-  /* the book cover from the homepage swings open on arrival */
-  #bookCover { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; color: #fff;
-               font-family: "Gochi Hand", cursive; font-size: 40px; text-align: center; transform-origin: left center;
-               transition: transform .9s cubic-bezier(.5,0,.2,1), opacity .9s ease-in; backface-visibility: hidden; }
-  #bookCover.open { transform: perspective(1600px) rotateY(-100deg); opacity: 0; }
-  @media print { #toolbar, #tray, .del { display: none !important; } body { background: #fff; } #page { margin: 0 auto; box-shadow: none; } }
+  @media (max-width: 899px) {
+    .tray { right: 8px; width: calc(100vw - 16px); }
+    #trayIn { padding: 14px 14px 12px; }
+    #shelf { left: 8px; width: auto; max-width: calc(100vw - 16px); }
+    #shelfIn { gap: 12px; padding: 16px 14px; }
+    .book { width: calc(50% - 6px); }
+    .bar { gap: 8px; padding: 0 10px; overflow-x: auto; }
+    .cbtn { font-size: 15px; padding: 7px 12px 8px; flex: none; }
+  }
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .chrome, .del { display: none !important; }
+    #book { --bx: 0px !important; --bt: 0px !important; --bb: 0px !important; }
+    #desk, #stage, #book { position: static !important; width: auto !important; height: auto !important; transform: none !important; overflow: visible !important; }
+    .spread { position: relative; visibility: visible; zoom: .84; break-after: page; break-inside: avoid; }
+    .spread:last-child { break-after: auto; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
 </style>
 </head>
 <body>
-<div id="toolbar">
-  <div class="group">主題色 <span id="swatches" class="group"></span><input type="color" id="customColor" title="自訂顏色"></div>
-  <div class="group">
-    <button data-add="stamp">入境章</button>
-    <button data-add="label">標籤</button>
-    <button data-add="note">便條</button>
-    <button data-add="star">星星</button>
-    <button data-add="heart">愛心</button>
-    <button id="trayBtn">蠟筆貼紙</button>
-  </div>
-  <div class="group"><button id="reset">重設拼貼區</button><button onclick="window.print()">列印</button></div>
-  <div class="group nav-group"><a class="nav home" href="index.html">回到地球</a><a class="nav" href="plan.html">規劃行程</a></div>
-</div>
+<header class="bar chrome">
+  <a class="cbtn" href="index.html">回到地球</a>
+  <a class="cbtn" style="--c:var(--orange)" href="plan.html">規劃行程</a>
+  <button class="cbtn" style="--c:var(--tomato)" id="shelfBtn" aria-expanded="false" aria-controls="shelf" hidden>其他手帳</button>
+  <span class="gap"></span>
+  <button class="cbtn" style="--c:var(--pink)" id="trayBtn" aria-expanded="false" aria-controls="tray">貼紙</button>
+  <label class="cbtn" style="--c:var(--olive)"><i class="chip"></i>更改主題色<input type="color" id="customColor" aria-label="更改主題色"></label>
+  <button class="cbtn plain" id="reset">重設</button>
+  <button class="cbtn plain" id="print">列印</button>
+</header>
 
-<div id="tray"><h4>蠟筆貼紙</h4><div class="items" id="trayItems"></div></div>
-<div id="page">
-  <header>
-    <div class="passport"><div class="row">ENTRY ・ 入境</div><div class="pp-city" id="ppCity"></div><div class="date" id="ppDate"></div></div>
-    <div class="titles"><h1 id="title"></h1><div class="meta" id="meta"></div><div id="aiTag"></div></div>
-  </header>
-  <div class="layout">
-    <aside>
-      <ol class="timeline" id="timeline"></ol>
-      <div id="highlights"></div>
-    </aside>
-    <div id="collage"></div>
-  </div>
-</div>
+<main id="desk"><div id="stage"><div id="book">
+  <div id="spreads"></div>
+</div></div></main>
 
-<script>
-// 蠟筆手帳風貼紙：沿用 crayon-pantry 的固定濾鏡、色盤和字型
+<nav class="turn chrome">
+  <button class="cbtn" id="prev">上一頁</button><span id="pageNo"></span><button class="cbtn" id="next">下一頁</button>
+</nav>
+<aside class="tray chrome" id="shelf" aria-label="其他手帳" hidden><div id="shelfIn"></div></aside>
+<aside class="tray chrome" id="tray" hidden><div id="trayIn"></div></aside>
+
+<script>// 蠟筆手帳風貼紙：沿用 crayon-pantry 的固定濾鏡、色盤和字型
 // 濾鏡參數和 crayon-pantry/templates/defs.svg 完全相同，只把 id 加上 cp- 前綴，避免和頁面其他元素撞名
 // 題材限定食物和日常小物，不畫人、動物、臉
 
@@ -220,7 +255,7 @@ const CP = {
   olive: "#7B9450", oliveD: "#61773C",
 };
 
-const CP_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+const CP_DEFS = `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs>
   <filter id="cp-crayon" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
@@ -264,6 +299,18 @@ function cpHatch(clipId, shape, color, w, h) {
     <g clip-path="url(#${clipId})" stroke="${color}" stroke-width="8" opacity=".3">${lines}<\/g>`;
 }
 function cpEsc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+// 填色蠟筆塊加斜線，大部分貼紙都由這兩種筆觸組成
+function cpFill(id, d, c, cd, w, h, attr = "") {
+  return `<g filter="url(#cp-crayon)"${attr}><path d="${d}" fill="${c}"/>${cpHatch(id, `<path d="${d}"/>`, cd, w, h)}<\/g>`;
+}
+function cpLine(color, inner, sw = 3, attr = "", filter = "cp-wobble") {
+  return `<g filter="url(#${filter})" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${attr}>${inner}<\/g>`;
+}
+function cpCircle(cx, cy, r) {
+  const k = r * .552;
+  return `M${cx} ${cy - r} C${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} C${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} C${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} C${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} Z`;
+}
 
 const CRAYON_STICKERS = [
   {
@@ -410,6 +457,184 @@ const CRAYON_STICKERS = [
         <text x="96" y="158" class="cp-title" font-size="72" fill="${CP.cobalt}">Voyage<\/text><\/g>
       <text x="24" y="176" class="cp-script" font-size="15" fill="${CP.olive}">little trips, big days<\/text>`,
   },
+  // ---------- 通用的旅行、手帳和日常小物（不限國家） ----------
+  {
+    id: "plane", name: "飛機", width: 125, viewBox: "0 0 240 190",
+    svg: () => `<g transform="rotate(-14 120 92)">
+        ${cpFill("cp-plane-w", "M118 84 L90 26 L112 24 L158 82 Z M118 100 L90 158 L112 160 L158 102 Z", CP.butter, CP.butterD, 240, 190)}
+        ${cpFill("cp-plane-t", "M46 84 L32 52 L46 50 L70 82 Z", CP.tomato, CP.tomatoD, 240, 190)}
+        ${cpFill("cp-plane-b", "M30 92 C30 80 60 78 120 78 L196 80 C214 82 222 88 222 92 C222 98 214 104 196 104 L60 106 C40 106 30 102 30 92 Z", CP.cobalt, CP.cobaltD, 240, 190)}
+        <g fill="${CP.paper}">${[150, 168, 186].map(x => `<rect x="${x}" y="86" width="9" height="8" rx="3"/>`).join("")}<\/g><\/g>
+      ${cpLine(CP.tomato, `<path d="M14 170 C50 186 80 150 120 172 C150 188 176 168 196 178" stroke-dasharray="9 9"/>`)}`,
+  },
+  {
+    id: "map", name: "摺頁地圖", width: 125, viewBox: "0 0 240 200",
+    svg: () => `${cpFill("cp-map-a", "M20 40 L86 24 L86 170 L20 186 Z M154 40 L220 24 L220 170 L154 186 Z", CP.butter, CP.butterD, 240, 200)}
+      ${cpFill("cp-map-b", "M86 24 L154 40 L154 186 L86 170 Z", CP.olive, CP.oliveD, 240, 200)}
+      ${cpLine(CP.tomato, `<path d="M40 160 C70 120 100 140 120 100 C140 70 170 92 190 66" stroke-dasharray="8 8"/>`, 4)}
+      ${cpLine(CP.tomato, `<path d="M186 46 l18 18 M204 46 l-18 18"/>`, 6)}`,
+  },
+  {
+    id: "compass", name: "指南針", width: 100, viewBox: "0 0 200 200",
+    svg: () => `${cpFill("cp-compass-r", cpCircle(100, 100, 82), CP.cobalt, CP.cobaltD, 200, 200)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(100, 102, 60)}" fill="${CP.paper}"/><\/g>
+      ${cpLine(CP.ink, `<path d="M100 48 v8 M100 148 v8 M48 102 h8 M144 102 h8"/>`)}
+      ${cpFill("cp-compass-n", "M100 50 L116 102 L84 102 Z", CP.tomato, CP.tomatoD, 200, 200)}
+      ${cpFill("cp-compass-s", "M84 102 L116 102 L100 154 Z", CP.ink, CP.cobalt, 200, 200)}
+      <text x="91" y="37" class="cp-label" font-size="22" fill="${CP.paper}" filter="url(#cp-grainText)">N<\/text>`,
+  },
+  {
+    id: "postcard", name: "明信片", width: 150, viewBox: "0 0 260 180",
+    svg: () => `<path d="M14 20 L246 14 L250 164 L18 168 Z" fill="${CP.paper}"/>
+      ${cpLine(CP.ink, `<path d="M14 20 L246 14 L250 164 L18 168 Z" stroke-width="2"/><path d="M140 40 L142 150" stroke-width="1.6"/><path d="M154 112 L232 110 M154 132 L232 130 M154 152 L220 150" stroke-width="1.6"/>`)}
+      ${cpFill("cp-postcard-s", "M194 28 L234 26 L236 76 L196 78 Z", CP.tomato, CP.tomatoD, 260, 180)}
+      ${cpLine(CP.cobalt, `<path d="${cpCircle(186, 76, 20)}"/><path d="M150 70 C160 62 170 78 180 70 M150 84 C160 76 170 92 180 84"/>`, 2.5)}
+      <text x="30" y="72" class="cp-script" font-size="19" fill="${CP.cobalt}" filter="url(#cp-grainText)">greetings<\/text>
+      <text x="44" y="108" class="cp-script" font-size="19" fill="${CP.cobalt}" filter="url(#cp-grainText)">from here<\/text>`,
+  },
+  {
+    id: "passport", name: "護照", width: 82, viewBox: "0 0 180 230",
+    svg: () => `${cpFill("cp-passport-c", "M24 20 L156 16 C162 16 166 20 166 26 L164 208 C164 214 160 216 154 216 L26 218 C20 218 16 214 16 208 L18 26 C18 22 20 20 24 20 Z", CP.cobalt, CP.cobaltD, 180, 230)}
+      <text x="91" y="60" text-anchor="middle" class="cp-type" font-size="17" fill="${CP.butter}" letter-spacing="2">PASSPORT<\/text>
+      ${cpLine(CP.butter, `<path d="${cpCircle(91, 122, 36)}"/><path d="M91 86 C70 104 70 140 91 158 C112 140 112 104 91 86 M55 122 H127 M60 104 H122 M60 140 H122"/><path d="M66 188 H116" stroke-width="4"/>`)}`,
+  },
+  {
+    id: "pin", name: "地點標記", width: 58, viewBox: "0 0 140 200",
+    svg: () => `${cpFill("cp-pin-c", "M70 186 C56 160 20 120 20 76 C20 44 42 22 70 22 C98 22 120 44 120 76 C120 120 84 160 70 186 Z", CP.tomato, CP.tomatoD, 140, 200)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(70, 74, 20)}" fill="${CP.paper}"/><\/g>`,
+  },
+  {
+    id: "polaroid", name: "拍立得", width: 110, viewBox: "0 0 200 232",
+    svg: () => `<path d="M14 14 L186 10 L190 216 L16 220 Z" fill="#FFFEFA"/>
+      ${cpLine(CP.ink, `<path d="M14 14 L186 10 L190 216 L16 220 Z"/>`, 1.6, ' opacity=".55"')}
+      ${cpFill("cp-polaroid-s", "M28 28 L174 26 L176 166 L30 168 Z", CP.cobalt, CP.cobaltD, 200, 232)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(138, 66, 18)}" fill="${CP.butter}"/><\/g>
+      ${cpFill("cp-polaroid-h", "M30 168 L30 132 C60 100 90 110 112 132 C132 112 160 104 176 124 L176 166 Z", CP.olive, CP.oliveD, 200, 232)}
+      <text x="40" y="202" class="cp-script" font-size="16" fill="${CP.ink}" filter="url(#cp-grainText)">best day<\/text>`,
+  },
+  {
+    id: "pushpin", name: "大頭針", width: 44, viewBox: "0 0 120 160",
+    svg: () => `${cpLine(CP.ink, `<path d="M60 84 L62 150"/>`, 4)}
+      ${cpFill("cp-pushpin-c", "M32 40 C30 18 90 18 88 40 L78 58 L96 72 C98 88 22 88 24 72 L42 58 Z", CP.tomato, CP.tomatoD, 120, 160)}
+      ${cpLine(CP.paper, `<path d="M46 36 C50 30 56 28 62 28"/>`, 4)}`,
+  },
+  {
+    id: "washi", name: "紙膠帶（粉）", width: 150, viewBox: "0 0 240 70",
+    svg: () => cpFill("cp-washi-c", "M10 14 L16 22 L8 30 L16 38 L8 46 L14 56 L228 54 L234 46 L226 38 L234 30 L226 22 L232 14 Z", CP.pink, CP.paper, 240, 70, ' opacity=".88"'),
+  },
+  {
+    id: "washi-blue", name: "紙膠帶（藍點）", width: 150, viewBox: "0 0 240 70",
+    svg: () => `${cpFill("cp-washib-c", "M10 14 L16 22 L8 30 L16 38 L8 46 L14 56 L228 54 L234 46 L226 38 L234 30 L226 22 L232 14 Z", CP.cobalt, CP.cobaltD, 240, 70, ' opacity=".85"')}
+      <g fill="${CP.butter}">${[36, 72, 108, 144, 180, 210].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 26 : 42}" r="5"/>`).join("")}<\/g>`,
+  },
+  {
+    id: "clip", name: "迴紋針", width: 32, viewBox: "0 0 80 190",
+    svg: () => cpLine(CP.cobalt, `<path d="M40 46 L40 140 C40 154 22 154 22 140 L22 30 C22 6 62 6 62 30 L62 150 C62 176 10 176 10 150 L10 60"/>`, 6),
+  },
+  {
+    id: "heart", name: "愛心", width: 58, viewBox: "0 0 140 130",
+    svg: () => cpFill("cp-heart-c", "M70 118 C40 96 10 72 12 44 C14 20 44 10 62 28 L70 38 L78 28 C96 10 126 20 128 44 C130 72 100 96 70 118 Z", CP.pink, CP.pinkD, 140, 130),
+  },
+  {
+    id: "sparkle", name: "閃光", width: 40, viewBox: "0 0 100 100",
+    svg: () => cpFill("cp-sparkle-c", "M50 6 C54 38 62 46 94 50 C62 54 54 62 50 94 C46 62 38 54 6 50 C38 46 46 38 50 6 Z", CP.butter, CP.butterD, 100, 100),
+  },
+  {
+    id: "arrow", name: "手繪箭頭", width: 90, viewBox: "0 0 200 100",
+    svg: () => cpLine(CP.tomato, `<path d="M12 74 C50 22 120 20 170 52 M146 32 L172 54 L144 68"/>`, 5),
+  },
+  {
+    id: "cup", name: "咖啡杯", width: 88, viewBox: "0 0 200 180",
+    svg: () => `${cpLine(CP.cobalt, `<path d="M148 86 C178 84 178 124 144 120"/>`, 10, "", "cp-crayon")}
+      ${cpFill("cp-cup-c", "M40 70 L152 70 C152 120 132 150 96 150 C60 150 40 120 40 70 Z", CP.cobalt, CP.cobaltD, 200, 180)}
+      ${cpFill("cp-cup-s", "M18 156 C18 146 174 146 174 156 C174 168 18 168 18 156 Z", CP.butter, CP.butterD, 200, 180)}
+      ${cpLine(CP.orange, `<path d="M78 56 C68 44 88 36 78 22 M100 58 C90 44 110 34 100 16 M122 56 C112 44 132 36 122 22"/>`)}`,
+  },
+  {
+    id: "bottle", name: "水壺", width: 46, viewBox: "0 0 120 240",
+    svg: () => `${cpFill("cp-bottle-k", "M44 14 L76 14 L78 40 L42 40 Z", CP.ink, CP.cobalt, 120, 240)}
+      ${cpFill("cp-bottle-c", "M38 44 L82 44 C96 56 98 70 98 86 L96 214 C96 224 90 228 80 228 L40 228 C30 228 24 224 24 214 L22 86 C22 70 24 56 38 44 Z", CP.cobalt, CP.cobaltD, 120, 240)}
+      ${cpLine(CP.paper, `<path d="M30 104 C44 96 56 112 70 104 C80 98 88 104 92 102"/><path d="M36 130 L36 196" stroke-width="5"/>`, 4)}`,
+  },
+  {
+    id: "backpack", name: "背包", width: 92, viewBox: "0 0 200 230",
+    svg: () => `${cpLine(CP.oliveD, `<path d="M78 46 C78 18 122 18 122 46"/>`, 10, "", "cp-crayon")}
+      ${cpFill("cp-backpack-c", "M40 70 C40 40 160 40 160 70 L164 196 C164 210 154 214 140 214 L60 214 C46 214 36 210 36 196 Z", CP.olive, CP.oliveD, 200, 230)}
+      ${cpFill("cp-backpack-p", "M58 130 L142 128 L144 196 L58 198 Z", CP.butter, CP.butterD, 200, 230)}
+      ${cpLine(CP.oliveD, `<path d="M58 150 L144 148"/><path d="M100 150 L100 168" stroke-width="6"/>`)}
+      ${cpLine(CP.paper, `<path d="M56 84 C80 76 120 76 144 84"/>`)}`,
+  },
+  {
+    id: "umbrella", name: "雨傘", width: 96, viewBox: "0 0 220 230",
+    svg: () => `${cpLine(CP.orangeD, `<path d="M110 108 L110 194 C110 214 82 214 82 194"/>`, 7)}
+      ${cpFill("cp-umbrella-c", "M14 112 C20 50 70 20 110 20 C150 20 200 50 206 112 C192 100 176 100 162 112 C148 100 128 100 110 112 C92 100 72 100 58 112 C44 100 28 100 14 112 Z", CP.tomato, CP.tomatoD, 220, 230)}
+      ${cpLine(CP.paper, `<path d="M110 24 C80 50 64 80 58 110 M110 24 L110 110 M110 24 C140 50 156 80 162 110"/>`)}`,
+  },
+  {
+    id: "sunglasses", name: "太陽眼鏡", width: 112, viewBox: "0 0 240 120",
+    svg: () => `${cpLine(CP.ink, `<path d="M104 48 C114 36 126 36 136 48 M22 44 L6 34 M218 44 L234 34"/>`, 5)}
+      ${cpFill("cp-sun-l", "M20 40 L106 38 C108 70 96 94 64 94 C30 94 18 70 20 40 Z M134 38 L220 40 C222 70 210 94 176 94 C144 94 132 70 134 38 Z", CP.ink, CP.cobalt, 240, 120)}
+      ${cpLine(CP.paper, `<path d="M38 54 L54 48 M152 54 L168 48"/>`, 4)}`,
+  },
+  {
+    id: "hat", name: "草帽", width: 112, viewBox: "0 0 240 150",
+    svg: () => `${cpFill("cp-hat-b", "M10 104 C10 82 230 82 230 104 C230 126 10 126 10 104 Z", CP.butter, CP.butterD, 240, 150)}
+      ${cpFill("cp-hat-c", "M62 98 C60 50 82 30 120 30 C158 30 180 50 178 98 Z", CP.butter, CP.butterD, 240, 150)}
+      ${cpFill("cp-hat-r", "M62 78 L178 78 L178 98 L62 98 Z", CP.tomato, CP.tomatoD, 240, 150)}`,
+  },
+  {
+    id: "sneaker", name: "球鞋", width: 112, viewBox: "0 0 240 150",
+    svg: () => `${cpFill("cp-sneaker-u", "M20 112 L24 52 C24 40 40 36 56 42 C76 50 92 60 110 66 L170 80 C200 86 222 96 224 114 Z", CP.tomato, CP.tomatoD, 240, 150)}
+      ${cpFill("cp-sneaker-s", "M14 112 L230 112 C232 128 222 136 210 136 L26 136 C16 136 12 126 14 112 Z", CP.butter, CP.butterD, 240, 150)}
+      ${cpLine(CP.paper, `<path d="M60 52 L72 70 M76 58 L88 76 M92 64 L102 82"/><path d="M120 86 C140 98 164 102 196 100"/>`, 4)}`,
+  },
+  {
+    id: "key", name: "鑰匙", width: 92, viewBox: "0 0 220 110",
+    svg: () => `${cpFill("cp-key-c", cpCircle(50, 55, 36) + " M84 46 L204 44 L206 64 L190 64 L190 82 L174 82 L174 64 L160 64 L160 76 L146 76 L146 64 L84 64 Z", CP.butter, CP.butterD, 220, 110)}
+      <g filter="url(#cp-crayon)"><path d="${cpCircle(46, 55, 13)}" fill="${CP.paper}"/><\/g>`,
+  },
+  {
+    id: "headphones", name: "耳機", width: 88, viewBox: "0 0 200 190",
+    svg: () => `${cpLine(CP.cobalt, `<path d="M40 118 L40 92 C40 20 160 20 160 92 L160 118"/>`, 14, "", "cp-crayon")}
+      ${cpFill("cp-head-c", "M22 104 C22 92 52 92 54 104 L56 156 C56 168 24 168 22 156 Z M146 104 C148 92 178 92 178 104 L176 156 C176 168 144 168 144 156 Z", CP.tomato, CP.tomatoD, 200, 190)}
+      ${cpLine(CP.ink, `<path d="M92 128 L92 160 M92 128 L112 124 L112 154"/>`, 3)}
+      <g fill="${CP.ink}"><ellipse cx="88" cy="161" rx="6" ry="5"/><ellipse cx="108" cy="155" rx="6" ry="5"/><\/g>`,
+  },
+  {
+    id: "film", name: "底片", width: 100, viewBox: "0 0 200 180",
+    svg: () => `${cpFill("cp-film-s", "M108 70 L190 64 L192 124 L110 128 Z", CP.ink, CP.cobalt, 200, 180)}
+      <g fill="${CP.paper}">${[118, 136, 154, 172].map(x => `<rect x="${x}" y="72" width="8" height="7" rx="1"/><rect x="${x + 1}" y="112" width="8" height="7" rx="1"/>`).join("")}<\/g>
+      ${cpFill("cp-film-k", "M58 12 L82 12 L82 30 L58 30 Z M26 30 L114 28 L114 44 L26 46 Z M28 156 L116 154 L116 170 L28 172 Z", CP.ink, CP.cobalt, 200, 180)}
+      ${cpFill("cp-film-c", "M30 44 L112 42 L114 156 L32 158 Z", CP.orange, CP.orangeD, 200, 180)}
+      <text x="46" y="112" class="cp-type" font-size="26" fill="${CP.paper}">400<\/text>`,
+  },
+  {
+    id: "envelope", name: "信封", width: 100, viewBox: "0 0 220 160",
+    svg: () => `${cpFill("cp-env-c", "M16 24 L204 18 L208 140 L20 146 Z", CP.orange, CP.orangeD, 220, 160)}
+      ${cpLine(CP.paper, `<path d="M18 28 L110 92 L202 22 M22 142 L88 80 M206 136 L134 80"/>`, 4)}
+      ${cpFill("cp-env-h", "M110 108 C98 98 88 90 90 80 C92 72 104 70 110 78 C116 70 128 72 130 80 C132 90 122 98 110 108 Z", CP.tomato, CP.tomatoD, 220, 160)}`,
+  },
+  {
+    id: "sun", name: "太陽", width: 84, viewBox: "0 0 200 200",
+    svg: () => `${cpLine(CP.orange, Array.from({ length: 10 }, (_, i) => {
+        const a = i * Math.PI / 5, c = Math.cos(a), s = Math.sin(a);
+        return `<path d="M${(100 + c * 60).toFixed(1)} ${(100 + s * 60).toFixed(1)} L${(100 + c * 86).toFixed(1)} ${(100 + s * 86).toFixed(1)}"/>`;
+      }).join(""), 6)}
+      ${cpFill("cp-sunny-c", cpCircle(100, 100, 46), CP.butter, CP.butterD, 200, 200)}`,
+  },
+  {
+    id: "cloud", name: "雲", width: 96, viewBox: "0 0 220 140",
+    svg: () => `${cpFill("cp-cloud-c", "M40 120 C14 120 12 84 38 80 C36 52 72 42 88 60 C98 32 148 30 156 64 C186 58 206 92 184 118 C182 120 178 120 176 120 Z", CP.cobalt, CP.cobaltD, 220, 140)}
+      ${cpLine(CP.paper, `<path d="M56 98 C66 90 80 90 88 96"/>`)}`,
+  },
+];
+
+// 這幾張是第一版為慕尼黑做的，舊手帳還找得到，但不再放進貼紙欄
+const CP_HIDDEN = ["pretzel", "coffee", "lemon", "title-hello"];
+const CP_GROUPS = [
+  ["旅行", ["suitcase", "plane", "passport", "map", "compass", "pin", "ticket", "postcard", "camera"]],
+  ["手帳", ["polaroid", "washi", "washi-blue", "pushpin", "clip", "notes", "title-voyage", "star", "star-line", "heart", "sparkle", "arrow", "dots"]],
+  ["日常", ["croissant", "cup", "bottle", "backpack", "umbrella", "sunglasses", "hat", "sneaker", "key", "headphones", "film", "envelope", "sun", "cloud"]],
 ];
 
 function crayonStickerSVG(id, journal) {
@@ -473,105 +698,43 @@ function crayonFlagSVG(o) {
   return { svg, width: W / K * sc, height: H / K * sc, poleX: 5.3 * sc };
 }
 
+// ---------- 手帳本的尺寸和封面 ----------
+// 內容座標固定是 1200x740（左右各一頁），紙張再往外延伸到整個畫面
+const CP_BOOK = { w: 1200, h: 740 };
+function cpBookFit(vw, vh, bare) {
+  // 上面留給按鈕列，下面留給翻頁
+  const t = bare ? 0 : 64, b = bare ? 0 : 56, ah = vh - t - b;
+  const fit = Math.min(vw / (CP_BOOK.w + 24), ah / CP_BOOK.h, 1.6);
+  const scale = bare ? fit : Math.max(.62, fit);
+  const w = CP_BOOK.w * scale, h = CP_BOOK.h * scale;
+  const left = Math.max(0, (vw - w) / 2), top = t + Math.max(0, (ah - h) / 2);
+  return { scale, scroll: scale > fit, left, top, w, h, below: Math.max(b, vh - top - h) };
+}
+
+/* 闔起來的封面，鋪滿整個畫面，樣式和首頁手帳清單的蠟筆手帳本一樣 */
+function cpCoverHTML(o) {
+  return `<div style="position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;background:${CP.paper}">
+    <i style="position:absolute;inset:-12px;z-index:-1;background:${cpEsc(o.color)};filter:url(#cp-crayon)"><\/i>
+    <i style="position:absolute;left:0;top:0;bottom:0;width:5vw;background:rgba(30,30,30,.18);border-right:4px dashed rgba(248,247,243,.7)"><\/i>
+    <i style="position:absolute;right:4vw;top:0;bottom:0;width:18px;background:rgba(30,30,30,.6)"><\/i>
+    <div style="position:relative;isolation:isolate;max-width:70vw;padding:34px 48px 36px;color:${CP.ink};transform:rotate(-1.2deg);text-align:center">
+      <i style="position:absolute;inset:0;z-index:-1;background:#FCF5E4;border-radius:6px;filter:url(#cp-crayon)"><\/i>
+      <b style="display:block;font:400 46px/1.25 'Gochi Hand','Kaiti TC','BiauKai',cursive">${cpEsc(o.title || "")}<\/b>
+      <span style="display:block;margin-top:12px;font:400 21px/1.4 'Special Elite',monospace;color:#6b665c">${cpEsc([o.city, o.date].filter(Boolean).join("・"))}<\/span>
+    <\/div>
+  <\/div>`;
+}
 </script>
 <script>
-const J = {"id": "2027-01-12-s3-low-budget", "title": "小資預算", "city": "München", "city_en": "MUNICH", "date": "2027-01-12", "weekday": "星期二", "season": "winter", "theme_color": "#5b5f8a", "theme_presets": ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"], "start": {"name": "瑪利亞廣場與新市政廳", "lat": 48.1374, "lng": 11.5755}, "items": [{"kind": "place", "id": "marienplatz", "name": "瑪利亞廣場與新市政廳", "name_en": "Marienplatz & New Town Hall", "start": "08:00", "end": "08:30", "icon": "landmark", "price": 0, "lat": 48.1374, "lng": 11.5755, "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "frauenkirche", "name": "聖母教堂", "name_en": "Frauenkirche (Cathedral of Our Lady)", "start": "08:34", "end": "09:04", "icon": "church", "price": 0, "lat": 48.1386, "lng": 11.5736, "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "residenz", "name": "慕尼黑王宮博物館", "name_en": "Residenz Museum (Munich Residence)", "start": "10:00", "end": "12:00", "icon": "palace", "price": 10, "lat": 48.141, "lng": 11.5788, "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen", "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm", "ticket_note": null}, {"kind": "meal", "meal": "lunch", "name": "午餐", "start": "12:00", "end": "12:45"}, {"kind": "place", "id": "viktualienmarkt", "name": "穀物市場", "name_en": "Viktualienmarkt", "start": "12:57", "end": "13:42", "icon": "market", "price": 0, "lat": 48.1351, "lng": 11.5763, "gmap": "https://www.google.com/maps/search/?api=1&query=Viktualienmarkt%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "meal", "meal": "dinner", "name": "晚餐", "start": "18:00", "end": "19:00"}], "highlights": [], "diary": {"title": "冬日慕尼黑的一天", "intro": "今天的慕尼黑很冷，但走得很過癮", "entries": {"marienplatz": "一早先到瑪利亞廣場，冷風吹得臉都痛了，人還不多，拍照很順", "frauenkirche": "走進聖母教堂，安靜到不想出聲，抬頭看塔好高，心裡暖了一下", "residenz": "在王宮博物館待了兩小時，房間一間比一間華麗，腳都站痠了", "viktualienmarkt": "中午到穀物市場逛逛，攤位排得滿滿的，邊走邊吃超滿足"}, "outro": "晚餐的熱湯暖到心裡，今天真的很值得", "generated_by": "Claude（範例日記，可以直接修改）"}, "html": "2027-01-12-s3-low-budget.html"};
 document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
-const PREVIEW = new URLSearchParams(location.search).has("preview");
-const STORE_KEY = "journey-atlas:journal:" + J.id;
-const collage = document.getElementById("collage");
+const J = {"id": "2027-01-12-s3-low-budget", "title": "小資預算", "city": "München", "city_en": "MUNICH", "date": "2027-01-12", "weekday": "星期二", "season": "winter", "theme_color": "#5b5f8a", "theme_presets": ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"], "start": {"name": "瑪利亞廣場與新市政廳", "lat": 48.1374, "lng": 11.5755}, "items": [{"kind": "place", "id": "marienplatz", "name": "瑪利亞廣場與新市政廳", "name_en": "Marienplatz & New Town Hall", "start": "08:00", "end": "08:30", "icon": "landmark", "price": 0, "lat": 48.1374, "lng": 11.5755, "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "frauenkirche", "name": "聖母教堂", "name_en": "Frauenkirche (Cathedral of Our Lady)", "start": "08:34", "end": "09:04", "icon": "church", "price": 0, "lat": 48.1386, "lng": 11.5736, "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "residenz", "name": "慕尼黑王宮博物館", "name_en": "Residenz Museum (Munich Residence)", "start": "10:00", "end": "12:00", "icon": "palace", "price": 10, "lat": 48.141, "lng": 11.5788, "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen", "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm", "ticket_note": null}, {"kind": "meal", "meal": "lunch", "name": "午餐", "start": "12:00", "end": "12:45"}, {"kind": "place", "id": "viktualienmarkt", "name": "穀物市場", "name_en": "Viktualienmarkt", "start": "12:57", "end": "13:42", "icon": "market", "price": 0, "lat": 48.1351, "lng": 11.5763, "gmap": "https://www.google.com/maps/search/?api=1&query=Viktualienmarkt%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "meal", "meal": "dinner", "name": "晚餐", "start": "18:00", "end": "19:00"}], "highlights": [], "diary": {"title": "冬日慕尼黑的一天", "intro": "今天的慕尼黑很冷，但走得很過癮", "entries": {"marienplatz": "一早先到瑪利亞廣場，冷風吹得臉都痛了，人還不多，拍照很順", "frauenkirche": "走進聖母教堂，安靜到不想出聲，抬頭看塔好高，心裡暖了一下", "residenz": "在王宮博物館待了兩小時，房間一間比一間華麗，腳都站痠了", "viktualienmarkt": "中午到穀物市場逛逛，攤位排得滿滿的，邊走邊吃超滿足"}, "outro": "晚餐的熱湯暖到心裡，今天真的很值得", "generated_by": "Claude（範例日記，可以直接修改）"}, "html": "2027-01-12-s3-low-budget.html", "plan": "plans/2027-01-12-s3-low-budget.html"};
+const PARAMS = new URLSearchParams(location.search);
+const PREVIEW = PARAMS.has("preview");
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const KEY = "journey-atlas:journal:" + J.id;
+const OPENING_KEY = "journey-atlas:opening";
 if (PREVIEW) document.body.classList.add("preview");
 
-// ---------- opening transition from the homepage ----------
-(function openBook() {
-  let o = null;
-  try { o = JSON.parse(sessionStorage.getItem("journey-atlas:opening")); sessionStorage.removeItem("journey-atlas:opening"); } catch (_) {}
-  if (!o || PREVIEW || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = document.createElement("div");
-  c.id = "bookCover";
-  c.style.background = o.color;
-  c.textContent = o.title;
-  document.body.appendChild(c);
-  requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("open")));
-  c.addEventListener("transitionend", () => c.remove(), { once: true });
-  setTimeout(() => c.remove(), 1500);
-})();
-
-// ---------- 存檔（只存在這台電腦的瀏覽器） ----------
-function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
-let state = Object.assign({ pos: {}, text: {}, removed: [], added: [], photos: {}, color: null }, loadState());
-function save() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-  catch (e) { try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, state, { photos: {} }))); } catch (e2) {} }
-}
-
-function h(tag, cls, text) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-function editable(node, key, fallback) {
-  node.textContent = state.text[key] !== undefined ? state.text[key] : fallback;
-  if (!PREVIEW) {
-    node.contentEditable = "true";
-    node.spellcheck = false;
-    node.addEventListener("input", () => { state.text[key] = node.textContent; save(); });
-  }
-  return node;
-}
-
-// ---------- 主題色 ----------
-function setColor(c) {
-  document.documentElement.style.setProperty("--accent", c);
-  document.querySelectorAll(".swatch").forEach(s => s.classList.toggle("on", s.dataset.c === c));
-  document.getElementById("customColor").value = c;
-}
-const swatches = document.getElementById("swatches");
-(J.theme_presets || []).forEach(c => {
-  const b = h("button", "swatch");
-  b.style.background = c; b.dataset.c = c; b.title = c;
-  b.addEventListener("click", () => { state.color = c; setColor(c); save(); });
-  swatches.appendChild(b);
-});
-document.getElementById("customColor").addEventListener("input", (e) => { state.color = e.target.value; setColor(state.color); save(); });
-
-// ---------- 頁首 ----------
-const diary = J.diary || {};
-const d = new Date(J.date + "T00:00:00");
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-document.getElementById("ppCity").textContent = J.city.toUpperCase();
-document.getElementById("ppDate").textContent = `${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-document.getElementById("meta").textContent = `${J.date}（${J.weekday}）・${J.city}`;
-editable(document.getElementById("title"), "title", diary.title || J.title);
-if (diary.generated_by) document.getElementById("aiTag").appendChild(h("span", "ai", "範例日記（AI 生成，可以直接修改）"));
-
-// ---------- 左邊：固定的時間軸 ----------
-const timeline = document.getElementById("timeline");
-J.items.forEach(item => {
-  const li = h("li", item.kind);
-  li.appendChild(h("span", "t", item.start));
-  li.appendChild(h("span", "dot"));
-  const body = h("div", "body");
-  body.appendChild(h("div", "name", item.name));
-  if (item.kind === "place") {
-    body.appendChild(h("div", "en", `${item.name_en}・到 ${item.end}`));
-  } else {
-    body.appendChild(h("div", "en", `到 ${item.end}`));
-  }
-  li.appendChild(body);
-  timeline.appendChild(li);
-});
-if (J.highlights && J.highlights.length) {
-  const box = h("div", "side-box");
-  box.appendChild(h("h4", "", "行程重點"));
-  const ul = h("ul");
-  J.highlights.forEach(t => ul.appendChild(h("li", "", t)));
-  box.appendChild(ul);
-  document.getElementById("highlights").appendChild(box);
-}
-
-// ---------- 右邊：自由拼貼區 ----------
 const ICONS = {
   church: '<path d="M46 8v14M40 14h12M46 22l-14 16v46h28V38z"/><path d="M32 84h28M40 84V64a6 6 0 0 1 12 0v20"/><path d="M60 50l16 10v24H60"/>',
   palace: '<path d="M14 84h64M20 84V46h52v38M46 46V30M46 30c-8 0-12-6-12-12 6 0 12 4 12 4s6-4 12-4c0 6-4 12-12 12z"/><path d="M30 84V64h8v20M54 84V64h8v20M20 46l26-12 26 12"/>',
@@ -584,212 +747,579 @@ const ICONS = {
   landmark: '<path d="M18 84V40h56v44M12 84h68M30 40V26h32v14M46 26V12"/><circle cx="46" cy="33" r="4"/><path d="M30 84V60h10v24M52 84V60h10v24"/>',
 };
 
-function place(el, key, x, y, rot) {
-  el.dataset.key = key;
-  const p = state.pos[key] || [x, y, rot || 0];
-  el.style.left = p[0] + "px"; el.style.top = p[1] + "px";
-  el.style.transform = `translate3d(0,0,0) rotate(${p[2]}deg)`; el.dataset.rot = p[2];
-  if (!PREVIEW) {
-    const del = h("button", "del", "×");
-    del.title = "刪除";
-    del.addEventListener("click", (ev) => {
-      ev.stopPropagation(); el.remove();
-      state.added = state.added.filter(a => a.key !== key);
-      if (!state.removed.includes(key)) state.removed.push(key);
-      save(); grow();
-    });
-    el.appendChild(del);
-    drag(el);
+// ---------- 存檔（只存在自己的瀏覽器） ----------
+const LAYOUT = 2;   // 2 = 攤開的書；1 是舊的長條拼貼區，座標不能共用
+function loadState() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
+  s = Object.assign({ pos: {}, text: {}, removed: [], added: [], photos: {}, color: null }, s);
+  if (s.layout !== LAYOUT) {
+    if (Object.keys(s.pos).length) s.posV1 = s.pos;
+    s.pos = {};
+    s.added.forEach((a, i) => { a.spread = 0; a.x = 660 + (i % 5) * 96; a.y = 560 + (i % 3) * 40; });
+    s.layout = LAYOUT;
   }
-  collage.appendChild(el);
-  return el;
+  return s;
 }
+let state = loadState();
+function save() {
+  if (PREVIEW) return;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (_) {
+    // 照片太大存不下時，至少保住文字和位置
+    try { localStorage.setItem(KEY, JSON.stringify({ ...state, photos: {} })); } catch (_) {}
+  }
+}
+
+// ---------- 小工具 ----------
+const $ = id => document.getElementById(id);
+function h(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function editable(node, key, fallback) {
+  node.textContent = state.text[key] ?? fallback;
+  if (!PREVIEW) {
+    node.contentEditable = "true";
+    node.spellcheck = false;
+    node.addEventListener("input", () => { state.text[key] = node.textContent; save(); });
+  }
+  return node;
+}
+function svgBox(cls, html) { const d = h("div", cls); d.innerHTML = html; return d; }
+function tape(color) { const t = h("i", "tape"); if (color) t.style.setProperty("--t", color); return t; }
+const places = J.items.filter(i => i.kind === "place");
+const meals = J.items.filter(i => i.kind === "meal");
+const diary = J.diary || { entries: {} };
+const entries = diary.entries || {};
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const [yy, mm, dd] = J.date.split("-");
+const DATE_EN = `${dd} ${MONTHS[+mm - 1]} ${yy}`;
+const located = p => p && p.lat != null && p.lng != null;
+
+// ---------- 主題色 ----------
+function applyColor(c) {
+  document.documentElement.style.setProperty("--accent", c);
+  // 標題用同色加深，淺色主題也看得清楚
+  document.documentElement.style.setProperty("--accent-d", `color-mix(in srgb, ${c} 62%, #1E1E1E)`);
+  $("customColor").value = c;
+}
+const themeColor = () => state.color || J.theme_color;
+
+// ---------- 入境章 ----------
+function passportStamp() {
+  const city = J.city_en || J.city, size = Math.min(27, 190 / Math.max(city.length, 5));
+  return svgBox("pass", `<svg viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="pass-top" d="M28 100 A72 72 0 0 1 172 100"/><path id="pass-low" d="M21 100 A79 79 0 0 0 179 100"/></defs>
+    <path d="${cpCircle(100, 100, 94)}" fill="var(--accent)" opacity=".13" filter="url(#cp-crayon)"/>
+    <g filter="url(#cp-wobble)" fill="none" stroke="var(--accent)" stroke-linecap="round">
+      <path d="${cpCircle(100, 100, 94)}" stroke-width="5"/><path d="${cpCircle(100, 100, 62)}" stroke-width="2.5" stroke-dasharray="1 7"/>
+      <path d="M22 78H178M22 124H178" stroke-width="3"/></g>
+    <path d="M18 80H182V122H18Z" fill="var(--accent)" filter="url(#cp-crayon)"/>
+    <g text-anchor="middle" fill="var(--accent)">
+      <text class="cp-type" font-size="15" letter-spacing="2"><textPath href="#pass-top" startOffset="50%">JOURNEY ATLAS</textPath></text>
+      <text class="cp-label" x="100" y="71" font-size="25" letter-spacing="3">ENTRY</text>
+      <text class="cp-label" x="100" y="110" font-size="${size}" letter-spacing="2" fill="#fff">${cpEsc(city)}</text>
+      <text class="cp-type" x="100" y="146" font-size="14.5">${DATE_EN}</text>
+      <path d="M70 166l8-4 22 2 12-10 7 1-5 12 12 4-1 4-14 1-8 10-5-1 2-11-27-4z" transform="translate(6 -4)" filter="url(#cp-wobble)"/>
+    </g></svg>`);
+}
+
+// ---------- 貼在頁面上的東西 ----------
+const spreads = [];
+const size = el => [el.offsetWidth || 150, el.offsetHeight || 120];
+// 存檔的位置永遠是 1200 寬的標準座標，畫面較寬時由 CSS 用 --bx 往兩側展開
+let fit = cpBookFit(innerWidth, innerHeight, PREVIEW);
+const sideRoom = () => fit.left / fit.scale;
+const clampTo = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+function baseWidth(el) {
+  return size(el)[0] - (el.classList.contains("note") ? Math.min(sideRoom() * .35, 130) : 0);
+}
+function moveTo(el) {
+  const w = baseWidth(el), spread = 2 * (el._x + w / 2 - 600) / (1200 - w);
+  el.style.left = `calc(${el._x}px + var(--bx) * ${spread.toFixed(5)})`;
+  el.style.top = el._y + "px";
+  el.style.transform = `translate3d(0,0,0) rotate(${el._r}deg)`;
+}
+function place(el, key, si, x, y, rot) {
+  const p = state.pos[key] || [x, y, rot];
+  el.classList.add("el");
+  el.dataset.key = key;
+  spreads[si].layer.append(el);
+  const ht = size(el)[1];
+  el._x = clampTo(p[0], -10, 1210 - baseWidth(el));
+  el._y = clampTo(p[1], -10, 750 - ht);
+  el._r = p[2] ?? 0;
+  moveTo(el);
+  if (PREVIEW) return;
+  const del = h("button", "del", "×");
+  del.title = "刪除";
+  del.setAttribute("aria-label", "刪除");
+  del.onclick = () => {
+    if (state.added.some(a => a.key === key)) state.added = state.added.filter(a => a.key !== key);
+    else state.removed.push(key);
+    delete state.pos[key];
+    el.remove();
+    save();
+  };
+  el.append(del);
+  drag(el);
+}
+// 拖曳時只改 transform，放開才寫回 left/top
+// the matching stop on the one-day itinerary page
+const planHref = it => J.plan && !PREVIEW ? J.plan + (it ? "#stop-" + (it.id || it.meal) : "") : "";
 
 function drag(el) {
-  let sx, sy, ox, oy, moving = false;
-  el.addEventListener("pointerdown", (ev) => {
-    if (ev.target.closest("[contenteditable], button, input, .frame")) return;
-    moving = true; sx = ev.clientX; sy = ev.clientY;
-    ox = parseFloat(el.style.left); oy = parseFloat(el.style.top);
-    el.classList.add("dragging"); el.setPointerCapture(ev.pointerId);
+  // mouse clicks on links are handled on pointerup, so a drag never opens the page; keyboard still works
+  el.addEventListener("click", e => { if (e.detail && e.target.closest("a")) e.preventDefault(); });
+  el.addEventListener("dragstart", e => e.preventDefault());
+  el.addEventListener("pointerdown", e => {
+    if (e.button || turning || e.target.closest("[contenteditable], button, input, .frame")) return;
+    e.preventDefault();
+    document.activeElement?.blur?.();
+    el.setPointerCapture(e.pointerId);
+    el.classList.add("drag");
+    const sx = e.clientX, sy = e.clientY, link = e.target.closest("a");
+    let far = false;
+    const [w, ht] = size(el), left = el.offsetLeft, bx = sideRoom();
+    let dx = 0, dy = 0;
+    const move = ev => {
+      far ||= Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5;
+      if (link && !far) return;
+      dx = clampTo(left + (ev.clientX - sx) / fit.scale, -10 - bx, 1210 + bx - w) - left;
+      dy = clampTo(el._y + (ev.clientY - sy) / fit.scale, -10, 750 - ht) - el._y;
+      el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${el._r}deg) scale(1.03)`;
+    };
+    const up = ev => {
+      el.removeEventListener("pointermove", move);
+      el.classList.remove("drag");
+      if (dx || dy) {
+        // 畫面上的中心點換算回標準座標
+        const w0 = baseWidth(el), k = (1200 + 2 * bx - w0) / (1200 - w0), tidy = v => Math.round(v * 10) / 10;
+        el._x = tidy(600 + (left + dx + w / 2 - 600) / k - w0 / 2);
+        el._y = tidy(el._y + dy);
+        state.pos[el.dataset.key] = [el._x, el._y, el._r];
+        save();
+      }
+      moveTo(el);
+      if (link && !far && ev.type === "pointerup") {
+        const href = link.getAttribute("href");
+        if (ev.metaKey || ev.ctrlKey) window.open(href, "_blank", "noopener");
+        else location.href = href;
+      }
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up, { once: true });
+    el.addEventListener("pointercancel", up, { once: true });
   });
-  let dx = 0, dy = 0;
-  const rot = () => parseFloat(el.dataset.rot) || 0;
-  el.addEventListener("pointermove", (ev) => {
-    if (!moving) return;
-    dx = ev.clientX - sx; dy = ev.clientY - sy;
-    // 只改 transform，瀏覽器用 GPU 移動整個圖層，不會留下殘影
-    el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot()}deg) scale(1.03)`;
-  });
-  const finish = () => {
-    if (!moving) return;
-    moving = false; el.classList.remove("dragging");
-    el.style.left = (ox + dx) + "px"; el.style.top = (oy + dy) + "px";
-    el.style.transform = `translate3d(0,0,0) rotate(${rot()}deg)`;
-    dx = dy = 0;
-    state.pos[el.dataset.key] = [parseFloat(el.style.left), parseFloat(el.style.top), rot()];
-    grow(); save();
-  };
-  el.addEventListener("pointerup", finish);
-  el.addEventListener("pointercancel", finish);
+}
+function put(key, si, make, x, y, rot) {
+  if (state.removed.includes(key)) return;
+  const el = make();
+  if (el) place(el, key, si, x, y, rot);
 }
 
+const NOTE_COLORS = ["#F3D67E", "#F0B9B4", "#B9C6EC", "#C6D6A0"];
+function noteCard(key, fallback, label, opt = {}) {
+  const n = h("div", "note" + (opt.wide ? " wide" : ""));
+  n.style.setProperty("--n", opt.bg || NOTE_COLORS[0]);
+  n.append(tape(opt.tape));
+  if (label) n.append(h("small", "", label));
+  n.append(editable(h("div"), key, fallback));
+  return n;
+}
 function stampCard(item, n) {
-  const el = h("div", "el stamp tape");
-  const inner = h("div", "inner");
-  inner.appendChild(h("span", "num", String(n).padStart(2, "0")));
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 92 92");
-  svg.innerHTML = ICONS[item.icon] || ICONS.landmark;
-  inner.appendChild(svg);
-  inner.appendChild(h("div", "name", item.name));
-  inner.appendChild(h("div", "en", item.name_en));
-  el.appendChild(inner);
+  const [c, cd] = CP_PAIRS[n % CP_PAIRS.length];
+  const el = h("div", "stampcard");
+  el.innerHTML = `<svg viewBox="0 0 128 108" aria-hidden="true">
+      ${cpFill(`st-${n}`, "M2 2H126V106H2Z", c, cd, 128, 108)}
+      <circle cx="104" cy="24" r="10" fill="${CP.butter}" filter="url(#cp-wobble)"/>
+      <g transform="translate(18 10)" filter="url(#cp-wobble)" fill="none" stroke="#FFFDF6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[item.icon] || ICONS.landmark}</g></svg>
+    <svg class="edge" preserveAspectRatio="none" viewBox="0 0 146 172" aria-hidden="true">${cpLine(cd, '<path d="M4 4H142V168H4Z"/>', 2.4, ' stroke-dasharray="7 6"')}</svg>`;
+  el.append(h("b", "", item.name));
+  if (item.name_en) el.append(h("small", "", item.name_en));
   return el;
 }
-function noteCard(key, text, label) {
-  const el = h("div", "el note tape");
-  el.appendChild(editable(h("div", "body hand"), key, text));
-  if (label) el.appendChild(h("div", "label", label));
+function ticketCard(item, n) {
+  const el = h("div", "ticket");
+  el.style.setProperty("--k", CP_PAIRS[(n + 3) % CP_PAIRS.length][0]);
+  const main = h("div", "main"), side = h("div", "side");
+  main.append(h("em", "", "ADMIT ONE"), h("b", "", (item.name_en || item.name).replace(/ *\(.*\)$/, "")), h("span", "", DATE_EN));
+  side.append(h("span", "", item.start || "ENTRY"));
+  el.append(main, side);
   return el;
 }
-function ticketCard(item) {
-  const el = h("div", "el ticket");
-  const main = h("div", "main");
-  main.appendChild(h("b", "", "ADMIT ONE"));
-  main.appendChild(h("div", "t-name", item.name_en));
-  main.appendChild(h("div", "t-date", `${J.date}　${item.start}`));
-  el.appendChild(main);
-  el.appendChild(h("div", "side", item.start));
-  return el;
-}
-function mealsCard(meals) {
-  const el = h("div", "el meals tape");
-  el.appendChild(h("h4", "", "今天吃了"));
-  const ul = h("ul");
+function mealsCard() {
+  const el = h("div", "meals card");
+  el.append(tape("var(--pink)"), h("h2", "", "今天吃了"));
   meals.forEach(m => {
-    const li = h("li");
-    li.appendChild(h("span", "", m.name));
-    li.appendChild(editable(h("span", "memo hand"), "meal-" + m.meal, "吃了什麼？"));
-    ul.appendChild(li);
+    const row = h("div", "m");
+    row.append(h("i", "", m.name), editable(h("div"), "meal-" + m.meal, "吃了什麼？"));
+    el.append(row);
   });
-  el.appendChild(ul);
   return el;
 }
 function routeCard(points) {
-  const el = h("div", "el route tape");
-  el.appendChild(h("h4", "", "ROUTE"));
-  const W = 236, H = 170, pad = 20;
-  const lats = points.map(p => p.lat), lngs = points.map(p => p.lng);
-  const span = Math.max(Math.max(...lats) - Math.min(...lats), (Math.max(...lngs) - Math.min(...lngs)) * 0.67, 0.004);
-  const cx = (Math.min(...lngs) + Math.max(...lngs)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
-  const xy = p => [W / 2 + (p.lng - cx) * 0.67 / span * (W - 2 * pad), H / 2 - (p.lat - cy) / span * (H - 2 * pad)];
-  let svg = `<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 6" points="${points.map(p => xy(p).join(",")).join(" ")}"/>`;
-  points.forEach((p, i) => {
-    const [x, y] = xy(p);
-    svg += `<circle cx="${x}" cy="${y}" r="9" fill="${i ? "var(--accent)" : "#fff"}" stroke="var(--accent)" stroke-width="2"/>`;
-    svg += `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="${i ? "#fff" : "var(--accent)"}">${i || "S"}</text>`;
-  });
-  el.insertAdjacentHTML("beforeend", svg + "</svg>");
+  const xs = points.map(p => p.lng * .67), ys = points.map(p => p.lat);
+  const x0 = Math.min(...xs), y1 = Math.max(...ys);
+  const span = [Math.max(...xs) - x0, y1 - Math.min(...ys)];
+  const k = Math.min(164 / (span[0] || 1e-6), 108 / (span[1] || 1e-6));
+  const ox = (212 - span[0] * k) / 2, oy = (150 - span[1] * k) / 2;
+  const P = points.map((p, i) => [ox + (xs[i] - x0) * k, oy + (y1 - ys[i]) * k]);
+  const el = h("div", "route card");
+  const page = planHref(), title = h("h2", "", page ? "" : "今天的路線");
+  if (page) { const a = h("a", "", "今天的路線"); a.href = page; title.append(a); }
+  el.append(tape("var(--olive)"), title);
+  const linked = (href, cls, label, body) => href ? `<a class="${cls}" href="${cpEsc(href)}" aria-label="${cpEsc(label)}">${body}</a>` : body;
+  el.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 212 150"${page ? "" : ' aria-hidden="true"'}>
+    ${linked(page, "", "一日行程", `    <path d="M4 6H208V146H4Z" fill="#E6EDD6" filter="url(#cp-crayon)"/>
+    <path d="M-2 104 C50 82 70 134 120 112 S180 66 214 78" fill="none" stroke="#B9C2E4" stroke-width="13" filter="url(#cp-crayon)"/>
+    <polyline points="${P.map(p => p.join()).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round" filter="url(#cp-wobble)"/>`)}
+    ${P.map((p, i) => linked(points[i].home ? page : planHref(points[i]), "pt", points[i].name, `<circle cx="${p[0]}" cy="${p[1]}" r="10.5" fill="${points[i].home ? CP.ink : "var(--accent)"}" stroke="#fff" stroke-width="2"/>
+      <text class="cp-label" x="${p[0]}" y="${p[1] + 5}" font-size="15" fill="#fff" text-anchor="middle">${points[i].home ? "S" : points[i].n}</text>`)).join("")}</svg>`);
   return el;
 }
-function filmCard(count) {
-  const el = h("div", "el film");
-  for (let i = 0; i < count; i++) {
-    const key = "photo-" + i;
-    const frame = h("label", "frame");
-    const input = h("input"); input.type = "file"; input.accept = "image/*";
-    frame.appendChild(input);
-    const show = (src) => { frame.textContent = ""; frame.appendChild(input); const img = h("img"); img.src = src; frame.appendChild(img); };
-    if (state.photos[key]) show(state.photos[key]); else frame.appendChild(h("span", "", "點這裡放照片"));
-    input.addEventListener("change", () => {
-      const file = input.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { show(reader.result); state.photos[key] = reader.result; save(); };
-      reader.readAsDataURL(file);
+function photoCard(i) {
+  const key = "photo-" + i;
+  const el = h("div", "polaroid card"), frame = h("label", "frame");
+  el.append(tape(i % 2 ? "var(--cobalt)" : "var(--butter)"), frame);
+  const show = () => {
+    frame.replaceChildren();
+    if (state.photos[key]) { const img = h("img"); img.src = state.photos[key]; img.alt = "旅行照片"; frame.append(img); }
+    else { frame.innerHTML = crayonStickerSVG("camera", J); frame.append(h("span", "", "放一張照片")); }
+    if (PREVIEW) return;
+    const input = h("input");
+    input.type = "file"; input.accept = "image/*";
+    input.onchange = () => {
+      const f = input.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => shrink(r.result).then(u => { state.photos[key] = u; save(); show(); });
+      r.readAsDataURL(f);
+    };
+    frame.append(input);
+  };
+  show();
+  return el;
+}
+// 瀏覽器只給大約 5MB，照片先縮到 900px 再存
+function shrink(url) {
+  return new Promise(done => {
+    const img = new Image();
+    img.onerror = () => done(url);
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * k; c.height = img.height * k;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      done(c.toDataURL("image/jpeg", .82));
+    };
+    img.src = url;
+  });
+}
+const stickerEl = id => { const s = crayonStickerSVG(id, J); return s ? svgBox("stk", s) : null; };
+function extraEl(a) {
+  const text = fallback => {
+    const d = h("div");
+    d.textContent = a.text ?? fallback;
+    if (!PREVIEW) {
+      d.contentEditable = "true"; d.spellcheck = false;
+      d.addEventListener("input", () => { a.text = d.textContent; save(); });
+    }
+    return d;
+  };
+  if (a.type === "note") { const n = h("div", "note"); n.style.setProperty("--n", NOTE_COLORS[(a.tint || 0) % 4]); n.append(tape(), text("多寫一點……")); return n; }
+  if (a.type === "label") { const n = h("div", "tag"); n.style.setProperty("--k", CP_PAIRS[(a.tint || 0) % 6][0]); n.append(text("寫一個標籤")); return n; }
+  if (a.type === "stamp") { const n = h("div", "entry"); n.append(h("small", "", "ENTRY"), text((J.city_en || J.city).toUpperCase()), h("small", "", DATE_EN)); return n; }
+  return stickerEl(a.type === "crayon" ? a.sticker : a.type);   // 舊存檔的 star、heart 也畫成蠟筆貼紙
+}
+
+// ---------- 每個跨頁 ----------
+function addSpread() {
+  const s = h("section", "spread"), layer = h("div", "layer");
+  const [l, r] = ["l", "r"].map(side => {
+    const page = h("div", "page " + side), box = h("div", "in");
+    page.append(box);
+    s.append(page);
+    return box;
+  });
+  s.append(layer);
+  $("spreads").append(s);
+  spreads.push({ el: s, l, r, layer });
+  return spreads.length - 1;
+}
+function firstSpread() {
+  const si = addSpread(), { l } = spreads[si];
+  const head = h("div", "head");
+  head.append(editable(h("h1"), "title", diary.title || J.title), h("div", "meta", `${J.date}（${J.weekday}）・${J.city}`));
+  if (diary.generated_by) head.append(h("div", "ai", "範例日記（AI 生成，可以直接修改）"));
+  l.append(passportStamp(), head);
+
+  const tl = h("div", "tl");
+  let n = 0;
+  J.items.forEach(item => {
+    const href = planHref(item), row = h(href ? "a" : "div", "row " + item.kind), what = h("div", "what");
+    if (href) row.href = href;
+    const end = item.end ? `到 ${item.end}` : "";
+    const c = item.kind === "meal" ? CP.butter : CP_PAIRS[n++ % CP_PAIRS.length][0];
+    what.append(h("b", "", item.name), h("small", "", [item.kind === "place" ? item.name_en : "", end].filter(Boolean).join("・")));
+    const dot = svgBox("dot", `<svg viewBox="0 0 21 21" width="21" height="21" style="overflow:visible"><circle cx="10.5" cy="10.5" r="8.5" fill="${c}" stroke="#F5EBD4" stroke-width="3" filter="url(#cp-wobble)"/></svg>`);
+    row.append(h("time", "", item.start || ""), dot, what);
+    tl.append(row);
+  });
+  if (J.items.length) l.append(tl);
+  if ((J.highlights || []).length) {
+    const box = h("div", "hl"), ul = h("ul");
+    J.highlights.slice(0, 4).forEach(t => ul.append(h("li", "", t)));
+    box.append(h("h2", "", "行程重點"), ul);
+    l.append(box);
+  }
+
+  put("intro", si, () => noteCard("intro", diary.intro || "這一天想記下的第一句話", "", { wide: true, tape: "var(--orange)" }), 640, 46, -1.5);
+  const pts = places.map((p, i) => ({ ...p, n: i + 1 })).filter(located);
+  if (located(J.start)) pts.unshift({ ...J.start, home: true });
+  if (pts.length > 1) put("route", si, () => routeCard(pts), 932, 40, 2);
+  else put("deco-map", si, () => stickerEl("map"), 970, 70, 5);
+  if (meals.length) put("meals", si, mealsCard, 652, 232, 1);
+  else put("deco-suitcase", si, () => stickerEl("suitcase"), 690, 240, -5);
+  put("photo-0", si, () => photoCard(0), 690, 466, -4);
+  put("photo-1", si, () => photoCard(1), 918, 452, 3.5);
+  put("deco-plane", si, () => stickerEl("plane"), 958, 292, 6);
+}
+const DECO = ["camera", "compass", "postcard", "cup", "sunglasses", "backpack"];
+function placeSpreads() {
+  const total = Math.max(1, Math.ceil(places.length / 6));
+  for (let s = 0; s < total; s++) {
+    const si = addSpread(), chunk = places.slice(s * 6, s * 6 + 6), last = s === total - 1;
+    const nl = Math.ceil(chunk.length / 2);
+    chunk.forEach((item, i) => {
+      const right = i >= nl, rows = right ? chunk.length - nl : nl, r = right ? i - nl : i;
+      const n = s * 6 + i, ox = right ? 600 : 0, room = right && last ? 600 : 715;
+      const step = room / rows, y = 22 + step * r + Math.max(0, (step - 196) / 2), flip = r % 2 === 1;
+      put("stamp-" + item.id, si, () => stampCard(item, n), ox + (flip ? 416 : 38), y, flip ? 2.5 : -2.5);
+      put("note-" + item.id, si, () => noteCard("diary-" + item.id, entries[item.id] || "寫點什麼……", [item.start, item.name].filter(Boolean).join(" "),
+          { bg: NOTE_COLORS[n % 4], tape: CP_PAIRS[(n + 2) % 6][0] }), ox + 202, y + 14, flip ? -1 : 1.2);
+      const tx = ox + (flip ? 24 : 414), ty = y + 46;
+      if (item.price > 0) put("ticket-" + item.id, si, () => ticketCard(item, n), tx, ty, flip ? -4 : 4);
+      else put("deco-" + item.id, si, () => stickerEl(DECO[n % DECO.length]), tx + 16, ty - 18, flip ? -6 : 6);
     });
-    el.appendChild(frame);
+    if (!chunk.length) {
+      put("note-free", si, () => noteCard("free", "寫點什麼……", "", { wide: true }), 70, 90, -1);
+      put("photo-2", si, () => photoCard(2), 340, 280, 4);
+      put("deco-cup", si, () => stickerEl("cup"), 110, 400, -5);
+    }
+    if (last) {
+      put("outro", si, () => noteCard("outro", diary.outro || "今天的最後一句話", "", { wide: true, bg: "var(--card)", tape: "var(--accent)" }), 690, 602, -1);
+      put("deco-sun", si, () => stickerEl("sun"), 1020, 600, 8);
+    }
   }
-  return el;
 }
-function extraSticker(a) {
-  let el;
-  if (a.type === "crayon") { el = h("div", "el crayon"); el.innerHTML = crayonStickerSVG(a.sticker, J); }
-  else if (a.type === "stamp") { el = h("div", "el mini-stamp"); el.appendChild(editable(h("span"), a.key, a.text)); }
-  else if (a.type === "label") { el = h("div", "el sticker-label"); el.appendChild(editable(h("span"), a.key, a.text)); }
-  else if (a.type === "note") { el = noteCard(a.key, a.text, ""); }
-  else {
-    el = h("div", "el sticker-" + a.type);
-    const path = a.type === "star"
-      ? '<path d="M27 4l7 15 16 2-12 11 3 16-14-8-14 8 3-16L4 21l16-2z" fill="#f2c94c" stroke="#c99a1c" stroke-width="2"/>'
-      : '<path d="M27 47S6 34 6 19a10 10 0 0 1 21-4 10 10 0 0 1 21 4c0 15-21 28-21 28z" fill="#e88a8a" stroke="#c45d5d" stroke-width="2"/>';
-    el.innerHTML = `<svg viewBox="0 0 54 54">${path}</svg>`;
-  }
-  return place(el, a.key, a.x, a.y, a.rot);
-}
-
-function build() {
-  collage.innerHTML = "";
-  const removed = new Set(state.removed);
-  const add = (key, make, x, y, rot) => { if (!removed.has(key)) place(make(), key, x, y, rot); };
-  const entries = diary.entries || {};
-  const places = J.items.filter(i => i.kind === "place");
-  const meals = J.items.filter(i => i.kind === "meal");
-
-  add("intro", () => noteCard("intro", diary.intro || "這一天想記下的第一句話"), 0, 10, -2);
-  add("route", () => routeCard([J.start].concat(places)), 300, 0, 2);
-
-  let y = 250;
-  places.forEach((item, i) => {
-    const left = i % 2 === 0;
-    add("stamp-" + item.id, () => stampCard(item, i + 1), left ? 0 : 365, y, left ? -3 : 3);
-    add("note-" + item.id, () => noteCard("diary-" + item.id, entries[item.id] || "寫點什麼……"), left ? 190 : 150, y + (left ? 20 : 150), left ? 2 : -2);
-    if (item.price > 0) add("ticket-" + item.id, () => ticketCard(item), left ? 200 : 140, y + (left ? 150 : 40), left ? -4 : 4);
-    y += 240;
+function render() {
+  spreads.length = 0;
+  $("spreads").replaceChildren();
+  firstSpread();
+  placeSpreads();
+  state.added.forEach(a => {
+    const el = extraEl(a);
+    if (el) place(el, a.key, Math.min(a.spread || 0, spreads.length - 1), a.x, a.y, a.rot || 0);
   });
-
-  add("meals", () => mealsCard(meals), 0, y, -2);
-  add("film", () => filmCard(2), 250, y + 10, 1);
-  add("outro", () => noteCard("outro", diary.outro || "今天的最後一句話"), 300, y + 180, -2);
-
-  state.added.forEach(extraSticker);
-  grow();
+  cur = Math.min(cur, spreads.length - 1);
+  showSpread();
 }
 
-function grow() {
-  let bottom = 0;
-  collage.querySelectorAll(".el").forEach(el => { bottom = Math.max(bottom, el.offsetTop + el.offsetHeight); });
-  collage.style.height = (bottom + 30) + "px";
+// ---------- 翻頁 ----------
+let cur = 0, turning = false;
+function showSpread() {
+  spreads.forEach((s, i) => s.el.classList.toggle("on", i === cur));
+  $("pageNo").textContent = `${cur + 1} / ${spreads.length}`;
+  $("prev").disabled = cur === 0;
+  $("next").disabled = cur === spreads.length - 1;
+}
+function half(i, side) {
+  const box = h("div", "half"), copy = spreads[i].el.cloneNode(true);
+  copy.style.left = side === "r" ? "-600px" : "var(--bx)";
+  box.append(copy);
+  box.inert = true;
+  return box;
+}
+function makeSheet(front, back) {
+  const s = h("div", "sheet"), f = h("div", "face"), b = h("div", "face back");
+  f.append(front); b.append(back); s.append(f, b);
+  return s;
+}
+async function finish(anim, ms) {
+  // 分頁在背景時動畫不會跑完，用時間保底
+  await Promise.race([anim.finished.catch(() => {}), new Promise(r => setTimeout(r, ms + 400))]);
+}
+async function turnTo(to) {
+  if (turning || to === cur || to < 0 || to >= spreads.length) return;
+  document.activeElement?.blur?.();
+  const from = cur, fwd = to > from;
+  if (REDUCE) { cur = to; showSpread(); return; }
+  turning = true;
+  const under = h("div");
+  const a = half(fwd ? from : to, "l"), b = half(fwd ? to : from, "r");
+  a.style.left = "calc(-1 * var(--bx))";
+  b.style.left = "600px";
+  a.style.top = b.style.top = "calc(-1 * var(--bt))";
+  under.append(a, b);
+  under.style.cssText = "position:absolute;inset:0;z-index:4";
+  const sheet = makeSheet(half(fwd ? from : to, "r"), half(fwd ? to : from, "l"));
+  Object.assign(sheet.style, { left: "600px", top: "calc(-1 * var(--bt))",
+    width: "calc(600px + var(--bx))", height: "calc(740px + var(--bt) + var(--bb))" });
+  $("book").append(under, sheet);
+  const ms = 900;
+  await finish(sheet.animate([{ transform: `rotateY(${fwd ? 0 : -180}deg)` }, { transform: `rotateY(${fwd ? -180 : 0}deg)` }],
+    { duration: ms, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" }), ms);
+  cur = to;
+  showSpread();
+  sheet.remove(); under.remove();
+  turning = false;
 }
 
-document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
-  const type = btn.dataset.add;
-  const text = { stamp: J.city.toUpperCase(), label: "寫一個標籤", note: "多寫一點……" }[type] || "";
-  const a = { key: "added-" + Date.now(), type, text, x: 220, y: Math.max(0, 140 - collage.getBoundingClientRect().top), rot: Math.round(Math.random() * 10 - 5) };
-  state.added.push(a); extraSticker(a); grow(); save();
-}));
-const tray = document.getElementById("tray");
-document.getElementById("trayBtn").addEventListener("click", (e) => { e.stopPropagation(); tray.classList.toggle("open"); });
-document.addEventListener("click", (e) => { if (!e.target.closest("#tray")) tray.classList.remove("open"); });
-CRAYON_STICKERS.forEach(s => {
-  const b = h("button", "item");
-  b.innerHTML = crayonStickerSVG(s.id, J);
-  b.appendChild(h("span", "", s.name));
-  b.addEventListener("click", () => {
-    const a = { key: "added-" + Date.now(), type: "crayon", sticker: s.id, x: 200, y: Math.max(0, 160 - collage.getBoundingClientRect().top),
-                rot: Math.round(Math.random() * 8 - 4) };
-    state.added.push(a); extraSticker(a); grow(); save();
+// ---------- 版面 ----------
+function layout() {
+  fit = cpBookFit(innerWidth, innerHeight, PREVIEW);
+  const b = $("book").style;
+  $("desk").classList.toggle("scroll", fit.scroll);
+  Object.assign($("stage").style, { left: fit.left + "px", top: fit.top + "px", width: fit.w + "px", height: fit.h + "px" });
+  b.transform = `scale(${fit.scale})`;
+  // 紙張往外延伸到畫面邊緣的距離，換算成書本自己的座標
+  b.setProperty("--bx", fit.left / fit.scale + "px");
+  b.setProperty("--bt", fit.top / fit.scale + "px");
+  b.setProperty("--bb", fit.below / fit.scale + "px");
+}
+
+// ---------- 從地圖首頁進來：翻開封面 ----------
+async function openBook() {
+  let o = null;
+  try { o = JSON.parse(sessionStorage.getItem(OPENING_KEY)); sessionStorage.removeItem(OPENING_KEY); } catch (_) {}
+  if (!o || PREVIEW || REDUCE) return;
+  turning = true;
+  document.body.classList.add("opening");
+  const box = h("div"), cover = h("div");
+  box.id = "cover";
+  cover.innerHTML = cpCoverHTML(o);
+  box.append(cover);
+  document.body.append(box);
+  const ms = 1250, hold = 180;
+  const flip = cover.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(-100deg)" }],
+    { duration: ms, delay: hold, easing: "cubic-bezier(.5,.05,.25,1)", fill: "both" });
+  const frozen = Number(PARAMS.get("freeze"));
+  if (frozen) { flip.pause(); flip.currentTime = frozen; return; }
+  await finish(flip, ms + hold);
+  box.remove();
+  document.body.classList.remove("opening");
+  turning = false;
+}
+
+// ---------- 貼紙抽屜 ----------
+function addItem(a) {
+  if (turning) return;
+  a.key = "add-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+  a.spread = cur;
+  a.x = Math.round(760 + Math.random() * 220);
+  a.y = Math.round(240 + Math.random() * 160);
+  a.rot = Math.round(Math.random() * 16 - 8);
+  state.added.push(a);
+  place(extraEl(a), a.key, cur, a.x, a.y, a.rot);
+  save();
+}
+function toggleTray(open) {
+  if (open) toggleShelf(false);
+  $("tray").hidden = !open;
+  $("trayBtn").setAttribute("aria-expanded", open);
+}
+
+// ---------- 其他手帳 ----------
+function toggleShelf(open) {
+  if (open) toggleTray(false);
+  $("shelf").hidden = !open;
+  $("shelfBtn").setAttribute("aria-expanded", open);
+}
+function buildShelf() {
+  const script = h("script");   // 清單獨立一個檔案，有新手帳時不用重畫每一本
+  script.src = "shelf.js";
+  script.onload = () => {
+    const others = (window.SHELF || []).filter(t => t.id !== J.id);
+    others.forEach(t => {
+      const a = h("a", "book"), label = h("span");
+      a.href = t.href;
+      a.style.setProperty("--b", t.color);
+      label.append(h("b", "", t.title), h("small", "", t.city), h("small", "", `${t.date}（${t.weekday.slice(-1)}）`));
+      a.append(label);
+      a.onclick = e => {   // 和首頁一樣，換過去會先翻開封面
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        try { sessionStorage.setItem(OPENING_KEY, JSON.stringify({ color: t.color, title: t.title })); } catch (_) {}
+      };
+      $("shelfIn").append(a);
+    });
+    $("shelfBtn").hidden = !others.length;
+  };
+  document.head.append(script);
+  $("shelfBtn").onclick = () => toggleShelf($("shelf").hidden);
+  addEventListener("pointerdown", e => { if (!e.target.closest("#shelf, #shelfBtn")) toggleShelf(false); });
+  addEventListener("pageshow", () => toggleShelf(false));   // 按上一頁回來時收起
+}
+
+function buildTray() {
+  const section = (name, cls) => {
+    const group = h("div"), g = h("div", "grid " + cls);
+    group.append(h("h3", "", name), g);
+    $("trayIn").append(group);
+    return g;
+  };
+  const texts = section("文字", "text");
+  [["note", "便條"], ["label", "標籤"], ["stamp", "入境章"]].forEach(([type, name]) => {
+    const b = h("button", "", name);
+    b.onclick = () => addItem({ type, tint: Math.floor(Math.random() * 6) });
+    texts.append(b);
   });
-  document.getElementById("trayItems").appendChild(b);
-});
+  CP_GROUPS.forEach(([name, ids]) => {
+    const g = section(name, "");
+    ids.forEach(id => {
+      const b = h("button"), s = CRAYON_STICKERS.find(x => x.id === id);
+      b.title = s.name;
+      b.setAttribute("aria-label", "貼上" + s.name);
+      b.innerHTML = crayonStickerSVG(id, J);
+      const svg = b.firstElementChild, [, , vw, vh] = s.viewBox.split(" ").map(Number), k = 46 / Math.max(vw, vh);
+      svg.setAttribute("width", vw * k); svg.setAttribute("height", vh * k);
+      b.onclick = () => addItem({ type: "crayon", sticker: id });
+      g.append(b);
+    });
+  });
+}
 
-document.getElementById("reset").addEventListener("click", () => {
-  if (!confirm("要把拼貼區恢復成預設嗎？你寫的字和照片會保留，加的貼紙會移除")) return;
-  state.pos = {}; state.removed = []; state.added = []; save(); build();
-});
-
-setColor(state.color || J.theme_color);
-build();
+applyColor(themeColor());
+layout();
+render();
+if (!PREVIEW) {
+  buildTray();
+  buildShelf();
+  $("trayBtn").onclick = () => toggleTray($("tray").hidden);
+  $("customColor").oninput = e => { state.color = e.target.value; applyColor(state.color); save(); };
+  $("prev").onclick = () => turnTo(cur - 1);
+  $("next").onclick = () => turnTo(cur + 1);
+  $("print").onclick = () => print();
+  $("reset").onclick = () => {
+    if (turning || !confirm("要把手帳恢復成預設嗎？你寫的字和照片會保留，加的貼紙會移除")) return;
+    Object.assign(state, { pos: {}, removed: [], added: [], color: null });
+    applyColor(themeColor());
+    save();
+    render();
+  };
+  addEventListener("keydown", e => {
+    if (e.key === "Escape" && !$("shelf").hidden) { toggleShelf(false); $("shelfBtn").focus(); return; }
+    if (e.key === "Escape" && !$("tray").hidden) { toggleTray(false); $("trayBtn").focus(); return; }
+    if (e.target.closest?.("[contenteditable], input")) return;
+    if (e.key === "ArrowRight") turnTo(cur + 1);
+    if (e.key === "ArrowLeft") turnTo(cur - 1);
+  });
+  addEventListener("resize", layout);
+  openBook();
+}
 </script>
 </body>
 </html>
