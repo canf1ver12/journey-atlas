@@ -73,10 +73,12 @@
 - 每個景點都要有 Google 地圖連結（用德文名稱加 München 搜尋）
 - 要買票的景點先寫出門票價格，有官方購票網站就附連結，沒有就寫 `ticket_note` 或「現場購票」，免費的寫「免費」
 - 花費明細下面的行程重點用條列，不用整段文字
+- 從網站產生的行程頁（`journals/plans/`）上方有「回到地球」和「規劃行程」連結
+- 網頁上的規劃行程表單只在本機 `scripts/serve.py` 能用，GitHub Pages 是靜態網頁，只能看已經排好的行程
 
 ### 旅行手帳和地圖首頁（第二階段擴充）
 
-設計原則：不要把任何一趟旅行的風格（例如十六湖）當成整個網站的主軸。網站整體一致，每本手帳只靠主題色展現個性
+設計原則：不要把任何一趟旅行的風格（例如十六湖）當成整個網站的主軸。整個網站（地圖首頁、規劃行程頁、一日行程頁、手帳）統一用 crayon-pantry 蠟筆風格（色盤、濾鏡、字型都來自 `crayon-stickers.js`），每本手帳只靠主題色展現個性。頁面上不放操作說明文字，也不放 emoji
 
 手帳頁（`planner/templates/journal.html`）：
 - 底一律是米白點格手帳紙
@@ -95,6 +97,8 @@
 地圖首頁（`planner/templates/atlas.html`）：
 - 用 MapLibre GL JS 5 的地球投影（globe）做成 3D 地球，拉近之後會無縫變成平面地圖
 - 底圖用 OpenStreetMap 標準版（raster 圖磚）
+- 整頁就是地球，不放在網頁框裡；左上是蠟筆護照章，下方有「進入手帳」和「規劃行程」兩個按鈕
+- 「進入手帳」打開手帳清單，點一本會先播翻開書本的轉場動畫再進入手帳頁
 - 一開始看到整顆地球、轉到所有足跡的中心，會慢慢自轉，使用者一碰就停，有「回到地球」和「開始／停止轉動」按鈕
 - 標記是蠟筆燕尾旗（`crayonFlagSVG`，在 `crayon-stickers.js`），牙籤底部就是實際位置，顏色是手帳主題色換成蠟筆色盤裡最接近的顏色
 - 去過幾次用「旗子越大」加「×N」表示，不寫「幾趟」，去過一次不標。城市旗每多一次放大 10%，最多 1.6 倍
@@ -155,7 +159,8 @@
 │   ├── render.py            # 輸出地圖加時間軸的 HTML（Leaflet + OpenStreetMap）
 │   ├── journal.py           # 行程變手帳頁、請 Claude 寫範例日記
 │   ├── atlas.py             # 旅行地圖首頁（所有手帳的足跡）
-│   └── templates/           # journal.html、atlas.html 的版型
+│   ├── plan_page.py         # 規劃行程頁（表單、排過的行程清單）和行程存檔
+│   ├── templates/           # journal.html、atlas.html 的版型
 │   └── travel.py            # 移動時間估算
 ├── examples/                # 使用者需求範例
 ├── runs/                    # 每次執行的完整紀錄（不進 git）
@@ -168,8 +173,10 @@
 │   ├── run_plan.py          # 排一次行程，輸出紀錄 JSON 和地圖 HTML
 │   ├── run_experiment.py    # 跑 6 個情境的實驗
 │   ├── render_run.py        # 把跑過的結果重新畫成 HTML，不花訂閱額度
-│   └── make_journal.py      # 把行程做成手帳頁，並更新 journals/index.html
-├── journals/                # 手帳資料和頁面，index.html 是旅行地圖首頁
+│   ├── make_journal.py      # 把行程做成手帳頁，並更新 journals/index.html
+│   ├── build_site.py        # 重新產生整個網站（行程頁、手帳、規劃頁、首頁），不花訂閱額度
+│   └── serve.py             # 本機伺服器，網頁上的規劃行程表單會呼叫 claude -p
+├── journals/                # 整個網站：index.html 地圖首頁、plan.html 規劃行程、plans/ 一日行程頁、其他是手帳
 └── devlog/                  # 開發日誌和截圖（作業註二用，不進 git）
 ```
 
