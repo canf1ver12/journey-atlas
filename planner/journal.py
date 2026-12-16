@@ -2,7 +2,7 @@
 
 - build_journal()：從行程整理出手帳需要的資料（景點、時間、門票、路線）
 - write_diary()：請 Claude 寫範例日記（選用，會花一次訂閱額度）
-- render_journal_html()：輸出十六湖風格的拼貼手帳頁，可以拖曳、改字、加照片、換主題
+- render_journal_html()：輸出 crayon-pantry 蠟筆風格的拼貼手帳頁，可以拖曳、改字、加照片、換主題
 
 手帳頁不需要網路：路線小圖用 SVG 畫，不載入地圖圖磚
 """
