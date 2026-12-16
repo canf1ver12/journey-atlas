@@ -14,24 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from planner.data import load_places, load_transport  # noqa: E402
+from planner.plan_page import revalidate as rebuild  # noqa: E402
 from planner.render import render_html  # noqa: E402
-from planner.validator import validate  # noqa: E402
-
-
-def rebuild(request, saved, places, transport):
-    """用目前的規則重新檢查一次行程，補齊畫圖需要的資料"""
-    validation = validate(saved["itinerary"], request, places, transport)
-    unresolved = saved.get("unresolved")
-    if unresolved is None:
-        unresolved = list(saved.get("conflicts", [])) + [e["message"] for e in validation["errors"]]
-    return {
-        "itinerary": saved["itinerary"],
-        "validation": validation,
-        "unresolved": unresolved,
-        "status": "ok" if not unresolved else "unresolved",
-        "revisions": saved.get("revisions", 0),
-        "llm_calls": saved.get("llm_calls", 0),
-    }
 
 
 def main():
