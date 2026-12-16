@@ -69,7 +69,8 @@ def test_atlas_groups_by_city_and_sorts_trips():
 
 def test_atlas_html_renders():
     page = render_atlas_html([make()])
-    assert "__DATA__" not in page and "<b>1</b> 趟旅行" in page and "<b>1</b> 座城市" in page
+    assert "__DATA__" not in page and "__CRAYON__" not in page
+    assert '"trips": [{' in page and "Journey Atlas" in page
 
 
 def test_slugify():

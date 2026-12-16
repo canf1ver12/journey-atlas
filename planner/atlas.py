@@ -1,12 +1,11 @@
 """旅行地圖首頁：把 journals/ 裡所有手帳的足跡畫在同一張地圖上
 
-- 拉遠時以城市為單位，圓點上寫去過幾趟
+- 拉遠時以城市為單位，蠟筆旗越大代表去過越多次
 - 拉近後看到每個景點和每趟的路線，路線顏色是那本手帳的主題色
 - 點城市或景點，右邊滑出卡片：上面是主題色色帶，下面是手帳的縮圖預覽
 - 地圖下方是橫向時間軸，拉動可以看到足跡隨時間增加
 """
 
-import html
 import json
 from pathlib import Path
 
@@ -57,6 +56,4 @@ def render_atlas_html(journals):
     page = TEMPLATE.read_text(encoding="utf-8")
     crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
     return (page.replace("__CRAYON__", crayon)
-                .replace("__COUNT__", html.escape(str(len(trips))))
-                .replace("__CITIES__", html.escape(str(len(cities))))
                 .replace("__DATA__", data))

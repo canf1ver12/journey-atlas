@@ -6,7 +6,7 @@
 <title>journey-atlas｜我的旅行地球</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&display=swap">
 <style>
   :root { --ink: #262a2e; --muted: #7a7f85; --paper: #f8f5ee; --dot: #d9d3c6; --line: #ddd8ce; --space: #0f1726; }
   * { box-sizing: border-box; }
@@ -15,13 +15,10 @@
          font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
          background: radial-gradient(circle, var(--dot) 1.1px, transparent 1.3px) 0 0 / 18px 18px, var(--paper); }
   header { display: flex; align-items: center; gap: 22px; padding: 18px 28px 12px; }
-  .passport { color: #2c4a6e; border: 3px solid currentColor; border-radius: 10px; padding: 6px 16px 8px; text-align: center;
-              transform: rotate(-5deg); opacity: .9; }
-  .passport .row { font: 700 10px/1.4 "Courier New", monospace; letter-spacing: .3em; }
-  .passport .big { font: 800 24px/1.1 "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: .1em;
-                   border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 2px 0; margin: 2px 0; }
-  header p { margin: 0; color: var(--muted); font-size: 14px; }
-  header b { color: var(--ink); }
+  /* 蠟筆入境章：沿用 crayon-pantry 的濾鏡和字型 */
+  .passport { display: block; width: 230px; height: auto; overflow: visible; }
+  .cp-title { font-family: 'Yellowtail', 'Brush Script MT', cursive; }
+  .cp-type  { font-family: 'Special Elite', 'Courier New', monospace; }
 
   .stage { position: relative; flex: 1; min-height: 560px; margin: 0 28px; border-radius: 6px; overflow: hidden;
            border: 8px solid #fff; box-shadow: 0 6px 22px rgba(0,0,0,.12);
@@ -32,8 +29,6 @@
   .controls { position: absolute; left: 12px; top: 12px; z-index: 450; display: flex; gap: 6px; }
   .controls button { font: 13px -apple-system, sans-serif; padding: 5px 12px; border: 0; border-radius: 999px; cursor: pointer;
                      background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
-  .zoom-hint { position: absolute; left: 12px; bottom: 76px; z-index: 450; background: rgba(255,255,255,.9); padding: 4px 10px;
-               border-radius: 999px; font-size: 12px; color: var(--muted); }
 
   /* 標記 */
   /* 蠟筆燕尾旗：牙籤底部就是實際位置，城市去越多次旗子越大，並標 ×N */
@@ -72,27 +67,35 @@
   .track .tdot.off { opacity: .25; }
   .track .tdot.picked { transform: scale(1.45); box-shadow: 0 0 0 2px var(--ink); }
   .tlabels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-  .tlabels .now { color: var(--ink); font-weight: 600; }
   footer { padding: 10px 28px 18px; font-size: 12px; color: var(--muted); }
   @media (max-width: 760px) { .drawer { width: 100%; } header { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
 <header>
-  <div class="passport"><div class="row">MY TRAVELS</div><div class="big">JOURNEY ATLAS</div><div class="row">旅行地圖</div></div>
-  <p><b>__COUNT__</b> 趟旅行・<b>__CITIES__</b> 座城市｜拖曳轉動地球，拉近看景點和路線，點一下打開手帳</p>
+  <svg class="passport" viewBox="0 0 320 150" role="img" aria-label="MY TRAVELS Journey Atlas 旅行地圖">
+    <g transform="rotate(-4 160 75)">
+      <g filter="url(#cp-wobble)" fill="none" stroke="#535F9A">
+        <rect x="10" y="10" width="300" height="130" rx="18" stroke-width="5"/>
+        <rect x="20" y="20" width="280" height="110" rx="12" stroke-width="1.8" stroke-dasharray="7 5" opacity=".7"/>
+      </g>
+      <text x="160" y="46" text-anchor="middle" class="cp-type" font-size="15" letter-spacing="6" fill="#535F9A">MY TRAVELS</text>
+      <text x="160" y="96" text-anchor="middle" class="cp-title" font-size="50" fill="#6B78B8" filter="url(#cp-grainText)">Journey Atlas</text>
+      <path d="M62 106 Q160 99 258 106" stroke="#D9954A" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#cp-wobble)"/>
+      <text x="160" y="126" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="8" fill="#535F9A" filter="url(#cp-grainText)">旅行地圖</text>
+    </g>
+  </svg>
 </header>
 <div class="stage">
   <div id="map"></div>
   <div class="controls"><button id="globeBtn">回到地球</button><button id="spinBtn">停止轉動</button></div>
-  <div class="zoom-hint" id="zoomHint"></div>
   <aside class="drawer" id="drawer"><button class="close" id="close">×</button><div id="drawerBody"></div></aside>
   <div class="timeline">
     <div class="track" id="track"><div class="base"></div><div class="fill" id="fill"></div></div>
-    <div class="tlabels"><span id="tFirst"></span><span class="now" id="tNow"></span><span id="tLast"></span></div>
+    <div class="tlabels"><span id="tFirst"></span><span id="tLast"></span></div>
   </div>
 </div>
-<footer>地圖資料 © OpenStreetMap contributors｜點時間軸上的點，地球會轉到那一趟旅行，只顯示到那一天為止的足跡</footer>
+<footer>地圖資料 © OpenStreetMap contributors</footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
 <script>
@@ -105,6 +108,7 @@ const { trips, cities, places } = DATA;
 const tripById = Object.fromEntries(trips.map(t => [t.id, t]));
 const CITY_ZOOM = 9;      // 比這個拉遠就顯示城市圓點
 const GLOBE_ZOOM = 1.6;   // 一開始看到整顆地球的縮放
+const FLAG_SIZE = 0.7;    // 旗子整體縮小，避免在地球上太搶眼
 
 function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 
@@ -183,7 +187,7 @@ function drawMarkers() {
     if (!ts.length) return;
     // 每多去一次放大 10%，最多 1.6 倍
     const scale = Math.min(1 + (ts.length - 1) * 0.1, 1.6);
-    const [el, poleX] = flagEl({ label: c.name, times: ts.length, color: tripById[ts[ts.length - 1]].color, big: true, scale },
+    const [el, poleX] = flagEl({ label: c.name, times: ts.length, color: tripById[ts[ts.length - 1]].color, big: true, scale: scale * FLAG_SIZE },
                                `${c.name}・去過 ${ts.length} 次`);
     cityMarkers.push(marker(el, c.lng, c.lat, () => {
       map.flyTo({ center: [c.lng, c.lat], zoom: 12.5, duration: 2200 });
@@ -195,7 +199,7 @@ function drawMarkers() {
     const ts = p.trips.filter(id => shown.has(id));
     if (!ts.length) return;
     const scale = Math.min(1 + (ts.length - 1) * 0.1, 1.4);
-    const [el, poleX] = flagEl({ times: ts.length, color: tripById[ts[ts.length - 1]].color, scale },
+    const [el, poleX] = flagEl({ times: ts.length, color: tripById[ts[ts.length - 1]].color, scale: scale * FLAG_SIZE },
                                `${p.name}・去過 ${ts.length} 次`);
     placeMarkers.push(marker(el, p.lng, p.lat, () => openDrawer(p.name, ts, p), poleX));
   });
@@ -210,8 +214,6 @@ function updateZoomLayers(force) {
   cityMarkers.forEach(m => zoomedOut ? m.addTo(map) : m.remove());
   placeMarkers.forEach(m => zoomedOut ? m.remove() : m.addTo(map));
   if (map.getLayer("routes")) map.setLayoutProperty("routes", "visibility", zoomedOut ? "none" : "visible");
-  document.getElementById("zoomHint").textContent = zoomedOut
-    ? "拖曳轉動地球，點城市飛過去" : "目前顯示景點和路線，×N 是去過幾次";
 }
 map.on("zoom", () => updateZoomLayers(false));
 
@@ -302,7 +304,6 @@ function setUpto(i) {
   upto = i;
   dots.forEach((d, k) => d.classList.toggle("off", k > i));
   document.getElementById("fill").style.width = pos(trips[i]) + "%";
-  document.getElementById("tNow").textContent = `到 ${trips[i].date} 為止・${i + 1} 趟`;
   if (map.getSource("routes")) map.getSource("routes").setData(routesGeoJSON());
   drawMarkers();
 }
