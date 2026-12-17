@@ -48,3 +48,20 @@ TAPE_CSS = """  .tape { position: absolute; top: -14px; left: 12px; isolation: i
                   background: repeating-linear-gradient(115deg, rgba(255,255,255,.45) 0 5px, transparent 5px 12px),
                               color-mix(in srgb, var(--tc, var(--olive)) 55%, #fff); }
 """
+
+# 網頁呼叫本機 scripts/serve.py 的共用函式，失敗時說清楚是哪一種情況
+API_JS = """async function apiPost(url, body) {
+  if (location.protocol === "file:") throw new Error("直接打開檔案無法修改，請從本機伺服器 http://127.0.0.1:8765/ 開啟");
+  let res;
+  try {
+    res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (_) {
+    throw new Error("連不上本機伺服器，請先執行 python3 scripts/serve.py");
+  }
+  const data = await res.json().catch(() => null);
+  if (!data) throw new Error("目前是靜態網頁，只能看排好的行程");
+  if (res.status === 404 && data.error === "找不到這個網址") throw new Error("本機伺服器是舊版，請重新啟動 scripts/serve.py");
+  if (!res.ok) throw new Error(data.error || "沒有存成功");
+  return data;
+}
+"""

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from planner.data import ticket_price, to_minutes, weekday_of
-from planner.style import PAPER_BG, PICK_CSS, TAPE_CSS
+from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
 
 CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
@@ -153,17 +153,11 @@ DECIDE_JS = """<script>
     decideMsg.className = "";
     decideMsg.textContent = picked().some(r => r.dataset.replan) ? "Claude 重新排程中……" : "";
     try {
-      const res = await fetch("../api/decide", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_id: decide.dataset.plan, choices }),
-      });
-      const data = await res.json().catch(() => null);
-      if (!data) throw new Error("目前是靜態網頁，無法儲存決定");
-      if (!res.ok) throw new Error(data.error || "沒有存成功");
+      await apiPost("../api/decide", { plan_id: decide.dataset.plan, choices });
       location.reload();
     } catch (err) {
       decideMsg.className = "error";
-      decideMsg.textContent = err instanceof TypeError ? "連不上本機伺服器" : err.message;
+      decideMsg.textContent = err.message;
       decideBtn.disabled = false;
     }
   });
@@ -237,16 +231,11 @@ EDIT_JS = """<script>
     msg.className = "";
     msg.textContent = busy;
     try {
-      const res = await fetch("../api/" + path, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-      });
-      const data = await res.json().catch(() => null);
-      if (!data) throw new Error("目前是靜態網頁，無法修改行程");
-      if (!res.ok) throw new Error(data.error || "沒有存成功");
+      await apiPost("../api/" + path, body);
       location.reload();
     } catch (err) {
       msg.className = "error";
-      msg.textContent = err instanceof TypeError ? "連不上本機伺服器" : err.message;
+      msg.textContent = err.message;
       buttons.forEach(b => b.disabled = false);
     }
   }
@@ -477,6 +466,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 </main>
 <footer>地圖資料 © OpenStreetMap contributors</footer>
 <script>{crayon}</script>
+<script>{API_JS}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   document.body.insertAdjacentHTML("afterbegin", CP_DEFS);

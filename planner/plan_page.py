@@ -13,7 +13,7 @@ from pathlib import Path
 
 from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
-from planner.style import PAPER_BG, PICK_CSS, TAPE_CSS
+from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
@@ -425,6 +425,7 @@ def render_plan_page(places, plans, request=None):
   {trips_html}
 </main>
 <script>{crayon}</script>
+<script>{API_JS}</script>
 <script>
   document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
   const form = document.getElementById("planForm");
@@ -450,16 +451,11 @@ def render_plan_page(places, plans, request=None):
     status.className = "";
     status.textContent = "Claude 排程中……";
     try {{
-      const res = await fetch("api/plan", {{
-        method: "POST", headers: {{ "Content-Type": "application/json" }}, body: JSON.stringify(collect()),
-      }});
-      const data = await res.json().catch(() => null);
-      if (!data) throw new Error("目前是靜態網頁，無法排行程");
-      if (!res.ok) throw new Error(data.error || "排行程失敗");
+      const data = await apiPost("api/plan", collect());
       location.href = data.href;
     }} catch (err) {{
       status.className = "error";
-      status.textContent = err instanceof TypeError ? "目前是靜態網頁，無法排行程" : err.message;
+      status.textContent = err.message;
       btn.disabled = false;
     }}
   }});
