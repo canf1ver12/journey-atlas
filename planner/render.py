@@ -118,10 +118,12 @@ def _map_points(result, request, places):
 
 
 DECIDE_CSS = """  .decide fieldset { border: 0; margin: 0; padding: 4px 0 14px; min-width: 0; }
-  .decide fieldset + fieldset { border-top: 2px dashed var(--line); padding-top: 14px; }
+  .decide fieldset + fieldset { position: relative; padding-top: 14px; }
+  .decide fieldset + fieldset::before, .erow + .erow::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2.5px;
+          border-radius: 2px; background: #c9bb9f; filter: url(#cp-grainText); }
   .decide p { margin: 0 0 10px; line-height: 1.6; }
   .decide .pick { --c: var(--orange); }
-  .decide .sub { display: none; flex-basis: 100%; margin: 2px 0 4px; padding: 8px 10px; background: #fff; border-radius: 8px 5px 9px 6px; }
+  .decide .sub { display: none; flex-basis: 100%; margin: 2px 0 4px; padding: 8px 10px; --box: #fff; }
   .decide .sub.on { display: flex; }
   .decide .sub .pick { --c: var(--olive); }
   .decide .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 2px 0 8px; }
@@ -174,10 +176,10 @@ EDIT_CSS = """  button.chip { border: 0; background: none; cursor: pointer; }
   .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; }
   .tools [role=status], .editor [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
   .tools [role=status].error, .editor [role=status].error { color: var(--tomato); }
-  .editor { margin: 0 0 6px; padding-top: 24px; border: 2px dashed var(--line); }
+  .editor { margin: 0 0 6px; padding-top: 24px; --edge: #a9b1d8; }
   .editor .tape { --tc: var(--cobalt); }
   .editor[hidden], .timeline[hidden] { display: none; }
-  .erow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 0; border-bottom: 2px dashed var(--line); }
+  .erow { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 0; }
   .erow select, .erow input { font: 14px "Special Elite", monospace; color: var(--ink); padding: 5px 6px;
           background: #fff; border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }
   .erow select { flex: 1 1 120px; min-width: 0; font-family: -apple-system, "PingFang TC", sans-serif; }
@@ -398,12 +400,16 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   .mapwrap::after {{ bottom: -8px; right: 30px; transform: rotate(3deg); background: var(--pink); }}
   .paper {{ background: #fff; border-radius: 6px 10px 7px 9px; padding: 22px 22px 18px; box-shadow: 0 6px 20px rgba(30,30,30,.12); }}
   ol.timeline {{ list-style: none; margin: 0; padding: 0; }}
-  .stop {{ display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; margin: 0 0 4px; background: var(--paper);
-          border: 2px dashed var(--line); border-radius: 10px 6px 12px 7px; }}
-  .stop.meal {{ background: #fffaf0; }}
-  .stop {{ scroll-margin: 30vh 0; }}
-  .stop:target {{ background: #f8ebc2; border: 2px solid var(--cobalt); }}  /* arrived from the journal */
-  .stop.has-problem {{ border-color: var(--tomato); }}
+  /* crayon boxes: the fill and the outline are drawn on ::after with the grainy crayon filter */
+  .stop, .stub, .note, .decide .sub {{ position: relative; isolation: isolate; background: none; border: 0; }}
+  .stop::after, .stub::after, .note::after, .decide .sub::after {{
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border-radius: 14px 8px 16px 9px; background: var(--box, var(--paper));
+    border: 2.5px solid var(--edge, #c9bb9f); filter: url(#cp-grainText); }}
+  .stop {{ display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; margin: 0 0 6px; scroll-margin: 30vh 0; }}
+  .stop.meal {{ --box: #fbf0d6; }}
+  .stop:target {{ --box: #f6e3a8; --edge: var(--cobalt); }}  /* arrived from the journal */
+  .stop.has-problem {{ --edge: var(--tomato); }}
   .num {{ flex: 0 0 34px; height: 34px; display: grid; place-items: center; position: relative; isolation: isolate;
          color: #fff; font: 19px "Gochi Hand", cursive; }}
   .num::before {{ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--cobalt); filter: url(#cp-crayon); }}
@@ -413,27 +419,31 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   .stop .time {{ font: 13px "Special Elite", monospace; color: var(--cobaltD); }}
   .stop .en {{ margin: 2px 0 0; color: var(--muted); font: 15px "Gochi Hand", cursive; }}
   .problem {{ margin: 6px 0 0; color: var(--tomato); font-size: 13px; }}
-  .leg {{ margin: 0 0 4px 30px; padding: 4px 0 4px 18px; border-left: 2px dashed var(--cobalt); color: var(--muted); font-size: 12px; }}
-  .stub {{ margin-top: 18px; padding: 14px 16px 14px 22px; background: var(--paper); position: relative;
-          border: 2px dashed var(--line); border-radius: 6px; font: 14px "Special Elite", monospace;
+  .leg {{ position: relative; margin: 0 0 6px 30px; padding: 4px 0 4px 18px; color: var(--muted); font-size: 12px; }}
+  .leg::before {{ content: ""; position: absolute; left: 0; top: -2px; bottom: -2px; width: 3px; border-radius: 2px;
+                 background: var(--cobalt); filter: url(#cp-grainText); }}
+  .stub {{ margin-top: 18px; padding: 14px 16px 14px 22px; font: 14px "Special Elite", monospace;
           display: grid; grid-template-columns: 1fr auto; row-gap: 4px; }}
   .stub::before {{ content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 5px; background: var(--orange); filter: url(#cp-crayon); }}
   .stub .total {{ font-weight: 700; font-size: 16px; color: {'var(--tomato)' if over else 'var(--ink)'}; }}
   .links {{ margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; }}
   .links a {{ color: var(--cobaltD); text-decoration: none; border-bottom: 1.5px dashed var(--cobalt); }}
   .links a:hover {{ color: var(--tomato); border-color: var(--tomato); }}
-  .ticket {{ padding: 1px 8px; border-radius: 8px 5px 9px 6px; background: #f6e7c4; color: #7a5a2b; font-weight: 600; }}
-  .ticket.free {{ background: #e3ead6; color: #4f6332; }}
+  .ticket {{ position: relative; isolation: isolate; padding: 1px 8px; color: #7a5a2b; font-weight: 600; }}
+  .ticket::before {{ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 8px 5px 9px 6px;
+                    background: var(--tk, #f1dca8); filter: url(#cp-grainText); }}
+  .ticket.free {{ --tk: #d9e4c6; color: #4f6332; }}
   .onsite {{ color: var(--muted); }}
-  .note {{ position: relative; margin-top: 22px; padding: 20px 16px 10px; background: var(--paper);
-          border-radius: 6px 9px 5px 8px; font-size: 14px; }}
+  .note {{ margin-top: 24px; padding: 20px 16px 10px; font-size: 14px; }}
   .note ul {{ margin: 4px 0 0; padding-left: 18px; line-height: 1.6; }}
   .highlights li::marker {{ color: var(--cobalt); }}
   .tape {{ position: absolute; top: -13px; left: 14px; padding: 3px 18px 4px; color: var(--ink);
           font: 16px "Gochi Hand", cursive; transform: rotate(-2deg);
           background: color-mix(in srgb, var(--tc, var(--olive)) 62%, transparent);
           clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%); }}
-  .conflict {{ border: 2px dashed #e2b0a6; }}
+  .conflict {{ --edge: #d98f80; --box: #fbefe9; }}
+  .decided {{ --edge: #a9b1d8; }}
+  .warn {{ --edge: #e2bb8a; }}
   .conflict .tape {{ --tc: var(--tomato); }}
   .decided .tape {{ --tc: var(--cobalt); }}
 {PICK_CSS}{DECIDE_CSS}{EDIT_CSS}  .warn .tape {{ --tc: var(--orange); }}

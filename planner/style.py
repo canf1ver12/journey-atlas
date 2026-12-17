@@ -26,12 +26,15 @@ PAGE_BG = f"background-color: #F5EBD4; background-image: url(\"{_PAGE_GRAIN}\"),
 # 蠟筆塗色的單選和多選按鈕，規劃行程表單和行程頁的決定都用這個
 PICK_CSS = """  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .pick input { position: absolute; opacity: 0; pointer-events: none; }
-  .pick span { position: relative; isolation: isolate; display: inline-block; padding: 3px 12px 4px; cursor: pointer;
-               font-size: 14px; border: 2px dashed var(--line); border-radius: 10px 6px 11px 7px; transition: transform .12s; }
-  .pick span::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; opacity: 0;
+  .pick span { position: relative; isolation: isolate; display: inline-block; padding: 5px 14px 6px; cursor: pointer;
+               font-size: 14px; border-radius: 10px 6px 11px 7px; transition: transform .12s; }
+  .pick span::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
                        background: var(--c, var(--cobalt)); filter: url(#cp-crayon); transition: opacity .12s; }
-  .pick input:checked + span { color: #fff; border-color: transparent; }
+  .pick span::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
+                      border: 2.5px solid #c9bb9f; filter: url(#cp-grainText); }
+  .pick input:checked + span { color: #fff; }
   .pick input:checked + span::before { opacity: 1; }
+  .pick input:checked + span::after { opacity: 0; }
   .pick input:focus-visible + span { outline: 2px solid var(--cobaltD); outline-offset: 2px; }
   .pick span:hover { transform: rotate(-1.5deg); }
 """
