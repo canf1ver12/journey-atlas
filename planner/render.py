@@ -10,9 +10,9 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from planner.data import ticket_price, to_minutes, weekday_of
+from planner.data import city_info, money, start_location, ticket_price, to_minutes, weekday_of
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
+from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
 CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
 
@@ -24,9 +24,9 @@ def _e(text):
     return html.escape(str(text), quote=True)
 
 
-def google_maps_url(place):
-    """用德文名稱加城市搜尋，比座標更容易找到正確的景點頁面"""
-    query = f"{place['name_local']}, München"
+def google_maps_url(place, city):
+    """用當地語言的名稱加城市搜尋，比座標更容易找到正確的景點頁面，city 是 city_info() 的結果"""
+    query = f"{place['name_local']}, {city['name_local']}"
     return f"https://www.google.com/maps/search/?api=1&query={quote(query)}"
 
 
@@ -42,18 +42,19 @@ def highlights_of(itinerary):
     return [p for p in parts if p and not re.search(r"花費|預算|歐元", p)]
 
 
-def _ticket_html(place, date_str):
-    price = ticket_price(place, date_str)
+def _ticket_html(place, request):
+    price = ticket_price(place, request["date"])
     if price == 0:
         return '<span class="ticket free">免費</span>'
-    label = f'門票 {price:g} €'
+    label = f'門票 {money(price, request)}'
     if place.get("ticket_url"):
         return (f'<span class="ticket">{label}</span>'
                 f'<a href="{_e(place["ticket_url"])}" target="_blank" rel="noopener">購票網站</a>')
     return f'<span class="ticket">{label}</span><span class="onsite">{_e(place.get("ticket_note", "現場購票"))}</span>'
 
 
-def _timeline(result, places, date_str):
+def _timeline(result, places, request):
+    city = city_info(request)
     stops = result["itinerary"].get("stops", [])
     legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
     errors_by_stop = {}
@@ -83,8 +84,8 @@ def _timeline(result, places, date_str):
             sub = p["name_en"] if p else "不在景點資料裡"
             links = ""
             if p:
-                links = (f'<p class="links">{_ticket_html(p, date_str)}'
-                         f'<a href="{_e(google_maps_url(p))}" target="_blank" rel="noopener">Google 地圖</a></p>')
+                links = (f'<p class="links">{_ticket_html(p, request)}'
+                         f'<a href="{_e(google_maps_url(p, city))}" target="_blank" rel="noopener">Google 地圖</a></p>')
             items.append(
                 f'<li id="stop-{_e(s.get("place_id"))}" class="stop place{" has-problem" if problem else ""}">'
                 f'<span class="num">{number}</span>'
@@ -103,8 +104,8 @@ def _timeline(result, places, date_str):
 
 
 def _map_points(result, request, places):
-    start_id = request.get("start_location") or DEFAULT_START_LOCATION
-    start = places[start_id]
+    start = places[start_location(request)]
+    city = city_info(request)
     points = [{"lat": start["lat"], "lng": start["lng"], "label": "出發", "name": start["name"], "start": True}]
     stops = sorted(
         (s for s in result["itinerary"].get("stops", []) if s.get("type") == "place" and s.get("place_id") in places),
@@ -113,7 +114,7 @@ def _map_points(result, request, places):
     for n, s in enumerate(stops, 1):
         p = places[s["place_id"]]
         points.append({"lat": p["lat"], "lng": p["lng"], "label": str(n), "name": p["name"],
-                       "time": f'{s["start"]} – {s["end"]}', "start": False, "gmap": google_maps_url(p)})
+                       "time": f'{s["start"]} – {s["end"]}', "start": False, "gmap": google_maps_url(p, city)})
     return points
 
 
@@ -309,7 +310,8 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     journal_href 是對應的手帳（相對於首頁），有給才顯示回到手帳
     plan_id 是存檔的行程，有給的話「需要你決定」會變成可以選的表單
     """
-    cost = result["validation"]["cost"]
+    cost = {k: money(v, request) for k, v in result["validation"]["cost"].items()}
+    city_name = city_info(request)["name"]
     day_zh = WEEKDAY_ZH[weekday_of(request["date"])]
     status_ok = result["status"] == "ok"
 
@@ -331,7 +333,8 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 
     status_text = ("有需要你決定的地方" if not status_ok else "照你的決定排好" if result.get("accepted")
                    else "照你的修改排好" if result.get("edited") else "全部檢查通過")
-    over = cost["total"] > cost["budget"]
+    raw = result["validation"]["cost"]
+    over = raw["total"] > raw["budget"]
     highlight_items = "".join(f"<li>{_e(h)}</li>" for h in highlights_of(result["itinerary"]))
     highlights = (f'<section class="note highlights"><span class="tape">行程重點</span><ul>{highlight_items}</ul></section>'
                   if highlight_items else "")
@@ -348,7 +351,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>journey-atlas｜{_e(request['date'])} 慕尼黑一日行程</title>
+<title>journey-atlas｜{_e(request['date'])} {_e(city_name)}一日行程</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Gochi+Hand&family=Special+Elite&display=swap">
@@ -441,7 +444,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 <body>
 <header>
   <div class="brand">journey atlas</div>
-  <h1>慕尼黑一日行程<span class="chip {'ok' if status_ok else 'bad'}">{status_text}</span></h1>
+  <h1>{_e(city_name)}一日行程<span class="chip {'ok' if status_ok else 'bad'}">{status_text}</span></h1>
   {nav}
   <div class="meta">{_e(request['date'])}（{day_zh}）｜{_e(request['start_time'])} 到 {_e(request['end_time'])}</div>
 </header>
@@ -450,14 +453,14 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   <div class="paper">
     {_edit_tools(result, request, places, plan_id) if plan_id else ''}
     <ol class="timeline">
-{_timeline(result, places, request['date'])}
+{_timeline(result, places, request)}
     </ol>
     <div class="stub">
-      <span>門票</span><span>{cost['tickets']:g} €</span>
-      <span>交通</span><span>{cost['transport']:g} €</span>
-      <span>餐費</span><span>{cost['meals']:g} €</span>
-      <span>住宿</span><span>{cost['accommodation']:g} €</span>
-      <span class="total">總計（預算 {cost['budget']:g} €）</span><span class="total">{cost['total']:g} €</span>
+      <span>門票</span><span>{cost['tickets']}</span>
+      <span>交通</span><span>{cost['transport']}</span>
+      <span>餐費</span><span>{cost['meals']}</span>
+      <span>住宿</span><span>{cost['accommodation']}</span>
+      <span class="total">總計（預算 {cost['budget']}）</span><span class="total">{cost['total']}</span>
     </div>
     {highlights}
     {conflicts}

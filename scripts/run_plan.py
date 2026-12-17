@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from planner.agent import plan_trip  # noqa: E402
-from planner.data import load_places, load_transport, to_minutes  # noqa: E402
+from planner.data import city_data, normalize_request, to_minutes  # noqa: E402
 from planner.render import highlights_of, render_html  # noqa: E402
 from planner.validator import MEAL_RULES  # noqa: E402
 
@@ -89,8 +89,8 @@ def main():
     args = parser.parse_args()
 
     with open(args.request, encoding="utf-8") as f:
-        request = json.load(f)
-    places, transport = load_places(), load_transport()
+        request = normalize_request(json.load(f))
+    places, transport = city_data(request)
 
     print(f"開始排程：{request['date']}，最多修正 {args.max_revisions} 次")
     result = plan_trip(request, places, transport, max_revisions=args.max_revisions, on_step=show_step)

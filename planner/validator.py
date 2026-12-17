@@ -13,7 +13,7 @@
 用餐地點視為在前一個景點附近，所以用餐前後不另外算移動時間
 """
 
-from planner.data import ticket_price, to_hhmm, to_minutes, weekday_of
+from planner.data import currency_name, start_location, ticket_price, to_hhmm, to_minutes, weekday_of
 from planner.travel import estimate_leg, transport_cost
 
 MEAL_RULES = {
@@ -27,8 +27,6 @@ MEAL_BUDGET_KEYS = {
     "lunch": "lunch_budget",
     "dinner": "dinner_budget",
 }
-
-DEFAULT_START_LOCATION = "marienplatz"
 
 LONG_GAP_MIN = 90
 
@@ -107,8 +105,7 @@ def validate(itinerary, request, places, transport):
         if last_end > day_end:
             errors.append(_error("outside_day", f"最後一站 {to_hhmm(last_end)} 結束，晚於結束時間 {request['end_time']}", last_i))
 
-    start_id = request.get("start_location") or DEFAULT_START_LOCATION
-    current_place = places.get(start_id)
+    current_place = places.get(start_location(request))
     prev_end, prev_i = day_start, None
 
     seen_places = set()
@@ -225,10 +222,11 @@ def validate(itinerary, request, places, transport):
     total = round(tickets + transport_total + meals_cost + accommodation, 2)
     budget = request["budget"]
     if total > budget:
+        unit = currency_name(request)
         errors.append(_error(
             "over_budget",
-            f"總花費 {_num(total)} 歐元超過預算 {_num(budget)} 歐元（門票 {_num(tickets)}、交通 {_num(transport_total)}、"
-            f"三餐 {_num(meals_cost)}、住宿 {_num(accommodation)}），超出 {_num(round(total - budget, 2))} 歐元",
+            f"總花費 {_num(total)} {unit}超過預算 {_num(budget)} {unit}（門票 {_num(tickets)}、交通 {_num(transport_total)}、"
+            f"三餐 {_num(meals_cost)}、住宿 {_num(accommodation)}），超出 {_num(round(total - budget, 2))} {unit}",
         ))
 
     return {

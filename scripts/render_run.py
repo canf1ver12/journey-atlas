@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from planner.data import load_places, load_transport  # noqa: E402
+from planner.data import city_data, normalize_request  # noqa: E402
 from planner.plan_page import revalidate as rebuild  # noqa: E402
 from planner.render import render_html  # noqa: E402
 
@@ -25,7 +25,6 @@ def main():
 
     path = Path(args.path)
     data = json.loads(path.read_text(encoding="utf-8"))
-    places, transport = load_places(), load_transport()
 
     if isinstance(data, list):
         config = json.loads((ROOT / "experiments" / "scenarios.json").read_text(encoding="utf-8"))
@@ -33,13 +32,16 @@ def main():
         for row in data:
             if "itinerary" not in row:
                 continue
-            request = {**config["base"], **scenarios[row["scenario"]]["request"]}
+            request = normalize_request({**config["base"], **scenarios[row["scenario"]]["request"]})
+            places, transport = city_data(request)
             out = path.parent / f"{row['scenario']}.html"
             out.write_text(render_html(rebuild(request, row, places, transport), request, places), encoding="utf-8")
             print(out)
     else:
+        request = normalize_request(data["request"])
+        places, transport = city_data(request)
         out = path.with_suffix(".html")
-        out.write_text(render_html(rebuild(data["request"], data, places, transport), data["request"], places), encoding="utf-8")
+        out.write_text(render_html(rebuild(request, data, places, transport), request, places), encoding="utf-8")
         print(out)
 
 

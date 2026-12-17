@@ -12,11 +12,11 @@ import json
 import re
 from pathlib import Path
 
-from planner.data import ticket_price, to_minutes, weekday_of
+from planner.data import city_info, start_location, ticket_price, to_minutes, weekday_of
 from planner.llm import call_claude
 from planner.render import google_maps_url
 from planner.style import PAGE_BG
-from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
+from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "journal.html"
 CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
@@ -63,6 +63,9 @@ SEASON_COLORS = {
 THEME_PRESETS = ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"]
 
 
+SEASON_ZH = {"winter": "冬天", "spring": "春天", "summer": "夏天", "autumn": "秋天"}
+
+
 def season_of(date_str):
     month = int(date_str[5:7])
     return {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
@@ -85,10 +88,10 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "trip"
 
 
-def build_journal(request, itinerary, places, journal_id, title=None, diary=None, theme_color=None,
-                  city="München", city_en="MUNICH"):
-    """整理成手帳資料（純資料，不呼叫 Claude）"""
+def build_journal(request, itinerary, places, journal_id, title=None, diary=None, theme_color=None):
+    """整理成手帳資料（純資料，不呼叫 Claude），城市看 request 的 city"""
     date_str = request["date"]
+    info = city_info(request)
     stops = sorted(itinerary.get("stops", []), key=lambda s: to_minutes(s["start"]))
 
     items = []
@@ -106,7 +109,7 @@ def build_journal(request, itinerary, places, journal_id, title=None, diary=None
                 "price": ticket_price(p, date_str),
                 "lat": p["lat"],
                 "lng": p["lng"],
-                "gmap": google_maps_url(p),
+                "gmap": google_maps_url(p, info),
                 "ticket_url": p.get("ticket_url"),
                 "ticket_note": p.get("ticket_note"),
             })
@@ -119,12 +122,13 @@ def build_journal(request, itinerary, places, journal_id, title=None, diary=None
                 "end": s["end"],
             })
 
-    start = places.get(request.get("start_location") or DEFAULT_START_LOCATION)
+    start = places.get(start_location(request))
+    city = info["name_local"]
     return {
         "id": journal_id,
-        "title": title or "慕尼黑一日",
+        "title": title or f"{info['name']}一日",
         "city": city,
-        "city_en": city_en,
+        "city_en": info["name_en"],
         "date": date_str,
         "weekday": WEEKDAY_ZH[weekday_of(date_str)],
         "season": season_of(date_str),
@@ -143,7 +147,7 @@ def diary_prompt(journal):
             lines.append(f"- {it['start']} 到 {it['end']}：{it['id']}（{it['name']}）")
         else:
             lines.append(f"- {it['start']} 到 {it['end']}：{it['name']}")
-    return f"""旅行日期：{journal['date']}（{journal['weekday']}），城市：慕尼黑，冬天
+    return f"""旅行日期：{journal['date']}（{journal['weekday']}），城市：{journal['city']}，{SEASON_ZH[journal['season']]}
 
 當天行程：
 {chr(10).join(lines)}

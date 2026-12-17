@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from planner.agent import plan_trip  # noqa: E402
-from planner.data import load_places, load_transport  # noqa: E402
+from planner.data import city_data  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
 
 CODE_ZH = {
@@ -187,7 +187,7 @@ def main():
     if args.only:
         scenarios = [s for s in scenarios if any(s["id"].startswith(p) for p in args.only)]
 
-    places, transport = load_places(), load_transport()
+    places, transport = city_data(config["base"])  # the scenarios are all in one city
     tag = "" if not draft_only else ("-draft-no-tools" if not with_tools else "-draft")
     out_dir = ROOT / "experiments" / "results" / f"{datetime.now():%Y%m%d-%H%M%S}{tag}"
     out_dir.mkdir(parents=True, exist_ok=True)

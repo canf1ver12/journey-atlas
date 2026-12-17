@@ -95,13 +95,13 @@ def test_two_different_dates_conflict():
 
 def test_accepting_does_not_call_claude_and_page_remembers(tmp_path):
     saved = {"itinerary": VALID_ITINERARY, "pref_issues": [{"rule": "interests", "message": "興趣不符合"}]}
-    href = save_plan(tmp_path, "p1", BASE_REQUEST, saved, PLACES, TRANSPORT)
+    href = save_plan(tmp_path, "p1", BASE_REQUEST, saved)
     assert 'id="decideForm"' in (tmp_path / href).read_text(encoding="utf-8")
 
     def never(*_):
         raise AssertionError("should not replan")
 
-    record, error = decide(tmp_path, "p1", {"pref:interests": {"option": "accept"}}, PLACES, TRANSPORT, never)
+    record, error = decide(tmp_path, "p1", {"pref:interests": {"option": "accept"}}, never)
     assert error is None and record["status"] == "ok" and record["accepted"] == ["pref:interests"]
     page = (tmp_path / href).read_text(encoding="utf-8")
     assert 'id="decideForm"' not in page and "照你的決定排好" in page and "全部檢查通過" not in page
@@ -110,14 +110,14 @@ def test_accepting_does_not_call_claude_and_page_remembers(tmp_path):
 def test_replanning_updates_the_same_plan(tmp_path):
     from planner.agent import plan_trip
     saved = {"itinerary": VALID_ITINERARY, "pref_issues": [{"rule": "pace", "message": "步調不符合"}]}
-    save_plan(tmp_path, "p1", BASE_REQUEST, saved, PLACES, TRANSPORT, title="我的行程")
+    save_plan(tmp_path, "p1", BASE_REQUEST, saved, title="我的行程")
     seen = []
 
     def replan(request, rules):
         seen.append((request["pace"], rules))
         return plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([VALID_ITINERARY], [PREF_OK]), accepted_rules=rules)
 
-    record, error = decide(tmp_path, "p1", {"pref:pace": {"option": "pace-relaxed"}}, PLACES, TRANSPORT, replan)
+    record, error = decide(tmp_path, "p1", {"pref:pace": {"option": "pace-relaxed"}}, replan)
     assert error is None and seen == [("relaxed", [])]
     assert record["status"] == "ok" and record["title"] == "我的行程" and record["request"]["pace"] == "relaxed"
     assert len(list((tmp_path / "plans").glob("*.json"))) == 1

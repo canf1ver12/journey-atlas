@@ -17,7 +17,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from planner.data import load_places, load_transport  # noqa: E402
 from planner.journal import render_journal_html, slugify  # noqa: E402
 from planner.plan_page import find_plan, load_plan, save_plan, write_plan_page  # noqa: E402
 
@@ -26,7 +25,7 @@ EXPERIMENT = ROOT / "experiments" / "results" / "20261210-145815" / "raw.json"
 EXAMPLE_RUN = ROOT / "runs" / "20261210-154104-request_basic.json"
 
 
-def seed_plans(places, transport):
+def seed_plans():
     """把實驗情境和範例需求的結果存成排好的行程"""
     config = json.loads((ROOT / "experiments" / "scenarios.json").read_text(encoding="utf-8"))
     scenarios = {s["id"]: s for s in config["scenarios"]}
@@ -38,39 +37,38 @@ def seed_plans(places, transport):
         saved = load_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}")
         if saved and saved.get("decided"):  # keep what the user decided on the page
             continue
-        yield save_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}", request, row, places, transport, title=s["title"])
+        yield save_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}", request, row, title=s["title"])
     if EXAMPLE_RUN.exists():  # runs/ is not in git
         data = json.loads(EXAMPLE_RUN.read_text(encoding="utf-8"))
-        yield save_plan(SITE, f"{data['request']['date']}-basic", data["request"], data, places, transport)
+        yield save_plan(SITE, f"{data['request']['date']}-basic", data["request"], data)
 
 
-def rerender_saved_plans(places, transport, done):
+def rerender_saved_plans(done):
     """重畫之前從網頁排的行程（plans/*.json）"""
     for path in sorted((SITE / "plans").glob("*.json")):
         href = f"plans/{path.stem}.html"
         if href in done:
             continue
-        record = json.loads(path.read_text(encoding="utf-8"))
-        yield save_plan(SITE, record["id"], record["request"], record, places, transport, title=record.get("title"))
+        record = load_plan(SITE, path.stem)
+        yield save_plan(SITE, record["id"], record["request"], record, title=record.get("title"))
 
 
 def main():
-    places, transport = load_places(), load_transport()
-    done = set(seed_plans(places, transport))
-    done |= set(rerender_saved_plans(places, transport, done))
+    done = set(seed_plans())
+    done |= set(rerender_saved_plans(done))
     print(f"排好的行程：{len(done)} 份")
 
     from make_journal import journal_of, rebuild_atlas, sync_journal  # same scripts/ folder
 
     for path in sorted((SITE / "plans").glob("*.json")):  # every plan gets a journal
         if journal_of(path.stem) is None:
-            print(f"新手帳：{sync_journal(path.stem, places).relative_to(ROOT)}")
+            print(f"新手帳：{sync_journal(path.stem).relative_to(ROOT)}")
 
     for path in sorted(SITE.glob("*.json")):
         journal = json.loads(path.read_text(encoding="utf-8"))
         (SITE / journal["html"]).write_text(render_journal_html(journal, find_plan(SITE, journal)), encoding="utf-8")
 
-    print(f"規劃行程頁：{write_plan_page(SITE, places).relative_to(ROOT)}")
+    print(f"規劃行程頁：{write_plan_page(SITE).relative_to(ROOT)}")
 
     atlas, n = rebuild_atlas()
     print(f"旅行地圖首頁（{n} 本手帳）：{atlas.relative_to(ROOT)}")

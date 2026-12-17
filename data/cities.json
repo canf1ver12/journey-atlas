@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "note": "可以排行程的城市。每個城市的景點和交通資料放在 data/<id>/places.json、data/<id>/transport.json",
+    "money_note": "金額一律用這個城市的當地幣別，format 的 {} 會換成數字"
+  },
+  "default": "munich",
+  "cities": [
+    {
+      "id": "munich",
+      "name": "慕尼黑",
+      "name_local": "München",
+      "name_en": "MUNICH",
+      "country": "德國",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "marienplatz",
+      "default_request": {
+        "budget": 180,
+        "breakfast_budget": 10,
+        "lunch_budget": 15,
+        "dinner_budget": 25,
+        "accommodation": 90
+      }
+    }
+  ]
+}

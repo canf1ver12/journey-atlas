@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from make_journal import JOURNAL_DIR, journal_of, rebuild_atlas, sync_journal  # noqa: E402
 from planner.agent import plan_trip  # noqa: E402
-from planner.data import load_places, load_transport  # noqa: E402
+from planner.data import city_data  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
 from planner.plan_page import (  # noqa: E402
     decide, edit_plan, load_plan, parse_request, plan_result, replan_plan, save_plan, write_plan_page)
@@ -34,8 +34,9 @@ MAX_BODY = 16 * 1024
 PLAN_LOCK = threading.Lock()  # one claude -p run at a time
 
 
-def ask_claude(request, places, transport, accepted_rules=()):
-    """請 Claude 排一次行程，完整紀錄存到 runs/"""
+def ask_claude(request, accepted_rules=()):
+    """請 Claude 排一次行程，景點和交通資料看需求的城市，完整紀錄存到 runs/"""
+    places, transport = city_data(request)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     result = plan_trip(request, places, transport, accepted_rules=accepted_rules)
     runs = ROOT / "runs"
@@ -45,18 +46,18 @@ def ask_claude(request, places, transport, accepted_rules=()):
     return stamp, result
 
 
-def run_plan(request, places, transport):
+def run_plan(request):
     """排一次行程、開一本手帳，回傳排好的行程頁連結"""
-    stamp, result = ask_claude(request, places, transport)
+    stamp, result = ask_claude(request)
     plan_id = f"{request['date']}-web-{stamp}"
-    href = save_plan(JOURNAL_DIR, plan_id, request, plan_result(result), places, transport)
-    sync_journal(plan_id, places)
+    href = save_plan(JOURNAL_DIR, plan_id, request, plan_result(result))
+    sync_journal(plan_id)
     rebuild_atlas()
-    write_plan_page(JOURNAL_DIR, places)
+    write_plan_page(JOURNAL_DIR)
     return href
 
 
-def update_plan(body, places, change):
+def update_plan(body, change):
     """改同一份行程，再一起更新手帳、地圖首頁和規劃行程頁，回傳 (連結, None) 或 (None, 錯誤訊息)
 
     change(plan_id) 回傳 (紀錄, 錯誤訊息)
@@ -68,26 +69,23 @@ def update_plan(body, places, change):
     _, error = change(plan_id)
     if error:
         return None, error
-    sync_journal(plan_id, places, journal)
+    sync_journal(plan_id, journal)
     rebuild_atlas()
-    write_plan_page(JOURNAL_DIR, places)
+    write_plan_page(JOURNAL_DIR)
     return f"plans/{plan_id}.html", None
 
 
-def run_update(path, body, places, transport):
+def run_update(path, body):
     """/api/decide、/api/edit、/api/replan"""
-    claude = lambda request, rules: ask_claude(request, places, transport, rules)[1]  # noqa: E731
+    claude = lambda request, rules: ask_claude(request, rules)[1]  # noqa: E731
     if path == "/api/decide":
-        return update_plan(body, places, lambda pid: decide(JOURNAL_DIR, pid, body.get("choices"), places, transport, claude))
+        return update_plan(body, lambda pid: decide(JOURNAL_DIR, pid, body.get("choices"), claude))
     if path == "/api/edit":
-        return update_plan(body, places, lambda pid: edit_plan(JOURNAL_DIR, pid, body.get("stops"), places, transport))
-    return update_plan(body, places, lambda pid: replan_plan(JOURNAL_DIR, pid, places, transport, claude))
+        return update_plan(body, lambda pid: edit_plan(JOURNAL_DIR, pid, body.get("stops")))
+    return update_plan(body, lambda pid: replan_plan(JOURNAL_DIR, pid, claude))
 
 
 class Handler(SimpleHTTPRequestHandler):
-    places = None
-    transport = None
-
     def do_POST(self):
         if self.path not in ("/api/plan", "/api/decide", "/api/edit", "/api/replan"):
             return self.reply(404, {"error": "找不到這個網址"})
@@ -103,16 +101,16 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(400, {"error": "需求不是 JSON"})
         request = error = None
         if self.path == "/api/plan":
-            request, error = parse_request(body, self.places)
+            request, error = parse_request(body)
             if error:
                 return self.reply(400, {"error": error})
         if not PLAN_LOCK.acquire(blocking=False):
             return self.reply(429, {"error": "上一個行程還在排，請稍等"})
         try:
             if request:
-                href = run_plan(request, self.places, self.transport)
+                href = run_plan(request)
             else:
-                href, error = run_update(self.path, body, self.places, self.transport)
+                href, error = run_update(self.path, body)
         except LLMError as e:
             return self.reply(502, {"error": f"Claude 沒有回應：{e}"})
         finally:
@@ -135,8 +133,7 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
-    Handler.places, Handler.transport = load_places(), load_transport()
-    write_plan_page(JOURNAL_DIR, Handler.places)
+    write_plan_page(JOURNAL_DIR)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, directory=str(JOURNAL_DIR)))
     print(f"旅行地圖：http://127.0.0.1:{args.port}/   （Ctrl+C 結束）")
     try:

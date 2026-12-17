@@ -2,9 +2,9 @@
 
 import json
 
-from planner.data import ticket_price, to_hhmm, to_minutes, weekday_of
+from planner.data import city_info, currency_name, start_location, ticket_price, to_hhmm, to_minutes, weekday_of
 from planner.travel import estimate_leg
-from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
+from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
 # ---------- JSON Schema ----------
 
@@ -71,7 +71,7 @@ PACE_RULES = {
 
 # ---------- System prompts ----------
 
-PLANNER_SYSTEM = """你是慕尼黑一日行程規劃助手
+PLANNER_SYSTEM = """你是一日行程規劃助手，城市寫在使用者需求裡
 你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方
 你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好
 """ + HIGHLIGHTS_RULE
@@ -82,7 +82,7 @@ CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程是否
 不符合時，message 用繁體中文具體說明是哪個景點、哪條偏好、建議怎麼改
 建議替換的景點只能從「當天有開的景點」裡面選"""
 
-REVISER_SYSTEM = """你是慕尼黑一日行程規劃助手，負責修正一份有問題的行程
+REVISER_SYSTEM = """你是一日行程規劃助手，負責修正一份有問題的行程，城市寫在使用者需求裡
 你會收到原本的行程，以及程式檢查和偏好檢查找到的問題
 請修正所有問題，盡量保留原本沒問題的部分
 你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方
@@ -94,13 +94,14 @@ REVISER_SYSTEM = """你是慕尼黑一日行程規劃助手，負責修正一份
 def _places_block(request, places, with_tools=True):
     date_str = request["date"]
     day = weekday_of(date_str)
+    unit = currency_name(request)
     lines = []
     for p in places.values():
         if not with_tools:
             # 對照組：不提供程式查好的當天開放時間，讓 Claude 自己判斷
             lines.append(
                 f"- {p['id']}｜{p['name']}（{p['name_en']}）｜類別：{', '.join(p['categories'])}"
-                f"｜門票 {ticket_price(p, date_str):g} 歐元｜建議停留 {p['duration_min']} 分鐘"
+                f"｜門票 {ticket_price(p, date_str):g} {unit}｜建議停留 {p['duration_min']} 分鐘"
             )
             continue
         hours = p["hours"].get(day)
@@ -115,14 +116,14 @@ def _places_block(request, places, with_tools=True):
                 hours_text += f"，最後入場 {to_hhmm(to_minutes(hours[1]) - before)}"
         lines.append(
             f"- {p['id']}｜{p['name']}（{p['name_en']}）｜類別：{', '.join(p['categories'])}"
-            f"｜門票 {ticket_price(p, date_str):g} 歐元｜建議停留 {p['duration_min']} 分鐘｜{hours_text}"
+            f"｜門票 {ticket_price(p, date_str):g} {unit}｜建議停留 {p['duration_min']} 分鐘｜{hours_text}"
         )
     return "\n".join(lines)
 
 
 def _travel_block(request, places, transport):
     """事先算好的移動時間表，扮演「查距離的工具」"""
-    start_id = request.get("start_location") or DEFAULT_START_LOCATION
+    start_id = start_location(request)
     ids = list(places)
     if start_id not in ids:
         ids.insert(0, start_id)
@@ -137,6 +138,7 @@ def _travel_block(request, places, transport):
 
 def _rules_block(request, transport):
     fares = transport["fares"]
+    unit = currency_name(request)
     meals = "\n".join(
         f"  - {key}（{r['name']}）：{r['window'][0]} 到 {r['window'][1]} 之間，至少 {r['min_duration']} 分鐘"
         for key, r in MEAL_RULES.items()
@@ -151,7 +153,7 @@ def _rules_block(request, transport):
 {meals}
 7. 同一個景點只能排一次
 8. 只能用清單裡的 place_id
-交通費：每段「大眾運輸」算一次單程票 {fares['single_ride']:g} 歐元，總額超過一日票 {fares['day_ticket']:g} 歐元時以一日票計算，步行免費"""
+交通費：每段「大眾運輸」算一次單程票 {fares['single_ride']:g} {unit}，總額超過一日票 {fares['day_ticket']:g} {unit}時以一日票計算，步行免費"""
 
 
 def _request_block(request, places):
@@ -159,14 +161,16 @@ def _request_block(request, places):
         return "、".join(f"{i}（{places[i]['name']}）" if i in places else i for i in ids) or "無"
 
     day_zh = WEEKDAY_ZH[weekday_of(request["date"])]
-    start_id = request.get("start_location") or DEFAULT_START_LOCATION
+    start_id = start_location(request)
+    city, unit = city_info(request), currency_name(request)
     return f"""使用者需求：
+- 城市：{city['name']}（{city['name_local']}，{city['country']}），金額都是{unit}
 - 日期：{request['date']}（{day_zh}）
 - 活動時間：{request['start_time']} 到 {request['end_time']}
 - 出發地點：{start_id}
-- 總預算：{request['budget']:g} 歐元
-- 餐費：早餐 {request.get('breakfast_budget', 0):g}、午餐 {request.get('lunch_budget', 0):g}、晚餐 {request.get('dinner_budget', 0):g} 歐元
-- 住宿：{request.get('accommodation', 0):g} 歐元
+- 總預算：{request['budget']:g} {unit}
+- 餐費：早餐 {request.get('breakfast_budget', 0):g}、午餐 {request.get('lunch_budget', 0):g}、晚餐 {request.get('dinner_budget', 0):g} {unit}
+- 住宿：{request.get('accommodation', 0):g} {unit}
 - 興趣：{'、'.join(request.get('interests', [])) or '無'}
 - 步調：{PACE_RULES.get(request.get('pace', 'normal'))}
 - 一定要去：{names(request.get('must_visit', []))}
@@ -180,7 +184,7 @@ def _context(request, places, transport, with_tools=True):
 景點清單（place_id｜名稱｜類別｜當天門票｜建議停留）：
 {_places_block(request, places, with_tools=False)}
 
-開放時間和移動時間請依照你對慕尼黑的了解自行判斷
+開放時間和移動時間請依照你對{city_info(request)['name']}的了解自行判斷
 
 {_rules_block(request, transport)}"""
     return f"""{_request_block(request, places)}
