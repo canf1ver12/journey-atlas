@@ -38,3 +38,13 @@ PICK_CSS = """  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .pick input:focus-visible + span { outline: 2px solid var(--cobaltD); outline-offset: 2px; }
   .pick span:hover { transform: rotate(-1.5deg); }
 """
+
+# 區塊標題的紙膠帶，跟手帳的紙膠帶一樣：淡色加白色斜條紋，用蠟筆濾鏡畫出毛邊
+# 字寫在膠帶上，膠帶顏色調淡，再加一圈淡淡的底色，讓字看得清楚
+TAPE_CSS = """  .tape { position: absolute; top: -14px; left: 12px; isolation: isolate; padding: 5px 24px 6px; color: var(--ink);
+          font: 17px/1.1 "Gochi Hand", cursive; letter-spacing: .04em; transform: rotate(-2.5deg);
+          text-shadow: 0 0 3px #fffdf6, 0 0 6px #fffdf6; }
+  .tape::before { content: ""; position: absolute; inset: 0 -4px; z-index: -1; opacity: .92; filter: url(#cp-crayon);
+                  background: repeating-linear-gradient(115deg, rgba(255,255,255,.45) 0 5px, transparent 5px 12px),
+                              color-mix(in srgb, var(--tc, var(--olive)) 55%, #fff); }
+"""

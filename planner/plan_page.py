@@ -13,7 +13,7 @@ from pathlib import Path
 
 from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
-from planner.style import PAPER_BG, PICK_CSS
+from planner.style import PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
@@ -353,12 +353,7 @@ def render_plan_page(places, plans, request=None):
   .chip.ok {{ --c: var(--olive); }} .chip.bad {{ --c: var(--tomato); }}
   main {{ display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 28px; padding: 18px 32px 40px; align-items: start; }}
   .paper {{ position: relative; background: #fff; border-radius: 6px 10px 7px 9px; padding: 28px 24px 22px; box-shadow: 0 6px 20px rgba(30,30,30,.12); }}
-  /* crayon tape: the half-see-through strip is drawn on ::before with the crayon filter */
-  .tape {{ position: absolute; top: -13px; left: 14px; isolation: isolate; padding: 4px 20px 5px; color: var(--ink);
-          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg); }}
-  .tape::before {{ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px 6px 4px 7px;
-                  background: color-mix(in srgb, var(--tc, var(--olive)) 58%, transparent); filter: url(#cp-crayon); }}
-  fieldset {{ border: 0; margin: 0 0 18px; padding: 0; }}
+{TAPE_CSS}  fieldset {{ border: 0; margin: 0 0 18px; padding: 0; }}
   legend {{ padding: 0; margin-bottom: 8px; font: 18px "Gochi Hand", cursive; color: var(--cobaltD); }}
   .row {{ display: flex; flex-wrap: wrap; gap: 10px 14px; }}
   .field {{ display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }}
