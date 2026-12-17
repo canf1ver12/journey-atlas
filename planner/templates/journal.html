@@ -108,7 +108,6 @@
   .head { position: absolute; left: 200px; top: 44px; right: 34px; }
   .head h1 { font: 400 35px/1.2 var(--hand); color: var(--accent-d, var(--ink)); }
   .head .meta { margin-top: 8px; font: 400 15px/1.4 var(--type); color: var(--soft); }
-  .head .ai { display: inline-block; margin-top: 8px; padding: 3px 10px; font: 400 13px/1.4 var(--hand); background: rgba(227,196,110,.5); border-radius: 3px 7px 4px 8px; }
   .tl { position: absolute; left: 40px; right: 40px; top: 204px; height: 348px; display: flex; flex-direction: column; }
   .tl::before { content: ""; position: absolute; left: 78px; top: 14px; bottom: 14px; width: 5px; border-radius: 4px; background: var(--accent); filter: url(#cp-crayon); }
   .tl .row { position: relative; flex: 1; max-height: 56px; display: flex; align-items: center; }
@@ -563,7 +562,6 @@ function firstSpread() {
   const si = addSpread(), { l } = spreads[si];
   const head = h("div", "head");
   head.append(editable(h("h1"), "title", diary.title || J.title), h("div", "meta", `${J.date}（${J.weekday}）・${J.city}`));
-  if (diary.generated_by) head.append(h("div", "ai", "範例日記（AI 生成，可以直接修改）"));
   l.append(passportStamp(), head);
 
   const tl = h("div", "tl");

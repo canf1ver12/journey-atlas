@@ -106,3 +106,10 @@ def test_journal_page_has_no_highlights():
     assert "highlights" not in journal
     page = render_journal_html({**journal, "highlights": ["先逛舊城區"]})  # older journals stored them
     assert "行程重點" not in page and "先逛舊城區" not in page
+
+
+def test_journal_page_does_not_label_the_ai_diary():
+    from planner.journal import render_journal_html
+    journal = make(diary={"title": "冬日", "intro": "好冷", "entries": {}, "outro": "晚安",
+                          "generated_by": "Claude（範例日記，可以直接修改）"})
+    assert "AI 生成" not in render_journal_html(journal)
