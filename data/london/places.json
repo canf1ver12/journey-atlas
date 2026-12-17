@@ -1,0 +1,629 @@
+{
+  "meta": {
+    "city": "London",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "GBP",
+    "price_note": "成人全票價格，來源之間有出入時取比較高的",
+    "compiled_on": "2026-12-17",
+    "compiled_by": "Claude 草擬並查官網，verified 為 false 的請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "trafalgar_square",
+      "name": "特拉法加廣場",
+      "name_en": "Trafalgar Square",
+      "name_local": "Trafalgar Square",
+      "lat": 51.508,
+      "lng": -0.1281,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "公共廣場，全天開放，國家美術館就在北側",
+      "source": "公共空間，無需查證",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "national_gallery",
+      "name": "國家美術館",
+      "name_en": "The National Gallery",
+      "name_local": "The National Gallery",
+      "lat": 51.5089,
+      "lng": -0.1283,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "21:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2027-01-01"
+      ],
+      "note": "常設展免費，特展另外售票。官網沒寫最後入場，先抓關門前 15 分鐘",
+      "source": "https://www.nationalgallery.org.uk/visiting",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "british_museum",
+      "name": "大英博物館",
+      "name_en": "The British Museum",
+      "name_local": "The British Museum",
+      "lat": 51.5194,
+      "lng": -0.127,
+      "categories": [
+        "museum",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "20:30"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "note": "免費，建議先預約入場時段。週五開到 20:30（最後入場 20:15），2027-03-26 耶穌受難日不延長",
+      "source": "https://www.britishmuseum.org/visit/late-opening-on-fridays",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "westminster_abbey",
+      "name": "西敏寺",
+      "name_en": "Westminster Abbey",
+      "name_local": "Westminster Abbey",
+      "lat": 51.4993,
+      "lng": -0.1273,
+      "categories": [
+        "church",
+        "history",
+        "architecture",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 32,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "15:30"
+        ],
+        "tue": [
+          "09:30",
+          "15:30"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "15:30"
+        ],
+        "fri": [
+          "09:30",
+          "15:30"
+        ],
+        "sat": [
+          "09:30",
+          "13:30"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "note": "週日只開放禮拜，不開放參觀。成人票 32 英鎊（使用者對照官網確認），時間取自 Visit London（西敏寺提供，9 月到 4 月），最後入場是推估",
+      "source": "https://www.visitlondon.com/things-to-do/place/610825-westminster-abbey",
+      "verified": true,
+      "ticket_url": "https://www.westminster-abbey.org/visit-us/prices-and-entry-times"
+    },
+    {
+      "id": "tower_of_london",
+      "name": "倫敦塔",
+      "name_en": "Tower of London",
+      "name_local": "Tower of London",
+      "lat": 51.5081,
+      "lng": -0.0759,
+      "categories": [
+        "palace",
+        "history",
+        "museum",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 38,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:30"
+        ],
+        "tue": [
+          "09:00",
+          "16:30"
+        ],
+        "wed": [
+          "09:00",
+          "16:30"
+        ],
+        "thu": [
+          "09:00",
+          "16:30"
+        ],
+        "fri": [
+          "09:00",
+          "16:30"
+        ],
+        "sat": [
+          "09:00",
+          "16:30"
+        ],
+        "sun": [
+          "10:00",
+          "16:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2027-01-01"
+      ],
+      "note": "冬季（11 月到 2 月）週二到週六 9:00 開，週日週一 10:00 開，最後入場 15:30（使用者對照官網確認）。票價 38 英鎊（官網，不含捐款）",
+      "source": "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/",
+      "verified": true,
+      "ticket_url": "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/"
+    },
+    {
+      "id": "tower_bridge",
+      "name": "塔橋",
+      "name_en": "Tower Bridge",
+      "name_local": "Tower Bridge",
+      "lat": 51.5055,
+      "lng": -0.0754,
+      "categories": [
+        "architecture",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 18,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:00"
+        ],
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "18:00"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "note": "每天 9:30 到 18:00，最後入場 17:00。票價當天訂 18 英鎊、提早訂 16.20 英鎊（使用者對照官網確認），預算用當天的價格算",
+      "source": "https://www.towerbridge.org.uk/opening-hours",
+      "verified": true,
+      "ticket_url": "https://www.towerbridge.org.uk/",
+      "ticket_note": "當天訂票 18 英鎊，提早線上訂 16.20 英鎊"
+    },
+    {
+      "id": "st_pauls",
+      "name": "聖保羅大教堂",
+      "name_en": "St Paul's Cathedral",
+      "name_local": "St Paul's Cathedral",
+      "lat": 51.5138,
+      "lng": -0.0984,
+      "categories": [
+        "church",
+        "architecture",
+        "history",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 27,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:30",
+          "16:30"
+        ],
+        "tue": [
+          "08:30",
+          "16:30"
+        ],
+        "wed": [
+          "08:30",
+          "16:30"
+        ],
+        "thu": [
+          "08:30",
+          "16:30"
+        ],
+        "fri": [
+          "08:30",
+          "16:30"
+        ],
+        "sat": [
+          "08:30",
+          "16:30"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一到週六開放參觀，最後入場 16:00，週日只開放禮拜。票價含圓頂迴廊和地下墓室",
+      "source": "https://www.stpauls.co.uk/visit",
+      "verified": true,
+      "ticket_url": "https://www.stpauls.co.uk/book-tickets"
+    },
+    {
+      "id": "tate_modern",
+      "name": "泰特現代美術館",
+      "name_en": "Tate Modern",
+      "name_local": "Tate Modern",
+      "lat": 51.5076,
+      "lng": -0.0994,
+      "categories": [
+        "museum",
+        "art",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "21:00"
+        ],
+        "sat": [
+          "10:00",
+          "21:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "note": "常設展免費，特展另外售票，最後入場是關門前 30 分鐘",
+      "source": "https://www.tate.org.uk/visit/tate-modern",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "borough_market",
+      "name": "波羅市集",
+      "name_en": "Borough Market",
+      "name_local": "Borough Market",
+      "lat": 51.5055,
+      "lng": -0.091,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2027-01-01"
+      ],
+      "note": "免費入場。聖誕節和新年前後的時間會變動",
+      "source": "https://boroughmarket.org.uk/visit-us/",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "natural_history_museum",
+      "name": "自然史博物館",
+      "name_en": "Natural History Museum",
+      "name_local": "Natural History Museum",
+      "lat": 51.4967,
+      "lng": -0.1764,
+      "categories": [
+        "museum",
+        "science",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:50"
+        ],
+        "tue": [
+          "10:00",
+          "17:50"
+        ],
+        "wed": [
+          "10:00",
+          "17:50"
+        ],
+        "thu": [
+          "10:00",
+          "17:50"
+        ],
+        "fri": [
+          "10:00",
+          "17:50"
+        ],
+        "sat": [
+          "10:00",
+          "17:50"
+        ],
+        "sun": [
+          "10:00",
+          "17:50"
+        ]
+      },
+      "last_entry_before_close_min": 20,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "note": "免費，最後入場 17:30",
+      "source": "https://www.nhm.ac.uk/visit.html",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "hyde_park",
+      "name": "海德公園",
+      "name_en": "Hyde Park",
+      "name_local": "Hyde Park",
+      "lat": 51.5073,
+      "lng": -0.1657,
+      "categories": [
+        "nature",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "05:00",
+          "23:59"
+        ],
+        "tue": [
+          "05:00",
+          "23:59"
+        ],
+        "wed": [
+          "05:00",
+          "23:59"
+        ],
+        "thu": [
+          "05:00",
+          "23:59"
+        ],
+        "fri": [
+          "05:00",
+          "23:59"
+        ],
+        "sat": [
+          "05:00",
+          "23:59"
+        ],
+        "sun": [
+          "05:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "行人入口 5:00 到午夜",
+      "source": "https://www.royalparks.org.uk/visit/parks/hyde-park",
+      "verified": true,
+      "ticket_url": null
+    }
+  ]
+}

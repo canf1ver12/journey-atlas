@@ -24,6 +24,46 @@
         "dinner_budget": 25,
         "accommodation": 90
       }
+    },
+    {
+      "id": "london",
+      "name": "倫敦",
+      "name_local": "London",
+      "name_en": "LONDON",
+      "country": "英國",
+      "currency": {
+        "code": "GBP",
+        "name": "英鎊",
+        "format": "£{}"
+      },
+      "default_start": "trafalgar_square",
+      "default_request": {
+        "budget": 200,
+        "breakfast_budget": 12,
+        "lunch_budget": 18,
+        "dinner_budget": 30,
+        "accommodation": 110
+      }
+    },
+    {
+      "id": "barcelona",
+      "name": "巴塞隆納",
+      "name_local": "Barcelona",
+      "name_en": "BARCELONA",
+      "country": "西班牙",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "placa_catalunya",
+      "default_request": {
+        "budget": 170,
+        "breakfast_budget": 8,
+        "lunch_budget": 15,
+        "dinner_budget": 25,
+        "accommodation": 85
+      }
     }
   ]
 }
