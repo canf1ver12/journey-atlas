@@ -66,6 +66,18 @@ python3 scripts/serve.py
 
 更新程式之後要重新啟動 `serve.py`，不然網頁會顯示「本機伺服器是舊版」
 
+### 發布到 GitHub Pages
+
+`.github/workflows/pages.yml` 會在 `main` 的 `journals/` 有變動時，把整個網站發布到 GitHub Pages：
+
+1. 在 GitHub 的 Settings > Pages，把 Source 設成 GitHub Actions（只要設定一次）
+2. 在本機用 `python3 scripts/build_site.py` 或 `scripts/serve.py` 更新 `journals/`，commit 之後合併進 `main`
+3. 網址是 https://canf1ver12.github.io/journey-atlas/
+
+GitHub Pages 是靜態網站，可以看地圖首頁、一日行程和手帳；規劃行程、需要你決定、修改行程、重新排要在本機的 `scripts/serve.py` 才能用
+
+手帳的編輯和照片只存在看的人自己的瀏覽器
+
 ## 使用方式 (Usage)
 
 ### 從網頁排行程
@@ -143,6 +155,7 @@ python3 scripts/build_site.py
 ├── journals/             # 產生出來的整個網站（地圖首頁、規劃行程、一日行程、手帳）
 ├── design/               # 設計草稿頁面
 ├── tests/                # pytest
+├── .github/workflows/    # 發布 journals/ 到 GitHub Pages
 └── CLAUDE.md             # 專案規格和開發規則
 ```
 
