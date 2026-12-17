@@ -108,7 +108,6 @@
   .head { position: absolute; left: 200px; top: 44px; right: 34px; }
   .head h1 { font: 400 35px/1.2 var(--hand); color: var(--accent-d, var(--ink)); }
   .head .meta { margin-top: 8px; font: 400 15px/1.4 var(--type); color: var(--soft); }
-  .head .ai { display: inline-block; margin-top: 8px; padding: 3px 10px; font: 400 13px/1.4 var(--hand); background: rgba(227,196,110,.5); border-radius: 3px 7px 4px 8px; }
   .tl { position: absolute; left: 40px; right: 40px; top: 204px; height: 348px; display: flex; flex-direction: column; }
   .tl::before { content: ""; position: absolute; left: 78px; top: 14px; bottom: 14px; width: 5px; border-radius: 4px; background: var(--accent); filter: url(#cp-crayon); }
   .tl .row { position: relative; flex: 1; max-height: 56px; display: flex; align-items: center; }
@@ -122,13 +121,7 @@
   .tl a.row:hover b, .tl a.row:focus-visible b, .route h2 a:hover { text-decoration: underline wavy var(--accent) 1.5px; text-underline-offset: 5px; }
   .route a.pt circle { transform-box: fill-box; transform-origin: center; transition: transform .15s; }
   .route a.pt:hover circle, .route a.pt:focus-visible circle { transform: scale(1.25); }
-  .hl { position: absolute; left: 40px; right: 40px; top: 572px; }
-  .hl h2 { display: inline-block; font: 400 19px/1 var(--hand); padding: 5px 14px 7px; position: relative; isolation: isolate; }
-  .hl h2::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--butter); opacity: .75; filter: url(#cp-crayon); }
-  .hl ul { list-style: none; padding: 8px 0 0 4px; }
-  .hl li { font-size: 17px; line-height: 1.42; padding-left: 22px; position: relative; }
-  .hl li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 9px; height: 9px; border-radius: 4px 6px 3px 5px; background: var(--accent); }
-  /* a wide page has room for two columns: passport and highlights, then the timeline */
+  /* a wide page has room for two columns: the passport, then the timeline */
   @container (min-width: 720px) {
     .pass { left: 5cqw; top: 40px; width: 24cqw; }
     .head { left: 36cqw; top: 48px; right: 5cqw; }
@@ -137,8 +130,6 @@
     .tl .row { max-height: 80px; }
     .tl .what b { font-size: 24px; }
     .tl .what small { font-size: 15px; }
-    .hl { left: 5cqw; right: auto; width: 27cqw; top: calc(24cqw + 90px); }
-    .hl li { margin-bottom: 6px; }
   }
 
   /* things glued on the page; dragging only touches transform */
@@ -727,7 +718,7 @@ function cpCoverHTML(o) {
 </script>
 <script>
 document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
-const J = {"id": "2027-01-12-s3-low-budget", "title": "小資預算", "city": "München", "city_en": "MUNICH", "date": "2027-01-12", "weekday": "星期二", "season": "winter", "theme_color": "#5b5f8a", "theme_presets": ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"], "start": {"name": "瑪利亞廣場與新市政廳", "lat": 48.1374, "lng": 11.5755}, "items": [{"kind": "place", "id": "marienplatz", "name": "瑪利亞廣場與新市政廳", "name_en": "Marienplatz & New Town Hall", "start": "08:00", "end": "08:30", "icon": "landmark", "price": 0, "lat": 48.1374, "lng": 11.5755, "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "frauenkirche", "name": "聖母教堂", "name_en": "Frauenkirche (Cathedral of Our Lady)", "start": "08:34", "end": "09:04", "icon": "church", "price": 0, "lat": 48.1386, "lng": 11.5736, "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "residenz", "name": "慕尼黑王宮博物館", "name_en": "Residenz Museum (Munich Residence)", "start": "10:00", "end": "12:00", "icon": "palace", "price": 10, "lat": 48.141, "lng": 11.5788, "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen", "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm", "ticket_note": null}, {"kind": "meal", "meal": "lunch", "name": "午餐", "start": "12:00", "end": "12:45"}, {"kind": "place", "id": "viktualienmarkt", "name": "穀物市場", "name_en": "Viktualienmarkt", "start": "12:57", "end": "13:42", "icon": "market", "price": 0, "lat": 48.1351, "lng": 11.5763, "gmap": "https://www.google.com/maps/search/?api=1&query=Viktualienmarkt%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "meal", "meal": "dinner", "name": "晚餐", "start": "18:00", "end": "19:00"}], "highlights": [], "diary": {"title": "冬日慕尼黑的一天", "intro": "今天的慕尼黑很冷，但走得很過癮", "entries": {"marienplatz": "一早先到瑪利亞廣場，冷風吹得臉都痛了，人還不多，拍照很順", "frauenkirche": "走進聖母教堂，安靜到不想出聲，抬頭看塔好高，心裡暖了一下", "residenz": "在王宮博物館待了兩小時，房間一間比一間華麗，腳都站痠了", "viktualienmarkt": "中午到穀物市場逛逛，攤位排得滿滿的，邊走邊吃超滿足"}, "outro": "晚餐的熱湯暖到心裡，今天真的很值得", "generated_by": "Claude（範例日記，可以直接修改）"}, "html": "2027-01-12-s3-low-budget.html", "plan": "plans/2027-01-12-s3-low-budget.html"};
+const J = {"id": "2027-01-12-s3-low-budget", "title": "小資預算", "city": "München", "city_en": "MUNICH", "date": "2027-01-12", "weekday": "星期二", "season": "winter", "theme_color": "#5b5f8a", "theme_presets": ["#2c4a6e", "#5b5f8a", "#3f7d6e", "#2f7fa3", "#a8513a", "#b86b7a", "#c08a2e", "#4a4a4a"], "start": {"name": "瑪利亞廣場與新市政廳", "lat": 48.1374, "lng": 11.5755}, "items": [{"kind": "place", "id": "marienplatz", "name": "瑪利亞廣場與新市政廳", "name_en": "Marienplatz & New Town Hall", "start": "08:00", "end": "08:30", "icon": "landmark", "price": 0, "lat": 48.1374, "lng": 11.5755, "gmap": "https://www.google.com/maps/search/?api=1&query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "frauenkirche", "name": "聖母教堂", "name_en": "Frauenkirche (Cathedral of Our Lady)", "start": "08:34", "end": "09:04", "icon": "church", "price": 0, "lat": 48.1386, "lng": 11.5736, "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "place", "id": "residenz", "name": "慕尼黑王宮博物館", "name_en": "Residenz Museum (Munich Residence)", "start": "10:00", "end": "12:00", "icon": "palace", "price": 10, "lat": 48.141, "lng": 11.5788, "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen", "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm", "ticket_note": null}, {"kind": "meal", "meal": "lunch", "name": "午餐", "start": "12:00", "end": "12:45"}, {"kind": "place", "id": "viktualienmarkt", "name": "穀物市場", "name_en": "Viktualienmarkt", "start": "12:57", "end": "13:42", "icon": "market", "price": 0, "lat": 48.1351, "lng": 11.5763, "gmap": "https://www.google.com/maps/search/?api=1&query=Viktualienmarkt%2C%20M%C3%BCnchen", "ticket_url": null, "ticket_note": null}, {"kind": "meal", "meal": "dinner", "name": "晚餐", "start": "18:00", "end": "19:00"}], "diary": {"title": "冬日慕尼黑的一天", "intro": "今天的慕尼黑很冷，但走得很過癮", "entries": {"marienplatz": "一早先到瑪利亞廣場，冷風吹得臉都痛了，人還不多，拍照很順", "frauenkirche": "走進聖母教堂，安靜到不想出聲，抬頭看塔好高，心裡暖了一下", "residenz": "在王宮博物館待了兩小時，房間一間比一間華麗，腳都站痠了", "viktualienmarkt": "中午到穀物市場逛逛，攤位排得滿滿的，邊走邊吃超滿足"}, "outro": "晚餐的熱湯暖到心裡，今天真的很值得", "generated_by": "Claude（範例日記，可以直接修改）"}, "html": "2027-01-12-s3-low-budget.html", "plan": "plans/2027-01-12-s3-low-budget.html"};
 const PARAMS = new URLSearchParams(location.search);
 const PREVIEW = PARAMS.has("preview");
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1054,7 +1045,6 @@ function firstSpread() {
   const si = addSpread(), { l } = spreads[si];
   const head = h("div", "head");
   head.append(editable(h("h1"), "title", diary.title || J.title), h("div", "meta", `${J.date}（${J.weekday}）・${J.city}`));
-  if (diary.generated_by) head.append(h("div", "ai", "範例日記（AI 生成，可以直接修改）"));
   l.append(passportStamp(), head);
 
   const tl = h("div", "tl");
@@ -1070,12 +1060,6 @@ function firstSpread() {
     tl.append(row);
   });
   if (J.items.length) l.append(tl);
-  if ((J.highlights || []).length) {
-    const box = h("div", "hl"), ul = h("ul");
-    J.highlights.slice(0, 4).forEach(t => ul.append(h("li", "", t)));
-    box.append(h("h2", "", "行程重點"), ul);
-    l.append(box);
-  }
 
   put("intro", si, () => noteCard("intro", diary.intro || "這一天想記下的第一句話", "", { wide: true, tape: "var(--orange)" }), 640, 46, -1.5);
   const pts = places.map((p, i) => ({ ...p, n: i + 1 })).filter(located);

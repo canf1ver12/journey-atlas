@@ -104,6 +104,23 @@
   .decide .go .chip:disabled { opacity: .6; cursor: progress; }
   .decide [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
   .decide [role=status].error { color: var(--tomato); }
+  button.chip { border: 0; background: none; cursor: pointer; }
+  button.chip:hover { transform: translateY(-1px) rotate(-1.5deg); }
+  button.chip:disabled { opacity: .6; cursor: progress; transform: none; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; }
+  .tools [role=status], .editor [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
+  .tools [role=status].error, .editor [role=status].error { color: var(--tomato); }
+  .editor { margin: 0 0 6px; padding-top: 24px; border: 2px dashed var(--line); }
+  .editor .tape { --tc: var(--cobalt); }
+  .editor[hidden], .timeline[hidden] { display: none; }
+  .erow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 0; border-bottom: 2px dashed var(--line); }
+  .erow select, .erow input { font: 14px "Special Elite", monospace; color: var(--ink); padding: 5px 6px;
+          background: #fff; border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }
+  .erow select { flex: 1 1 120px; min-width: 0; font-family: -apple-system, "PingFang TC", sans-serif; }
+  .erow input { width: 118px; }
+  .erow select:focus, .erow input:focus { outline: none; border-color: var(--cobalt); }
+  .erow .del { border: 0; background: none; cursor: pointer; color: var(--tomato); font: 16px "Gochi Hand", cursive; padding: 2px 6px; }
+  .editor .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0 6px; }
   .warn .tape { --tc: var(--orange); }
   footer { padding: 0 32px 28px; color: var(--muted); font: 12px "Special Elite", monospace; }
   .pin { display: block; overflow: visible; }
@@ -121,6 +138,7 @@
 <main>
   <div class="mapwrap"><div id="map"></div></div>
   <div class="paper">
+    <div class="tools"><button class="chip cobalt" type="button" id="editBtn">修改行程</button><button class="chip orange" type="button" id="replanBtn">重新排</button><span id="toolMsg" role="status" aria-live="polite"></span></div><form class="note editor" id="editForm" hidden><span class="tape">修改行程</span><div id="editRows"></div><div class="go"><button class="chip pink" type="button" id="addStop">加一站</button><button class="chip orange" type="submit">儲存修改</button><button class="chip cobalt" type="button" id="cancelEdit">取消</button><span role="status" aria-live="polite"></span></div></form><script type="application/json" id="editData">{"plan": "2027-01-14-s4-late-start-far", "start": "13:00", "stops": [{"type": "place", "place_id": "marienplatz", "start": "13:00", "end": "13:30"}, {"type": "meal", "meal": "lunch", "start": "13:30", "end": "14:15"}, {"type": "place", "place_id": "nymphenburg", "start": "14:48", "end": "16:00"}, {"type": "place", "place_id": "bmw_museum", "start": "16:29", "end": "17:59"}, {"type": "meal", "meal": "dinner", "start": "18:00", "end": "19:00"}], "meals": [["meal:breakfast", "早餐"], ["meal:lunch", "午餐"], ["meal:dinner", "晚餐"]], "places": [["place:bmw_museum", "BMW 博物館"], ["place:nymphenburg", "寧芬堡宮"], ["place:deutsches_museum", "德意志博物館"], ["place:residenz", "慕尼黑王宮博物館"], ["place:marienplatz", "瑪利亞廣場與新市政廳"], ["place:viktualienmarkt", "穀物市場"], ["place:alte_pinakothek", "老繪畫陳列館"], ["place:alter_peter", "聖彼得教堂鐘樓（老彼得）"], ["place:frauenkirche", "聖母教堂"], ["place:englischer_garten", "英國花園"]]}</script>
     <ol class="timeline">
 <li id="stop-marienplatz" class="stop place"><span class="num">1</span><div><span class="time">13:00 – 13:30</span><h3>瑪利亞廣場與新市政廳</h3><p class="en">Marienplatz &amp; New Town Hall</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li id="stop-lunch" class="stop meal"><span class="num meal-mark">午</span><div><span class="time">13:30 – 14:15</span><h3>午餐</h3></div></li>
@@ -657,5 +675,86 @@ function cpCoverHTML(o) {
   map.fitBounds(L.latLngBounds(latlngs).pad(0.25));
 </script>
 
+<script>
+  const editData = JSON.parse(document.getElementById("editData").textContent);
+  const editForm = document.getElementById("editForm"), rows = document.getElementById("editRows");
+  const timeline = document.querySelector("ol.timeline"), toolMsg = document.getElementById("toolMsg");
+  const editMsg = editForm.querySelector("[role=status]");
+  const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const toHHMM = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+
+  function addRow(stop) {
+    const row = document.createElement("div");
+    row.className = "erow";
+    const what = document.createElement("select");
+    what.setAttribute("aria-label", "去哪裡");
+    for (const [label, opts] of [["三餐", editData.meals], ["景點", editData.places]]) {
+      const g = document.createElement("optgroup");
+      g.label = label;
+      opts.forEach(([value, name]) => g.append(new Option(name, value)));
+      what.append(g);
+    }
+    what.value = stop.type === "meal" ? "meal:" + stop.meal : "place:" + stop.place_id;
+    const time = (value, label) => Object.assign(document.createElement("input"), { type: "time", value, required: true, ariaLabel: label });
+    const del = Object.assign(document.createElement("button"), { type: "button", className: "del", textContent: "拿掉" });
+    del.addEventListener("click", () => row.remove());
+    row.append(what, time(stop.start, "開始"), document.createTextNode("–"), time(stop.end, "結束"), del);
+    rows.append(row);
+  }
+
+  function collect() {
+    return [...rows.children].map(row => {
+      const [kind, id] = row.querySelector("select").value.split(":");
+      const [start, end] = [...row.querySelectorAll("input")].map(i => i.value);
+      return kind === "meal" ? { type: "meal", meal: id, start, end } : { type: "place", place_id: id, start, end };
+    });
+  }
+
+  function openEditor(on) {
+    rows.replaceChildren();
+    if (on) editData.stops.forEach(addRow);
+    editForm.hidden = !on;
+    timeline.hidden = on;
+    editMsg.textContent = "";
+  }
+
+  async function send(path, body, msg, busy, buttons) {
+    buttons.forEach(b => b.disabled = true);
+    msg.className = "";
+    msg.textContent = busy;
+    try {
+      const res = await fetch("../api/" + path, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => null);
+      if (!data) throw new Error("目前是靜態網頁，無法修改行程");
+      if (!res.ok) throw new Error(data.error || "沒有存成功");
+      location.reload();
+    } catch (err) {
+      msg.className = "error";
+      msg.textContent = err instanceof TypeError ? "連不上本機伺服器" : err.message;
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+
+  const editBtn = document.getElementById("editBtn"), replanBtn = document.getElementById("replanBtn");
+  editBtn.addEventListener("click", () => openEditor(editForm.hidden));
+  document.getElementById("cancelEdit").addEventListener("click", () => openEditor(false));
+  document.getElementById("addStop").addEventListener("click", () => {
+    const last = [...rows.children].pop();
+    const start = last ? last.querySelectorAll("input")[1].value || editData.start : editData.start;
+    const end = toHHMM(Math.min(toMin(start) + 60, 23 * 60 + 59));
+    addRow({ type: "place", place_id: editData.places[0][0].split(":")[1], start, end });
+  });
+  editForm.addEventListener("submit", ev => {
+    ev.preventDefault();
+    send("edit", { plan_id: editData.plan, stops: collect() }, editMsg, "檢查中……", [...editForm.querySelectorAll("button"), editBtn, replanBtn]);
+  });
+  replanBtn.addEventListener("click", () => {
+    if (!confirm("請 Claude 用同樣的需求重新排？現在的行程會被換掉，手帳的標題和日記會保留")) return;
+    openEditor(false);
+    send("replan", { plan_id: editData.plan }, toolMsg, "Claude 重新排程中……", [editBtn, replanBtn]);
+  });
+</script>
 </body>
 </html>
