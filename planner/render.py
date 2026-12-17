@@ -168,6 +168,130 @@ DECIDE_JS = """<script>
 </script>"""
 
 
+EDIT_CSS = """  button.chip { border: 0; background: none; cursor: pointer; }
+  button.chip:hover { transform: translateY(-1px) rotate(-1.5deg); }
+  button.chip:disabled { opacity: .6; cursor: progress; transform: none; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; }
+  .tools [role=status], .editor [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
+  .tools [role=status].error, .editor [role=status].error { color: var(--tomato); }
+  .editor { margin: 0 0 6px; padding-top: 24px; border: 2px dashed var(--line); }
+  .editor .tape { --tc: var(--cobalt); }
+  .editor[hidden], .timeline[hidden] { display: none; }
+  .erow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 0; border-bottom: 2px dashed var(--line); }
+  .erow select, .erow input { font: 14px "Special Elite", monospace; color: var(--ink); padding: 5px 6px;
+          background: #fff; border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }
+  .erow select { flex: 1 1 120px; min-width: 0; font-family: -apple-system, "PingFang TC", sans-serif; }
+  .erow input { width: 118px; }
+  .erow select:focus, .erow input:focus { outline: none; border-color: var(--cobalt); }
+  .erow .del { border: 0; background: none; cursor: pointer; color: var(--tomato); font: 16px "Gochi Hand", cursive; padding: 2px 6px; }
+  .editor .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0 6px; }
+"""
+
+EDIT_JS = """<script>
+  const editData = JSON.parse(document.getElementById("editData").textContent);
+  const editForm = document.getElementById("editForm"), rows = document.getElementById("editRows");
+  const timeline = document.querySelector("ol.timeline"), toolMsg = document.getElementById("toolMsg");
+  const editMsg = editForm.querySelector("[role=status]");
+  const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const toHHMM = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+
+  function addRow(stop) {
+    const row = document.createElement("div");
+    row.className = "erow";
+    const what = document.createElement("select");
+    what.setAttribute("aria-label", "去哪裡");
+    for (const [label, opts] of [["三餐", editData.meals], ["景點", editData.places]]) {
+      const g = document.createElement("optgroup");
+      g.label = label;
+      opts.forEach(([value, name]) => g.append(new Option(name, value)));
+      what.append(g);
+    }
+    what.value = stop.type === "meal" ? "meal:" + stop.meal : "place:" + stop.place_id;
+    const time = (value, label) => Object.assign(document.createElement("input"), { type: "time", value, required: true, ariaLabel: label });
+    const del = Object.assign(document.createElement("button"), { type: "button", className: "del", textContent: "拿掉" });
+    del.addEventListener("click", () => row.remove());
+    row.append(what, time(stop.start, "開始"), document.createTextNode("–"), time(stop.end, "結束"), del);
+    rows.append(row);
+  }
+
+  function collect() {
+    return [...rows.children].map(row => {
+      const [kind, id] = row.querySelector("select").value.split(":");
+      const [start, end] = [...row.querySelectorAll("input")].map(i => i.value);
+      return kind === "meal" ? { type: "meal", meal: id, start, end } : { type: "place", place_id: id, start, end };
+    });
+  }
+
+  function openEditor(on) {
+    rows.replaceChildren();
+    if (on) editData.stops.forEach(addRow);
+    editForm.hidden = !on;
+    timeline.hidden = on;
+    editMsg.textContent = "";
+  }
+
+  async function send(path, body, msg, busy, buttons) {
+    buttons.forEach(b => b.disabled = true);
+    msg.className = "";
+    msg.textContent = busy;
+    try {
+      const res = await fetch("../api/" + path, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => null);
+      if (!data) throw new Error("目前是靜態網頁，無法修改行程");
+      if (!res.ok) throw new Error(data.error || "沒有存成功");
+      location.reload();
+    } catch (err) {
+      msg.className = "error";
+      msg.textContent = err instanceof TypeError ? "連不上本機伺服器" : err.message;
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+
+  const editBtn = document.getElementById("editBtn"), replanBtn = document.getElementById("replanBtn");
+  editBtn.addEventListener("click", () => openEditor(editForm.hidden));
+  document.getElementById("cancelEdit").addEventListener("click", () => openEditor(false));
+  document.getElementById("addStop").addEventListener("click", () => {
+    const last = [...rows.children].pop();
+    const start = last ? last.querySelectorAll("input")[1].value || editData.start : editData.start;
+    const end = toHHMM(Math.min(toMin(start) + 60, 23 * 60 + 59));
+    addRow({ type: "place", place_id: editData.places[0][0].split(":")[1], start, end });
+  });
+  editForm.addEventListener("submit", ev => {
+    ev.preventDefault();
+    send("edit", { plan_id: editData.plan, stops: collect() }, editMsg, "檢查中……", [...editForm.querySelectorAll("button"), editBtn, replanBtn]);
+  });
+  replanBtn.addEventListener("click", () => {
+    if (!confirm("請 Claude 用同樣的需求重新排？現在的行程會被換掉，手帳的標題和日記會保留")) return;
+    openEditor(false);
+    send("replan", { plan_id: editData.plan }, toolMsg, "Claude 重新排程中……", [editBtn, replanBtn]);
+  });
+</script>"""
+
+
+def _edit_tools(result, request, places, plan_id):
+    """行程頁上的「修改行程」和「重新排」，只在本機 scripts/serve.py 能用"""
+    data = {
+        "plan": plan_id,
+        "start": request["start_time"],
+        "stops": result["itinerary"].get("stops", []),
+        "meals": [[f"meal:{k}", v["name"]] for k, v in MEAL_RULES.items()],
+        "places": [[f"place:{p['id']}", p["name"]] for p in sorted(places.values(), key=lambda p: p["name"])],
+    }
+    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    tools = ('<div class="tools"><button class="chip cobalt" type="button" id="editBtn">修改行程</button>'
+             '<button class="chip orange" type="button" id="replanBtn">重新排</button>'
+             '<span id="toolMsg" role="status" aria-live="polite"></span></div>')
+    editor = ('<form class="note editor" id="editForm" hidden><span class="tape">修改行程</span>'
+              '<div id="editRows"></div><div class="go">'
+              '<button class="chip pink" type="button" id="addStop">加一站</button>'
+              '<button class="chip orange" type="submit">儲存修改</button>'
+              '<button class="chip cobalt" type="button" id="cancelEdit">取消</button>'
+              '<span role="status" aria-live="polite"></span></div></form>')
+    return tools + editor + f'<script type="application/json" id="editData">{data_json}</script>'
+
+
 def _decision_form(decisions, plan_id):
     """每個問題一組單選，有些選項底下還有可以勾選的項目"""
     groups = []
@@ -214,7 +338,8 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
         rows = "".join(f"<li>{_e(w['message'])}</li>" for w in result["validation"]["warnings"])
         warnings = f'<section class="note warn"><span class="tape">小提醒</span><ul>{rows}</ul></section>'
 
-    status_text = "有需要你決定的地方" if not status_ok else "照你的決定排好" if result.get("accepted") else "全部檢查通過"
+    status_text = ("有需要你決定的地方" if not status_ok else "照你的決定排好" if result.get("accepted")
+                   else "照你的修改排好" if result.get("edited") else "全部檢查通過")
     over = cost["total"] > cost["budget"]
     highlight_items = "".join(f"<li>{_e(h)}</li>" for h in highlights_of(result["itinerary"]))
     highlights = (f'<section class="note highlights"><span class="tape">行程重點</span><ul>{highlight_items}</ul></section>'
@@ -311,7 +436,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   .conflict {{ border: 2px dashed #e2b0a6; }}
   .conflict .tape {{ --tc: var(--tomato); }}
   .decided .tape {{ --tc: var(--cobalt); }}
-{PICK_CSS}{DECIDE_CSS}  .warn .tape {{ --tc: var(--orange); }}
+{PICK_CSS}{DECIDE_CSS}{EDIT_CSS}  .warn .tape {{ --tc: var(--orange); }}
   footer {{ padding: 0 32px 28px; color: var(--muted); font: 12px "Special Elite", monospace; }}
   .pin {{ display: block; overflow: visible; }}
   .leaflet-popup-content {{ font-family: -apple-system, "PingFang TC", sans-serif; }}
@@ -328,6 +453,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 <main>
   <div class="mapwrap"><div id="map"></div></div>
   <div class="paper">
+    {_edit_tools(result, request, places, plan_id) if plan_id else ''}
     <ol class="timeline">
 {_timeline(result, places, request['date'])}
     </ol>
@@ -375,6 +501,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   map.fitBounds(L.latLngBounds(latlngs).pad(0.25));
 </script>
 {DECIDE_JS if plan_id and result.get('decisions') else ''}
+{EDIT_JS if plan_id else ''}
 </body>
 </html>
 """

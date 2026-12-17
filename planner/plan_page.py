@@ -14,7 +14,7 @@ from pathlib import Path
 from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
 from planner.style import PAPER_BG, PICK_CSS
-from planner.validator import DEFAULT_START_LOCATION, validate
+from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
     "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget_eur": 180,
@@ -38,6 +38,7 @@ def revalidate(request, saved, places, transport):
         "decisions": decisions,
         "decided": saved.get("decided", []),
         "accepted": saved.get("accepted", []),
+        "edited": saved.get("edited", False),
         "unresolved": [m for d in decisions for m in d["messages"]],
         "status": "ok" if not decisions else "unresolved",
         "revisions": saved.get("revisions", 0),
@@ -59,13 +60,79 @@ def decide(site_dir, plan_id, choices, places, transport, replan):
         return None, error
     accepted = list(dict.fromkeys(record.get("accepted", []) + chosen["accepted"]))
     if chosen["replan"]:
-        rules = [a.split(":", 1)[1] for a in accepted if a.startswith("pref:")]
-        saved = plan_result(replan(chosen["request"], rules))
+        saved = plan_result(replan(chosen["request"], _accepted_rules({"accepted": accepted})))
     else:
         saved = {**record, "conflicts": [], "pref_issues": []}
         saved.pop("unresolved", None)
     saved = {**saved, "accepted": accepted, "decided": record.get("decided", []) + chosen["decided"]}
     save_plan(site_dir, plan_id, chosen["request"], saved, places, transport, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
+
+
+def _accepted_rules(record):
+    return [a.split(":", 1)[1] for a in record.get("accepted", []) if a.startswith("pref:")]
+
+
+def _note(record, text):
+    """把這次做了什麼記到「你的決定」，同樣的事只記一次"""
+    return list(dict.fromkeys(record.get("decided", []) + [text]))
+
+
+def replan_plan(site_dir, plan_id, places, transport, replan):
+    """用同樣的需求請 Claude 重新排同一份行程，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)"""
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    saved = {**plan_result(replan(record["request"], _accepted_rules(record))),
+             "accepted": record.get("accepted", []), "decided": _note(record, "請 Claude 重新排一次")}
+    save_plan(site_dir, plan_id, record["request"], saved, places, transport, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
+
+
+MAX_STOPS = 20
+
+
+def parse_stops(stops, places):
+    """檢查手動修改送來的每一站，回傳 (照時間排好的 stops, None) 或 (None, 錯誤訊息)
+
+    這裡只檢查格式，時間撞不撞、預算夠不夠交給 validator
+    """
+    if not isinstance(stops, list) or not 0 < len(stops) <= MAX_STOPS:
+        return None, f"行程要有 1 到 {MAX_STOPS} 站"
+    clean = []
+    for s in stops:
+        if not isinstance(s, dict):
+            return None, "行程格式不對"
+        start, end = str(s.get("start", "")), str(s.get("end", ""))
+        if not (TIME_RE.match(start) and TIME_RE.match(end)):
+            return None, "時間格式要是 HH:MM"
+        if start >= end:
+            return None, "每一站的結束時間要晚於開始時間"
+        if s.get("type") == "place" and s.get("place_id") in places:
+            clean.append({"type": "place", "place_id": s["place_id"], "start": start, "end": end})
+        elif s.get("type") == "meal" and s.get("meal") in MEAL_RULES:
+            clean.append({"type": "meal", "meal": s["meal"], "start": start, "end": end})
+        else:
+            return None, "只能選景點資料裡的景點或三餐"
+    return sorted(clean, key=lambda s: (s["start"], s["end"])), None
+
+
+def edit_plan(site_dir, plan_id, stops, places, transport):
+    """套用使用者手動改的行程，不呼叫 Claude，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
+
+    原本的行程重點是 Claude 對舊安排的說明，改過之後就不準了，所以拿掉
+    偏好問題也是針對舊行程的，一起清掉；硬性限制照樣由 validator 重新檢查
+    """
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    clean, error = parse_stops(stops, places)
+    if error:
+        return None, error
+    saved = {**record, "itinerary": {"date": record["request"]["date"], "stops": clean},
+             "conflicts": [], "pref_issues": [], "edited": True, "decided": _note(record, "手動修改行程")}
+    saved.pop("unresolved", None)
+    save_plan(site_dir, plan_id, record["request"], saved, places, transport, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
 
@@ -143,7 +210,7 @@ def save_plan(site_dir, plan_id, request, saved, places, transport, title=None):
         "title": title or default_title(request),
         "request": request,
         **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "pref_issues", "accepted", "decided",
-                                 "revisions", "llm_calls") if k in saved},
+                                 "edited", "revisions", "llm_calls") if k in saved},
         "status": result["status"],
     }
     (plan_dir / f"{plan_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
