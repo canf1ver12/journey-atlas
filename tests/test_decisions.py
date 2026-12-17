@@ -47,7 +47,7 @@ def test_closed_place_offers_open_dates_or_dropping_it():
 
 
 def test_over_budget_option_is_enough():
-    request, ds = decisions_for({"budget_eur": 50})
+    request, ds = decisions_for({"budget": 50})
     d = next(d for d in ds if d["id"] == "hard:over_budget")
     out, _ = apply_choices(request, [d], {d["id"]: {"option": "raise"}})
     assert out["replan"]
@@ -63,7 +63,7 @@ def test_missing_dinner_extends_the_day():
 
 
 def test_hard_errors_cannot_be_accepted():
-    for overrides in ({"budget_eur": 50}, {"start_time": "10:00"}):
+    for overrides in ({"budget": 50}, {"start_time": "10:00"}):
         for d in decisions_for(overrides)[1]:
             assert not any(o["accept"] or not o["replan"] for o in d["options"])
 

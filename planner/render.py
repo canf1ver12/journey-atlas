@@ -26,7 +26,7 @@ def _e(text):
 
 def google_maps_url(place):
     """用德文名稱加城市搜尋，比座標更容易找到正確的景點頁面"""
-    query = f"{place['name_de']}, München"
+    query = f"{place['name_local']}, München"
     return f"https://www.google.com/maps/search/?api=1&query={quote(query)}"
 
 

@@ -17,9 +17,9 @@ from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
-    "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget_eur": 180,
-    "breakfast_budget_eur": 10, "lunch_budget_eur": 15, "dinner_budget_eur": 25,
-    "accommodation_eur": 90, "interests": [], "pace": "normal", "must_visit": [], "avoid": [],
+    "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget": 180,
+    "breakfast_budget": 10, "lunch_budget": 15, "dinner_budget": 25,
+    "accommodation": 90, "interests": [], "pace": "normal", "must_visit": [], "avoid": [],
     "start_location": DEFAULT_START_LOCATION,
 }
 
@@ -144,7 +144,7 @@ def plan_result(result):
     }
 
 
-BUDGET_FIELDS = ("budget_eur", "breakfast_budget_eur", "lunch_budget_eur", "dinner_budget_eur", "accommodation_eur")
+BUDGET_FIELDS = ("budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation")
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
@@ -397,8 +397,8 @@ def render_plan_page(places, plans, request=None):
     <fieldset>
       <legend>預算（歐元）</legend>
       <div class="row">
-        {num('budget_eur', '當天總預算')}{num('breakfast_budget_eur', '早餐')}{num('lunch_budget_eur', '午餐')}
-        {num('dinner_budget_eur', '晚餐')}{num('accommodation_eur', '住宿')}
+        {num('budget', '當天總預算')}{num('breakfast_budget', '早餐')}{num('lunch_budget', '午餐')}
+        {num('dinner_budget', '晚餐')}{num('accommodation', '住宿')}
       </div>
     </fieldset>
     <fieldset>
@@ -431,7 +431,7 @@ def render_plan_page(places, plans, request=None):
   const form = document.getElementById("planForm");
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("status");
-  const NUMS = ["budget_eur", "breakfast_budget_eur", "lunch_budget_eur", "dinner_budget_eur", "accommodation_eur"];
+  const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
 
   function collect() {{

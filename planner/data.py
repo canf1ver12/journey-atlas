@@ -46,5 +46,5 @@ def ticket_price(place, date_str):
     day = weekday_of(date_str)
     for rule in place.get("price_rules", []):
         if rule.get("weekday") == day:
-            return rule["price_eur"]
-    return place["price_eur"]
+            return rule["price"]
+    return place["price"]

@@ -39,4 +39,4 @@ def transport_cost(transit_rides, transport):
     fares = transport["fares"]
     if transit_rides <= 0:
         return 0.0
-    return round(min(transit_rides * fares["single_ride_eur"], fares["day_ticket_eur"]), 2)
+    return round(min(transit_rides * fares["single_ride"], fares["day_ticket"]), 2)

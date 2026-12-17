@@ -14,7 +14,7 @@
     {
       "id": "marienplatz",
       "name": "瑪利亞廣場與新市政廳",
-      "name_de": "Marienplatz / Neues Rathaus",
+      "name_local": "Marienplatz / Neues Rathaus",
       "name_en": "Marienplatz & New Town Hall",
       "lat": 48.1374,
       "lng": 11.5755,
@@ -25,7 +25,7 @@
       ],
       "indoor": false,
       "duration_min": 30,
-      "price_eur": 0,
+      "price": 0,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -67,7 +67,7 @@
     {
       "id": "frauenkirche",
       "name": "聖母教堂",
-      "name_de": "Frauenkirche",
+      "name_local": "Frauenkirche",
       "name_en": "Frauenkirche (Cathedral of Our Lady)",
       "lat": 48.1386,
       "lng": 11.5736,
@@ -79,7 +79,7 @@
       ],
       "indoor": true,
       "duration_min": 30,
-      "price_eur": 0,
+      "price": 0,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -121,7 +121,7 @@
     {
       "id": "alter_peter",
       "name": "聖彼得教堂鐘樓（老彼得）",
-      "name_de": "St. Peter / Alter Peter Turm",
+      "name_local": "St. Peter / Alter Peter Turm",
       "name_en": "St. Peter's Church Tower (Alter Peter)",
       "lat": 48.1365,
       "lng": 11.5759,
@@ -132,7 +132,7 @@
       ],
       "indoor": false,
       "duration_min": 45,
-      "price_eur": 5,
+      "price": 5,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -178,7 +178,7 @@
     {
       "id": "viktualienmarkt",
       "name": "穀物市場",
-      "name_de": "Viktualienmarkt",
+      "name_local": "Viktualienmarkt",
       "name_en": "Viktualienmarkt",
       "lat": 48.1351,
       "lng": 11.5763,
@@ -189,7 +189,7 @@
       ],
       "indoor": false,
       "duration_min": 45,
-      "price_eur": 0,
+      "price": 0,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -228,7 +228,7 @@
     {
       "id": "residenz",
       "name": "慕尼黑王宮博物館",
-      "name_de": "Residenzmuseum",
+      "name_local": "Residenzmuseum",
       "name_en": "Residenz Museum (Munich Residence)",
       "lat": 48.141,
       "lng": 11.5788,
@@ -240,7 +240,7 @@
       ],
       "indoor": true,
       "duration_min": 120,
-      "price_eur": 10,
+      "price": 10,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -285,7 +285,7 @@
     {
       "id": "englischer_garten",
       "name": "英國花園",
-      "name_de": "Englischer Garten",
+      "name_local": "Englischer Garten",
       "name_en": "English Garden",
       "lat": 48.1501,
       "lng": 11.5916,
@@ -295,7 +295,7 @@
       ],
       "indoor": false,
       "duration_min": 90,
-      "price_eur": 0,
+      "price": 0,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -337,7 +337,7 @@
     {
       "id": "deutsches_museum",
       "name": "德意志博物館",
-      "name_de": "Deutsches Museum",
+      "name_local": "Deutsches Museum",
       "name_en": "Deutsches Museum",
       "lat": 48.1299,
       "lng": 11.5834,
@@ -348,7 +348,7 @@
       ],
       "indoor": true,
       "duration_min": 180,
-      "price_eur": 18,
+      "price": 18,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -393,7 +393,7 @@
     {
       "id": "alte_pinakothek",
       "name": "老繪畫陳列館",
-      "name_de": "Alte Pinakothek",
+      "name_local": "Alte Pinakothek",
       "name_en": "Alte Pinakothek (Old Pinakothek)",
       "lat": 48.1482,
       "lng": 11.57,
@@ -403,11 +403,11 @@
       ],
       "indoor": true,
       "duration_min": 120,
-      "price_eur": 9,
+      "price": 9,
       "price_rules": [
         {
           "weekday": "sun",
-          "price_eur": 1
+          "price": 1
         }
       ],
       "hours": {
@@ -447,7 +447,7 @@
     {
       "id": "nymphenburg",
       "name": "寧芬堡宮",
-      "name_de": "Schloss Nymphenburg",
+      "name_local": "Schloss Nymphenburg",
       "name_en": "Nymphenburg Palace",
       "lat": 48.1583,
       "lng": 11.5033,
@@ -459,7 +459,7 @@
       ],
       "indoor": true,
       "duration_min": 120,
-      "price_eur": 10,
+      "price": 10,
       "price_rules": [],
       "hours": {
         "mon": [
@@ -504,7 +504,7 @@
     {
       "id": "bmw_museum",
       "name": "BMW 博物館",
-      "name_de": "BMW Museum",
+      "name_local": "BMW Museum",
       "name_en": "BMW Museum",
       "lat": 48.1769,
       "lng": 11.5594,
@@ -515,7 +515,7 @@
       ],
       "indoor": true,
       "duration_min": 90,
-      "price_eur": 17,
+      "price": 17,
       "price_rules": [],
       "hours": {
         "mon": null,

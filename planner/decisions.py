@@ -90,7 +90,7 @@ def _hard_decisions(request, validation, places):
     for kind, messages in groups.items():
         if kind == "over_budget":
             total = math.ceil(validation["cost"]["total"])
-            options = [_option("raise", f"預算加到 {total} 歐元", replan=True, set={"budget_eur": total})] + fewer + drop_some
+            options = [_option("raise", f"預算加到 {total} 歐元", replan=True, set={"budget": total})] + fewer + drop_some
         elif kind == "missing_meal":
             hours = _meal_hours(request)
             changed = {k: v for k, v in hours.items() if v != request[k]}

@@ -94,8 +94,8 @@
     <fieldset>
       <legend>預算（歐元）</legend>
       <div class="row">
-        <label class="field"><span>當天總預算</span><input type="number" name="budget_eur" min="0" step="1" value="180" required></label><label class="field"><span>早餐</span><input type="number" name="breakfast_budget_eur" min="0" step="1" value="10" required></label><label class="field"><span>午餐</span><input type="number" name="lunch_budget_eur" min="0" step="1" value="15" required></label>
-        <label class="field"><span>晚餐</span><input type="number" name="dinner_budget_eur" min="0" step="1" value="25" required></label><label class="field"><span>住宿</span><input type="number" name="accommodation_eur" min="0" step="1" value="90" required></label>
+        <label class="field"><span>當天總預算</span><input type="number" name="budget" min="0" step="1" value="180" required></label><label class="field"><span>早餐</span><input type="number" name="breakfast_budget" min="0" step="1" value="10" required></label><label class="field"><span>午餐</span><input type="number" name="lunch_budget" min="0" step="1" value="15" required></label>
+        <label class="field"><span>晚餐</span><input type="number" name="dinner_budget" min="0" step="1" value="25" required></label><label class="field"><span>住宿</span><input type="number" name="accommodation" min="0" step="1" value="90" required></label>
       </div>
     </fieldset>
     <fieldset>
@@ -625,7 +625,7 @@ function cpCoverHTML(o) {
   const form = document.getElementById("planForm");
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("status");
-  const NUMS = ["budget_eur", "breakfast_budget_eur", "lunch_budget_eur", "dinner_budget_eur", "accommodation_eur"];
+  const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
 
   function collect() {

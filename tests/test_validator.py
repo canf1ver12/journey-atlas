@@ -14,11 +14,11 @@ BASE_REQUEST = {
     "date": "2027-01-12",
     "start_time": "08:00",
     "end_time": "21:00",
-    "budget_eur": 180,
-    "breakfast_budget_eur": 10,
-    "lunch_budget_eur": 15,
-    "dinner_budget_eur": 25,
-    "accommodation_eur": 90,
+    "budget": 180,
+    "breakfast_budget": 10,
+    "lunch_budget": 15,
+    "dinner_budget": 25,
+    "accommodation": 90,
     "interests": ["museum", "architecture"],
     "pace": "normal",
     "must_visit": [],
@@ -70,12 +70,12 @@ def test_valid_itinerary_passes():
 # ---------- 1. 預算 ----------
 
 def test_over_budget():
-    result = run(budget_eur=150)
+    result = run(budget=150)
     assert "over_budget" in codes(result)
 
 
 def test_accommodation_counts_toward_budget():
-    result = run(accommodation_eur=200)
+    result = run(accommodation=200)
     assert "over_budget" in codes(result)
 
 

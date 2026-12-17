@@ -151,7 +151,7 @@ def _rules_block(request, transport):
 {meals}
 7. 同一個景點只能排一次
 8. 只能用清單裡的 place_id
-交通費：每段「大眾運輸」算一次單程票 {fares['single_ride_eur']:g} 歐元，總額超過一日票 {fares['day_ticket_eur']:g} 歐元時以一日票計算，步行免費"""
+交通費：每段「大眾運輸」算一次單程票 {fares['single_ride']:g} 歐元，總額超過一日票 {fares['day_ticket']:g} 歐元時以一日票計算，步行免費"""
 
 
 def _request_block(request, places):
@@ -164,9 +164,9 @@ def _request_block(request, places):
 - 日期：{request['date']}（{day_zh}）
 - 活動時間：{request['start_time']} 到 {request['end_time']}
 - 出發地點：{start_id}
-- 總預算：{request['budget_eur']:g} 歐元
-- 餐費：早餐 {request.get('breakfast_budget_eur', 0):g}、午餐 {request.get('lunch_budget_eur', 0):g}、晚餐 {request.get('dinner_budget_eur', 0):g} 歐元
-- 住宿：{request.get('accommodation_eur', 0):g} 歐元
+- 總預算：{request['budget']:g} 歐元
+- 餐費：早餐 {request.get('breakfast_budget', 0):g}、午餐 {request.get('lunch_budget', 0):g}、晚餐 {request.get('dinner_budget', 0):g} 歐元
+- 住宿：{request.get('accommodation', 0):g} 歐元
 - 興趣：{'、'.join(request.get('interests', [])) or '無'}
 - 步調：{PACE_RULES.get(request.get('pace', 'normal'))}
 - 一定要去：{names(request.get('must_visit', []))}

@@ -19,10 +19,10 @@ def form(**overrides):
 
 
 def test_parse_request_accepts_valid_form():
-    req, err = parse_request(form(interests=["museum"], must_visit=["residenz"], budget_eur="200"), PLACES)
+    req, err = parse_request(form(interests=["museum"], must_visit=["residenz"], budget="200"), PLACES)
     assert err is None
     assert req["interests"] == ["museum"] and req["must_visit"] == ["residenz"]
-    assert req["budget_eur"] == 200
+    assert req["budget"] == 200
 
 
 def test_parse_request_rejects_bad_input():
@@ -30,8 +30,8 @@ def test_parse_request_rejects_bad_input():
         form(date="2027/01/12"),
         form(start_time="25:00"),
         form(start_time="21:00", end_time="08:00"),
-        form(budget_eur=-5),
-        form(budget_eur="abc"),
+        form(budget=-5),
+        form(budget="abc"),
         form(pace="fast"),
         form(must_visit=["not_a_place"]),
         "not a dict",
