@@ -1,0 +1,176 @@
+# journey-atlas
+
+用 LLM 排慕尼黑一日行程，再由程式檢查預算、開放時間和三餐時段，用 AI 檢查偏好，有問題就自動修正，排好的行程會做成蠟筆風的旅行手帳，放在 3D 地球首頁上
+
+會驗證LLM 排行程 + 程式檢查 + AI 檢查偏好 + 自動修正能不能排出不超支、不撞開放時間的一日行程
+
+## 功能 (Features)
+
+- 輸入日期、活動時間、預算、興趣、步調、一定要去和不想去的景點，請 Claude 排出一日行程
+- 硬性限制由 `planner/validator.py` 用純程式檢查：總花費、開放時間、公休日、移動時間、三餐時段、景點不重複、只能用資料裡的景點
+- 偏好（興趣、步調、一定要去、不想去）由另一個 Claude 呼叫檢查，有問題最多自動修正 3 輪
+- 修不好的地方列在「需要你決定」，可以直接選：換日期、加預算、改步調、放棄景點、接受現況
+- 排好的行程可以手動修改（增刪景點和三餐、改時間）或請 Claude 重新排，手帳、地圖首頁會一起更新
+- 一日行程頁：Leaflet 地圖、時間軸、門票價格和購票網站、Google 地圖連結、花費明細
+- 旅行手帳：攤開的書，可以拖曳貼紙、寫日記、放照片、換主題色，編輯只存在自己的瀏覽器
+- 地圖首頁：MapLibre GL JS 的 3D 地球，用蠟筆旗子標出去過的城市和景點，下方有時間軸
+
+## 使用技術 (Tech Stack)
+
+- Python 3.12（伺服器和網站產生只用內建套件）
+- Claude Code CLI（`claude -p`），走 Claude 訂閱登入，不使用 API key
+- pytest（測試）
+- Leaflet 1.9.4、MapLibre GL JS 5、OpenStreetMap 圖磚（網頁從 CDN 載入）
+
+## 安裝與執行 (Getting Started)
+
+### 環境需求
+
+- Python 3.12
+- 已經登入的 Claude Code CLI（要請 Claude 排行程時才需要，只看已經排好的行程不需要）
+
+### 安裝步驟
+
+```bash
+git clone https://github.com/canf1ver12/journey-atlas.git
+cd journey-atlas
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+`requirements.txt` 只有 pytest，執行網站本身不需要安裝任何套件
+
+確認 Python 能透過 `claude -p` 拿到結構化輸出：
+
+```bash
+python3 scripts/check_claude_cli.py
+```
+
+### 環境變數
+
+| 變數名稱 | 說明 | 範例 |
+|---|---|---|
+| `JOURNEY_MODEL` | `claude -p` 使用的模型，不設定時是 `haiku` | `sonnet` |
+
+### 啟動
+
+```bash
+python3 scripts/serve.py
+```
+
+用瀏覽器打開 http://127.0.0.1:8765/ ，按 Ctrl+C 結束，要換連接埠可以加 `--port 9000`
+
+伺服器只聽 `127.0.0.1`，不對外開放
+
+規劃行程、需要你決定、修改行程、重新排都要從這個網址進去才能用；直接打開 HTML 檔案或放在 GitHub Pages 這類靜態網站上，只能看已經排好的行程
+
+更新程式之後要重新啟動 `serve.py`，不然網頁會顯示「本機伺服器是舊版」
+
+## 使用方式 (Usage)
+
+### 從網頁排行程
+
+1. 在地圖首頁按「規劃行程」
+2. 填好日期、時間、預算、興趣、步調，按「排行程」，等 Claude 排完會跳到一日行程頁
+3. 有「需要你決定」的話，選好之後按「就這樣決定」或「重新排行程」
+4. 想自己調整就按「修改行程」，改完按「儲存修改」，想讓 Claude 再排一次就按「重新排」
+5. 每份行程都會開一本手帳，從行程頁的「回到手帳」或首頁的「進入手帳」打開
+
+### 從命令列
+
+```bash
+# 排一次行程，紀錄存到 runs/
+python3 scripts/run_plan.py examples/request_basic.json
+
+# 只生成一次，不修正
+python3 scripts/run_plan.py examples/request_basic.json --max-revisions 0
+
+# 跑 experiments/scenarios.json 的測試情境
+python3 scripts/run_experiment.py
+python3 scripts/run_experiment.py --only s1 s3
+
+# 把跑過的結果重新畫成 HTML，不花訂閱額度
+python3 scripts/render_run.py experiments/results/20261210-145815/raw.json
+
+# 把行程做成手帳，加 --diary 會請 Claude 寫範例日記
+python3 scripts/make_journal.py experiments/results/20261210-145815/raw.json --diary
+
+# 重新產生整個網站（journals/），不花訂閱額度
+python3 scripts/build_site.py
+```
+
+需求的格式可以參考 `examples/request_basic.json`：
+
+```json
+{
+  "date": "2027-01-12",
+  "start_time": "08:00",
+  "end_time": "21:00",
+  "budget_eur": 180,
+  "breakfast_budget_eur": 10,
+  "lunch_budget_eur": 15,
+  "dinner_budget_eur": 25,
+  "accommodation_eur": 90,
+  "interests": ["museum", "art", "history"],
+  "pace": "normal",
+  "must_visit": ["residenz"],
+  "avoid": ["technology"],
+  "start_location": "marienplatz"
+}
+```
+
+## 專案結構 (Project Structure)
+
+```
+.
+├── data/                 # 景點資料（places.json，10 個景點）和交通設定
+├── planner/
+│   ├── llm.py            # 唯一呼叫 claude -p 的地方
+│   ├── prompts.py        # 排程、偏好檢查、修正的 Prompt 和 JSON Schema
+│   ├── validator.py      # 硬性限制檢查（純程式，不呼叫 LLM）
+│   ├── agent.py          # 排程、偏好檢查、修正的迴圈
+│   ├── decisions.py      # 把「需要你決定」的問題變成選項（純程式）
+│   ├── render.py         # 一日行程頁
+│   ├── plan_page.py      # 規劃行程頁、行程存檔、手動修改和重排
+│   ├── journal.py        # 行程變手帳頁、請 Claude 寫範例日記
+│   ├── atlas.py          # 地圖首頁
+│   ├── style.py          # 共用的蠟筆紙底紋、紙膠帶、按鈕樣式
+│   ├── travel.py         # 移動時間估算
+│   └── templates/        # journal.html、atlas.html、crayon-stickers.js
+├── scripts/              # 執行、實驗、產生網站、本機伺服器
+├── examples/             # 使用者需求範例
+├── experiments/          # 測試情境和實驗結果
+├── journals/             # 產生出來的整個網站（地圖首頁、規劃行程、一日行程、手帳）
+├── design/               # 設計草稿頁面
+├── tests/                # pytest
+└── CLAUDE.md             # 專案規格和開發規則
+```
+
+`runs/`（每次執行的完整紀錄）和 `devlog/`（開發日誌）不放進 git
+
+## 測試 (Testing)
+
+```bash
+.venv/bin/pytest
+```
+
+測試用假的 LLM，不會呼叫 Claude，也不會用到訂閱額度
+
+## 授權 (License)
+
+Copyright (c) 2026 canf1ver12. All rights reserved.
+
+本專案著作權歸作者所有，僅開放個人非商業使用，完整條款見 [LICENSE](LICENSE)
+
+- 允許：個人以非商業目的下載、閱讀、執行、學習，以及在自己的裝置上修改
+- 禁止：商業用途、重新散布或公開發布（含修改版本）、作為自己的作業或作品繳交
+- 其他用途請先取得作者書面同意
+
+下列第三方資源不包含在 repo 裡，由網頁從網路載入，各自依原授權使用：
+
+- 字型（Google Fonts）
+  - SIL Open Font License 1.1：Gochi Hand、Playfair Display
+  - Apache License 2.0：Yellowtail、Special Elite、Homemade Apple
+- Leaflet：BSD 2-Clause License
+- MapLibre GL JS：BSD 3-Clause License
+- 地圖資料 © OpenStreetMap contributors：Open Database License（ODbL）
