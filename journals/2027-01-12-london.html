@@ -142,6 +142,18 @@
   }
   .el:hover > .del, .el:focus-within > .del { opacity: 1; }
   @media (hover: none) { .el > .del { opacity: .55; } }
+  /* rotate (bottom left) and resize (bottom right) handles; --inv keeps them the same size when the piece is scaled */
+  .el .knob {
+    position: absolute; bottom: -12px; z-index: 3; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--cobalt); color: #fff; display: grid; place-items: center; opacity: 0; transition: opacity .15s;
+    transform: scale(var(--inv, 1)); touch-action: none;
+  }
+  .el .knob svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .el .knob.rot { left: -12px; cursor: grab; }
+  .el .knob.rsz { right: -12px; cursor: nwse-resize; }
+  .el .del { transform: scale(var(--inv, 1)); }
+  .el:hover > .knob, .el:focus-within > .knob, .el.tweak > .knob { opacity: 1; }
+  @media (hover: none) { .el > .knob { opacity: .55; } }
   .tape { position: absolute; left: 50%; top: -11px; width: 84px; height: 21px; margin-left: -42px; transform: rotate(-3deg);
           background: repeating-linear-gradient(115deg, rgba(255,255,255,.34) 0 5px, transparent 5px 12px), var(--t, var(--butter)); opacity: .88; filter: url(#cp-crayon); }
   /* paper scraps are coloured in with crayon, so the page shows through the strokes */
@@ -186,7 +198,7 @@
   .chrome { transition: opacity .5s; }
   body.opening .chrome { opacity: 0; }
 
-  body.preview .chrome, body.preview .del { display: none; }
+  body.preview .chrome, body.preview .del, body.preview .knob { display: none; }
   body.preview .el { cursor: default; }
 
   @media (max-width: 899px) {
@@ -201,7 +213,7 @@
   @media print {
     @page { size: A4 landscape; margin: 8mm; }
     html, body { height: auto; overflow: visible; background: #fff; }
-    .chrome, .del { display: none !important; }
+    .chrome, .del, .knob { display: none !important; }
     #book { --bx: 0px !important; --bt: 0px !important; --bb: 0px !important; }
     #desk, #stage, #book { position: static !important; width: auto !important; height: auto !important; transform: none !important; overflow: visible !important; }
     .spread { position: relative; visibility: visible; zoom: .84; break-after: page; break-inside: avoid; }
@@ -755,11 +767,12 @@ function loadState() {
 }
 let state = loadState();
 function save() {
-  if (PREVIEW) return;
-  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  if (PREVIEW) return true;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
   catch (_) {
     // 照片太大存不下時，至少保住文字和位置
     try { localStorage.setItem(KEY, JSON.stringify({ ...state, photos: {} })); } catch (_) {}
+    return false;
   }
 }
 
@@ -833,8 +846,10 @@ function moveTo(el) {
   const w = baseWidth(el), spread = 2 * (el._x + w / 2 - 600) / (1200 - w);
   el.style.left = `calc(${el._x}px + var(--bx) * ${spread.toFixed(5)})`;
   el.style.top = el._y + "px";
-  el.style.transform = `translate3d(0,0,0) rotate(${el._r}deg)`;
+  el.style.transform = `translate3d(0,0,0) rotate(${el._r}deg) scale(${el._s})`;
+  el.style.setProperty("--inv", (1 / el._s).toFixed(3));
 }
+const keep = el => { state.pos[el.dataset.key] = [el._x, el._y, el._r, el._s]; save(); };
 function place(el, key, si, x, y, rot) {
   const p = state.pos[key] || [x, y, rot];
   el.classList.add("el");
@@ -844,6 +859,7 @@ function place(el, key, si, x, y, rot) {
   el._x = clampTo(p[0], -10, 1210 - baseWidth(el));
   el._y = clampTo(p[1], -10, 750 - ht);
   el._r = p[2] ?? 0;
+  el._s = p[3] ?? 1;
   moveTo(el);
   if (PREVIEW) return;
   const del = h("button", "del", "×");
@@ -852,12 +868,63 @@ function place(el, key, si, x, y, rot) {
   del.onclick = () => {
     if (state.added.some(a => a.key === key)) state.added = state.added.filter(a => a.key !== key);
     else state.removed.push(key);
+    if (key.startsWith("add-")) delete state.photos[key];
     delete state.pos[key];
     el.remove();
     save();
   };
-  el.append(del);
+  el.append(del, knob(el, "rot"), knob(el, "rsz"));
   drag(el);
+}
+const SCALE = [0.4, 3];
+const KNOB_ICON = {
+  rot: '<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 3v5h5"/>',
+  rsz: '<path d="M5 5l14 14M19 11v8h-8M5 13V5h8"/>',
+};
+// drag the left knob to turn the piece, the right knob to make it bigger or smaller; arrow keys work too
+function knob(el, kind) {
+  const b = h("button", "knob " + kind);
+  const label = kind === "rot" ? "旋轉" : "縮放";
+  b.title = label;
+  b.setAttribute("aria-label", label + "（也可以用方向鍵）");
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${KNOB_ICON[kind]}</svg>`;
+  b.addEventListener("pointerdown", e => {
+    if (e.button || turning) return;
+    e.preventDefault(); e.stopPropagation();
+    b.setPointerCapture(e.pointerId);
+    el.classList.add("tweak");
+    const box = el.getBoundingClientRect(), cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+    const a0 = Math.atan2(e.clientY - cy, e.clientX - cx), d0 = Math.hypot(e.clientX - cx, e.clientY - cy) || 1;
+    const r0 = el._r, s0 = el._s;
+    const move = ev => {
+      if (kind === "rot") {
+        let r = r0 + (Math.atan2(ev.clientY - cy, ev.clientX - cx) - a0) * 180 / Math.PI;
+        r = ((r + 540) % 360) - 180;
+        el._r = Math.round(ev.shiftKey ? Math.round(r / 15) * 15 : r);
+      } else {
+        el._s = Math.round(clampTo(s0 * Math.hypot(ev.clientX - cx, ev.clientY - cy) / d0, ...SCALE) * 100) / 100;
+      }
+      moveTo(el);
+    };
+    const up = () => {
+      b.removeEventListener("pointermove", move);
+      el.classList.remove("tweak");
+      if (el._r !== r0 || el._s !== s0) keep(el);
+    };
+    b.addEventListener("pointermove", move);
+    b.addEventListener("pointerup", up, { once: true });
+    b.addEventListener("pointercancel", up, { once: true });
+  });
+  b.addEventListener("keydown", e => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault(); e.stopPropagation();
+    if (kind === "rot") el._r = ((el._r + step * 5 + 540) % 360) - 180;
+    else el._s = Math.round(clampTo(el._s + step * .1, ...SCALE) * 100) / 100;
+    moveTo(el);
+    keep(el);
+  });
+  return b;
 }
 // 拖曳時只改 transform，放開才寫回 left/top
 // the matching stop on the one-day itinerary page
@@ -882,7 +949,7 @@ function drag(el) {
       if (link && !far) return;
       dx = clampTo(left + (ev.clientX - sx) / fit.scale, -10 - bx, 1210 + bx - w) - left;
       dy = clampTo(el._y + (ev.clientY - sy) / fit.scale, -10, 750 - ht) - el._y;
-      el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${el._r}deg) scale(1.03)`;
+      el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${el._r}deg) scale(${el._s * 1.03})`;
     };
     const up = ev => {
       el.removeEventListener("pointermove", move);
@@ -892,8 +959,7 @@ function drag(el) {
         const w0 = baseWidth(el), k = (1200 + 2 * bx - w0) / (1200 - w0), tidy = v => Math.round(v * 10) / 10;
         el._x = tidy(600 + (left + dx + w / 2 - 600) / k - w0 / 2);
         el._y = tidy(el._y + dy);
-        state.pos[el.dataset.key] = [el._x, el._y, el._r];
-        save();
+        keep(el);
       }
       moveTo(el);
       if (link && !far && ev.type === "pointerup") {
@@ -973,8 +1039,7 @@ function routeCard(points) {
       <text class="cp-label" x="${p[0]}" y="${p[1] + 5}" font-size="15" fill="#fff" text-anchor="middle">${points[i].home ? "S" : points[i].n}</text>`)).join("")}</svg>`);
   return el;
 }
-function photoCard(i) {
-  const key = "photo-" + i;
+function photoCard(i, key = "photo-" + i) {
   const el = h("div", "polaroid card"), frame = h("label", "frame");
   el.append(tape(i % 2 ? "var(--cobalt)" : "var(--butter)"), frame);
   const show = () => {
@@ -988,7 +1053,16 @@ function photoCard(i) {
       const f = input.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => shrink(r.result).then(u => { state.photos[key] = u; save(); show(); });
+      r.onload = () => shrink(r.result).then(u => {
+        const old = state.photos[key];
+        state.photos[key] = u;
+        if (!save()) {   // the browser is out of room: keep the photos already saved instead
+          if (old) state.photos[key] = old; else delete state.photos[key];
+          save();
+          alert("瀏覽器的空間存不下更多照片了，可以先刪掉幾張再放");
+        }
+        show();
+      });
       r.readAsDataURL(f);
     };
     frame.append(input);
@@ -1024,6 +1098,7 @@ function extraEl(a) {
   };
   if (a.type === "note") { const n = h("div", "note"); n.style.setProperty("--n", NOTE_COLORS[(a.tint || 0) % 4]); n.append(tape(), text("多寫一點……")); return n; }
   if (a.type === "label") { const n = h("div", "tag"); n.style.setProperty("--k", CP_PAIRS[(a.tint || 0) % 6][0]); n.append(text("寫一個標籤")); return n; }
+  if (a.type === "photo") return photoCard(a.tint || 0, a.key);
   if (a.type === "stamp") { const n = h("div", "entry"); n.append(h("small", "", "ENTRY"), text((J.city_en || J.city).toUpperCase()), h("small", "", DATE_EN)); return n; }
   return stickerEl(a.type === "crayon" ? a.sticker : a.type);   // 舊存檔的 star、heart 也畫成蠟筆貼紙
 }
@@ -1279,6 +1354,9 @@ function buildTray() {
     b.onclick = () => addItem({ type, tint: Math.floor(Math.random() * 6) });
     texts.append(b);
   });
+  const photos = section("照片", "text"), pb = h("button", "", "拍立得");
+  pb.onclick = () => addItem({ type: "photo", tint: Math.floor(Math.random() * 2) });
+  photos.append(pb);
   CP_GROUPS.forEach(([name, ids]) => {
     const g = section(name, "");
     ids.forEach(id => {
@@ -1307,7 +1385,8 @@ if (!PREVIEW) {
   $("next").onclick = () => turnTo(cur + 1);
   $("print").onclick = () => print();
   $("reset").onclick = () => {
-    if (turning || !confirm("要把手帳恢復成預設嗎？你寫的字和照片會保留，加的貼紙會移除")) return;
+    if (turning || !confirm("要把手帳恢復成預設嗎？你寫的字和原本框裡的照片會保留，加的貼紙和拍立得會移除")) return;
+    Object.keys(state.photos).filter(k => k.startsWith("add-")).forEach(k => delete state.photos[k]);
     Object.assign(state, { pos: {}, removed: [], added: [], color: null });
     applyColor(themeColor());
     save();
