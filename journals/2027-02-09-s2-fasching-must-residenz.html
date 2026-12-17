@@ -722,7 +722,8 @@ const J = {"id": "2027-02-09-s2-fasching-must-residenz", "title": "狂歡節星�
 const PARAMS = new URLSearchParams(location.search);
 const PREVIEW = PARAMS.has("preview");
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const KEY = "journey-atlas:journal:" + J.id;
+const KEY_PREFIX = "journey-atlas:journal:";
+const KEY = KEY_PREFIX + J.id;
 const OPENING_KEY = "journey-atlas:opening";
 if (PREVIEW) document.body.classList.add("preview");
 
@@ -1241,7 +1242,10 @@ function buildShelf() {
   const script = h("script");   // 清單獨立一個檔案，有新手帳時不用重畫每一本
   script.src = "shelf.js";
   script.onload = () => {
-    const others = (window.SHELF || []).filter(t => t.id !== J.id);
+    // 其他手帳換過主題色的話，封面也用換過的顏色（存在自己的瀏覽器）
+    const others = (window.SHELF || []).filter(t => t.id !== J.id).map(t => {
+      try { return { ...t, color: JSON.parse(localStorage.getItem(KEY_PREFIX + t.id)).color || t.color }; } catch (_) { return t; }
+    });
     others.forEach(t => {
       const a = h("a", "book"), label = h("span");
       a.href = t.href;
