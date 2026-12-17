@@ -216,6 +216,11 @@
 document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
 const DATA = __DATA__;
 const { trips, cities, places } = DATA;
+// a theme color picked inside a journal lives in this browser only; covers, flags and routes follow it
+const savedColor = t => {
+  try { return JSON.parse(localStorage.getItem("journey-atlas:journal:" + t.id)).color || t.theme; } catch (_) { return t.theme; }
+};
+trips.forEach(t => { t.theme = t.color; t.color = savedColor(t); });
 const tripById = Object.fromEntries(trips.map(t => [t.id, t]));
 
 const CITY_ZOOM = 9;      // below this, show one flag per city
@@ -425,7 +430,8 @@ drawerBody.addEventListener("click", e => {
   setTimeout(() => { location.href = a.href; }, 750);
 });
 // coming back with the browser's back button should not leave the cover on screen
-addEventListener("pageshow", () => {
+addEventListener("pageshow", e => {
+  if (e.persisted && trips.some(t => savedColor(t) !== t.color)) { location.reload(); return; }   // color changed in a journal
   const o = document.getElementById("opening");
   o.classList.remove("grow");
   o.style.opacity = 0;
