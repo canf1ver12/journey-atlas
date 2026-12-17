@@ -82,6 +82,11 @@ def test_start_location_defaults_per_city():
     assert start_location({"city": "london", "start_location": "hyde_park"}) == "hyde_park"
 
 
+def test_old_summary_drops_cost_sentences_in_any_currency():
+    from planner.render import highlights_of
+    assert highlights_of({"summary": "先看畫；門票 £27；總共 191 英鎊；再去散步"}) == ["先看畫", "再去散步"]
+
+
 def test_legacy_euro_fields_are_renamed():
     assert normalize_request({"budget_eur": 100, "accommodation_eur": 50, "pace": "normal"}) == {
         "budget": 100, "accommodation": 50, "pace": "normal"}

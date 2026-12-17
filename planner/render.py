@@ -39,7 +39,7 @@ def highlights_of(itinerary):
         return [h.strip() for h in itinerary["highlights"] if h.strip()]
     text = itinerary.get("summary", "")
     parts = [p.strip(" ，,") for p in re.split(r"[。；;]", text)]
-    return [p for p in parts if p and not re.search(r"花費|預算|歐元", p)]
+    return [p for p in parts if p and not re.search(r"花費|預算|歐元|英鎊|€|£", p)]
 
 
 def _ticket_html(place, request):
