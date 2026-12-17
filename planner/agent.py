@@ -24,29 +24,34 @@ from planner.llm import call_claude
 from planner.validator import WEEKDAY_ZH, validate
 
 
+def find_conflicts(request, places):
+    """需求本身的矛盾，回傳 [(種類, 景點 id, 訊息)]，種類是 unknown、closed 或 both"""
+    date_str = request["date"]
+    day = weekday_of(date_str)
+    avoid = set(request.get("avoid", []))
+    conflicts = []
+    for pid in request.get("must_visit", []):
+        place = places.get(pid)
+        if place is None:
+            conflicts.append(("unknown", pid, f"一定要去的「{pid}」不在景點資料裡，已先排其他景點"))
+        elif place["hours"].get(day) is None or date_str in place.get("closed_dates", []):
+            conflicts.append(("closed", pid,
+                              f"一定要去的{place['name']}在 {date_str}（{WEEKDAY_ZH[day]}）休館，"
+                              f"已先排其他景點，請決定要換日期還是放棄這個景點"))
+        elif pid in avoid or set(place["categories"]) & avoid:
+            conflicts.append(("both", pid, f"{place['name']}同時出現在「一定要去」和「不想去」，已先照一定要去處理"))
+    return conflicts
+
+
 def precheck(request, places):
     """在呼叫 Claude 之前，先用程式找出需求本身的矛盾
 
     回傳 (衝突訊息清單, 排程時改用的需求)
     """
-    date_str = request["date"]
-    day = weekday_of(date_str)
-    conflicts, keep = [], []
-    for pid in request.get("must_visit", []):
-        place = places.get(pid)
-        if place is None:
-            conflicts.append(f"一定要去的「{pid}」不在景點資料裡，已先排其他景點")
-        elif place["hours"].get(day) is None or date_str in place.get("closed_dates", []):
-            conflicts.append(
-                f"一定要去的{place['name']}在 {date_str}（{WEEKDAY_ZH[day]}）休館，"
-                f"已先排其他景點，請決定要換日期還是放棄這個景點"
-            )
-        elif pid in request.get("avoid", []) or set(place["categories"]) & set(request.get("avoid", [])):
-            conflicts.append(f"{place['name']}同時出現在「一定要去」和「不想去」，已先照一定要去處理")
-            keep.append(pid)
-        else:
-            keep.append(pid)
-    return conflicts, {**request, "must_visit": keep}
+    conflicts = find_conflicts(request, places)
+    impossible = {pid for kind, pid, _ in conflicts if kind != "both"}
+    keep = [pid for pid in request.get("must_visit", []) if pid not in impossible]
+    return [message for _, _, message in conflicts], {**request, "must_visit": keep}
 
 
 def _same_stops(a, b):
@@ -55,19 +60,21 @@ def _same_stops(a, b):
     return key(a) == key(b)
 
 
-def _check_preferences(ask, request, itinerary, places):
+def _check_preferences(ask, request, itinerary, places, accepted_rules=()):
     raw = ask("check_preference", prompts.CHECKER_SYSTEM,
               prompts.checker_prompt(request, itinerary, places), prompts.PREFERENCE_SCHEMA)
     results = raw.get("results", [])
-    issues = [r for r in results if not r.get("pass")]
+    issues = [r for r in results if not r.get("pass") and r.get("rule") not in accepted_rules]
     missing = set(prompts.PREFERENCE_RULES) - {r.get("rule") for r in results}
     # Claude 漏掉某條沒回報時，不當作問題，只記錄下來
     return {"ok": not issues, "issues": issues, "results": results, "missing_rules": sorted(missing)}
 
 
 def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_step=None,
-              check_preferences=True, with_tools=True):
-    """回傳：
+              check_preferences=True, with_tools=True, accepted_rules=()):
+    """accepted_rules 是使用者已經接受的偏好問題（例如 interests），不再拿來要求修正
+
+    回傳：
     {
       "status": "ok" | "unresolved",
       "itinerary": 最後的行程,
@@ -113,7 +120,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         pref_issues = []
         preference = None
         if validation["ok"] and check_preferences:
-            preference = _check_preferences(ask, plan_request, itinerary, places)
+            preference = _check_preferences(ask, plan_request, itinerary, places, accepted_rules)
             pref_issues = preference["issues"]
 
         if validation["ok"] and not pref_issues:

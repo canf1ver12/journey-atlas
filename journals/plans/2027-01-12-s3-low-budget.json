@@ -1,0 +1,72 @@
+{
+  "id": "2027-01-12-s3-low-budget",
+  "title": "小資預算",
+  "request": {
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget_eur": 115,
+    "breakfast_budget_eur": 0,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 20,
+    "accommodation_eur": 70,
+    "pace": "normal",
+    "must_visit": [],
+    "avoid": [],
+    "start_location": "marienplatz",
+    "date": "2027-01-12",
+    "interests": [
+      "museum",
+      "art",
+      "history"
+    ]
+  },
+  "itinerary": {
+    "date": "2027-01-12",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "marienplatz",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "frauenkirche",
+        "start": "08:34",
+        "end": "09:04"
+      },
+      {
+        "type": "place",
+        "place_id": "residenz",
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "residenz",
+        "start": "12:00",
+        "end": "12:45"
+      },
+      {
+        "type": "place",
+        "place_id": "viktualienmarkt",
+        "start": "12:57",
+        "end": "13:42"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "viktualienmarkt",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "summary": "本日以步行為主，依序參觀瑪利亞廣場、聖母教堂、慕尼黑王宮博物館與穀物市場，全程免費交通，總花費正好 115 歐元不超支；因王宮 10:00 才開館，聖母教堂後會有約 56 分鐘的空檔可自由安排 午餐安排在王宮附近、晚餐在穀物市場附近，節奏輕鬆，適合博物館與歷史藝術愛好者。"
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

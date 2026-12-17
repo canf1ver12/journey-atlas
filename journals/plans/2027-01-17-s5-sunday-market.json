@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-17-s5-sunday-market",
+  "title": "星期日輕鬆逛",
+  "request": {
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "pace": "relaxed",
+    "must_visit": [],
+    "avoid": [],
+    "start_location": "marienplatz",
+    "date": "2027-01-17",
+    "interests": [
+      "art",
+      "market",
+      "food"
+    ]
+  },
+  "itinerary": {
+    "date": "2027-01-17",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "marienplatz",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "residenz",
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:00",
+        "end": "12:45"
+      },
+      {
+        "type": "place",
+        "place_id": "alte_pinakothek",
+        "start": "13:05",
+        "end": "15:05"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "summary": "這次主要修正老繪畫陳列館（alte_pinakothek）的開始時間。原本從慕尼黑王宮博物館（residenz）步行到老繪畫陳列館需要 18 分鐘，午餐結束於 12:45，最早只能在 13:03 抵達，因此把參觀時間從 13:00 延後到 13:05 到 15:05，停留 120 分鐘，仍在 18:00 的關門前完成。其餘站點與用餐時間維持不變，包括瑪利亞廣場與早餐、王宮博物館與午餐、晚餐 18:00 到 19:00。穀物市場當天休館，因此沒有排入。由於景點數量維持 3 個，符合輕鬆步調，所以 15:05 到 18:00 之間沒有新增景點，保留為休息或自由活動時間。全程以步行移動，交通費為 0。總花費為門票 11 歐元（王宮 10 歐元、老繪畫陳列館 1 歐元）、餐費 50 歐元（早餐 10、午餐 15、晚餐 25）、住宿 90 歐元，合計 151 歐元，低於 180 歐元的預算。"
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 1,
+  "llm_calls": 3,
+  "status": "ok"
+}

@@ -2,7 +2,7 @@
 
 - build_journal()：從行程整理出手帳需要的資料（景點、時間、門票、路線）
 - write_diary()：請 Claude 寫範例日記（選用，會花一次訂閱額度）
-- render_journal_html()：輸出十六湖風格的拼貼手帳頁，可以拖曳、改字、加照片、換主題
+- render_journal_html()：輸出 crayon-pantry 蠟筆風格的拼貼手帳頁，可以拖曳、改字、加照片、換主題
 
 手帳頁不需要網路：路線小圖用 SVG 畫，不載入地圖圖磚
 """
@@ -15,6 +15,7 @@ from pathlib import Path
 from planner.data import ticket_price, to_minutes, weekday_of
 from planner.llm import call_claude
 from planner.render import google_maps_url
+from planner.style import PAGE_BG
 from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, WEEKDAY_ZH
 
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "journal.html"
@@ -131,7 +132,6 @@ def build_journal(request, itinerary, places, journal_id, title=None, diary=None
         "theme_presets": THEME_PRESETS,
         "start": {"name": start["name"], "lat": start["lat"], "lng": start["lng"]},
         "items": items,
-        "highlights": itinerary.get("highlights", []),
         "diary": diary or {},
     }
 
@@ -168,11 +168,14 @@ def write_diary(journal, llm=call_claude):
     }
 
 
-def render_journal_html(journal):
-    data = json.dumps(journal, ensure_ascii=False).replace("</", "<\\/")
+def render_journal_html(journal, plan_href=None):
+    """plan_href 是對應的一日行程頁，有給的話路線小圖和時間軸可以點過去"""
+    journal = {k: v for k, v in journal.items() if k != "highlights"}  # older journals stored them
+    data = json.dumps({**journal, "plan": plan_href}, ensure_ascii=False).replace("</", "<\\/")
     title = journal["diary"].get("title") or journal["title"]
     page = TEMPLATE.read_text(encoding="utf-8")
     crayon = CRAYON_JS.read_text(encoding="utf-8").replace("</", "<\\/")
     return (page.replace("__TITLE__", html.escape(f"{title}｜{journal['date']}"))
                 .replace("__CRAYON__", crayon)
+                .replace("__PAGE__", PAGE_BG)
                 .replace("__DATA__", data))

@@ -1,0 +1,86 @@
+{
+  "id": "2027-01-13-s6-packed-short-day",
+  "title": "緊湊行程但 19:00 就要結束",
+  "request": {
+    "start_time": "09:00",
+    "end_time": "19:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "pace": "packed",
+    "must_visit": [
+      "alter_peter"
+    ],
+    "avoid": [],
+    "start_location": "marienplatz",
+    "date": "2027-01-13",
+    "interests": [
+      "architecture",
+      "history",
+      "viewpoint"
+    ]
+  },
+  "itinerary": {
+    "date": "2027-01-13",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "marienplatz",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "type": "place",
+        "place_id": "alter_peter",
+        "start": "09:32",
+        "end": "10:17"
+      },
+      {
+        "type": "place",
+        "place_id": "frauenkirche",
+        "start": "10:23",
+        "end": "10:53"
+      },
+      {
+        "type": "place",
+        "place_id": "viktualienmarkt",
+        "start": "11:01",
+        "end": "11:46"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "viktualienmarkt",
+        "start": "11:46",
+        "end": "12:36"
+      },
+      {
+        "type": "place",
+        "place_id": "residenz",
+        "start": "12:48",
+        "end": "14:48"
+      },
+      {
+        "type": "place",
+        "place_id": "alte_pinakothek",
+        "start": "15:06",
+        "end": "17:06"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "alte_pinakothek",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "summary": "這份行程以步行路線串起老城核心，從瑪利亞廣場出發，依序參觀老彼得、聖母教堂、穀物市場、王宮博物館與老繪畫陳列館，共六個景點，符合緊湊步調且全程不需搭乘大眾運輸。總花費約 154 歐元（門票 24、餐費 40、住宿 90），低於 180 歐元預算，並未排早餐以節省時間與費用。"
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

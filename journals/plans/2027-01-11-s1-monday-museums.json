@@ -1,0 +1,69 @@
+{
+  "id": "2027-01-11-s1-monday-museums",
+  "title": "星期一的博物館之旅",
+  "request": {
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "pace": "normal",
+    "must_visit": [],
+    "avoid": [],
+    "start_location": "marienplatz",
+    "date": "2027-01-11",
+    "interests": [
+      "museum",
+      "art"
+    ]
+  },
+  "itinerary": {
+    "date": "2027-01-11",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "marienplatz",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "deutsches_museum",
+        "start": "09:18",
+        "end": "12:18"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:20",
+        "end": "13:05"
+      },
+      {
+        "type": "place",
+        "place_id": "residenz",
+        "start": "13:20",
+        "end": "15:20"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "summary": "這次主要處理兩個問題。第一，興趣不符：原本的 alter_peter（聖彼得教堂鐘樓）改為 deutsches_museum（德意志博物館），因為 museum 類別較符合 museum 與 art 的興趣。第二，多數景點不符合興趣：alte_pinakothek 與 bmw_museum 當天休館無法排，符合條件的景點只有 deutsches_museum 與 residenz 兩個，所以把 frauenkirche 移除，最後保留 marienplatz、deutsches_museum、residenz 三個景點，其中兩個符合興趣，佔多數。時間調整如下：marienplatz 08:30 到 09:00 維持不變，步行 18 分鐘後 09:18 到 12:18 參觀德意志博物館，12:20 到 13:05 吃午餐，大眾運輸 15 分鐘後 13:20 到 15:20 參觀慕尼黑王宮博物館，18:00 到 19:00 吃晚餐。德意志博物館與王宮之間是唯一一段大眾運輸，交通費 4.2 歐元。總花費為早餐 10、門票 28（德意志博物館 18 加王宮 10）、交通 4.2、午餐 15、晚餐 25、住宿 90，合計約 172.2 歐元，低於 180 歐元預算。因為符合興趣的景點只有兩個，為了維持多數符合興趣，15:20 到 18:00 之間沒有再加入其他景點，留做自由活動或休息。"
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 1,
+  "llm_calls": 4,
+  "status": "ok"
+}

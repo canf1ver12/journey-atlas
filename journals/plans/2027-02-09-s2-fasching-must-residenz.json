@@ -1,0 +1,85 @@
+{
+  "id": "2027-02-09-s2-fasching-must-residenz",
+  "title": "狂歡節星期二一定要去王宮",
+  "request": {
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "pace": "normal",
+    "must_visit": [
+      "residenz"
+    ],
+    "avoid": [],
+    "start_location": "marienplatz",
+    "date": "2027-02-09",
+    "interests": [
+      "palace",
+      "history",
+      "museum"
+    ]
+  },
+  "itinerary": {
+    "date": "2027-02-09",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "marienplatz",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "marienplatz",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "frauenkirche",
+        "start": "09:05",
+        "end": "09:35"
+      },
+      {
+        "type": "place",
+        "place_id": "alte_pinakothek",
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "alte_pinakothek",
+        "start": "12:00",
+        "end": "12:45"
+      },
+      {
+        "type": "place",
+        "place_id": "bmw_museum",
+        "start": "13:10",
+        "end": "14:40"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "bmw_museum",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "summary": "今天排了四個景點，從 Marienplatz 出發，依序參觀聖母教堂、老繪畫陳列館和 BMW 博物館，兼顧歷史與博物館的興趣。Alter Peter、Residenz、Deutsches Museum 和寧芬堡宮當天休館，因此不排入，宮殿類只能以人文建築為主。總花費約 170.2 歐元（含住宿 90、餐費 50、門票 26、大眾運輸 4.2），低於 180 歐元預算。"
+  },
+  "conflicts": [
+    "一定要去的慕尼黑王宮博物館在 2027-02-09（星期二）休館，已先排其他景點，請決定要換日期還是放棄這個景點"
+  ],
+  "unresolved": [
+    "一定要去的慕尼黑王宮博物館在 2027-02-09（星期二）休館，已先排其他景點，請決定要換日期還是放棄這個景點"
+  ],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "unresolved"
+}

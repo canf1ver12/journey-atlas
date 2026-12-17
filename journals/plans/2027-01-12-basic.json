@@ -1,0 +1,88 @@
+{
+  "id": "2027-01-12-basic",
+  "title": "博物館・藝術・歷史的一天",
+  "request": {
+    "date": "2027-01-12",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget_eur": 180,
+    "breakfast_budget_eur": 10,
+    "lunch_budget_eur": 15,
+    "dinner_budget_eur": 25,
+    "accommodation_eur": 90,
+    "interests": [
+      "museum",
+      "art",
+      "history"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "residenz"
+    ],
+    "avoid": [
+      "technology"
+    ],
+    "start_location": "marienplatz"
+  },
+  "itinerary": {
+    "date": "2027-01-12",
+    "stops": [
+      {
+        "type": "meal",
+        "start": "08:00",
+        "end": "08:40",
+        "meal": "breakfast",
+        "place_id": "marienplatz"
+      },
+      {
+        "type": "place",
+        "start": "08:44",
+        "end": "09:14",
+        "place_id": "frauenkirche"
+      },
+      {
+        "type": "place",
+        "start": "09:20",
+        "end": "10:05",
+        "place_id": "alter_peter"
+      },
+      {
+        "type": "place",
+        "start": "10:15",
+        "end": "12:15",
+        "place_id": "residenz"
+      },
+      {
+        "type": "meal",
+        "start": "12:15",
+        "end": "13:00",
+        "meal": "lunch",
+        "place_id": "residenz"
+      },
+      {
+        "type": "place",
+        "start": "13:18",
+        "end": "15:18",
+        "place_id": "alte_pinakothek"
+      },
+      {
+        "type": "meal",
+        "start": "18:00",
+        "end": "19:15",
+        "meal": "dinner",
+        "place_id": "alte_pinakothek"
+      }
+    ],
+    "highlights": [
+      "這次改為依步行時間重新安排各站的開始時間",
+      "上午先逛教堂與鐘樓，避開午後遊客高峰",
+      "王宮排在上午，午餐後再前往老繪畫陳列館",
+      "全程步行，不用轉乘大眾運輸，行程較輕鬆"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 1,
+  "llm_calls": 3,
+  "status": "ok"
+}

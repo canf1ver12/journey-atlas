@@ -1,6 +1,7 @@
 import copy
+import json
 
-from planner.atlas import collect, render_atlas_html
+from planner.atlas import collect, render_atlas_html, render_shelf_js
 from planner.data import load_places
 from planner.journal import DIARY_SCHEMA, auto_theme_color, build_journal, render_journal_html, slugify, write_diary
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
@@ -69,7 +70,8 @@ def test_atlas_groups_by_city_and_sorts_trips():
 
 def test_atlas_html_renders():
     page = render_atlas_html([make()])
-    assert "__DATA__" not in page and "<b>1</b> 趟旅行" in page and "<b>1</b> 座城市" in page
+    assert "__DATA__" not in page and "__CRAYON__" not in page
+    assert '"trips": [{' in page and "Journey Atlas" in page
 
 
 def test_slugify():
@@ -89,3 +91,25 @@ def test_journal_items_carry_ticket_links():
     peter = build_journal({**BASE_REQUEST}, {"stops": [
         {"type": "place", "place_id": "alter_peter", "start": "09:00", "end": "09:45"}]}, PLACES, "x")["items"][0]
     assert peter["ticket_note"] == "現場購票，只收現金"
+
+
+def test_shelf_lists_every_journal_newest_first():
+    js = render_shelf_js([make(), make("2027-02-09", "2027-02-09-b", title="二月")])
+    shelf = json.loads(js.removeprefix("window.SHELF = ").rstrip(";\n"))
+    assert [t["id"] for t in shelf] == ["2027-02-09-b", "2027-01-12-basic"]
+    assert shelf[0]["title"] == "二月" and shelf[0]["href"] == "2027-02-09-b.html"
+
+
+def test_journal_page_has_no_highlights():
+    from planner.journal import render_journal_html
+    journal = make()
+    assert "highlights" not in journal
+    page = render_journal_html({**journal, "highlights": ["先逛舊城區"]})  # older journals stored them
+    assert "行程重點" not in page and "先逛舊城區" not in page
+
+
+def test_journal_page_does_not_label_the_ai_diary():
+    from planner.journal import render_journal_html
+    journal = make(diary={"title": "冬日", "intro": "好冷", "entries": {}, "outro": "晚安",
+                          "generated_by": "Claude（範例日記，可以直接修改）"})
+    assert "AI 生成" not in render_journal_html(journal)
