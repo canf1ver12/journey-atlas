@@ -437,10 +437,11 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   .note {{ margin-top: 24px; padding: 20px 16px 10px; font-size: 14px; }}
   .note ul {{ margin: 4px 0 0; padding-left: 18px; line-height: 1.6; }}
   .highlights li::marker {{ color: var(--cobalt); }}
-  .tape {{ position: absolute; top: -13px; left: 14px; padding: 3px 18px 4px; color: var(--ink);
-          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg);
-          background: color-mix(in srgb, var(--tc, var(--olive)) 62%, transparent);
-          clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%); }}
+  /* crayon tape: the half-see-through strip is drawn on ::before with the crayon filter */
+  .tape {{ position: absolute; top: -13px; left: 14px; isolation: isolate; padding: 4px 20px 5px; color: var(--ink);
+          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg); }}
+  .tape::before {{ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px 6px 4px 7px;
+                  background: color-mix(in srgb, var(--tc, var(--olive)) 58%, transparent); filter: url(#cp-crayon); }}
   .conflict {{ --edge: #d98f80; --box: #fbefe9; }}
   .decided {{ --edge: #a9b1d8; }}
   .warn {{ --edge: #e2bb8a; }}
