@@ -1212,9 +1212,23 @@ function addItem(a) {
   save();
 }
 function toggleTray(open) {
+  clearTimeout(trayTimer);
   if (open) toggleShelf(false);
   $("tray").hidden = !open;
   $("trayBtn").setAttribute("aria-expanded", open);
+}
+// 滑鼠離開貼紙按鈕和抽屜就收起來；稍等一下，從按鈕移到抽屜經過空隙時才不會被收掉
+const TRAY_CLOSE_MS = 350;
+let trayTimer = 0;
+function autoCloseTray() {
+  ["tray", "trayBtn"].forEach(id => {
+    $(id).addEventListener("pointerleave", e => {
+      if (e.pointerType !== "mouse" || $("tray").hidden) return;
+      clearTimeout(trayTimer);
+      trayTimer = setTimeout(() => toggleTray(false), TRAY_CLOSE_MS);
+    });
+    $(id).addEventListener("pointerenter", () => clearTimeout(trayTimer));
+  });
 }
 
 // ---------- 其他手帳 ----------
@@ -1283,6 +1297,7 @@ if (!PREVIEW) {
   buildTray();
   buildShelf();
   $("trayBtn").onclick = () => toggleTray($("tray").hidden);
+  autoCloseTray();
   $("customColor").oninput = e => { state.color = e.target.value; applyColor(state.color); save(); };
   $("prev").onclick = () => turnTo(cur - 1);
   $("next").onclick = () => turnTo(cur + 1);
