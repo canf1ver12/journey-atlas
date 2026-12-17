@@ -31,10 +31,11 @@
   .chip.ok { --c: var(--olive); } .chip.bad { --c: var(--tomato); }
   main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 28px; padding: 18px 32px 40px; align-items: start; }
   .paper { position: relative; background: #fff; border-radius: 6px 10px 7px 9px; padding: 28px 24px 22px; box-shadow: 0 6px 20px rgba(30,30,30,.12); }
-  .tape { position: absolute; top: -13px; left: 14px; padding: 3px 18px 4px; color: var(--ink);
-          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg);
-          background: color-mix(in srgb, var(--tc, var(--olive)) 62%, transparent);
-          clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%); }
+  /* crayon tape: the half-see-through strip is drawn on ::before with the crayon filter */
+  .tape { position: absolute; top: -13px; left: 14px; isolation: isolate; padding: 4px 20px 5px; color: var(--ink);
+          font: 16px "Gochi Hand", cursive; transform: rotate(-2deg); }
+  .tape::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px 6px 4px 7px;
+                  background: color-mix(in srgb, var(--tc, var(--olive)) 58%, transparent); filter: url(#cp-crayon); }
   fieldset { border: 0; margin: 0 0 18px; padding: 0; }
   legend { padding: 0; margin-bottom: 8px; font: 18px "Gochi Hand", cursive; color: var(--cobaltD); }
   .row { display: flex; flex-wrap: wrap; gap: 10px 14px; }
