@@ -1,9 +1,9 @@
 {
-  "id": "2027-01-12-barcelona",
+  "id": "2027-01-26-barcelona",
   "title": "聖家堂和老城區散步",
   "city": "Barcelona",
   "city_en": "BARCELONA",
-  "date": "2027-01-12",
+  "date": "2027-01-26",
   "weekday": "星期二",
   "season": "winter",
   "theme_color": "#6b4f6e",
@@ -99,5 +99,5 @@
     }
   ],
   "diary": {},
-  "html": "2027-01-12-barcelona.html"
+  "html": "2027-01-26-barcelona.html"
 }
