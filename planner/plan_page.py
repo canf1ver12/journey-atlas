@@ -3,6 +3,7 @@
 規劃行程頁是一張表單，送出後呼叫本機的 scripts/serve.py 排行程
 在 GitHub Pages 這種靜態網站上沒有後端，送出會顯示無法排行程，但已經排好的行程頁照樣可以看
 排好的行程存成 plans/<id>.json（需求和結果），頁面可以隨時用目前的規則重新畫
+城市寫在需求的 city 欄位，存檔、決定、修改、重新排都依這份行程的城市讀景點和交通資料
 """
 
 import html
@@ -14,14 +15,19 @@ from pathlib import Path
 from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.validator import DEFAULT_START_LOCATION, MEAL_RULES, validate
+from planner.data import city_data, city_info, default_city, list_cities, normalize_request, start_location
+from planner.validator import MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
-    "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget_eur": 180,
-    "breakfast_budget_eur": 10, "lunch_budget_eur": 15, "dinner_budget_eur": 25,
-    "accommodation_eur": 90, "interests": [], "pace": "normal", "must_visit": [], "avoid": [],
-    "start_location": DEFAULT_START_LOCATION,
+    "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00",
+    "interests": [], "pace": "normal", "must_visit": [], "avoid": [],
 }
+
+
+def default_request(city=None):
+    """規劃行程表單的預設值，預算依城市的幣別不同"""
+    info = city_info(city)
+    return {**DEFAULT_REQUEST, **info["default_request"], "city": info["id"], "start_location": info["default_start"]}
 
 
 def _e(text):
@@ -46,7 +52,7 @@ def revalidate(request, saved, places, transport):
     }
 
 
-def decide(site_dir, plan_id, choices, places, transport, replan):
+def decide(site_dir, plan_id, choices, replan):
     """套用使用者在行程頁選的決定，更新同一份行程，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
 
     replan(request, accepted_rules) 會請 Claude 重新排，只有選到需要重排的選項才會呼叫
@@ -54,6 +60,7 @@ def decide(site_dir, plan_id, choices, places, transport, replan):
     record = load_plan(site_dir, plan_id)
     if record is None:
         return None, "找不到這份行程"
+    places, transport = city_data(record["request"])
     current = revalidate(record["request"], record, places, transport)
     chosen, error = apply_choices(record["request"], current["decisions"], choices)
     if error:
@@ -65,7 +72,7 @@ def decide(site_dir, plan_id, choices, places, transport, replan):
         saved = {**record, "conflicts": [], "pref_issues": []}
         saved.pop("unresolved", None)
     saved = {**saved, "accepted": accepted, "decided": record.get("decided", []) + chosen["decided"]}
-    save_plan(site_dir, plan_id, chosen["request"], saved, places, transport, title=record.get("title"))
+    save_plan(site_dir, plan_id, chosen["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
 
@@ -78,14 +85,14 @@ def _note(record, text):
     return list(dict.fromkeys(record.get("decided", []) + [text]))
 
 
-def replan_plan(site_dir, plan_id, places, transport, replan):
+def replan_plan(site_dir, plan_id, replan):
     """用同樣的需求請 Claude 重新排同一份行程，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)"""
     record = load_plan(site_dir, plan_id)
     if record is None:
         return None, "找不到這份行程"
     saved = {**plan_result(replan(record["request"], _accepted_rules(record))),
              "accepted": record.get("accepted", []), "decided": _note(record, "請 Claude 重新排一次")}
-    save_plan(site_dir, plan_id, record["request"], saved, places, transport, title=record.get("title"))
+    save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
 
@@ -117,7 +124,7 @@ def parse_stops(stops, places):
     return sorted(clean, key=lambda s: (s["start"], s["end"])), None
 
 
-def edit_plan(site_dir, plan_id, stops, places, transport):
+def edit_plan(site_dir, plan_id, stops):
     """套用使用者手動改的行程，不呼叫 Claude，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
 
     原本的行程重點是 Claude 對舊安排的說明，改過之後就不準了，所以拿掉
@@ -126,13 +133,13 @@ def edit_plan(site_dir, plan_id, stops, places, transport):
     record = load_plan(site_dir, plan_id)
     if record is None:
         return None, "找不到這份行程"
-    clean, error = parse_stops(stops, places)
+    clean, error = parse_stops(stops, city_data(record["request"])[0])
     if error:
         return None, error
     saved = {**record, "itinerary": {"date": record["request"]["date"], "stops": clean},
              "conflicts": [], "pref_issues": [], "edited": True, "decided": _note(record, "手動修改行程")}
     saved.pop("unresolved", None)
-    save_plan(site_dir, plan_id, record["request"], saved, places, transport, title=record.get("title"))
+    save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
 
@@ -144,14 +151,19 @@ def plan_result(result):
     }
 
 
-BUDGET_FIELDS = ("budget_eur", "breakfast_budget_eur", "lunch_budget_eur", "dinner_budget_eur", "accommodation_eur")
+BUDGET_FIELDS = ("budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation")
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
-def parse_request(form, places):
-    """檢查表單送來的需求，回傳 (request, None) 或 (None, 錯誤訊息)"""
+def parse_request(form):
+    """檢查表單送來的需求，回傳 (request, None) 或 (None, 錯誤訊息)，景點依 form 的城市檢查"""
     if not isinstance(form, dict):
         return None, "需求格式不對"
+    try:
+        city = city_info(str(form.get("city") or default_city()))["id"]
+    except KeyError:
+        return None, "沒有這個城市的資料"
+    places = city_data({"city": city})[0]
     try:
         date.fromisoformat(str(form.get("date", "")))
     except ValueError:
@@ -172,7 +184,7 @@ def parse_request(form, places):
         budgets[key] = int(value) if value.is_integer() else value
     if form.get("pace") not in PACE_ZH:
         return None, "步調只能選悠閒、剛好或緊湊"
-    start = form.get("start_location") or DEFAULT_START_LOCATION
+    start = form.get("start_location") or city_info(city)["default_start"]
     if start not in places:
         return None, "出發地點不在景點資料裡"
     lists = {}
@@ -184,6 +196,7 @@ def parse_request(form, places):
             return None, "一定要去的景點不在景點資料裡"
         lists[key] = [v for v in value if v in places or v in CATEGORY_ZH]
     request = {
+        "city": city,
         "date": form["date"],
         "start_time": form["start_time"],
         "end_time": form["end_time"],
@@ -197,11 +210,13 @@ def parse_request(form, places):
 
 def default_title(request):
     tags = [CATEGORY_ZH.get(c, c) for c in request.get("interests", [])][:3]
-    return "・".join(tags) + "的一天" if tags else "慕尼黑的一天"
+    return "・".join(tags) + "的一天" if tags else f"{city_info(request)['name']}的一天"
 
 
-def save_plan(site_dir, plan_id, request, saved, places, transport, title=None):
+def save_plan(site_dir, plan_id, request, saved, title=None):
     """把一次排程存成 plans/<id>.json 和 plans/<id>.html，回傳相對於網站根目錄的連結"""
+    request = normalize_request(request)
+    places, transport = city_data(request)
     plan_dir = Path(site_dir) / "plans"
     plan_dir.mkdir(parents=True, exist_ok=True)
     result = revalidate(request, saved, places, transport)
@@ -225,7 +240,10 @@ def load_plan(site_dir, plan_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", str(plan_id)):
         return None
     path = Path(site_dir) / "plans" / f"{plan_id}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    if not path.exists():
+        return None
+    record = json.loads(path.read_text(encoding="utf-8"))
+    return {**record, "request": normalize_request(record["request"])}
 
 
 def _stop_keys(stops):
@@ -260,10 +278,10 @@ def find_journal(site_dir, record):
     return None
 
 
-def rerender_plan(site_dir, href, places, transport):
+def rerender_plan(site_dir, href):
     """用存好的 JSON 重畫一份行程頁，做好新手帳之後呼叫，行程頁才會有回到手帳的連結"""
     record = load_plan(site_dir, Path(href).stem)
-    return save_plan(site_dir, record["id"], record["request"], record, places, transport, title=record.get("title"))
+    return save_plan(site_dir, record["id"], record["request"], record, title=record.get("title"))
 
 
 def list_plans(site_dir):
@@ -274,6 +292,7 @@ def list_plans(site_dir):
         plans.append({
             "href": f"plans/{record['id']}.html",
             "date": record["request"]["date"],
+            "city": city_info(record["request"])["name"],
             "title": record.get("title") or default_title(record["request"]),
             "ok": record.get("status") == "ok",
         })
@@ -288,22 +307,65 @@ def _chips(name, options, checked):
     )
 
 
-def render_plan_page(places, plans, request=None):
-    """places: {id: place}；plans: list_plans() 的結果"""
-    req = {**DEFAULT_REQUEST, **(request or {})}
+def _city_part(city, req, active):
+    """一個城市的出發地點、興趣、一定要去、不想去
+
+    每個城市各一組，只有選到的城市顯示，其他城市的欄位停用，送出時不會帶上
+    """
+    places = city_data({"city": city["id"]})[0]
     place_list = sorted(places.values(), key=lambda p: p["name"])
     categories = sorted({c for p in place_list for c in p["categories"]}, key=lambda c: CATEGORY_ZH.get(c, c))
     cat_opts = [(c, CATEGORY_ZH.get(c, c)) for c in categories]
     place_opts = [(p["id"], p["name"]) for p in place_list]
+    if not active:  # another city: start from its own defaults
+        req = {**req, "interests": [], "must_visit": [], "avoid": [], "start_location": city["default_start"]}
+    start = "".join(
+        f'<option value="{_e(i)}"{" selected" if i == req["start_location"] else ""}>{_e(n)}</option>'
+        for i, n in place_opts
+    )
+    off = "" if active else " hidden"
+    part = f"""<div class="citypart" data-city="{_e(city['id'])}"{off}>
+    <fieldset>
+      <legend>出發地點</legend>
+      <label class="field"><select name="start_location" aria-label="出發地點">{start}</select></label>
+    </fieldset>
+    <fieldset>
+      <legend>興趣</legend>
+      <div class="picks">{_chips('interests', cat_opts, req['interests'])}</div>
+    </fieldset>
+    <fieldset class="must">
+      <legend>一定要去</legend>
+      <div class="picks">{_chips('must_visit', place_opts, req['must_visit'])}</div>
+    </fieldset>
+    <fieldset class="avoid">
+      <legend>不想去</legend>
+      <div class="picks">{_chips('avoid', cat_opts + place_opts, req['avoid'])}</div>
+    </fieldset>
+    </div>"""
+    # inactive parts are disabled so FormData skips them, even before the script runs
+    return part if active else re.sub(r"<(input|select) ", r"<\1 disabled ", part)
+
+
+def render_plan_page(plans, request=None):
+    """plans: list_plans() 的結果；request 是表單的預設值，city 決定一開始選哪個城市"""
+    req = {**default_request((request or {}).get("city")), **(request or {})}
+    cities = list_cities()
+    city_picks = "".join(
+        f'<label class="pick"><input type="radio" name="city" value="{_e(c["id"])}"'
+        f'{" checked" if c["id"] == req["city"] else ""}><span>{_e(c["name"])}</span></label>'
+        for c in cities
+    )
+    city_parts = "\n    ".join(_city_part(c, req, c["id"] == req["city"]) for c in cities)
+    units = "".join(
+        f'<span data-city="{_e(c["id"])}"{"" if c["id"] == req["city"] else " hidden"}>{_e(c["currency"]["name"])}</span>'
+        for c in cities
+    )
+    defaults = json.dumps({c["id"]: c["default_request"] for c in cities})
 
     pace = "".join(
         f'<label class="pick"><input type="radio" name="pace" value="{k}"{" checked" if req["pace"] == k else ""}>'
         f'<span>{v}</span></label>'
         for k, v in PACE_ZH.items()
-    )
-    start = "".join(
-        f'<option value="{_e(i)}"{" selected" if i == req["start_location"] else ""}>{_e(n)}</option>'
-        for i, n in place_opts
     )
 
     def num(key, label):
@@ -312,7 +374,7 @@ def render_plan_page(places, plans, request=None):
 
     trips = "".join(
         f'<li><a class="trip" href="{_e(p["href"])}"><span class="d">{_e(p["date"])}</span>'
-        f'<span class="t">{_e(p["title"])}</span><span class="chip {"ok" if p["ok"] else "bad"}">'
+        f'<span class="t">{_e(p["title"])}<small>{_e(p["city"])}</small></span><span class="chip {"ok" if p["ok"] else "bad"}">'
         f'{"通過" if p["ok"] else "待決定"}</span></a></li>'
         for p in plans
     )
@@ -335,6 +397,7 @@ def render_plan_page(places, plans, request=None):
     --orange: #D9954A; --olive: #7B9450; --pink: #D4878F;
   }}
   * {{ box-sizing: border-box; }}
+  [hidden] {{ display: none !important; }}
   body {{
     margin: 0; color: var(--ink); min-height: 100vh;
     font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -360,6 +423,7 @@ def render_plan_page(places, plans, request=None):
   .field input, .field select {{ font: 15px "Special Elite", monospace; color: var(--ink); padding: 6px 8px; min-width: 110px;
           background: var(--paper); border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }}
   .field input[type=number] {{ width: 110px; }}
+  .citypart .field {{ max-width: 320px; }}
   .field input:focus, .field select:focus {{ outline: none; border-color: var(--cobalt); }}
 {PICK_CSS}  .must {{ --c: var(--olive); }} .avoid {{ --c: var(--tomato); }} .pace {{ --c: var(--orange); }}
   .actions {{ display: flex; align-items: center; gap: 16px; margin-top: 8px; }}
@@ -372,6 +436,7 @@ def render_plan_page(places, plans, request=None):
           color: inherit; text-decoration: none; border-bottom: 2px dashed var(--line); }}
   .trip:hover .t {{ color: var(--cobaltD); }}
   .trip .d {{ font: 13px "Special Elite", monospace; color: var(--muted); }}
+  .trip .t small {{ margin-left: 8px; font-size: 12px; color: var(--muted); }}
   .trip .chip {{ font-size: 14px; padding: 1px 10px 3px; }}
   @media (max-width: 900px) {{ main {{ grid-template-columns: 1fr; }} }}
 </style>
@@ -384,39 +449,31 @@ def render_plan_page(places, plans, request=None):
 </header>
 <main>
   <form class="paper" id="planForm">
-    <span class="tape">慕尼黑一日</span>
+    <span class="tape">一日行程</span>
+    <fieldset class="city">
+      <legend>城市</legend>
+      <div class="picks">{city_picks}</div>
+    </fieldset>
     <fieldset>
       <legend>日期和時間</legend>
       <div class="row">
         <label class="field"><span>日期</span><input type="date" name="date" value="{_e(req['date'])}" required></label>
         <label class="field"><span>出發</span><input type="time" name="start_time" value="{_e(req['start_time'])}" required></label>
         <label class="field"><span>結束</span><input type="time" name="end_time" value="{_e(req['end_time'])}" required></label>
-        <label class="field"><span>出發地點</span><select name="start_location">{start}</select></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend>預算（歐元）</legend>
+      <legend>預算（{units}）</legend>
       <div class="row">
-        {num('budget_eur', '當天總預算')}{num('breakfast_budget_eur', '早餐')}{num('lunch_budget_eur', '午餐')}
-        {num('dinner_budget_eur', '晚餐')}{num('accommodation_eur', '住宿')}
+        {num('budget', '當天總預算')}{num('breakfast_budget', '早餐')}{num('lunch_budget', '午餐')}
+        {num('dinner_budget', '晚餐')}{num('accommodation', '住宿')}
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>興趣</legend>
-      <div class="picks">{_chips('interests', cat_opts, req['interests'])}</div>
     </fieldset>
     <fieldset class="pace">
       <legend>步調</legend>
       <div class="picks">{pace}</div>
     </fieldset>
-    <fieldset class="must">
-      <legend>一定要去</legend>
-      <div class="picks">{_chips('must_visit', place_opts, req['must_visit'])}</div>
-    </fieldset>
-    <fieldset class="avoid">
-      <legend>不想去</legend>
-      <div class="picks">{_chips('avoid', cat_opts + place_opts, req['avoid'])}</div>
-    </fieldset>
+    {city_parts}
     <div class="actions">
       <button class="chip orange" type="submit" id="submitBtn">排行程</button>
       <span id="status" role="status" aria-live="polite"></span>
@@ -431,8 +488,27 @@ def render_plan_page(places, plans, request=None):
   const form = document.getElementById("planForm");
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("status");
-  const NUMS = ["budget_eur", "breakfast_budget_eur", "lunch_budget_eur", "dinner_budget_eur", "accommodation_eur"];
+  const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
+  const CITY_DEFAULTS = {defaults};
+  let city = form.querySelector("input[name=city]:checked").value;
+
+  function showCity(c) {{
+    form.querySelectorAll("[data-city]").forEach(el => {{
+      const on = el.dataset.city === c;
+      el.hidden = !on;
+      el.querySelectorAll("input, select").forEach(i => {{ i.disabled = !on; }});
+    }});
+  }}
+
+  form.querySelectorAll("input[name=city]").forEach(r => r.addEventListener("change", () => {{
+    for (const k of NUMS) {{  // budgets still at the old city's defaults follow the new currency
+      const el = form.elements[k];
+      if (Number(el.value) === CITY_DEFAULTS[city][k]) el.value = CITY_DEFAULTS[r.value][k];
+    }}
+    city = r.value;
+    showCity(city);
+  }}));
 
   function collect() {{
     const fd = new FormData(form);
@@ -465,7 +541,7 @@ def render_plan_page(places, plans, request=None):
 """
 
 
-def write_plan_page(site_dir, places):
+def write_plan_page(site_dir):
     out = Path(site_dir) / "plan.html"
-    out.write_text(render_plan_page(places, list_plans(site_dir)), encoding="utf-8")
+    out.write_text(render_plan_page(list_plans(site_dir)), encoding="utf-8")
     return out

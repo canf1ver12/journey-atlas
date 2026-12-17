@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "city": "Barcelona",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格，來源之間有出入時取比較高的",
+    "compiled_on": "2026-12-17",
+    "compiled_by": "Claude 草擬並查官網，verified 為 false 的請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "placa_catalunya",
+      "name": "加泰隆尼亞廣場",
+      "name_en": "Plaça de Catalunya",
+      "name_local": "Plaça de Catalunya",
+      "lat": 41.387,
+      "lng": 2.17,
+      "categories": [
+        "landmark",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "公共廣場，全天開放，蘭布拉大道的起點",
+      "source": "公共空間，無需查證",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "sagrada_familia",
+      "name": "聖家堂",
+      "name_en": "Sagrada Família",
+      "name_local": "Basílica de la Sagrada Família",
+      "lat": 41.4036,
+      "lng": 2.1744,
+      "categories": [
+        "church",
+        "architecture",
+        "art",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 26,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "11 月到 2 月的時間，3 月平日開到 19:00。1 月 1 日和 6 日只開 9:00 到 14:00。只能網路購票，含登塔 36 歐元。官網沒寫最後入場，先抓關門前 60 分鐘",
+      "source": "https://sagradafamilia.org/en/schedules-how-to-get",
+      "verified": true,
+      "ticket_url": "https://sagradafamilia.org/en/sagrada-familia-ticket"
+    },
+    {
+      "id": "park_guell",
+      "name": "奎爾公園",
+      "name_en": "Park Güell",
+      "name_local": "Park Güell",
+      "lat": 41.4145,
+      "lng": 2.1527,
+      "categories": [
+        "park",
+        "architecture",
+        "art",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 18,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:30"
+        ],
+        "tue": [
+          "09:30",
+          "18:30"
+        ],
+        "wed": [
+          "09:30",
+          "18:30"
+        ],
+        "thu": [
+          "09:30",
+          "18:30"
+        ],
+        "fri": [
+          "09:30",
+          "18:30"
+        ],
+        "sat": [
+          "09:30",
+          "18:30"
+        ],
+        "sun": [
+          "09:30",
+          "18:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "依入場時段購票，最後入場 17:30（使用者對照官網確認），關門時間先抓 18:30",
+      "source": "https://parkguell.barcelona/en/planning-your-visit/prices-and-times",
+      "verified": true,
+      "ticket_url": "https://ecommerce.bsmsa.cat/tickets/en-US/commerce/parkguell"
+    },
+    {
+      "id": "casa_batllo",
+      "name": "巴特略之家",
+      "name_en": "Casa Batlló",
+      "name_local": "Casa Batlló",
+      "lat": 41.3916,
+      "lng": 2.1649,
+      "categories": [
+        "architecture",
+        "art",
+        "design",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 29,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "19:15"
+        ],
+        "tue": [
+          "09:00",
+          "19:15"
+        ],
+        "wed": [
+          "09:00",
+          "19:15"
+        ],
+        "thu": [
+          "09:00",
+          "19:15"
+        ],
+        "fri": [
+          "09:00",
+          "19:15"
+        ],
+        "sat": [
+          "09:00",
+          "19:15"
+        ],
+        "sun": [
+          "09:00",
+          "19:15"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "每天開放，一般參觀最後入場 18:15，票價從 29 歐元起，依票種不同。官網不同頁面的開放時間有出入",
+      "source": "https://www.casabatllo.es/en/online-tickets/",
+      "verified": true,
+      "ticket_url": "https://www.casabatllo.es/en/online-tickets/visit-casa-batllo/"
+    },
+    {
+      "id": "la_pedrera",
+      "name": "米拉之家",
+      "name_en": "Casa Milà (La Pedrera)",
+      "name_local": "La Pedrera - Casa Milà",
+      "lat": 41.3954,
+      "lng": 2.1619,
+      "categories": [
+        "architecture",
+        "art",
+        "design",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 29,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:30"
+        ],
+        "tue": [
+          "09:00",
+          "18:30"
+        ],
+        "wed": [
+          "09:00",
+          "18:30"
+        ],
+        "thu": [
+          "09:00",
+          "18:30"
+        ],
+        "fri": [
+          "09:00",
+          "18:30"
+        ],
+        "sat": [
+          "09:00",
+          "18:30"
+        ],
+        "sun": [
+          "09:00",
+          "18:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-25",
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17"
+      ],
+      "note": "冬季（2026-11-02 到 2027-02-25）每天 09:00 到 18:30，12-25 和 2027-01-11 到 17 休館（使用者對照官網確認）。聖誕假期（12-26 到 1-03）白天開到 20:30，這裡照一般冬季時間算。標準導覽最低 29 歐元。官網沒寫最後入場，先抓關門前 30 分鐘",
+      "source": "https://www.picuco.com/es-es/attractions/la-pedrera",
+      "verified": true,
+      "ticket_url": "https://www.lapedrera.com/en/"
+    },
+    {
+      "id": "barcelona_cathedral",
+      "name": "巴塞隆納主教座堂",
+      "name_en": "Barcelona Cathedral",
+      "name_local": "Catedral de Barcelona",
+      "lat": 41.384,
+      "lng": 2.1762,
+      "categories": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 16,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:30"
+        ],
+        "tue": [
+          "09:30",
+          "18:30"
+        ],
+        "wed": [
+          "09:30",
+          "18:30"
+        ],
+        "thu": [
+          "09:30",
+          "18:30"
+        ],
+        "fri": [
+          "09:30",
+          "18:30"
+        ],
+        "sat": [
+          "09:30",
+          "17:15"
+        ],
+        "sun": [
+          "14:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "週一到週五 09:30 到 18:30（最後入場 17:45），週六 09:30 到 17:15（最後入場 16:30），週日 14:00 到 17:00（最後入場 16:30）（使用者對照官網確認）。最後入場統一抓關門前 45 分鐘，週日會比實際早 15 分鐘。彌撒期間暫停觀光。參觀票 16 歐元，含屋頂、詩班席和博物館",
+      "source": "https://barcelonaurbana.com/en/blog/barcelona-cathedral-tickets-prices-free-hours",
+      "verified": true,
+      "ticket_url": "https://catedralbcn.org/en/"
+    },
+    {
+      "id": "museu_picasso",
+      "name": "畢卡索美術館",
+      "name_en": "Museu Picasso",
+      "name_local": "Museu Picasso",
+      "lat": 41.3852,
+      "lng": 2.181,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 14,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "19:00"
+        ],
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "19:00"
+        ],
+        "sat": [
+          "10:00",
+          "19:00"
+        ],
+        "sun": [
+          "10:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-01-01"
+      ],
+      "note": "9 月底到 3 月底週二到週日 10:00 到 19:00，每週一休館。線上 14 歐元、現場 15 歐元（使用者對照官網確認）",
+      "source": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours",
+      "verified": true,
+      "ticket_url": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours",
+      "ticket_note": "線上購票 14 歐元，現場買 15 歐元"
+    },
+    {
+      "id": "la_boqueria",
+      "name": "波蓋利亞市場",
+      "name_en": "La Boqueria Market",
+      "name_local": "Mercat de Sant Josep - La Boqueria",
+      "lat": 41.3817,
+      "lng": 2.1716,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "20:30"
+        ],
+        "tue": [
+          "08:00",
+          "20:30"
+        ],
+        "wed": [
+          "08:00",
+          "20:30"
+        ],
+        "thu": [
+          "08:00",
+          "20:30"
+        ],
+        "fri": [
+          "08:00",
+          "20:30"
+        ],
+        "sat": [
+          "08:00",
+          "20:30"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "週一到週六 8:00 到 20:30，週日休市",
+      "source": "https://ajuntament.barcelona.cat/mercats/en/mercat-de-sant-josep-boqueria",
+      "verified": true,
+      "ticket_url": null
+    },
+    {
+      "id": "santa_maria_del_mar",
+      "name": "海上聖母聖殿",
+      "name_en": "Basilica of Santa Maria del Mar",
+      "name_local": "Basílica de Santa Maria del Mar",
+      "lat": 41.3838,
+      "lng": 2.182,
+      "categories": [
+        "church",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "13:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "文化參觀週一到週六 10:00 到 18:00、週日 13:00 到 18:00，最後入場 17:30，8 歐元（使用者對照官網確認）。教堂本身大多每天 10:00 到 20:30 開放，非參觀時段可以免費進去，彌撒時不能參觀",
+      "source": "https://barcelonaurbana.com/en/blog/barcelona-cathedral-tickets-prices-free-hours",
+      "verified": true,
+      "ticket_url": null,
+      "ticket_note": "現場購票"
+    },
+    {
+      "id": "mnac",
+      "name": "加泰隆尼亞國家美術館",
+      "name_en": "National Art Museum of Catalonia",
+      "name_local": "Museu Nacional d'Art de Catalunya",
+      "lat": 41.3685,
+      "lng": 2.1534,
+      "categories": [
+        "museum",
+        "art",
+        "history",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 12,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "15:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-01-01"
+      ],
+      "note": "冬季（10 月到 4 月）週二到週六 10:00 到 18:00、週日 10:00 到 15:00，週一休館。一般票 12 歐元含常設展、特展和屋頂觀景台，一個月內可以用兩天；基本票 2 歐元只含建築和屋頂觀景台（使用者對照官網確認）",
+      "source": "https://www.museunacional.cat/en/opening-hours-and-prices",
+      "verified": true,
+      "ticket_url": "https://www.museunacional.cat/en/opening-hours-and-prices"
+    },
+    {
+      "id": "parc_ciutadella",
+      "name": "城堡公園",
+      "name_en": "Parc de la Ciutadella",
+      "name_local": "Parc de la Ciutadella",
+      "lat": 41.3881,
+      "lng": 2.1873,
+      "categories": [
+        "nature",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:00"
+        ],
+        "tue": [
+          "10:00",
+          "19:00"
+        ],
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "19:00"
+        ],
+        "sat": [
+          "10:00",
+          "19:00"
+        ],
+        "sun": [
+          "10:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "公園免費入園，園內的巴塞隆納動物園要另外買票。市政府規定冬季（11-01 到 03-31）19:00 關門（使用者對照官網確認）。開門時間沒有統一的官方公告，常見說法是 07:00 或 10:00，先抓比較晚的 10:00",
+      "source": "https://barcelona.cat/ca/que-pots-fer-a-bcn/parcs-i-jardins/horaris",
+      "verified": false,
+      "ticket_url": null
+    }
+  ]
+}

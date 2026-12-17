@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from planner.atlas import render_atlas_html, render_shelf_js  # noqa: E402
-from planner.data import load_places, load_transport  # noqa: E402
+from planner.data import city_data, normalize_request  # noqa: E402
 from planner.journal import build_journal, render_journal_html, slugify, write_diary  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
 from planner.plan_page import default_title, find_journal, find_plan, load_plan, rerender_plan  # noqa: E402
@@ -41,9 +41,9 @@ def sources(path):
             if "itinerary" not in row:
                 continue
             s = scenarios[row["scenario"]]
-            out.append((row["scenario"], {**config["base"], **s["request"]}, row["itinerary"], s["title"]))
+            out.append((row["scenario"], normalize_request({**config["base"], **s["request"]}), row["itinerary"], s["title"]))
         return out
-    return [(path.stem.split("-", 2)[-1], data["request"], data["itinerary"], None)]
+    return [(path.stem.split("-", 2)[-1], normalize_request(data["request"]), data["itinerary"], None)]
 
 
 def save_journal(journal):
@@ -53,7 +53,7 @@ def save_journal(journal):
     plan_href = find_plan(JOURNAL_DIR, journal)
     (JOURNAL_DIR / journal["html"]).write_text(render_journal_html(journal, plan_href), encoding="utf-8")
     if plan_href:
-        rerender_plan(JOURNAL_DIR, plan_href, load_places(), load_transport())
+        rerender_plan(JOURNAL_DIR, plan_href)
     return JOURNAL_DIR / journal["html"]
 
 
@@ -63,11 +63,12 @@ def journal_of(plan_id):
     return json.loads((JOURNAL_DIR / href).with_suffix(".json").read_text(encoding="utf-8")) if href else None
 
 
-def sync_journal(plan_id, places, old=None):
+def sync_journal(plan_id, old=None):
     """照排好的行程開一本手帳，old 是改行程之前的手帳，有給就更新同一本，保留標題和日記"""
     record = load_plan(JOURNAL_DIR, plan_id)
     request, old = record["request"], old or {}
     title = old.get("title") or record.get("title") or default_title(request)
+    places = city_data(request)[0]
     journal = build_journal(request, record["itinerary"], places, old.get("id") or plan_id, title=title)
     if old.get("diary"):
         planned = {it["id"] for it in journal["items"] if it["kind"] == "place"}
@@ -95,10 +96,9 @@ def main():
     if not args.atlas_only:
         if not args.path:
             parser.error("請給一個行程紀錄的路徑")
-        places = load_places()
         for name, request, itinerary, title in sources(Path(args.path)):
             journal_id = f"{request['date']}-{slugify(name)}"
-            journal = build_journal(request, itinerary, places, journal_id, title=title, theme_color=args.color)
+            journal = build_journal(request, itinerary, city_data(request)[0], journal_id, title=title, theme_color=args.color)
             if args.diary:
                 try:
                     print(f"請 Claude 寫 {journal_id} 的範例日記……")

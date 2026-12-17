@@ -16,7 +16,7 @@ import math
 from datetime import date, timedelta
 
 from planner.agent import find_conflicts
-from planner.data import to_hhmm, to_minutes, weekday_of
+from planner.data import money, to_hhmm, to_minutes, weekday_of
 from planner.validator import MEAL_RULES, WEEKDAY_ZH, required_meals
 
 CATEGORY_ZH = {
@@ -90,7 +90,7 @@ def _hard_decisions(request, validation, places):
     for kind, messages in groups.items():
         if kind == "over_budget":
             total = math.ceil(validation["cost"]["total"])
-            options = [_option("raise", f"預算加到 {total} 歐元", replan=True, set={"budget_eur": total})] + fewer + drop_some
+            options = [_option("raise", f"預算加到 {money(total, request)}", replan=True, set={"budget": total})] + fewer + drop_some
         elif kind == "missing_meal":
             hours = _meal_hours(request)
             changed = {k: v for k, v in hours.items() if v != request[k]}

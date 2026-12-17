@@ -1,12 +1,12 @@
 # journey-atlas
 
-用 LLM 排慕尼黑一日行程，再由程式檢查預算、開放時間和三餐時段，用 AI 檢查偏好，有問題就自動修正，排好的行程會做成蠟筆風的旅行手帳，放在 3D 地球首頁上
+用 LLM 排慕尼黑、倫敦、巴塞隆納的一日行程，再由程式檢查預算、開放時間和三餐時段，用 AI 檢查偏好，有問題就自動修正，排好的行程會做成蠟筆風的旅行手帳，放在 3D 地球首頁上
 
 會驗證LLM 排行程 + 程式檢查 + AI 檢查偏好 + 自動修正能不能排出不超支、不撞開放時間的一日行程
 
 ## 功能 (Features)
 
-- 輸入日期、活動時間、預算、興趣、步調、一定要去和不想去的景點，請 Claude 排出一日行程
+- 選城市（慕尼黑、倫敦、巴塞隆納），輸入日期、活動時間、預算、興趣、步調、一定要去和不想去的景點，請 Claude 排出一日行程
 - 硬性限制由 `planner/validator.py` 用純程式檢查：總花費、開放時間、公休日、移動時間、三餐時段、景點不重複、只能用資料裡的景點
 - 偏好（興趣、步調、一定要去、不想去）由另一個 Claude 呼叫檢查，有問題最多自動修正 3 輪
 - 修不好的地方列在「需要你決定」，可以直接選：換日期、加預算、改步調、放棄景點、接受現況
@@ -111,18 +111,19 @@ python3 scripts/make_journal.py experiments/results/20261210-145815/raw.json --d
 python3 scripts/build_site.py
 ```
 
-需求的格式可以參考 `examples/request_basic.json`：
+需求的格式可以參考 `examples/request_basic.json`，`city` 可以是 `munich`、`london`、`barcelona`，金額用該城市的當地幣別：
 
 ```json
 {
+  "city": "munich",
   "date": "2027-01-12",
   "start_time": "08:00",
   "end_time": "21:00",
-  "budget_eur": 180,
-  "breakfast_budget_eur": 10,
-  "lunch_budget_eur": 15,
-  "dinner_budget_eur": 25,
-  "accommodation_eur": 90,
+  "budget": 180,
+  "breakfast_budget": 10,
+  "lunch_budget": 15,
+  "dinner_budget": 25,
+  "accommodation": 90,
   "interests": ["museum", "art", "history"],
   "pace": "normal",
   "must_visit": ["residenz"],
@@ -135,7 +136,7 @@ python3 scripts/build_site.py
 
 ```
 .
-├── data/                 # 景點資料（places.json，10 個景點）和交通設定
+├── data/                 # cities.json（城市和幣別），每個城市一個資料夾放景點和交通票價
 ├── planner/
 │   ├── llm.py            # 唯一呼叫 claude -p 的地方
 │   ├── prompts.py        # 排程、偏好檢查、修正的 Prompt 和 JSON Schema

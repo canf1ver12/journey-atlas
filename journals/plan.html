@@ -13,6 +13,7 @@
     --orange: #D9954A; --olive: #7B9450; --pink: #D4878F;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0; color: var(--ink); min-height: 100vh;
     font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -44,6 +45,7 @@
   .field input, .field select { font: 15px "Special Elite", monospace; color: var(--ink); padding: 6px 8px; min-width: 110px;
           background: var(--paper); border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }
   .field input[type=number] { width: 110px; }
+  .citypart .field { max-width: 320px; }
   .field input:focus, .field select:focus { outline: none; border-color: var(--cobalt); }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .pick input { position: absolute; opacity: 0; pointer-events: none; }
@@ -69,6 +71,7 @@
           color: inherit; text-decoration: none; border-bottom: 2px dashed var(--line); }
   .trip:hover .t { color: var(--cobaltD); }
   .trip .d { font: 13px "Special Elite", monospace; color: var(--muted); }
+  .trip .t small { margin-left: 8px; font-size: 12px; color: var(--muted); }
   .trip .chip { font-size: 14px; padding: 1px 10px 3px; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 </style>
@@ -81,30 +84,38 @@
 </header>
 <main>
   <form class="paper" id="planForm">
-    <span class="tape">慕尼黑一日</span>
+    <span class="tape">一日行程</span>
+    <fieldset class="city">
+      <legend>城市</legend>
+      <div class="picks"><label class="pick"><input type="radio" name="city" value="munich" checked><span>慕尼黑</span></label><label class="pick"><input type="radio" name="city" value="london"><span>倫敦</span></label><label class="pick"><input type="radio" name="city" value="barcelona"><span>巴塞隆納</span></label></div>
+    </fieldset>
     <fieldset>
       <legend>日期和時間</legend>
       <div class="row">
         <label class="field"><span>日期</span><input type="date" name="date" value="2027-01-12" required></label>
         <label class="field"><span>出發</span><input type="time" name="start_time" value="08:00" required></label>
         <label class="field"><span>結束</span><input type="time" name="end_time" value="21:00" required></label>
-        <label class="field"><span>出發地點</span><select name="start_location"><option value="bmw_museum">BMW 博物館</option><option value="nymphenburg">寧芬堡宮</option><option value="deutsches_museum">德意志博物館</option><option value="residenz">慕尼黑王宮博物館</option><option value="marienplatz" selected>瑪利亞廣場與新市政廳</option><option value="viktualienmarkt">穀物市場</option><option value="alte_pinakothek">老繪畫陳列館</option><option value="alter_peter">聖彼得教堂鐘樓（老彼得）</option><option value="frauenkirche">聖母教堂</option><option value="englischer_garten">英國花園</option></select></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend>預算（歐元）</legend>
+      <legend>預算（<span data-city="munich">歐元</span><span data-city="london" hidden>英鎊</span><span data-city="barcelona" hidden>歐元</span>）</legend>
       <div class="row">
-        <label class="field"><span>當天總預算</span><input type="number" name="budget_eur" min="0" step="1" value="180" required></label><label class="field"><span>早餐</span><input type="number" name="breakfast_budget_eur" min="0" step="1" value="10" required></label><label class="field"><span>午餐</span><input type="number" name="lunch_budget_eur" min="0" step="1" value="15" required></label>
-        <label class="field"><span>晚餐</span><input type="number" name="dinner_budget_eur" min="0" step="1" value="25" required></label><label class="field"><span>住宿</span><input type="number" name="accommodation_eur" min="0" step="1" value="90" required></label>
+        <label class="field"><span>當天總預算</span><input type="number" name="budget" min="0" step="1" value="180" required></label><label class="field"><span>早餐</span><input type="number" name="breakfast_budget" min="0" step="1" value="10" required></label><label class="field"><span>午餐</span><input type="number" name="lunch_budget" min="0" step="1" value="15" required></label>
+        <label class="field"><span>晚餐</span><input type="number" name="dinner_budget" min="0" step="1" value="25" required></label><label class="field"><span>住宿</span><input type="number" name="accommodation" min="0" step="1" value="90" required></label>
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>興趣</legend>
-      <div class="picks"><label class="pick"><input type="checkbox" name="interests" value="park"><span>公園</span></label><label class="pick"><input type="checkbox" name="interests" value="museum"><span>博物館</span></label><label class="pick"><input type="checkbox" name="interests" value="local_life"><span>在地生活</span></label><label class="pick"><input type="checkbox" name="interests" value="landmark"><span>地標</span></label><label class="pick"><input type="checkbox" name="interests" value="palace"><span>宮殿</span></label><label class="pick"><input type="checkbox" name="interests" value="market"><span>市集</span></label><label class="pick"><input type="checkbox" name="interests" value="architecture"><span>建築</span></label><label class="pick"><input type="checkbox" name="interests" value="church"><span>教堂</span></label><label class="pick"><input type="checkbox" name="interests" value="history"><span>歷史</span></label><label class="pick"><input type="checkbox" name="interests" value="science"><span>科學</span></label><label class="pick"><input type="checkbox" name="interests" value="technology"><span>科技</span></label><label class="pick"><input type="checkbox" name="interests" value="food"><span>美食</span></label><label class="pick"><input type="checkbox" name="interests" value="nature"><span>自然</span></label><label class="pick"><input type="checkbox" name="interests" value="art"><span>藝術</span></label><label class="pick"><input type="checkbox" name="interests" value="viewpoint"><span>觀景</span></label><label class="pick"><input type="checkbox" name="interests" value="design"><span>設計</span></label></div>
     </fieldset>
     <fieldset class="pace">
       <legend>步調</legend>
       <div class="picks"><label class="pick"><input type="radio" name="pace" value="relaxed"><span>悠閒</span></label><label class="pick"><input type="radio" name="pace" value="normal" checked><span>剛好</span></label><label class="pick"><input type="radio" name="pace" value="packed"><span>緊湊</span></label></div>
+    </fieldset>
+    <div class="citypart" data-city="munich">
+    <fieldset>
+      <legend>出發地點</legend>
+      <label class="field"><select name="start_location" aria-label="出發地點"><option value="bmw_museum">BMW 博物館</option><option value="nymphenburg">寧芬堡宮</option><option value="deutsches_museum">德意志博物館</option><option value="residenz">慕尼黑王宮博物館</option><option value="marienplatz" selected>瑪利亞廣場與新市政廳</option><option value="viktualienmarkt">穀物市場</option><option value="alte_pinakothek">老繪畫陳列館</option><option value="alter_peter">聖彼得教堂鐘樓（老彼得）</option><option value="frauenkirche">聖母教堂</option><option value="englischer_garten">英國花園</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>興趣</legend>
+      <div class="picks"><label class="pick"><input type="checkbox" name="interests" value="park"><span>公園</span></label><label class="pick"><input type="checkbox" name="interests" value="museum"><span>博物館</span></label><label class="pick"><input type="checkbox" name="interests" value="local_life"><span>在地生活</span></label><label class="pick"><input type="checkbox" name="interests" value="landmark"><span>地標</span></label><label class="pick"><input type="checkbox" name="interests" value="palace"><span>宮殿</span></label><label class="pick"><input type="checkbox" name="interests" value="market"><span>市集</span></label><label class="pick"><input type="checkbox" name="interests" value="architecture"><span>建築</span></label><label class="pick"><input type="checkbox" name="interests" value="church"><span>教堂</span></label><label class="pick"><input type="checkbox" name="interests" value="history"><span>歷史</span></label><label class="pick"><input type="checkbox" name="interests" value="science"><span>科學</span></label><label class="pick"><input type="checkbox" name="interests" value="technology"><span>科技</span></label><label class="pick"><input type="checkbox" name="interests" value="food"><span>美食</span></label><label class="pick"><input type="checkbox" name="interests" value="nature"><span>自然</span></label><label class="pick"><input type="checkbox" name="interests" value="art"><span>藝術</span></label><label class="pick"><input type="checkbox" name="interests" value="viewpoint"><span>觀景</span></label><label class="pick"><input type="checkbox" name="interests" value="design"><span>設計</span></label></div>
     </fieldset>
     <fieldset class="must">
       <legend>一定要去</legend>
@@ -114,12 +125,49 @@
       <legend>不想去</legend>
       <div class="picks"><label class="pick"><input type="checkbox" name="avoid" value="park"><span>公園</span></label><label class="pick"><input type="checkbox" name="avoid" value="museum"><span>博物館</span></label><label class="pick"><input type="checkbox" name="avoid" value="local_life"><span>在地生活</span></label><label class="pick"><input type="checkbox" name="avoid" value="landmark"><span>地標</span></label><label class="pick"><input type="checkbox" name="avoid" value="palace"><span>宮殿</span></label><label class="pick"><input type="checkbox" name="avoid" value="market"><span>市集</span></label><label class="pick"><input type="checkbox" name="avoid" value="architecture"><span>建築</span></label><label class="pick"><input type="checkbox" name="avoid" value="church"><span>教堂</span></label><label class="pick"><input type="checkbox" name="avoid" value="history"><span>歷史</span></label><label class="pick"><input type="checkbox" name="avoid" value="science"><span>科學</span></label><label class="pick"><input type="checkbox" name="avoid" value="technology"><span>科技</span></label><label class="pick"><input type="checkbox" name="avoid" value="food"><span>美食</span></label><label class="pick"><input type="checkbox" name="avoid" value="nature"><span>自然</span></label><label class="pick"><input type="checkbox" name="avoid" value="art"><span>藝術</span></label><label class="pick"><input type="checkbox" name="avoid" value="viewpoint"><span>觀景</span></label><label class="pick"><input type="checkbox" name="avoid" value="design"><span>設計</span></label><label class="pick"><input type="checkbox" name="avoid" value="bmw_museum"><span>BMW 博物館</span></label><label class="pick"><input type="checkbox" name="avoid" value="nymphenburg"><span>寧芬堡宮</span></label><label class="pick"><input type="checkbox" name="avoid" value="deutsches_museum"><span>德意志博物館</span></label><label class="pick"><input type="checkbox" name="avoid" value="residenz"><span>慕尼黑王宮博物館</span></label><label class="pick"><input type="checkbox" name="avoid" value="marienplatz"><span>瑪利亞廣場與新市政廳</span></label><label class="pick"><input type="checkbox" name="avoid" value="viktualienmarkt"><span>穀物市場</span></label><label class="pick"><input type="checkbox" name="avoid" value="alte_pinakothek"><span>老繪畫陳列館</span></label><label class="pick"><input type="checkbox" name="avoid" value="alter_peter"><span>聖彼得教堂鐘樓（老彼得）</span></label><label class="pick"><input type="checkbox" name="avoid" value="frauenkirche"><span>聖母教堂</span></label><label class="pick"><input type="checkbox" name="avoid" value="englischer_garten"><span>英國花園</span></label></div>
     </fieldset>
+    </div>
+    <div class="citypart" data-city="london" hidden>
+    <fieldset>
+      <legend>出發地點</legend>
+      <label class="field"><select disabled name="start_location" aria-label="出發地點"><option value="tower_of_london">倫敦塔</option><option value="national_gallery">國家美術館</option><option value="tower_bridge">塔橋</option><option value="british_museum">大英博物館</option><option value="borough_market">波羅市集</option><option value="tate_modern">泰特現代美術館</option><option value="hyde_park">海德公園</option><option value="trafalgar_square" selected>特拉法加廣場</option><option value="st_pauls">聖保羅大教堂</option><option value="natural_history_museum">自然史博物館</option><option value="westminster_abbey">西敏寺</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>興趣</legend>
+      <div class="picks"><label class="pick"><input disabled type="checkbox" name="interests" value="park"><span>公園</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="museum"><span>博物館</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="local_life"><span>在地生活</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="landmark"><span>地標</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="palace"><span>宮殿</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="market"><span>市集</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="architecture"><span>建築</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="church"><span>教堂</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="history"><span>歷史</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="science"><span>科學</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="food"><span>美食</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="nature"><span>自然</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="art"><span>藝術</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="viewpoint"><span>觀景</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="design"><span>設計</span></label></div>
+    </fieldset>
+    <fieldset class="must">
+      <legend>一定要去</legend>
+      <div class="picks"><label class="pick"><input disabled type="checkbox" name="must_visit" value="tower_of_london"><span>倫敦塔</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="national_gallery"><span>國家美術館</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="tower_bridge"><span>塔橋</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="british_museum"><span>大英博物館</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="borough_market"><span>波羅市集</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="tate_modern"><span>泰特現代美術館</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="hyde_park"><span>海德公園</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="trafalgar_square"><span>特拉法加廣場</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="st_pauls"><span>聖保羅大教堂</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="natural_history_museum"><span>自然史博物館</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="westminster_abbey"><span>西敏寺</span></label></div>
+    </fieldset>
+    <fieldset class="avoid">
+      <legend>不想去</legend>
+      <div class="picks"><label class="pick"><input disabled type="checkbox" name="avoid" value="park"><span>公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="museum"><span>博物館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="local_life"><span>在地生活</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="landmark"><span>地標</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="palace"><span>宮殿</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="market"><span>市集</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="architecture"><span>建築</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="church"><span>教堂</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="history"><span>歷史</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="science"><span>科學</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="food"><span>美食</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="nature"><span>自然</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="art"><span>藝術</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="viewpoint"><span>觀景</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="design"><span>設計</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="tower_of_london"><span>倫敦塔</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="national_gallery"><span>國家美術館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="tower_bridge"><span>塔橋</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="british_museum"><span>大英博物館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="borough_market"><span>波羅市集</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="tate_modern"><span>泰特現代美術館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="hyde_park"><span>海德公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="trafalgar_square"><span>特拉法加廣場</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="st_pauls"><span>聖保羅大教堂</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="natural_history_museum"><span>自然史博物館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="westminster_abbey"><span>西敏寺</span></label></div>
+    </fieldset>
+    </div>
+    <div class="citypart" data-city="barcelona" hidden>
+    <fieldset>
+      <legend>出發地點</legend>
+      <label class="field"><select disabled name="start_location" aria-label="出發地點"><option value="mnac">加泰隆尼亞國家美術館</option><option value="placa_catalunya" selected>加泰隆尼亞廣場</option><option value="parc_ciutadella">城堡公園</option><option value="park_guell">奎爾公園</option><option value="barcelona_cathedral">巴塞隆納主教座堂</option><option value="casa_batllo">巴特略之家</option><option value="la_boqueria">波蓋利亞市場</option><option value="santa_maria_del_mar">海上聖母聖殿</option><option value="museu_picasso">畢卡索美術館</option><option value="la_pedrera">米拉之家</option><option value="sagrada_familia">聖家堂</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>興趣</legend>
+      <div class="picks"><label class="pick"><input disabled type="checkbox" name="interests" value="park"><span>公園</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="museum"><span>博物館</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="local_life"><span>在地生活</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="landmark"><span>地標</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="market"><span>市集</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="architecture"><span>建築</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="church"><span>教堂</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="history"><span>歷史</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="food"><span>美食</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="nature"><span>自然</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="art"><span>藝術</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="viewpoint"><span>觀景</span></label><label class="pick"><input disabled type="checkbox" name="interests" value="design"><span>設計</span></label></div>
+    </fieldset>
+    <fieldset class="must">
+      <legend>一定要去</legend>
+      <div class="picks"><label class="pick"><input disabled type="checkbox" name="must_visit" value="mnac"><span>加泰隆尼亞國家美術館</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="placa_catalunya"><span>加泰隆尼亞廣場</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="parc_ciutadella"><span>城堡公園</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="park_guell"><span>奎爾公園</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="barcelona_cathedral"><span>巴塞隆納主教座堂</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="casa_batllo"><span>巴特略之家</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="la_boqueria"><span>波蓋利亞市場</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="santa_maria_del_mar"><span>海上聖母聖殿</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="museu_picasso"><span>畢卡索美術館</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="la_pedrera"><span>米拉之家</span></label><label class="pick"><input disabled type="checkbox" name="must_visit" value="sagrada_familia"><span>聖家堂</span></label></div>
+    </fieldset>
+    <fieldset class="avoid">
+      <legend>不想去</legend>
+      <div class="picks"><label class="pick"><input disabled type="checkbox" name="avoid" value="park"><span>公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="museum"><span>博物館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="local_life"><span>在地生活</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="landmark"><span>地標</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="market"><span>市集</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="architecture"><span>建築</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="church"><span>教堂</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="history"><span>歷史</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="food"><span>美食</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="nature"><span>自然</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="art"><span>藝術</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="viewpoint"><span>觀景</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="design"><span>設計</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="mnac"><span>加泰隆尼亞國家美術館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="placa_catalunya"><span>加泰隆尼亞廣場</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="parc_ciutadella"><span>城堡公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="park_guell"><span>奎爾公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="barcelona_cathedral"><span>巴塞隆納主教座堂</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="casa_batllo"><span>巴特略之家</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="la_boqueria"><span>波蓋利亞市場</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="santa_maria_del_mar"><span>海上聖母聖殿</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="museu_picasso"><span>畢卡索美術館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="la_pedrera"><span>米拉之家</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="sagrada_familia"><span>聖家堂</span></label></div>
+    </fieldset>
+    </div>
     <div class="actions">
       <button class="chip orange" type="submit" id="submitBtn">排行程</button>
       <span id="status" role="status" aria-live="polite"></span>
     </div>
   </form>
-  <section class="paper list"><span class="tape">排好的行程</span><ol><li><a class="trip" href="plans/2027-02-09-s2-fasching-must-residenz.html"><span class="d">2027-02-09</span><span class="t">狂歡節星期二一定要去王宮</span><span class="chip bad">待決定</span></a></li><li><a class="trip" href="plans/2027-01-17-s5-sunday-market.html"><span class="d">2027-01-17</span><span class="t">星期日輕鬆逛</span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-14-s4-late-start-far.html"><span class="d">2027-01-14</span><span class="t">下午才出發還要去兩個遠的景點</span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-13-s6-packed-short-day.html"><span class="d">2027-01-13</span><span class="t">緊湊行程但 19:00 就要結束</span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-12-web-20261216-221459.html"><span class="d">2027-01-12</span><span class="t">市集的一天</span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-12-s3-low-budget.html"><span class="d">2027-01-12</span><span class="t">小資預算</span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-12-basic.html"><span class="d">2027-01-12</span><span class="t">博物館・藝術・歷史的一天</span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-11-s1-monday-museums.html"><span class="d">2027-01-11</span><span class="t">星期一的博物館之旅</span><span class="chip ok">通過</span></a></li></ol></section>
+  <section class="paper list"><span class="tape">排好的行程</span><ol><li><a class="trip" href="plans/2027-02-09-s2-fasching-must-residenz.html"><span class="d">2027-02-09</span><span class="t">狂歡節星期二一定要去王宮<small>慕尼黑</small></span><span class="chip bad">待決定</span></a></li><li><a class="trip" href="plans/2027-01-17-s5-sunday-market.html"><span class="d">2027-01-17</span><span class="t">星期日輕鬆逛<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-14-s4-late-start-far.html"><span class="d">2027-01-14</span><span class="t">下午才出發還要去兩個遠的景點<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-13-s6-packed-short-day.html"><span class="d">2027-01-13</span><span class="t">緊湊行程但 19:00 就要結束<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-12-web-20261216-221459.html"><span class="d">2027-01-12</span><span class="t">市集的一天<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-12-s3-low-budget.html"><span class="d">2027-01-12</span><span class="t">小資預算<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-12-basic.html"><span class="d">2027-01-12</span><span class="t">博物館・藝術・歷史的一天<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li><li><a class="trip" href="plans/2027-01-11-s1-monday-museums.html"><span class="d">2027-01-11</span><span class="t">星期一的博物館之旅<small>慕尼黑</small></span><span class="chip ok">通過</span></a></li></ol></section>
 </main>
 <script>// 蠟筆手帳風貼紙：沿用 crayon-pantry 的固定濾鏡、色盤和字型
 // 濾鏡參數和 crayon-pantry/templates/defs.svg 完全相同，只把 id 加上 cp- 前綴，避免和頁面其他元素撞名
@@ -625,8 +673,27 @@ function cpCoverHTML(o) {
   const form = document.getElementById("planForm");
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("status");
-  const NUMS = ["budget_eur", "breakfast_budget_eur", "lunch_budget_eur", "dinner_budget_eur", "accommodation_eur"];
+  const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
+  const CITY_DEFAULTS = {"munich": {"budget": 180, "breakfast_budget": 10, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 90}, "london": {"budget": 200, "breakfast_budget": 12, "lunch_budget": 18, "dinner_budget": 30, "accommodation": 110}, "barcelona": {"budget": 170, "breakfast_budget": 8, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 85}};
+  let city = form.querySelector("input[name=city]:checked").value;
+
+  function showCity(c) {
+    form.querySelectorAll("[data-city]").forEach(el => {
+      const on = el.dataset.city === c;
+      el.hidden = !on;
+      el.querySelectorAll("input, select").forEach(i => { i.disabled = !on; });
+    });
+  }
+
+  form.querySelectorAll("input[name=city]").forEach(r => r.addEventListener("change", () => {
+    for (const k of NUMS) {  // budgets still at the old city's defaults follow the new currency
+      const el = form.elements[k];
+      if (Number(el.value) === CITY_DEFAULTS[city][k]) el.value = CITY_DEFAULTS[r.value][k];
+    }
+    city = r.value;
+    showCity(city);
+  }));
 
   function collect() {
     const fd = new FormData(form);

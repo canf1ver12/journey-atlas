@@ -47,7 +47,7 @@ def test_closed_place_offers_open_dates_or_dropping_it():
 
 
 def test_over_budget_option_is_enough():
-    request, ds = decisions_for({"budget_eur": 50})
+    request, ds = decisions_for({"budget": 50})
     d = next(d for d in ds if d["id"] == "hard:over_budget")
     out, _ = apply_choices(request, [d], {d["id"]: {"option": "raise"}})
     assert out["replan"]
@@ -63,7 +63,7 @@ def test_missing_dinner_extends_the_day():
 
 
 def test_hard_errors_cannot_be_accepted():
-    for overrides in ({"budget_eur": 50}, {"start_time": "10:00"}):
+    for overrides in ({"budget": 50}, {"start_time": "10:00"}):
         for d in decisions_for(overrides)[1]:
             assert not any(o["accept"] or not o["replan"] for o in d["options"])
 
@@ -95,13 +95,13 @@ def test_two_different_dates_conflict():
 
 def test_accepting_does_not_call_claude_and_page_remembers(tmp_path):
     saved = {"itinerary": VALID_ITINERARY, "pref_issues": [{"rule": "interests", "message": "興趣不符合"}]}
-    href = save_plan(tmp_path, "p1", BASE_REQUEST, saved, PLACES, TRANSPORT)
+    href = save_plan(tmp_path, "p1", BASE_REQUEST, saved)
     assert 'id="decideForm"' in (tmp_path / href).read_text(encoding="utf-8")
 
     def never(*_):
         raise AssertionError("should not replan")
 
-    record, error = decide(tmp_path, "p1", {"pref:interests": {"option": "accept"}}, PLACES, TRANSPORT, never)
+    record, error = decide(tmp_path, "p1", {"pref:interests": {"option": "accept"}}, never)
     assert error is None and record["status"] == "ok" and record["accepted"] == ["pref:interests"]
     page = (tmp_path / href).read_text(encoding="utf-8")
     assert 'id="decideForm"' not in page and "照你的決定排好" in page and "全部檢查通過" not in page
@@ -110,14 +110,14 @@ def test_accepting_does_not_call_claude_and_page_remembers(tmp_path):
 def test_replanning_updates_the_same_plan(tmp_path):
     from planner.agent import plan_trip
     saved = {"itinerary": VALID_ITINERARY, "pref_issues": [{"rule": "pace", "message": "步調不符合"}]}
-    save_plan(tmp_path, "p1", BASE_REQUEST, saved, PLACES, TRANSPORT, title="我的行程")
+    save_plan(tmp_path, "p1", BASE_REQUEST, saved, title="我的行程")
     seen = []
 
     def replan(request, rules):
         seen.append((request["pace"], rules))
         return plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([VALID_ITINERARY], [PREF_OK]), accepted_rules=rules)
 
-    record, error = decide(tmp_path, "p1", {"pref:pace": {"option": "pace-relaxed"}}, PLACES, TRANSPORT, replan)
+    record, error = decide(tmp_path, "p1", {"pref:pace": {"option": "pace-relaxed"}}, replan)
     assert error is None and seen == [("relaxed", [])]
     assert record["status"] == "ok" and record["title"] == "我的行程" and record["request"]["pace"] == "relaxed"
     assert len(list((tmp_path / "plans").glob("*.json"))) == 1

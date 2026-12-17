@@ -13,7 +13,7 @@
 用餐地點視為在前一個景點附近，所以用餐前後不另外算移動時間
 """
 
-from planner.data import ticket_price, to_hhmm, to_minutes, weekday_of
+from planner.data import currency_name, start_location, ticket_price, to_hhmm, to_minutes, weekday_of
 from planner.travel import estimate_leg, transport_cost
 
 MEAL_RULES = {
@@ -23,12 +23,10 @@ MEAL_RULES = {
 }
 
 MEAL_BUDGET_KEYS = {
-    "breakfast": "breakfast_budget_eur",
-    "lunch": "lunch_budget_eur",
-    "dinner": "dinner_budget_eur",
+    "breakfast": "breakfast_budget",
+    "lunch": "lunch_budget",
+    "dinner": "dinner_budget",
 }
-
-DEFAULT_START_LOCATION = "marienplatz"
 
 LONG_GAP_MIN = 90
 
@@ -36,7 +34,7 @@ WEEKDAY_ZH = {"mon": "星期一", "tue": "星期二", "wed": "星期三", "thu":
               "fri": "星期五", "sat": "星期六", "sun": "星期日"}
 
 
-def _eur(x):
+def _num(x):
     """12.0 -> '12'，12.5 -> '12.5'"""
     return f"{x:g}"
 
@@ -107,8 +105,7 @@ def validate(itinerary, request, places, transport):
         if last_end > day_end:
             errors.append(_error("outside_day", f"最後一站 {to_hhmm(last_end)} 結束，晚於結束時間 {request['end_time']}", last_i))
 
-    start_id = request.get("start_location") or DEFAULT_START_LOCATION
-    current_place = places.get(start_id)
+    current_place = places.get(start_location(request))
     prev_end, prev_i = day_start, None
 
     seen_places = set()
@@ -220,15 +217,16 @@ def validate(itinerary, request, places, transport):
 
     # 1. 預算
     meals_cost = sum(request.get(MEAL_BUDGET_KEYS[m], 0) for m in meals_seen)
-    transport_eur = transport_cost(transit_rides, transport)
-    accommodation = request.get("accommodation_eur", 0)
-    total = round(tickets + transport_eur + meals_cost + accommodation, 2)
-    budget = request["budget_eur"]
+    transport_total = transport_cost(transit_rides, transport)
+    accommodation = request.get("accommodation", 0)
+    total = round(tickets + transport_total + meals_cost + accommodation, 2)
+    budget = request["budget"]
     if total > budget:
+        unit = currency_name(request)
         errors.append(_error(
             "over_budget",
-            f"總花費 {_eur(total)} 歐元超過預算 {_eur(budget)} 歐元（門票 {_eur(tickets)}、交通 {_eur(transport_eur)}、"
-            f"三餐 {_eur(meals_cost)}、住宿 {_eur(accommodation)}），超出 {_eur(round(total - budget, 2))} 歐元",
+            f"總花費 {_num(total)} {unit}超過預算 {_num(budget)} {unit}（門票 {_num(tickets)}、交通 {_num(transport_total)}、"
+            f"三餐 {_num(meals_cost)}、住宿 {_num(accommodation)}），超出 {_num(round(total - budget, 2))} {unit}",
         ))
 
     return {
@@ -237,7 +235,7 @@ def validate(itinerary, request, places, transport):
         "warnings": warnings,
         "cost": {
             "tickets": round(tickets, 2),
-            "transport": transport_eur,
+            "transport": transport_total,
             "meals": meals_cost,
             "accommodation": accommodation,
             "total": total,

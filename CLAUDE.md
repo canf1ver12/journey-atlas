@@ -7,10 +7,13 @@
 
 ## 範圍（第一版）
 
-- 城市：慕尼黑（München）
+- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona），清單在 `data/cities.json`
 - 行程長度：一天
 - 使用者：一個人的偏好
-- 景點資料：手動整理的 `data/places.json`，約 10 個景點，不呼叫外部地圖 API
+- 景點資料：每個城市手動整理的 `data/<city>/places.json`，約 10 個景點，不呼叫外部地圖 API
+- 交通資料：每個城市的 `data/<city>/transport.json`，單程票價和一日票價
+- 金額：每個城市用當地幣別（慕尼黑和巴塞隆納是歐元、倫敦是英鎊），欄位名稱不帶幣別，顯示格式在 `cities.json` 的 `currency`
+- 開放時間以冬季（11 月到 3 月）為準；官網沒確認到的資料標 `verified: false`，`note` 寫清楚哪裡不確定
 - 三餐和住宿：第一版只排時段和用預算估花費，不挑具體餐廳和旅館（之後擴充再加餐廳資料）
 - 執行環境：使用者自己的 Mac，執行時的 LLM 透過 `claude -p` 呼叫（走 Claude Pro 訂閱，不使用付費 API key）
 
@@ -18,24 +21,25 @@
 
 | 欄位 | 說明 | 範例 |
 |---|---|---|
+| `city` | 城市 id，沒寫就是 `cities.json` 的預設城市（慕尼黑） | `london` |
 | `date` | 旅行日期，用來算星期幾和公休日 | `2027-01-11` |
 | `start_time` / `end_time` | 一天的活動時間範圍（含三餐） | `08:00` / `21:00` |
-| `budget_eur` | 當天總預算（門票 + 交通 + 三餐 + 住宿） | `180` |
-| `breakfast_budget_eur` | 早餐預算（早餐可以不吃），住宿有含早餐就填 0 | `10` |
-| `lunch_budget_eur` | 午餐預算 | `15` |
-| `dinner_budget_eur` | 晚餐預算 | `25` |
-| `accommodation_eur` | 當晚住宿費，不過夜就填 0 | `90` |
+| `budget` | 當天總預算（門票 + 交通 + 三餐 + 住宿），當地幣別 | `180` |
+| `breakfast_budget` | 早餐預算（早餐可以不吃），住宿有含早餐就填 0 | `10` |
+| `lunch_budget` | 午餐預算 | `15` |
+| `dinner_budget` | 晚餐預算 | `25` |
+| `accommodation` | 當晚住宿費，不過夜就填 0 | `90` |
 | `interests` | 興趣類別，可多選 | `["museum", "architecture"]` |
 | `pace` | 步調：`relaxed` / `normal` / `packed` | `normal` |
 | `must_visit` | 一定要去的景點 id | `["marienplatz"]` |
 | `avoid` | 不想去的景點 id 或類別 | `["shopping"]` |
-| `start_location` | 出發地點 | 預設 Marienplatz |
+| `start_location` | 出發地點 | 預設是城市的 `default_start`，例如 Marienplatz |
 
 ## 成功標準
 
 ### 硬性限制（由 `planner/validator.py` 用純程式檢查，不准用 LLM）
 
-1. 總花費（門票 + 交通 + 早餐 + 午餐 + 晚餐 + 住宿）不超過 `budget_eur`
+1. 總花費（門票 + 交通 + 早餐 + 午餐 + 晚餐 + 住宿）不超過 `budget`
 2. 每個景點的抵達和離開時間都在當天開放時間內
 3. 景點公休日不排
 4. 前一站離開時間 + 移動時間 ≤ 下一站抵達時間（不重疊）
@@ -49,7 +53,7 @@
    - 沒排的餐不算餐費
    - 用餐地點視為在前一個景點附近，用餐前後不另外算移動時間
 7. 同一個景點不重複
-8. 只能使用 `data/places.json` 裡的景點，不能出現資料裡沒有的地方
+8. 只能使用該城市 `data/<city>/places.json` 裡的景點，不能出現資料裡沒有的地方
 
 另外有兩種只給警告（warning）、不算錯誤的情況：景點停留時間少於建議時間的一半，以及兩站之間空檔超過 90 分鐘
 
@@ -126,7 +130,7 @@
 
 ## 未來擴充（這一版不做）
 
-- 不同身分的門票價格：學生、65 歲以上、兒童等。目前 `price_eur` 只有成人全票，之後改成 `prices: {"adult": 10, "student": 9, ...}`，使用者輸入加上身分
+- 不同身分的門票價格：學生、65 歲以上、兒童等。目前 `price` 只有成人全票，之後改成 `prices: {"adult": 10, "student": 9, ...}`，使用者輸入加上身分
 - 具體的餐廳和旅館
 - 多日行程、多人投票、多人共同編輯手帳、旅行知識庫
 - 上傳票根或手帳照片，由 AI 辨識日期、地點、票價
@@ -167,9 +171,11 @@
 ```
 .
 ├── CLAUDE.md
-├── data/places.json         # 手動整理的景點資料
+├── data/
+│   ├── cities.json          # 城市清單、幣別、預設出發地點和預算
+│   └── <city>/              # 每個城市的 places.json（景點）和 transport.json（交通票價）
 ├── planner/
-│   ├── data.py              # 讀取資料、時間換算
+│   ├── data.py              # 讀取城市和景點資料、時間換算、金額格式
 │   ├── llm.py               # 唯一呼叫 claude -p 的地方
 │   ├── prompts.py           # 排程、偏好檢查、修正的 Prompt 和 JSON Schema
 │   ├── validator.py         # 硬性限制檢查（純程式）
@@ -211,7 +217,9 @@
   - 用 `--no-session-persistence`，不要留下一堆 session
 - LLM 回傳的 JSON 解析失敗時要重試，最多 2 次
 - 使用者偏好一律從輸入讀取，不要寫死任何人的偏好
-- 時間用 `HH:MM` 字串，金額用歐元
+- 時間用 `HH:MM` 字串，金額用該城市的當地幣別，畫面上的金額一律用 `money()` 格式化
+- 純邏輯（validator、Prompt、agent、render）由呼叫的地方傳入 `places, transport`；存檔和網站這層（plan_page、serve、build_site）用 `city_data(request)` 依行程的城市讀資料
+- 舊紀錄的 `budget_eur` 等欄位由 `normalize_request` 轉成現在的名稱
 - 改到 validator 或 agent 邏輯時要補 pytest 測試
 - 介面和輸出文字用繁體中文、台灣用語
 - commit 訊息遵守 Conventional Commits
