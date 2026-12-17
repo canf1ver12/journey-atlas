@@ -458,7 +458,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   <div class="brand">journey atlas</div>
   <h1>慕尼黑一日行程<span class="chip {'ok' if status_ok else 'bad'}">{status_text}</span></h1>
   {nav}
-  <div class="meta">{_e(request['date'])}（{day_zh}）｜{_e(request['start_time'])} 到 {_e(request['end_time'])}｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次</div>
+  <div class="meta">{_e(request['date'])}（{day_zh}）｜{_e(request['start_time'])} 到 {_e(request['end_time'])}</div>
 </header>
 <main>
   <div class="mapwrap"><div id="map"></div></div>
@@ -479,7 +479,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     {warnings}
   </div>
 </main>
-<footer>地圖資料 © OpenStreetMap contributors｜移動時間為直線距離估算</footer>
+<footer>地圖資料 © OpenStreetMap contributors</footer>
 <script>{crayon}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
