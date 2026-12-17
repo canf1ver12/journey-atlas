@@ -36,7 +36,7 @@
   .chip.ok { --c: var(--olive); } .chip.bad { --c: var(--tomato); }
   h1 .chip { font-size: 15px; margin-left: 10px; vertical-align: 4px; }
   main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 28px; padding: 16px 32px 36px; }
-  .mapwrap { position: relative; }
+  .mapwrap { position: relative; align-self: start; }  /* as tall as the map, so the tape stays on its corner */
   #map { height: 640px; border: 10px solid #fff; border-radius: 4px; box-shadow: 0 6px 20px rgba(30,30,30,.14); transform: rotate(-.4deg); }
   .mapwrap::before, .mapwrap::after { content: ""; position: absolute; z-index: 500; width: 110px; height: 24px; opacity: .85;
                                       background: var(--butter); filter: url(#cp-crayon); }
