@@ -132,7 +132,6 @@ def build_journal(request, itinerary, places, journal_id, title=None, diary=None
         "theme_presets": THEME_PRESETS,
         "start": {"name": start["name"], "lat": start["lat"], "lng": start["lng"]},
         "items": items,
-        "highlights": itinerary.get("highlights", []),
         "diary": diary or {},
     }
 
@@ -171,6 +170,7 @@ def write_diary(journal, llm=call_claude):
 
 def render_journal_html(journal, plan_href=None):
     """plan_href 是對應的一日行程頁，有給的話路線小圖和時間軸可以點過去"""
+    journal = {k: v for k, v in journal.items() if k != "highlights"}  # older journals stored them
     data = json.dumps({**journal, "plan": plan_href}, ensure_ascii=False).replace("</", "<\\/")
     title = journal["diary"].get("title") or journal["title"]
     page = TEMPLATE.read_text(encoding="utf-8")

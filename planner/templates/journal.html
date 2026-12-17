@@ -122,13 +122,7 @@
   .tl a.row:hover b, .tl a.row:focus-visible b, .route h2 a:hover { text-decoration: underline wavy var(--accent) 1.5px; text-underline-offset: 5px; }
   .route a.pt circle { transform-box: fill-box; transform-origin: center; transition: transform .15s; }
   .route a.pt:hover circle, .route a.pt:focus-visible circle { transform: scale(1.25); }
-  .hl { position: absolute; left: 40px; right: 40px; top: 572px; }
-  .hl h2 { display: inline-block; font: 400 19px/1 var(--hand); padding: 5px 14px 7px; position: relative; isolation: isolate; }
-  .hl h2::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--butter); opacity: .75; filter: url(#cp-crayon); }
-  .hl ul { list-style: none; padding: 8px 0 0 4px; }
-  .hl li { font-size: 17px; line-height: 1.42; padding-left: 22px; position: relative; }
-  .hl li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 9px; height: 9px; border-radius: 4px 6px 3px 5px; background: var(--accent); }
-  /* a wide page has room for two columns: passport and highlights, then the timeline */
+  /* a wide page has room for two columns: the passport, then the timeline */
   @container (min-width: 720px) {
     .pass { left: 5cqw; top: 40px; width: 24cqw; }
     .head { left: 36cqw; top: 48px; right: 5cqw; }
@@ -137,8 +131,6 @@
     .tl .row { max-height: 80px; }
     .tl .what b { font-size: 24px; }
     .tl .what small { font-size: 15px; }
-    .hl { left: 5cqw; right: auto; width: 27cqw; top: calc(24cqw + 90px); }
-    .hl li { margin-bottom: 6px; }
   }
 
   /* things glued on the page; dragging only touches transform */
@@ -587,12 +579,6 @@ function firstSpread() {
     tl.append(row);
   });
   if (J.items.length) l.append(tl);
-  if ((J.highlights || []).length) {
-    const box = h("div", "hl"), ul = h("ul");
-    J.highlights.slice(0, 4).forEach(t => ul.append(h("li", "", t)));
-    box.append(h("h2", "", "行程重點"), ul);
-    l.append(box);
-  }
 
   put("intro", si, () => noteCard("intro", diary.intro || "這一天想記下的第一句話", "", { wide: true, tape: "var(--orange)" }), 640, 46, -1.5);
   const pts = places.map((p, i) => ({ ...p, n: i + 1 })).filter(located);

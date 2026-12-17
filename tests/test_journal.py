@@ -98,3 +98,11 @@ def test_shelf_lists_every_journal_newest_first():
     shelf = json.loads(js.removeprefix("window.SHELF = ").rstrip(";\n"))
     assert [t["id"] for t in shelf] == ["2027-02-09-b", "2027-01-12-basic"]
     assert shelf[0]["title"] == "二月" and shelf[0]["href"] == "2027-02-09-b.html"
+
+
+def test_journal_page_has_no_highlights():
+    from planner.journal import render_journal_html
+    journal = make()
+    assert "highlights" not in journal
+    page = render_journal_html({**journal, "highlights": ["先逛舊城區"]})  # older journals stored them
+    assert "行程重點" not in page and "先逛舊城區" not in page
