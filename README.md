@@ -2,7 +2,7 @@
 
 用 LLM 排慕尼黑一日行程，再由程式檢查預算、開放時間和三餐時段，用 AI 檢查偏好，有問題就自動修正，排好的行程會做成蠟筆風的旅行手帳，放在 3D 地球首頁上
 
-這是期末專案的 MVP，驗證「LLM 排行程 + 程式檢查 + AI 檢查偏好 + 自動修正」能不能排出不超支、不撞開放時間的一日行程
+會驗證LLM 排行程 + 程式檢查 + AI 檢查偏好 + 自動修正能不能排出不超支、不撞開放時間的一日行程
 
 ## 功能 (Features)
 
@@ -73,7 +73,7 @@ python3 scripts/serve.py
 1. 在地圖首頁按「規劃行程」
 2. 填好日期、時間、預算、興趣、步調，按「排行程」，等 Claude 排完會跳到一日行程頁
 3. 有「需要你決定」的話，選好之後按「就這樣決定」或「重新排行程」
-4. 想自己調整就按「修改行程」，改完按「儲存修改」；想讓 Claude 再排一次就按「重新排」
+4. 想自己調整就按「修改行程」，改完按「儲存修改」，想讓 Claude 再排一次就按「重新排」
 5. 每份行程都會開一本手帳，從行程頁的「回到手帳」或首頁的「進入手帳」打開
 
 ### 從命令列
@@ -158,4 +158,19 @@ python3 scripts/build_site.py
 
 ## 授權 (License)
 
-TODO: 補上授權方式
+Copyright (c) 2026 canf1ver12. All rights reserved.
+
+本專案著作權歸作者所有，僅開放個人非商業使用，完整條款見 [LICENSE](LICENSE)
+
+- 允許：個人以非商業目的下載、閱讀、執行、學習，以及在自己的裝置上修改
+- 禁止：商業用途、重新散布或公開發布（含修改版本）、作為自己的作業或作品繳交
+- 其他用途請先取得作者書面同意
+
+下列第三方資源不包含在 repo 裡，由網頁從網路載入，各自依原授權使用：
+
+- 字型（Google Fonts）
+  - SIL Open Font License 1.1：Gochi Hand、Playfair Display
+  - Apache License 2.0：Yellowtail、Special Elite、Homemade Apple
+- Leaflet：BSD 2-Clause License
+- MapLibre GL JS：BSD 3-Clause License
+- 地圖資料 © OpenStreetMap contributors：Open Database License（ODbL）
