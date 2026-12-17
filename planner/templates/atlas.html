@@ -38,28 +38,33 @@
     border: 0; background: none; cursor: pointer; text-decoration: none;
     font-family: "Gochi Hand", cursive; color: #fff; letter-spacing: .04em;
     font-size: 22px; padding: 10px 26px 12px;
-    transition: transform .15s ease;
+    /* each button gets its own layer, so hovering one never repaints the crayon texture of the other */
+    --tilt: 0deg; transform: rotate(var(--tilt)); will-change: transform;
+    transition: transform .18s ease-out;
   }
   .cbtn::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px 18px 12px 20px;
     background: var(--c, var(--cobalt)); filter: url(#cp-crayon);
     box-shadow: 0 6px 16px rgba(0,0,0,.25);
   }
-  .cbtn:hover { transform: translateY(-2px) rotate(-1deg); }
-  .cbtn:active { transform: translateY(1px); }
+  /* lift straight up and keep the tilt: rotating would redraw the crayon edge and make it shimmer */
+  .cbtn:hover { transform: translateY(-5px) rotate(var(--tilt)); }
+  .cbtn:active { transform: translateY(1px) rotate(var(--tilt)); transition-duration: .05s; }
+  .cbtn.small:hover { transform: translateY(-2px) rotate(var(--tilt)); }
   .cbtn:focus-visible { outline: 3px dashed var(--butter); outline-offset: 4px; }
   .cbtn.tomato { --c: var(--tomato); }
   .cbtn.orange { --c: var(--orange); }
   .cbtn.small { font-size: 16px; padding: 6px 14px 8px; color: var(--ink); }
   .cbtn.small::before { background: var(--paper); }
 
+  /* centred without a transform on the row, so the two buttons do not share one moving layer */
   .actions {
-    position: fixed; z-index: 3; left: 50%; bottom: 96px; transform: translateX(-50%);
-    display: flex; gap: 18px;
+    position: fixed; z-index: 3; left: 0; right: 0; bottom: 96px;
+    display: flex; justify-content: center; align-items: flex-end; gap: 18px; pointer-events: none;
   }
-  .actions .cbtn:first-child { transform: rotate(-2deg); }
-  .actions .cbtn:last-child { transform: rotate(1.5deg); }
-  .actions .cbtn:hover { transform: translateY(-2px) rotate(0); }
+  .actions .cbtn { pointer-events: auto; }
+  .actions .cbtn:first-child { --tilt: -2deg; }
+  .actions .cbtn:last-child { --tilt: 1.5deg; }
 
   .tools { position: fixed; z-index: 3; top: 22px; right: 16px; display: flex; gap: 10px; }
 
