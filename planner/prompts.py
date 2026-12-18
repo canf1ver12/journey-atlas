@@ -3,7 +3,7 @@
 import json
 
 from planner.data import city_info, currency_name, start_location, ticket_price, to_hhmm, to_minutes, weekday_of
-from planner.travel import estimate_leg
+from planner.travel import estimate_leg, transit_label
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
 # ---------- JSON Schema ----------
@@ -127,7 +127,7 @@ def _travel_block(request, places, transport):
     ids = list(places)
     if start_id not in ids:
         ids.insert(0, start_id)
-    mode_zh = {"walk": "步行", "transit": "大眾運輸"}
+    mode_zh = {"walk": "步行", "transit": transit_label(transport)}
     lines = []
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
@@ -153,7 +153,7 @@ def _rules_block(request, transport):
 {meals}
 7. 同一個景點只能排一次
 8. 只能用清單裡的 place_id
-交通費：{fare_rule(fares, unit)}"""
+交通費：{fare_rule(fares, unit, transit_label(transport))}"""
 
 
 def _request_block(request, places):
@@ -201,9 +201,9 @@ def _context(request, places, transport, with_tools=True):
 # ---------- 三種 Prompt ----------
 
 
-def fare_rule(fares, unit):
-    """交通費的算法，沒有一日票的城市就只算單程票"""
-    rule = f"每段「大眾運輸」算一次單程票 {fares['single_ride']:g} {unit}"
+def fare_rule(fares, unit, label="大眾運輸"):
+    """交通費的算法，沒有一日票的城市就只算單程票；開車的城市每段算油錢和停車（fares.ride_name）"""
+    rule = f"每段「{label}」算一次{fares.get('ride_name', '單程票')} {fares['single_ride']:g} {unit}"
     if fares.get("day_ticket") is not None:
         rule += f"，總額超過一日票 {fares['day_ticket']:g} {unit}時以一日票計算"
     return rule + "，步行免費"

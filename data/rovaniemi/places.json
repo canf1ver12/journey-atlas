@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "city": "Rovaniemi",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "lordi_square",
+      "name": "洛迪廣場",
+      "name_en": "Lordi's Square",
+      "name_local": "Lordin aukio",
+      "lat": 66.5,
+      "lng": 25.727,
+      "categories": [
+        "local_life",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "市中心的廣場，用重金屬樂團 Lordi 命名。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitrovaniemi.fi/",
+      "verified": false
+    },
+    {
+      "id": "arktikum",
+      "name": "北極科學中心",
+      "name_en": "Arktikum",
+      "name_local": "Arktikum",
+      "lat": 66.511,
+      "lng": 25.724,
+      "categories": [
+        "museum",
+        "science",
+        "nature",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "介紹北極自然、極光和拉普蘭歷史。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.arktikum.fi/en/",
+      "verified": false,
+      "ticket_url": "https://www.arktikum.fi/en/"
+    },
+    {
+      "id": "pilke",
+      "name": "皮爾克科學館",
+      "name_en": "Pilke Science Centre",
+      "name_local": "Pilke",
+      "lat": 66.5112,
+      "lng": 25.7262,
+      "categories": [
+        "museum",
+        "nature",
+        "science"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "北方森林的互動展覽，就在北極科學中心旁邊。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.metsa.fi/en/",
+      "verified": false
+    },
+    {
+      "id": "santa_claus_village",
+      "name": "聖誕老人村",
+      "name_en": "Santa Claus Village",
+      "name_local": "Joulupukin Pajakylä",
+      "lat": 66.5436,
+      "lng": 25.8473,
+      "categories": [
+        "landmark",
+        "local_life",
+        "shopping"
+      ],
+      "indoor": false,
+      "duration_min": 120,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "北極圈線就在村裡，跟聖誕老人拍照要另外付費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://santaclausvillage.info/",
+      "verified": false
+    },
+    {
+      "id": "santapark",
+      "name": "聖誕老人公園",
+      "name_en": "SantaPark",
+      "name_local": "SantaPark",
+      "lat": 66.537,
+      "lng": 25.837,
+      "categories": [
+        "local_life",
+        "museum"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 37,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "地下洞穴裡的聖誕樂園，只有冬季開。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://santaparkarcticworld.com/",
+      "verified": false,
+      "ticket_url": "https://santaparkarcticworld.com/"
+    },
+    {
+      "id": "korundi",
+      "name": "科倫迪文化館",
+      "name_en": "Korundi House of Culture",
+      "name_local": "Kulttuuritalo Korundi",
+      "lat": 66.502,
+      "lng": 25.735,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "11:00",
+          "18:00"
+        ],
+        "wed": [
+          "11:00",
+          "18:00"
+        ],
+        "thu": [
+          "11:00",
+          "18:00"
+        ],
+        "fri": [
+          "11:00",
+          "18:00"
+        ],
+        "sat": [
+          "11:00",
+          "18:00"
+        ],
+        "sun": [
+          "11:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "羅瓦涅米美術館，週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.korundi.fi/en/",
+      "verified": false,
+      "ticket_url": "https://www.korundi.fi/en/"
+    },
+    {
+      "id": "rovaniemi_church",
+      "name": "羅瓦涅米教堂",
+      "name_en": "Rovaniemi Church",
+      "name_local": "Rovaniemen kirkko",
+      "lat": 66.4983,
+      "lng": 25.72,
+      "categories": [
+        "church",
+        "architecture",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:00"
+        ],
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "祭壇大壁畫《生命之泉》。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.rovaniemenseurakunta.fi/",
+      "verified": false
+    },
+    {
+      "id": "rovaniemi_library",
+      "name": "羅瓦涅米圖書館",
+      "name_en": "Rovaniemi City Library",
+      "name_local": "Rovaniemen kaupunginkirjasto",
+      "lat": 66.5005,
+      "lng": 25.724,
+      "categories": [
+        "architecture",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "11:00",
+          "19:00"
+        ],
+        "tue": [
+          "11:00",
+          "19:00"
+        ],
+        "wed": [
+          "11:00",
+          "19:00"
+        ],
+        "thu": [
+          "11:00",
+          "19:00"
+        ],
+        "fri": [
+          "11:00",
+          "19:00"
+        ],
+        "sat": [
+          "11:00",
+          "16:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "阿爾托設計，週日休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.rovaniemi.fi/",
+      "verified": false
+    },
+    {
+      "id": "jatkankynttila",
+      "name": "伐木工蠟燭橋",
+      "name_en": "Lumberjack's Candle Bridge",
+      "name_local": "Jätkänkynttilä",
+      "lat": 66.498,
+      "lng": 25.736,
+      "categories": [
+        "landmark",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "晚上橋塔頂會亮燈。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitrovaniemi.fi/",
+      "verified": false
+    },
+    {
+      "id": "ounasvaara",
+      "name": "烏納斯瓦拉山",
+      "name_en": "Ounasvaara Hill",
+      "name_local": "Ounasvaara",
+      "lat": 66.497,
+      "lng": 25.77,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "滑雪場和看極光的山頂。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitrovaniemi.fi/",
+      "verified": false
+    }
+  ]
+}

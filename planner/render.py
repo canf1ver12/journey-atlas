@@ -15,6 +15,7 @@ from planner.decisions import CATEGORY_ZH
 from planner.ics import to_ics
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.swaps import rain_plan
+from planner.travel import transit_label
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
 
@@ -97,7 +98,7 @@ def _rain_section(result, request, places, transport, plan_id):
     return f'<section class="note rain"><span class="tape">下雨的話</span><ul>{"".join(rows)}</ul>{button}</section>'
 
 
-def _timeline(result, places, request):
+def _timeline(result, places, request, transport):
     city = city_info(request)
     stops = result["itinerary"].get("stops", [])
     legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
@@ -117,7 +118,8 @@ def _timeline(result, places, request):
         s = stops[i]
         leg = legs.get(i)
         if leg and leg["minutes"]:
-            items.append(f'<li class="leg">{MODE_ZH[leg["mode"]]} {leg["minutes"]} 分鐘</li>')
+            mode = transit_label(transport, MODE_ZH["transit"]) if leg["mode"] == "transit" else MODE_ZH[leg["mode"]]
+            items.append(f'<li class="leg">{mode} {leg["minutes"]} 分鐘</li>')
 
         problem = "".join(f'<p class="problem">{_e(m)}</p>' for m in errors_by_stop.get(i, []))
         time_text = f'{_e(s.get("start"))} – {_e(s.get("end"))}'
@@ -516,7 +518,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   <div class="paper">
     {tools}
     <ol class="timeline">
-{_timeline(result, places, request)}
+{_timeline(result, places, request, transport)}
     </ol>
     <div class="stub">
       <span>門票</span><span>{cost['tickets']}</span>

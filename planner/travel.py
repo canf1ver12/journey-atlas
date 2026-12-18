@@ -34,6 +34,11 @@ def estimate_leg(a, b, transport):
     return {"mode": mode, "minutes": math.ceil(minutes), "distance_km": round(dist, 2)}
 
 
+def transit_label(transport, default="大眾運輸"):
+    """「搭車」那一段怎麼稱呼：沒有大眾運輸的地方（冰島環島）transit.label 寫「開車」"""
+    return transport["transit"].get("label", default)
+
+
 def transport_cost(transit_rides, transport):
     """搭乘次數乘單程票價，超過一日票價就改買一日票；day_ticket 是 null 代表這個城市沒有一日票"""
     fares = transport["fares"]

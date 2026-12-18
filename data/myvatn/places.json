@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "city": "Myvatn",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "ISK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "reykjahlid",
+      "name": "雷克雅利茲教堂",
+      "name_en": "Reykjahlíð Church",
+      "name_local": "Reykjahlíðarkirkja",
+      "lat": 65.6451,
+      "lng": -16.913,
+      "categories": [
+        "church",
+        "history",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "1729 年熔岩流到教堂旁邊停住，是米湖區的起點。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "myvatn_nature_baths",
+      "name": "米湖溫泉",
+      "name_en": "Mývatn Nature Baths",
+      "name_local": "Jarðböðin við Mývatn",
+      "lat": 65.631,
+      "lng": -16.848,
+      "categories": [
+        "nature",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 6900,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "12:00",
+          "22:00"
+        ],
+        "tue": [
+          "12:00",
+          "22:00"
+        ],
+        "wed": [
+          "12:00",
+          "22:00"
+        ],
+        "thu": [
+          "12:00",
+          "22:00"
+        ],
+        "fri": [
+          "12:00",
+          "22:00"
+        ],
+        "sat": [
+          "12:00",
+          "22:00"
+        ],
+        "sun": [
+          "12:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "北部的藍色溫泉，冬天可以邊泡邊等極光。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.myvatnnaturebaths.is/",
+      "verified": false,
+      "ticket_url": "https://www.myvatnnaturebaths.is/"
+    },
+    {
+      "id": "hverir",
+      "name": "地熱區",
+      "name_en": "Hverir Geothermal Area",
+      "name_local": "Hverir",
+      "lat": 65.6411,
+      "lng": -16.81,
+      "categories": [
+        "nature",
+        "science"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。冒煙的硫磺泥漿池，停車要付費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "grjotagja",
+      "name": "洞穴溫泉",
+      "name_en": "Grjótagjá Cave",
+      "name_local": "Grjótagjá",
+      "lat": 65.6262,
+      "lng": -16.8834,
+      "categories": [
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。熔岩洞裡的溫泉，水太燙不能泡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "dimmuborgir",
+      "name": "黑暗城堡",
+      "name_en": "Dimmuborgir Lava Fields",
+      "name_local": "Dimmuborgir",
+      "lat": 65.5913,
+      "lng": -16.9111,
+      "categories": [
+        "nature",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 75,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。熔岩柱迷宮，傳說是聖誕小矮人（Yule Lads）的家。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "hverfjall",
+      "name": "赫維爾火山口",
+      "name_en": "Hverfjall Crater",
+      "name_local": "Hverfjall",
+      "lat": 65.605,
+      "lng": -16.873,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。爬上火山口邊緣繞一圈，結冰時很滑。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "skutustadagigar",
+      "name": "斯庫圖斯塔迪假火山口",
+      "name_en": "Skútustaðagígar Pseudocraters",
+      "name_local": "Skútustaðagígar",
+      "lat": 65.568,
+      "lng": -17.039,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "viti_krafla",
+      "name": "維提火口湖",
+      "name_en": "Víti Crater, Krafla",
+      "name_local": "Víti",
+      "lat": 65.72,
+      "lng": -16.756,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。冬天山路常常因為下雪封閉，出發前查路況。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "hofdi_myvatn",
+      "name": "霍夫迪半島",
+      "name_en": "Höfði Peninsula",
+      "name_local": "Höfði",
+      "lat": 65.59,
+      "lng": -16.97,
+      "categories": [
+        "park",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。湖邊森林步道。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitmyvatn.is/",
+      "verified": false
+    },
+    {
+      "id": "bird_museum_myvatn",
+      "name": "西格蓋爾鳥類博物館",
+      "name_en": "Sigurgeir's Bird Museum",
+      "name_local": "Fuglasafn Sigurgeirs",
+      "lat": 65.644,
+      "lng": -17.017,
+      "categories": [
+        "museum",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 2500,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "12:00",
+          "16:00"
+        ],
+        "tue": [
+          "12:00",
+          "16:00"
+        ],
+        "wed": [
+          "12:00",
+          "16:00"
+        ],
+        "thu": [
+          "12:00",
+          "16:00"
+        ],
+        "fri": [
+          "12:00",
+          "16:00"
+        ],
+        "sat": [
+          "12:00",
+          "16:00"
+        ],
+        "sun": [
+          "12:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季開放時間很短，可能要先預約。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.fuglasafn.is/",
+      "verified": false
+    },
+    {
+      "id": "vogafjos",
+      "name": "沃加牛舍咖啡",
+      "name_en": "Vogafjós Cowshed Café",
+      "name_local": "Vogafjós",
+      "lat": 65.603,
+      "lng": -16.908,
+      "categories": [
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "21:00"
+        ],
+        "tue": [
+          "10:00",
+          "21:00"
+        ],
+        "wed": [
+          "10:00",
+          "21:00"
+        ],
+        "thu": [
+          "10:00",
+          "21:00"
+        ],
+        "fri": [
+          "10:00",
+          "21:00"
+        ],
+        "sat": [
+          "10:00",
+          "21:00"
+        ],
+        "sun": [
+          "10:00",
+          "21:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "隔著玻璃看牛舍的農場餐廳，吃東西算在餐費裡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.vogafjos.is/",
+      "verified": false
+    }
+  ]
+}

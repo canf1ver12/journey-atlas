@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "city": "Vík",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "ISK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "vik_church",
+      "name": "維克教堂",
+      "name_en": "Vík Church",
+      "name_local": "Víkurkirkja",
+      "lat": 63.4199,
+      "lng": -19.008,
+      "categories": [
+        "church",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "山坡上的紅頂小教堂，俯瞰小鎮和海上的玄武岩柱。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.south.is/en",
+      "verified": false
+    },
+    {
+      "id": "vik_black_beach",
+      "name": "維克黑沙灘",
+      "name_en": "Vík Black Sand Beach",
+      "name_local": "Víkurfjara",
+      "lat": 63.4155,
+      "lng": -19.009,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。浪很大，不要靠近水邊。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.south.is/en",
+      "verified": false
+    },
+    {
+      "id": "reynisfjara",
+      "name": "雷尼斯黑沙灘",
+      "name_en": "Reynisfjara Beach",
+      "name_local": "Reynisfjara",
+      "lat": 63.4044,
+      "lng": -19.044,
+      "categories": [
+        "nature",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。玄武岩柱和瘋狗浪很有名，一定要離海浪遠一點。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.south.is/en",
+      "verified": false
+    },
+    {
+      "id": "dyrholaey",
+      "name": "迪霍拉嶼",
+      "name_en": "Dyrhólaey",
+      "name_local": "Dyrhólaey",
+      "lat": 63.4024,
+      "lng": -19.129,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。海蝕拱門和燈塔，上坡路結冰時可能封閉。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.south.is/en",
+      "verified": false
+    },
+    {
+      "id": "hjorleifshofdi",
+      "name": "約萊夫斯霍夫迪",
+      "name_en": "Hjörleifshöfði",
+      "name_local": "Hjörleifshöfði",
+      "lat": 63.417,
+      "lng": -18.767,
+      "categories": [
+        "nature",
+        "history",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天日照短，表上是天亮看得清楚的時段。黑沙平原上的孤山，傳說是早期移民的墓地。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.south.is/en",
+      "verified": false
+    },
+    {
+      "id": "lava_show_vik",
+      "name": "冰島熔岩秀",
+      "name_en": "Lava Show Vík",
+      "name_local": "Lava Show",
+      "lat": 63.4185,
+      "lng": -19.005,
+      "categories": [
+        "science",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 6900,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "把真的岩漿倒進展示廳，要預約場次。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://icelandiclavashow.com/",
+      "verified": false,
+      "ticket_url": "https://icelandiclavashow.com/"
+    },
+    {
+      "id": "katla_centre",
+      "name": "卡特拉火山中心",
+      "name_en": "Katla Centre",
+      "name_local": "Kötlusetur",
+      "lat": 63.4183,
+      "lng": -19.009,
+      "categories": [
+        "museum",
+        "history",
+        "science"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": null,
+        "sun": null
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "在老商店 Brydebúð 裡的小展覽，介紹卡特拉火山和小鎮歷史，費用待確認。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.south.is/en",
+      "verified": false
+    },
+    {
+      "id": "icewear_vik",
+      "name": "維克毛衣工廠店",
+      "name_en": "Icewear Vík",
+      "name_local": "Icewear Vík",
+      "lat": 63.419,
+      "lng": -19.011,
+      "categories": [
+        "shopping",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "19:00"
+        ],
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冰島羊毛衣和戶外用品。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.icewear.is/",
+      "verified": false
+    },
+    {
+      "id": "vik_swimming_pool",
+      "name": "維克游泳池",
+      "name_en": "Vík Swimming Pool",
+      "name_local": "Sundlaugin í Vík",
+      "lat": 63.4205,
+      "lng": -19.0035,
+      "categories": [
+        "local_life",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 1200,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "21:00"
+        ],
+        "tue": [
+          "07:00",
+          "21:00"
+        ],
+        "wed": [
+          "07:00",
+          "21:00"
+        ],
+        "thu": [
+          "07:00",
+          "21:00"
+        ],
+        "fri": [
+          "07:00",
+          "21:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "當地人泡湯的戶外溫水池。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.vik.is/",
+      "verified": false
+    }
+  ]
+}

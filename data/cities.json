@@ -236,6 +236,195 @@
         "dinner_budget": 22,
         "accommodation": 75
       }
+    },
+    {
+      "id": "vik",
+      "name": "維克",
+      "timezone": "Atlantic/Reykjavik",
+      "name_local": "Vík í Mýrdal",
+      "name_en": "VIK",
+      "country": "冰島",
+      "currency": {
+        "code": "ISK",
+        "name": "冰島克朗",
+        "format": "{} kr"
+      },
+      "default_start": "vik_church",
+      "default_request": {
+        "budget": 48000,
+        "breakfast_budget": 2500,
+        "lunch_budget": 4000,
+        "dinner_budget": 7000,
+        "accommodation": 24000
+      }
+    },
+    {
+      "id": "myvatn",
+      "name": "米湖",
+      "timezone": "Atlantic/Reykjavik",
+      "name_local": "Mývatn",
+      "name_en": "MYVATN",
+      "country": "冰島",
+      "currency": {
+        "code": "ISK",
+        "name": "冰島克朗",
+        "format": "{} kr"
+      },
+      "default_start": "reykjahlid",
+      "default_request": {
+        "budget": 48000,
+        "breakfast_budget": 2500,
+        "lunch_budget": 4000,
+        "dinner_budget": 7000,
+        "accommodation": 24000
+      }
+    },
+    {
+      "id": "akureyri",
+      "name": "阿克雷里",
+      "timezone": "Atlantic/Reykjavik",
+      "name_local": "Akureyri",
+      "name_en": "AKUREYRI",
+      "country": "冰島",
+      "currency": {
+        "code": "ISK",
+        "name": "冰島克朗",
+        "format": "{} kr"
+      },
+      "default_start": "radhustorg",
+      "default_request": {
+        "budget": 48000,
+        "breakfast_budget": 2500,
+        "lunch_budget": 4000,
+        "dinner_budget": 7000,
+        "accommodation": 24000
+      }
+    },
+    {
+      "id": "porto",
+      "name": "波多",
+      "timezone": "Europe/Lisbon",
+      "name_local": "Porto",
+      "name_en": "PORTO",
+      "country": "葡萄牙",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "aliados",
+      "default_request": {
+        "budget": 150,
+        "breakfast_budget": 6,
+        "lunch_budget": 13,
+        "dinner_budget": 20,
+        "accommodation": 75
+      }
+    },
+    {
+      "id": "sintra",
+      "name": "辛特拉",
+      "timezone": "Europe/Lisbon",
+      "name_local": "Sintra",
+      "name_en": "SINTRA",
+      "country": "葡萄牙",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "sintra_village",
+      "default_request": {
+        "budget": 170,
+        "breakfast_budget": 6,
+        "lunch_budget": 14,
+        "dinner_budget": 22,
+        "accommodation": 80
+      }
+    },
+    {
+      "id": "rovaniemi",
+      "name": "羅瓦涅米",
+      "timezone": "Europe/Helsinki",
+      "name_local": "Rovaniemi",
+      "name_en": "ROVANIEMI",
+      "country": "芬蘭",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "lordi_square",
+      "default_request": {
+        "budget": 230,
+        "breakfast_budget": 10,
+        "lunch_budget": 16,
+        "dinner_budget": 30,
+        "accommodation": 120
+      }
+    },
+    {
+      "id": "lucerne",
+      "name": "琉森",
+      "timezone": "Europe/Zurich",
+      "name_local": "Luzern",
+      "name_en": "LUCERNE",
+      "country": "瑞士",
+      "currency": {
+        "code": "CHF",
+        "name": "瑞士法郎",
+        "format": "CHF {}"
+      },
+      "default_start": "kapellbrucke",
+      "default_request": {
+        "budget": 330,
+        "breakfast_budget": 15,
+        "lunch_budget": 26,
+        "dinner_budget": 42,
+        "accommodation": 170
+      }
+    },
+    {
+      "id": "bled",
+      "name": "布萊德",
+      "timezone": "Europe/Ljubljana",
+      "name_local": "Bled",
+      "name_en": "BLED",
+      "country": "斯洛維尼亞",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "bled_centre",
+      "default_request": {
+        "budget": 160,
+        "breakfast_budget": 8,
+        "lunch_budget": 15,
+        "dinner_budget": 25,
+        "accommodation": 80
+      }
+    },
+    {
+      "id": "cesky_krumlov",
+      "name": "庫倫洛夫",
+      "timezone": "Europe/Prague",
+      "name_local": "Český Krumlov",
+      "name_en": "CESKY KRUMLOV",
+      "country": "捷克",
+      "currency": {
+        "code": "CZK",
+        "name": "捷克克朗",
+        "format": "{} CZK"
+      },
+      "default_start": "namesti_svornosti",
+      "default_request": {
+        "budget": 3600,
+        "breakfast_budget": 180,
+        "lunch_budget": 280,
+        "dinner_budget": 480,
+        "accommodation": 1700
+      }
     }
   ]
 }

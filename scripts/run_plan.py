@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from planner.agent import plan_trip  # noqa: E402
 from planner.data import city_data, money, normalize_request, to_minutes  # noqa: E402
 from planner.render import highlights_of, render_html  # noqa: E402
+from planner.travel import transit_label  # noqa: E402
 from planner.validator import MEAL_RULES  # noqa: E402
 
 STEP_ZH = {"plan": "排出草稿", "check_preference": "偏好檢查", "validate": "程式檢查"}
@@ -47,9 +48,9 @@ def show_step(record):
         print(f"→ {name}（{record['meta']['seconds']} 秒）")
 
 
-def print_itinerary(result, places, request):
+def print_itinerary(result, places, request, transport):
     legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
-    mode_zh = {"walk": "步行", "transit": "搭車", "none": ""}
+    mode_zh = {"walk": "步行", "transit": transit_label(transport, "搭車"), "none": ""}
     print("\n=== 最後的行程 ===")
     stops = result["itinerary"]["stops"]
     order = sorted(range(len(stops)), key=lambda i: to_minutes(stops[i]["start"]) if ":" in stops[i].get("start", "") else 0)
@@ -94,7 +95,7 @@ def main():
 
     print(f"開始排程：{request['date']}，最多修正 {args.max_revisions} 次")
     result = plan_trip(request, places, transport, max_revisions=args.max_revisions, on_step=show_step)
-    print_itinerary(result, places, request)
+    print_itinerary(result, places, request, transport)
 
     out_dir = ROOT / "runs"
     out_dir.mkdir(exist_ok=True)
