@@ -16,12 +16,12 @@
     "note": "超過 1.2 公里搭大眾運輸。加 10 分鐘走到車站和等車的時間"
   },
   "fares": {
-    "single_ride": 2.9,
-    "day_ticket": 12.0,
+    "single_ride": 3.0,
+    "day_ticket": 12.6,
     "rule": "總交通費 = min(搭乘次數 × 單程票價, 一日票價)。景點都在第 1 區",
-    "source": "2026-01-15 起單程票 2.90、T-casual 十次票 13.00（TMB）。第 1 區一日票（T-dia）沒查到官方數字，第三方網站寫 12.00",
-    "source_url": "https://www.tmb.cat/en/barcelona-fares-metro-bus",
-    "verified": false,
+    "source": "TMB 官網 2027-01-01 起的新票價：第 1 區單程票 3.00、一日票（T-dia）12.60。行程都在 2027 年，所以用新票價",
+    "source_url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+    "verified": true,
     "ticket_url": "https://www.tmb.cat/en/barcelona-fares-metro-bus"
   }
 }
