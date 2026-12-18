@@ -101,6 +101,14 @@ def test_atlas_has_app_buttons():
     assert "進入手帳" in page and "規劃行程" in page and "plan.html" in page
 
 
+def test_back_to_globe_shows_every_trip_again():
+    # a timeline pick hides later trips; the globe button has to bring them back
+    page = render_atlas_html([make()])
+    button = page[page.index('getElementById("globeBtn").onclick'):]
+    assert "showAll();" in button[:button.index("};")]
+    assert "var showAll = () =>" in page
+
+
 def test_journal_links_to_the_plan_with_the_same_stops(tmp_path):
     saved = {"itinerary": copy.deepcopy(VALID_ITINERARY)}
     next(s for s in saved["itinerary"]["stops"] if s["type"] == "meal")["place_id"] = "marienplatz"  # Claude sometimes adds this
