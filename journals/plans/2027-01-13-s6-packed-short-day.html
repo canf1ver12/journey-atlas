@@ -90,6 +90,12 @@
   .conflict { --edge: #d98f80; --box: #fbefe9; }
   .decided { --edge: #a9b1d8; }
   .warn { --edge: #e2bb8a; }
+  .rain { --edge: #9fb7cf; --box: #eef3f7; }
+  .rain .tape { --tc: var(--cobalt); }
+  .rain .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0 6px; }
+  .rain [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
+  .rain [role=status].error { color: var(--tomato); }
+  .unsure { color: var(--tomato); font-size: 12px; border-bottom: 1.5px dotted var(--tomato); cursor: help; margin-left: 6px; }
   .conflict .tape { --tc: var(--tomato); }
   .decided .tape { --tc: var(--cobalt); }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -153,20 +159,20 @@
 <main>
   <div class="mapwrap"><div id="map"></div></div>
   <div class="paper">
-    <div class="tools"><button class="chip cobalt" type="button" id="editBtn">修改行程</button><button class="chip orange" type="button" id="replanBtn">重新排</button><span id="toolMsg" role="status" aria-live="polite"></span></div><form class="note editor" id="editForm" hidden><span class="tape">修改行程</span><div id="editRows"></div><div class="go"><button class="chip pink" type="button" id="addStop">加一站</button><button class="chip orange" type="submit">儲存修改</button><button class="chip cobalt" type="button" id="cancelEdit">取消</button><span role="status" aria-live="polite"></span></div></form><script type="application/json" id="editData">{"plan": "2027-01-13-s6-packed-short-day", "start": "09:00", "stops": [{"type": "place", "place_id": "marienplatz", "start": "09:00", "end": "09:30"}, {"type": "place", "place_id": "alter_peter", "start": "09:32", "end": "10:17"}, {"type": "place", "place_id": "frauenkirche", "start": "10:23", "end": "10:53"}, {"type": "place", "place_id": "viktualienmarkt", "start": "11:01", "end": "11:46"}, {"type": "meal", "meal": "lunch", "place_id": "viktualienmarkt", "start": "11:46", "end": "12:36"}, {"type": "place", "place_id": "residenz", "start": "12:48", "end": "14:48"}, {"type": "place", "place_id": "alte_pinakothek", "start": "15:06", "end": "17:06"}, {"type": "meal", "meal": "dinner", "place_id": "alte_pinakothek", "start": "17:30", "end": "18:30"}], "meals": [["meal:breakfast", "早餐"], ["meal:lunch", "午餐"], ["meal:dinner", "晚餐"]], "places": [["place:bmw_museum", "BMW 博物館"], ["place:nymphenburg", "寧芬堡宮"], ["place:deutsches_museum", "德意志博物館"], ["place:residenz", "慕尼黑王宮博物館"], ["place:marienplatz", "瑪利亞廣場與新市政廳"], ["place:viktualienmarkt", "穀物市場"], ["place:alte_pinakothek", "老繪畫陳列館"], ["place:alter_peter", "聖彼得教堂鐘樓（老彼得）"], ["place:frauenkirche", "聖母教堂"], ["place:englischer_garten", "英國花園"]]}</script>
+    <div class="tools"><button class="chip cobalt" type="button" id="editBtn">修改行程</button><button class="chip orange" type="button" id="replanBtn">重新排</button><a class="chip pink" download="journey-atlas-2027-01-13-munich.ics" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//journey-atlas//zh-Hant%0D%0ACALSCALE%3AGREGORIAN%0D%0AX-WR-CALNAME%3A%E6%85%95%E5%B0%BC%E9%BB%91%E4%B8%80%E6%97%A5%E8%A1%8C%E7%A8%8B%202027-01-13%0D%0AX-WR-TIMEZONE%3AEurope/Berlin%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-0-marienplatz%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T090000%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T093000%0D%0ASUMMARY%3A%E7%91%AA%E5%88%A9%E4%BA%9E%E5%BB%A3%E5%A0%B4%E8%88%87%E6%96%B0%E5%B8%82%E6%94%BF%E5%BB%B3%0D%0ALOCATION%3AMarienplatz%20/%20Neues%20Rathaus%5C%2C%20M%C3%BCnchen%0D%0ADESCRIPTION%3AMarienplatz%20%26%20New%20Town%20Hall%5Cn%E5%85%8D%E8%B2%BB%5CnGoogle%20%E5%9C%B0%E5%9C%96%EF%BC%9Ahttps%3A//ww%0D%0A%20w.google.com/maps/search/%3Fapi%3D1%26query%3DMarienplatz%2520/%2520Neues%2520Rathaus%252C%0D%0A%20%2520M%25C3%25BCnchen%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-1-alter_peter%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T093200%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T101700%0D%0ASUMMARY%3A%E8%81%96%E5%BD%BC%E5%BE%97%E6%95%99%E5%A0%82%E9%90%98%E6%A8%93%EF%BC%88%E8%80%81%E5%BD%BC%E5%BE%97%EF%BC%89%0D%0ALOCATION%3ASt.%20Peter%20/%20Alter%20Peter%20Turm%5C%2C%20M%C3%BCnchen%0D%0ADESCRIPTION%3ASt.%20Peter%27s%20Church%20Tower%20%28Alter%20Peter%29%5Cn%E9%96%80%E7%A5%A8%205%20%E2%82%AC%5CnGoogle%20%0D%0A%20%E5%9C%B0%E5%9C%96%EF%BC%9Ahttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DSt.%2520Peter%2520/%252%0D%0A%200Alter%2520Peter%2520Turm%252C%2520M%25C3%25BCnchen%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-2-frauenkirche%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T102300%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T105300%0D%0ASUMMARY%3A%E8%81%96%E6%AF%8D%E6%95%99%E5%A0%82%0D%0ALOCATION%3AFrauenkirche%5C%2C%20M%C3%BCnchen%0D%0ADESCRIPTION%3AFrauenkirche%20%28Cathedral%20of%20Our%20Lady%29%5Cn%E5%85%8D%E8%B2%BB%5CnGoogle%20%E5%9C%B0%E5%9C%96%EF%BC%9Ah%0D%0A%20ttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DFrauenkirche%252C%2520M%25C3%25BCnc%0D%0A%20hen%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-3-viktualienmarkt%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T110100%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T114600%0D%0ASUMMARY%3A%E7%A9%80%E7%89%A9%E5%B8%82%E5%A0%B4%0D%0ALOCATION%3AViktualienmarkt%5C%2C%20M%C3%BCnchen%0D%0ADESCRIPTION%3AViktualienmarkt%5Cn%E5%85%8D%E8%B2%BB%5CnGoogle%20%E5%9C%B0%E5%9C%96%EF%BC%9Ahttps%3A//www.google.com%0D%0A%20/maps/search/%3Fapi%3D1%26query%3DViktualienmarkt%252C%2520M%25C3%25BCnchen%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-4-lunch%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T114600%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T123600%0D%0ASUMMARY%3A%E5%8D%88%E9%A4%90%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-5-residenz%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T124800%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T144800%0D%0ASUMMARY%3A%E6%85%95%E5%B0%BC%E9%BB%91%E7%8E%8B%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%A4%A8%0D%0ALOCATION%3AResidenzmuseum%5C%2C%20M%C3%BCnchen%0D%0ADESCRIPTION%3AResidenz%20Museum%20%28Munich%20Residence%29%5Cn%E9%96%80%E7%A5%A8%2010%20%E2%82%AC%5CnGoogle%20%E5%9C%B0%0D%0A%20%E5%9C%96%EF%BC%9Ahttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DResidenzmuseum%252C%2520%0D%0A%20M%25C3%25BCnchen%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-6-alte_pinakothek%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T150600%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T170600%0D%0ASUMMARY%3A%E8%80%81%E7%B9%AA%E7%95%AB%E9%99%B3%E5%88%97%E9%A4%A8%0D%0ALOCATION%3AAlte%20Pinakothek%5C%2C%20M%C3%BCnchen%0D%0ADESCRIPTION%3AAlte%20Pinakothek%20%28Old%20Pinakothek%29%5Cn%E9%96%80%E7%A5%A8%209%20%E2%82%AC%5CnGoogle%20%E5%9C%B0%E5%9C%96%0D%0A%20%EF%BC%9Ahttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DAlte%2520Pinakothek%252C%2520%0D%0A%20M%25C3%25BCnchen%0D%0AEND%3AVEVENT%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A2027-01-13-7-dinner%40journey-atlas%0D%0ADTSTAMP%3A20270113T000000Z%0D%0ADTSTART%3BTZID%3DEurope/Berlin%3A20270113T173000%0D%0ADTEND%3BTZID%3DEurope/Berlin%3A20270113T183000%0D%0ASUMMARY%3A%E6%99%9A%E9%A4%90%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A">加到行事曆</a><span id="toolMsg" role="status" aria-live="polite"></span></div><form class="note editor" id="editForm" hidden><span class="tape">修改行程</span><div id="editRows"></div><div class="go"><button class="chip pink" type="button" id="addStop">加一站</button><button class="chip orange" type="submit">儲存修改</button><button class="chip cobalt" type="button" id="cancelEdit">取消</button><span role="status" aria-live="polite"></span></div></form><script type="application/json" id="editData">{"plan": "2027-01-13-s6-packed-short-day", "start": "09:00", "stops": [{"type": "place", "place_id": "marienplatz", "start": "09:00", "end": "09:30"}, {"type": "place", "place_id": "alter_peter", "start": "09:32", "end": "10:17"}, {"type": "place", "place_id": "frauenkirche", "start": "10:23", "end": "10:53"}, {"type": "place", "place_id": "viktualienmarkt", "start": "11:01", "end": "11:46"}, {"type": "meal", "meal": "lunch", "place_id": "viktualienmarkt", "start": "11:46", "end": "12:36"}, {"type": "place", "place_id": "residenz", "start": "12:48", "end": "14:48"}, {"type": "place", "place_id": "alte_pinakothek", "start": "15:06", "end": "17:06"}, {"type": "meal", "meal": "dinner", "place_id": "alte_pinakothek", "start": "17:30", "end": "18:30"}], "meals": [["meal:breakfast", "早餐"], ["meal:lunch", "午餐"], ["meal:dinner", "晚餐"]], "places": [["place:bmw_museum", "BMW 博物館"], ["place:nymphenburg", "寧芬堡宮"], ["place:deutsches_museum", "德意志博物館"], ["place:residenz", "慕尼黑王宮博物館"], ["place:marienplatz", "瑪利亞廣場與新市政廳"], ["place:viktualienmarkt", "穀物市場"], ["place:alte_pinakothek", "老繪畫陳列館"], ["place:alter_peter", "聖彼得教堂鐘樓（老彼得）"], ["place:frauenkirche", "聖母教堂"], ["place:englischer_garten", "英國花園"]]}</script>
     <ol class="timeline">
 <li id="stop-marienplatz" class="stop place"><span class="num">1</span><div><span class="time">09:00 – 09:30</span><h3>瑪利亞廣場與新市政廳</h3><p class="en">Marienplatz &amp; New Town Hall</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Marienplatz%20/%20Neues%20Rathaus%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li class="leg">步行 2 分鐘</li>
-<li id="stop-alter_peter" class="stop place"><span class="num">2</span><div><span class="time">09:32 – 10:17</span><h3>聖彼得教堂鐘樓（老彼得）</h3><p class="en">St. Peter&#x27;s Church Tower (Alter Peter)</p><p class="links"><span class="ticket">門票 5 €</span><span class="onsite">現場購票，只收現金</span><a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Peter%20/%20Alter%20Peter%20Turm%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-alter_peter" class="stop place"><span class="num">2</span><div><span class="time">09:32 – 10:17</span><h3>聖彼得教堂鐘樓（老彼得）</h3><p class="en">St. Peter&#x27;s Church Tower (Alter Peter)</p><p class="links"><span class="ticket">門票 5 €</span><span class="onsite">現場購票，只收現金</span><span class="unsure" title="爬塔約 300 階，只收現金，不能事先預約，現場買票。2027-02-09 是狂歡節星期二（Faschingsdienstag）" tabindex="0">資料待確認</span><a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Peter%20/%20Alter%20Peter%20Turm%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li class="leg">步行 6 分鐘</li>
-<li id="stop-frauenkirche" class="stop place"><span class="num">3</span><div><span class="time">10:23 – 10:53</span><h3>聖母教堂</h3><p class="en">Frauenkirche (Cathedral of Our Lady)</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Frauenkirche%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-frauenkirche" class="stop place"><span class="num">3</span><div><span class="time">10:23 – 10:53</span><h3>聖母教堂</h3><p class="en">Frauenkirche (Cathedral of Our Lady)</p><p class="links"><span class="ticket free">免費</span><span class="unsure" title="教堂免費。彌撒時間不能參觀。南塔另外收費，這裡不含" tabindex="0">資料待確認</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Frauenkirche%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li class="leg">步行 8 分鐘</li>
-<li id="stop-viktualienmarkt" class="stop place"><span class="num">4</span><div><span class="time">11:01 – 11:46</span><h3>穀物市場</h3><p class="en">Viktualienmarkt</p><p class="links"><span class="ticket free">免費</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Viktualienmarkt%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-viktualienmarkt" class="stop place"><span class="num">4</span><div><span class="time">11:01 – 11:46</span><h3>穀物市場</h3><p class="en">Viktualienmarkt</p><p class="links"><span class="ticket free">免費</span><span class="unsure" title="用冬季的最低營業時間（11 月到 3 月）。週日公休。逛市場免費，吃東西算在餐費裡" tabindex="0">資料待確認</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Viktualienmarkt%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li id="stop-lunch" class="stop meal"><span class="num meal-mark">午</span><div><span class="time">11:46 – 12:36</span><h3>午餐</h3></div></li>
 <li class="leg">步行 12 分鐘</li>
-<li id="stop-residenz" class="stop place"><span class="num">5</span><div><span class="time">12:48 – 14:48</span><h3>慕尼黑王宮博物館</h3><p class="en">Residenz Museum (Munich Residence)</p><p class="links"><span class="ticket">門票 10 €</span><a href="https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Residenzmuseum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-residenz" class="stop place"><span class="num">5</span><div><span class="time">12:48 – 14:48</span><h3>慕尼黑王宮博物館</h3><p class="en">Residenz Museum (Munich Residence)</p><p class="links"><span class="ticket">門票 10 €</span><a href="https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm" target="_blank" rel="noopener">購票網站</a><span class="unsure" title="冬季（10/19 到 3 月）10:00 到 17:00，最後入場 16:00。只算王宮博物館，不含珍寶館" tabindex="0">資料待確認</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Residenzmuseum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li class="leg">步行 18 分鐘</li>
-<li id="stop-alte_pinakothek" class="stop place"><span class="num">6</span><div><span class="time">15:06 – 17:06</span><h3>老繪畫陳列館</h3><p class="en">Alte Pinakothek (Old Pinakothek)</p><p class="links"><span class="ticket">門票 9 €</span><a href="https://pinakothek.shop/#/tickets/time?museum_id=1" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alte%20Pinakothek%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-alte_pinakothek" class="stop place"><span class="num">6</span><div><span class="time">15:06 – 17:06</span><h3>老繪畫陳列館</h3><p class="en">Alte Pinakothek (Old Pinakothek)</p><p class="links"><span class="ticket">門票 9 €</span><a href="https://pinakothek.shop/#/tickets/time?museum_id=1" target="_blank" rel="noopener">購票網站</a><span class="unsure" title="週一休館。官網有兩種票價：常設展 9 歐元（週日 1 歐元），含特展 12 歐元（週日 4 歐元），這裡用常設展。最後入場時間官網沒寫，先抓關門前 30 分鐘" tabindex="0">資料待確認</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Alte%20Pinakothek%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li id="stop-dinner" class="stop meal"><span class="num meal-mark">晚</span><div><span class="time">17:30 – 18:30</span><h3>晚餐</h3></div></li>
     </ol>
     <div class="stub">
@@ -179,6 +185,7 @@
     <section class="note highlights"><span class="tape">行程重點</span><ul><li>這份行程以步行路線串起老城核心，從瑪利亞廣場出發，依序參觀老彼得、聖母教堂、穀物市場、王宮博物館與老繪畫陳列館，共六個景點，符合緊湊步調且全程不需搭乘大眾運輸</li></ul></section>
     
     
+    <section class="note rain"><span class="tape">下雨的話</span><ul><li>瑪利亞廣場與新市政廳：就是出發地點，保留</li><li>聖彼得教堂鐘樓（老彼得）：一定要去，保留</li><li>穀物市場：附近時段排不下室內景點，保留</li></ul></section>
   </div>
 </main>
 <footer>地圖資料 © OpenStreetMap contributors</footer>
@@ -680,6 +687,26 @@ function cpCoverHTML(o) {
   if (!res.ok) throw new Error(data.error || "沒有存成功");
   return data;
 }
+// same as apiPost, and while waiting shows what the local server is doing (GET api/progress) and the seconds so far
+async function apiPostWatched(url, body, msg) {
+  const started = Date.now(), progressUrl = url.replace(/api\/[a-z]+$/, "api/progress");
+  let text = msg.textContent, alive = true;
+  const tick = async () => {
+    try {
+      const d = await (await fetch(progressUrl)).json();
+      if (d.busy && d.text) text = d.text;
+    } catch (_) {}
+    if (!alive) return;
+    msg.textContent = `${text}（${Math.round((Date.now() - started) / 1000)} 秒）`;
+    setTimeout(tick, 1000);
+  };
+  if (location.protocol !== "file:") setTimeout(tick, 600);
+  try {
+    return await apiPost(url, body);
+  } finally {
+    alive = false;
+  }
+}
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -759,7 +786,7 @@ function cpCoverHTML(o) {
     msg.className = "";
     msg.textContent = busy;
     try {
-      await apiPost("../api/" + path, body);
+      await apiPostWatched("../api/" + path, body, msg);
       location.reload();
     } catch (err) {
       msg.className = "error";
@@ -785,6 +812,12 @@ function cpCoverHTML(o) {
     if (!confirm("請 Claude 用同樣的需求重新排？現在的行程會被換掉，手帳的標題和日記會保留")) return;
     openEditor(false);
     send("replan", { plan_id: editData.plan }, toolMsg, "Claude 重新排程中……", [editBtn, replanBtn]);
+  });
+  const rainBtn = document.getElementById("rainBtn");
+  if (rainBtn) rainBtn.addEventListener("click", () => {
+    if (!confirm("把室外景點換成上面列的室內景點？手帳會一起更新")) return;
+    openEditor(false);
+    send("rain", { plan_id: editData.plan }, rainBtn.nextElementSibling, "換成室內景點中……", [rainBtn, editBtn, replanBtn]);
   });
 </script>
 </body>

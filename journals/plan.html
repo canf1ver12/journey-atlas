@@ -46,6 +46,10 @@
           background: var(--paper); border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }
   .field input[type=number] { width: 110px; }
   .citypart .field { max-width: 320px; }
+  .must .pick.closed span { --c: var(--tomato); color: var(--tomato); text-decoration: line-through 2px; }
+  .must .pick.closed input:checked + span { color: #fff; }
+  .closed-hint { margin: 10px 0 0; color: var(--tomato); font-size: 15px; line-height: 1.6; }
+  .closed-hint[hidden] { display: none; }
   .field input:focus, .field select:focus { outline: none; border-color: var(--cobalt); }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
   .pick input { position: absolute; opacity: 0; pointer-events: none; }
@@ -162,6 +166,7 @@
       <div class="picks"><label class="pick"><input disabled type="checkbox" name="avoid" value="park"><span>公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="museum"><span>博物館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="local_life"><span>在地生活</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="landmark"><span>地標</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="market"><span>市集</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="architecture"><span>建築</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="church"><span>教堂</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="history"><span>歷史</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="food"><span>美食</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="nature"><span>自然</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="art"><span>藝術</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="viewpoint"><span>觀景</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="design"><span>設計</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="mnac"><span>加泰隆尼亞國家美術館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="placa_catalunya"><span>加泰隆尼亞廣場</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="parc_ciutadella"><span>城堡公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="park_guell"><span>奎爾公園</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="barcelona_cathedral"><span>巴塞隆納主教座堂</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="casa_batllo"><span>巴特略之家</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="la_boqueria"><span>波蓋利亞市場</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="santa_maria_del_mar"><span>海上聖母聖殿</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="museu_picasso"><span>畢卡索美術館</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="la_pedrera"><span>米拉之家</span></label><label class="pick"><input disabled type="checkbox" name="avoid" value="sagrada_familia"><span>聖家堂</span></label></div>
     </fieldset>
     </div>
+    <p class="closed-hint" id="closedHint" role="status" aria-live="polite" hidden></p>
     <div class="actions">
       <button class="chip orange" type="submit" id="submitBtn">排行程</button>
       <span id="status" role="status" aria-live="polite"></span>
@@ -667,6 +672,26 @@ function cpCoverHTML(o) {
   if (!res.ok) throw new Error(data.error || "沒有存成功");
   return data;
 }
+// same as apiPost, and while waiting shows what the local server is doing (GET api/progress) and the seconds so far
+async function apiPostWatched(url, body, msg) {
+  const started = Date.now(), progressUrl = url.replace(/api\/[a-z]+$/, "api/progress");
+  let text = msg.textContent, alive = true;
+  const tick = async () => {
+    try {
+      const d = await (await fetch(progressUrl)).json();
+      if (d.busy && d.text) text = d.text;
+    } catch (_) {}
+    if (!alive) return;
+    msg.textContent = `${text}（${Math.round((Date.now() - started) / 1000)} 秒）`;
+    setTimeout(tick, 1000);
+  };
+  if (location.protocol !== "file:") setTimeout(tick, 600);
+  try {
+    return await apiPost(url, body);
+  } finally {
+    alive = false;
+  }
+}
 </script>
 <script>
   document.body.insertAdjacentHTML("afterbegin", CP_DEFS);
@@ -676,6 +701,10 @@ function cpCoverHTML(o) {
   const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
   const CITY_DEFAULTS = {"munich": {"budget": 180, "breakfast_budget": 10, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 90}, "london": {"budget": 200, "breakfast_budget": 12, "lunch_budget": 18, "dinner_budget": 30, "accommodation": 110}, "barcelona": {"budget": 170, "breakfast_budget": 8, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 85}};
+  const OPEN_DAYS = {"munich": {"marienplatz": {"name": "瑪利亞廣場與新市政廳", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "frauenkirche": {"name": "聖母教堂", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "alter_peter": {"name": "聖彼得教堂鐘樓（老彼得）", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01", "2027-02-09"]}, "viktualienmarkt": {"name": "穀物市場", "days": ["mon", "tue", "wed", "thu", "fri", "sat"], "closed": []}, "residenz": {"name": "慕尼黑王宮博物館", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01", "2027-02-09"]}, "englischer_garten": {"name": "英國花園", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "deutsches_museum": {"name": "德意志博物館", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01", "2027-02-09"]}, "alte_pinakothek": {"name": "老繪畫陳列館", "days": ["tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "nymphenburg": {"name": "寧芬堡宮", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01", "2027-02-09"]}, "bmw_museum": {"name": "BMW 博物館", "days": ["tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01"]}}, "london": {"trafalgar_square": {"name": "特拉法加廣場", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "national_gallery": {"name": "國家美術館", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"]}, "british_museum": {"name": "大英博物館", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26"]}, "westminster_abbey": {"name": "西敏寺", "days": ["mon", "tue", "wed", "thu", "fri", "sat"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26"]}, "tower_of_london": {"name": "倫敦塔", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"]}, "tower_bridge": {"name": "塔橋", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26"]}, "st_pauls": {"name": "聖保羅大教堂", "days": ["mon", "tue", "wed", "thu", "fri", "sat"], "closed": []}, "tate_modern": {"name": "泰特現代美術館", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26"]}, "borough_market": {"name": "波羅市集", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01"]}, "natural_history_museum": {"name": "自然史博物館", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-24", "2026-12-25", "2026-12-26"]}, "hyde_park": {"name": "海德公園", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}}, "barcelona": {"placa_catalunya": {"name": "加泰隆尼亞廣場", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "sagrada_familia": {"name": "聖家堂", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "park_guell": {"name": "奎爾公園", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "casa_batllo": {"name": "巴特略之家", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "la_pedrera": {"name": "米拉之家", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2026-12-25", "2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17"]}, "barcelona_cathedral": {"name": "巴塞隆納主教座堂", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "museu_picasso": {"name": "畢卡索美術館", "days": ["tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01"]}, "la_boqueria": {"name": "波蓋利亞市場", "days": ["mon", "tue", "wed", "thu", "fri", "sat"], "closed": []}, "santa_maria_del_mar": {"name": "海上聖母聖殿", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}, "mnac": {"name": "加泰隆尼亞國家美術館", "days": ["tue", "wed", "thu", "fri", "sat", "sun"], "closed": ["2027-01-01"]}, "parc_ciutadella": {"name": "城堡公園", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "closed": []}}};
+  const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const DAY_ZH = { sun: "星期日", mon: "星期一", tue: "星期二", wed: "星期三", thu: "星期四", fri: "星期五", sat: "星期六" };
+  const closedHint = document.getElementById("closedHint");
   let city = form.querySelector("input[name=city]:checked").value;
 
   function showCity(c) {
@@ -693,7 +722,24 @@ function cpCoverHTML(o) {
     }
     city = r.value;
     showCity(city);
+    checkClosed();
   }));
+
+  // must-visit places closed on the chosen day are crossed out and named before anything is sent to Claude
+  function checkClosed() {
+    const day = form.elements.date.value, key = day ? DAY_KEYS[new Date(day + "T12:00").getDay()] : null;
+    const names = [];
+    form.querySelectorAll(`.citypart[data-city="${city}"] input[name=must_visit]`).forEach(i => {
+      const p = OPEN_DAYS[city][i.value];
+      const closed = Boolean(key) && (!p.days.includes(key) || p.closed.includes(day));
+      i.closest(".pick").classList.toggle("closed", closed);
+      if (closed && i.checked) names.push(p.name);
+    });
+    closedHint.hidden = !names.length;
+    closedHint.textContent = names.length ? `${names.join("、")}在 ${day}（${DAY_ZH[key]}）休館` : "";
+  }
+  form.addEventListener("change", checkClosed);
+  checkClosed();
 
   function collect() {
     const fd = new FormData(form);
@@ -712,7 +758,7 @@ function cpCoverHTML(o) {
     status.className = "";
     status.textContent = "Claude 排程中……";
     try {
-      const data = await apiPost("api/plan", collect());
+      const data = await apiPostWatched("api/plan", collect(), status);
       location.href = data.href;
     } catch (err) {
       status.className = "error";
