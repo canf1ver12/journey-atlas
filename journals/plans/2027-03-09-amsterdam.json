@@ -1,0 +1,79 @@
+{
+  "id": "2027-03-09-amsterdam",
+  "title": "國家博物館和梵谷",
+  "request": {
+    "date": "2027-03-09",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "art",
+      "museum"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "rijksmuseum"
+    ],
+    "avoid": [],
+    "budget": 240,
+    "breakfast_budget": 12,
+    "lunch_budget": 18,
+    "dinner_budget": 35,
+    "accommodation": 135,
+    "city": "amsterdam",
+    "start_location": "dam_square"
+  },
+  "itinerary": {
+    "date": "2027-03-09",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "dam_square",
+        "start": "08:00",
+        "end": "08:20"
+      },
+      {
+        "type": "place",
+        "place_id": "rijksmuseum",
+        "start": "09:00",
+        "end": "11:30"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "11:30",
+        "end": "12:15"
+      },
+      {
+        "type": "place",
+        "place_id": "van_gogh_museum",
+        "start": "12:20",
+        "end": "14:05"
+      },
+      {
+        "type": "place",
+        "place_id": "vondelpark",
+        "start": "14:20",
+        "end": "15:05"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "開館後先逛國家博物館，排隊與人潮較少",
+      "兩間美術館彼此步行可達，不必另外搭車",
+      "午餐安排在博物館之間，中途不用多跑路",
+      "最後到馮德爾公園散步放鬆，適合收尾"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [
+    "從第 3 站到梵谷美術館需要約 6 分鐘，最早 12:21 才能抵達，但行程排 12:20 開始"
+  ],
+  "revisions": 0,
+  "llm_calls": 1,
+  "status": "unresolved"
+}

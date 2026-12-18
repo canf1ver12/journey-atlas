@@ -1,0 +1,110 @@
+{
+  "id": "2027-02-23-stockholm",
+  "title": "老城和瓦薩號",
+  "city": "Stockholm",
+  "city_en": "STOCKHOLM",
+  "date": "2027-02-23",
+  "weekday": "星期二",
+  "season": "winter",
+  "theme_color": "#2c4a6e",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "大廣場",
+    "lat": 59.325,
+    "lng": 18.0707
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:40"
+    },
+    {
+      "kind": "place",
+      "id": "storkyrkan",
+      "name": "斯德哥爾摩主教座堂",
+      "name_en": "Stockholm Cathedral",
+      "start": "09:00",
+      "end": "09:30",
+      "icon": "church",
+      "price": 80,
+      "lat": 59.3257,
+      "lng": 18.0705,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Storkyrkan%2C%20Stockholm",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "vasa_museum",
+      "name": "瓦薩號沉船博物館",
+      "name_en": "Vasa Museum",
+      "start": "10:00",
+      "end": "11:30",
+      "icon": "museum",
+      "price": 230,
+      "lat": 59.328,
+      "lng": 18.0915,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Vasamuseet%2C%20Stockholm",
+      "ticket_url": "https://www.vasamuseet.se/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:30",
+      "end": "12:15"
+    },
+    {
+      "kind": "place",
+      "id": "moderna_museet",
+      "name": "當代美術館",
+      "name_en": "Moderna Museet",
+      "start": "12:23",
+      "end": "13:53",
+      "icon": "frame",
+      "price": 0,
+      "lat": 59.326,
+      "lng": 18.0848,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Moderna%20Museet%2C%20Stockholm",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "stockholm_royal_palace",
+      "name": "斯德哥爾摩王宮",
+      "name_en": "Royal Palace",
+      "start": "14:06",
+      "end": "15:36",
+      "icon": "palace",
+      "price": 200,
+      "lat": 59.3268,
+      "lng": 18.0717,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Kungliga%20slottet%2C%20Stockholm",
+      "ticket_url": "https://www.kungligaslotten.se/english",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-02-23-stockholm.html"
+}

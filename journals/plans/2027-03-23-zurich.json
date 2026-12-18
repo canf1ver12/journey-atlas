@@ -1,0 +1,77 @@
+{
+  "id": "2027-03-23-zurich",
+  "title": "湖邊和美術館",
+  "request": {
+    "date": "2027-03-23",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "art",
+      "nature"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "kunsthaus_zurich"
+    ],
+    "avoid": [],
+    "budget": 340,
+    "breakfast_budget": 15,
+    "lunch_budget": 28,
+    "dinner_budget": 45,
+    "accommodation": 180,
+    "city": "zurich",
+    "start_location": "lindenhof"
+  },
+  "itinerary": {
+    "date": "2027-03-23",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "lindenhof",
+        "start": "08:00",
+        "end": "08:20"
+      },
+      {
+        "type": "place",
+        "place_id": "lake_zurich_promenade",
+        "start": "08:40",
+        "end": "09:20"
+      },
+      {
+        "type": "place",
+        "place_id": "kunsthaus_zurich",
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:00",
+        "end": "12:45"
+      },
+      {
+        "type": "place",
+        "place_id": "fraumunster",
+        "start": "13:00",
+        "end": "13:30"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "先到林登霍夫丘俯瞰老城，再沿湖畔步道散步，自然景色開場",
+      "美術館開館即入場，避開人潮，把最久的時間留給藝術重點",
+      "午餐緊接美術館之後，步行即可到聖母大教堂，不浪費移動時間",
+      "晚餐留到傍晚，節奏輕鬆，不趕時間"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

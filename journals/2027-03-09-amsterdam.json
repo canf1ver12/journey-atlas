@@ -1,0 +1,103 @@
+{
+  "id": "2027-03-09-amsterdam",
+  "title": "國家博物館和梵谷",
+  "city": "Amsterdam",
+  "city_en": "AMSTERDAM",
+  "date": "2027-03-09",
+  "weekday": "星期二",
+  "season": "spring",
+  "theme_color": "#c7864a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "水壩廣場",
+    "lat": 52.3731,
+    "lng": 4.8926
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "dam_square",
+      "name": "水壩廣場",
+      "name_en": "Dam Square",
+      "start": "08:00",
+      "end": "08:20",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 52.3731,
+      "lng": 4.8926,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=De%20Dam%2C%20Amsterdam",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "rijksmuseum",
+      "name": "國家博物館",
+      "name_en": "Rijksmuseum",
+      "start": "09:00",
+      "end": "11:30",
+      "icon": "frame",
+      "price": 25,
+      "lat": 52.36,
+      "lng": 4.8852,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Rijksmuseum%2C%20Amsterdam",
+      "ticket_url": "https://www.rijksmuseum.nl/en/tickets",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:30",
+      "end": "12:15"
+    },
+    {
+      "kind": "place",
+      "id": "van_gogh_museum",
+      "name": "梵谷美術館",
+      "name_en": "Van Gogh Museum",
+      "start": "12:20",
+      "end": "14:05",
+      "icon": "frame",
+      "price": 22,
+      "lat": 52.3584,
+      "lng": 4.8811,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Van%20Gogh%20Museum%2C%20Amsterdam",
+      "ticket_url": "https://www.vangoghmuseum.nl/en/tickets",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "vondelpark",
+      "name": "馮德爾公園",
+      "name_en": "Vondelpark",
+      "start": "14:20",
+      "end": "15:05",
+      "icon": "tree",
+      "price": 0,
+      "lat": 52.358,
+      "lng": 4.8686,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Vondelpark%2C%20Amsterdam",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "diary": {},
+  "html": "2027-03-09-amsterdam.html"
+}

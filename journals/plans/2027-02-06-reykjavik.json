@@ -1,0 +1,86 @@
+{
+  "id": "2027-02-06-reykjavik",
+  "title": "冰島教堂和博物館",
+  "request": {
+    "date": "2027-02-06",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "art"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "hallgrimskirkja"
+    ],
+    "avoid": [],
+    "budget": 52000,
+    "breakfast_budget": 2500,
+    "lunch_budget": 4000,
+    "dinner_budget": 7500,
+    "accommodation": 26000,
+    "city": "reykjavik",
+    "start_location": "laekjartorg"
+  },
+  "itinerary": {
+    "date": "2027-02-06",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "sun_voyager",
+        "start": "08:15",
+        "end": "08:35"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "sun_voyager",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "type": "place",
+        "place_id": "hallgrimskirkja",
+        "start": "10:00",
+        "end": "10:45"
+      },
+      {
+        "type": "place",
+        "place_id": "national_museum_iceland",
+        "start": "11:05",
+        "end": "12:35"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "national_museum_iceland",
+        "start": "12:40",
+        "end": "13:25"
+      },
+      {
+        "type": "place",
+        "place_id": "hafnarhus",
+        "start": "13:45",
+        "end": "15:00"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "hafnarhus",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "highlights": [
+      "一早先去太陽航海者，人少又免費，適合拍海岸風景",
+      "教堂一開門就進去，避開之後的人潮",
+      "先逛國家博物館看完歷史脈絡，再去港口館看藝術",
+      "午餐就在博物館附近吃，省去來回走動的時間"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

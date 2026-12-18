@@ -1,0 +1,83 @@
+{
+  "id": "2027-02-16-lisbon",
+  "title": "貝倫區的大航海時代",
+  "request": {
+    "date": "2027-02-16",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "jeronimos_monastery"
+    ],
+    "avoid": [],
+    "budget": 160,
+    "breakfast_budget": 6,
+    "lunch_budget": 14,
+    "dinner_budget": 22,
+    "accommodation": 80,
+    "city": "lisbon",
+    "start_location": "praca_do_comercio"
+  },
+  "itinerary": {
+    "date": "2027-02-16",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "praca_do_comercio",
+        "start": "08:00",
+        "end": "08:20"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:20",
+        "end": "08:50"
+      },
+      {
+        "type": "place",
+        "place_id": "jeronimos_monastery",
+        "start": "09:30",
+        "end": "11:00"
+      },
+      {
+        "type": "place",
+        "place_id": "belem_tower",
+        "start": "11:19",
+        "end": "12:04"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:10",
+        "end": "13:00"
+      },
+      {
+        "type": "place",
+        "place_id": "lisbon_cathedral",
+        "start": "13:40",
+        "end": "14:20"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "先去熱羅尼莫斯修道院，趁開門後人少，參觀更從容",
+      "修道院到貝倫塔步行可達，不需再搭車，動線順暢",
+      "主教座堂開門較晚，安排在午餐後參觀，時間剛好銜接",
+      "早餐在起點附近吃完再出發，不耽誤修道院開門時間"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

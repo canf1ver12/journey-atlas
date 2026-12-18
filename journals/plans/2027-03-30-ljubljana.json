@@ -1,0 +1,83 @@
+{
+  "id": "2027-03-30-ljubljana",
+  "title": "城堡和普雷契尼克",
+  "request": {
+    "date": "2027-03-30",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "architecture",
+      "local_life"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "ljubljana_castle"
+    ],
+    "avoid": [],
+    "budget": 150,
+    "breakfast_budget": 7,
+    "lunch_budget": 13,
+    "dinner_budget": 22,
+    "accommodation": 75,
+    "city": "ljubljana",
+    "start_location": "preseren_square"
+  },
+  "itinerary": {
+    "date": "2027-03-30",
+    "stops": [
+      {
+        "type": "meal",
+        "start": "08:00",
+        "end": "08:30",
+        "meal": "breakfast"
+      },
+      {
+        "type": "place",
+        "place_id": "central_market_ljubljana",
+        "start": "08:35",
+        "end": "09:15"
+      },
+      {
+        "type": "place",
+        "place_id": "ljubljana_castle",
+        "start": "10:00",
+        "end": "11:30"
+      },
+      {
+        "type": "meal",
+        "start": "11:30",
+        "end": "12:15",
+        "meal": "lunch"
+      },
+      {
+        "type": "place",
+        "place_id": "plecnik_house",
+        "start": "12:31",
+        "end": "13:31"
+      },
+      {
+        "type": "place",
+        "place_id": "neboticnik",
+        "start": "17:30",
+        "end": "18:10"
+      },
+      {
+        "type": "meal",
+        "start": "18:10",
+        "end": "19:10",
+        "meal": "dinner"
+      }
+    ],
+    "highlights": [
+      "先逛中央市場，趁早上人潮與在地攤商最熱鬧",
+      "城堡等開門後入場，避免提早到的空等",
+      "普雷契尼克故居排在午餐後，參觀建築細節較從容",
+      "傍晚登上摩天樓咖啡廳俯瞰市區，晚餐就在附近吃"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}
