@@ -129,3 +129,9 @@ def test_plan_id_cannot_leave_the_folder(tmp_path):
     (tmp_path / "plans").mkdir()
     assert load_plan(tmp_path, "../secret") is None
     assert load_plan(tmp_path, None) is None
+
+
+def test_date_options_stay_inside_the_data():
+    from planner.decisions import _open_dates
+    assert _open_dates(PLACES["residenz"], {**BASE_REQUEST, "date": "2027-03-30"}, PLACES) == ["2027-03-31"]
+    assert "2026-12-26" not in _open_dates(PLACES["residenz"], {**BASE_REQUEST, "date": "2026-12-25"}, PLACES)
