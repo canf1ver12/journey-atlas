@@ -1,0 +1,86 @@
+{
+  "id": "2027-03-18-cesky-krumlov",
+  "title": "庫倫洛夫的城堡小鎮",
+  "request": {
+    "date": "2027-03-18",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "art"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "ck_castle_tower"
+    ],
+    "avoid": [],
+    "budget": 3600,
+    "breakfast_budget": 180,
+    "lunch_budget": 280,
+    "dinner_budget": 480,
+    "accommodation": 1700,
+    "city": "cesky_krumlov",
+    "start_location": "namesti_svornosti"
+  },
+  "itinerary": {
+    "date": "2027-03-18",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "namesti_svornosti",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "ck_castle_tower",
+        "start": "09:00",
+        "end": "10:00"
+      },
+      {
+        "type": "place",
+        "place_id": "st_vitus_ck",
+        "start": "10:07",
+        "end": "10:27"
+      },
+      {
+        "type": "place",
+        "place_id": "egon_schiele_centrum",
+        "start": "10:31",
+        "end": "11:46"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "egon_schiele_centrum",
+        "start": "11:46",
+        "end": "12:31"
+      },
+      {
+        "type": "place",
+        "place_id": "fotoatelier_seidel",
+        "start": "12:36",
+        "end": "13:36"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "fotoatelier_seidel",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "先去城堡塔，開館即入場避開午前人潮",
+      "聖維特教堂順路接在城堡後，步行不繞路",
+      "席勒中心與照相館相鄰，藝術參觀連貫好走",
+      "午餐緊接席勒中心，參觀後直接用餐不折返"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "city": "Bled",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "bled_centre",
+      "name": "布萊德鎮中心",
+      "name_en": "Bled Town Centre",
+      "name_local": "Bled center",
+      "lat": 46.3683,
+      "lng": 14.1146,
+      "categories": [
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.bled.si/en/",
+      "verified": false
+    },
+    {
+      "id": "bled_castle",
+      "name": "布萊德城堡",
+      "name_en": "Bled Castle",
+      "name_local": "Blejski grad",
+      "lat": 46.3698,
+      "lng": 14.1004,
+      "categories": [
+        "history",
+        "viewpoint",
+        "museum",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 17,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "18:00"
+        ],
+        "tue": [
+          "08:00",
+          "18:00"
+        ],
+        "wed": [
+          "08:00",
+          "18:00"
+        ],
+        "thu": [
+          "08:00",
+          "18:00"
+        ],
+        "fri": [
+          "08:00",
+          "18:00"
+        ],
+        "sat": [
+          "08:00",
+          "18:00"
+        ],
+        "sun": [
+          "08:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "懸崖上的城堡，看湖心島。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.blejski-grad.si/en/",
+      "verified": false,
+      "ticket_url": "https://www.blejski-grad.si/en/"
+    },
+    {
+      "id": "bled_island",
+      "name": "布萊德湖心島",
+      "name_en": "Bled Island",
+      "name_local": "Blejski otok",
+      "lat": 46.362,
+      "lng": 14.0903,
+      "categories": [
+        "church",
+        "history",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 30,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "16:00"
+        ],
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "09:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "價格含手划船（pletna）來回和島上教堂，敲許願鐘。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.blejskiotok.si/en/",
+      "verified": false
+    },
+    {
+      "id": "lake_bled_walk",
+      "name": "布萊德湖環湖步道",
+      "name_en": "Lake Bled Walk",
+      "name_local": "Sprehajalna pot ob Blejskem jezeru",
+      "lat": 46.364,
+      "lng": 14.095,
+      "categories": [
+        "nature",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "繞湖一圈約 6 公里。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.bled.si/en/",
+      "verified": false
+    },
+    {
+      "id": "ojstrica",
+      "name": "奧斯特里察觀景點",
+      "name_en": "Ojstrica Viewpoint",
+      "name_local": "Ojstrica",
+      "lat": 46.361,
+      "lng": 14.079,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "爬 20 分鐘看湖心島和城堡同框，結冰時很滑。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.bled.si/en/",
+      "verified": false
+    },
+    {
+      "id": "vintgar_gorge",
+      "name": "溫特加峽谷",
+      "name_en": "Vintgar Gorge",
+      "name_local": "Soteska Vintgar",
+      "lat": 46.393,
+      "lng": 14.085,
+      "categories": [
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 120,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": null,
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬季（12 月到 3 月）關閉。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.vintgar.si/en/",
+      "verified": false
+    },
+    {
+      "id": "straza_hill",
+      "name": "斯特拉札山",
+      "name_en": "Straža Hill",
+      "name_local": "Straža",
+      "lat": 46.365,
+      "lng": 14.11,
+      "categories": [
+        "nature",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "小滑雪場，冬天有雪橇滑道。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.bled.si/en/",
+      "verified": false
+    },
+    {
+      "id": "st_martin_bled",
+      "name": "聖馬丁教堂",
+      "name_en": "St. Martin's Church",
+      "name_local": "Cerkev sv. Martina",
+      "lat": 46.368,
+      "lng": 14.108,
+      "categories": [
+        "church",
+        "architecture",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "19:00"
+        ],
+        "tue": [
+          "08:00",
+          "19:00"
+        ],
+        "wed": [
+          "08:00",
+          "19:00"
+        ],
+        "thu": [
+          "08:00",
+          "19:00"
+        ],
+        "fri": [
+          "08:00",
+          "19:00"
+        ],
+        "sat": [
+          "08:00",
+          "19:00"
+        ],
+        "sun": [
+          "08:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.bled.si/en/",
+      "verified": false
+    },
+    {
+      "id": "park_cafe_bled",
+      "name": "公園咖啡廳",
+      "name_en": "Park Café",
+      "name_local": "Park Café",
+      "lat": 46.3667,
+      "lng": 14.1135,
+      "categories": [
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "22:00"
+        ],
+        "tue": [
+          "08:00",
+          "22:00"
+        ],
+        "wed": [
+          "08:00",
+          "22:00"
+        ],
+        "thu": [
+          "08:00",
+          "22:00"
+        ],
+        "fri": [
+          "08:00",
+          "22:00"
+        ],
+        "sat": [
+          "08:00",
+          "22:00"
+        ],
+        "sun": [
+          "08:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "奶油蛋糕（kremšnita）的老店，吃東西算在餐費裡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.sava-hotels-resorts.com/",
+      "verified": false
+    }
+  ]
+}

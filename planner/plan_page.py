@@ -14,8 +14,11 @@ from pathlib import Path
 
 from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
+from planner.swaps import drop_stale_highlights, fit_swap, rain_plan
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.data import city_data, city_info, default_city, list_cities, normalize_request, start_location
+from planner.data import (
+    city_data, city_info, date_problem, date_range, default_city, list_cities, money, normalize_request, start_location,
+    unchecked_holidays)
 from planner.validator import MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
@@ -37,7 +40,7 @@ def _e(text):
 def revalidate(request, saved, places, transport):
     """用目前的規則重新檢查一次行程，補齊畫圖需要的資料"""
     validation = validate(saved["itinerary"], request, places, transport)
-    decisions = build_decisions(request, saved, validation, places)
+    decisions = build_decisions(request, saved, validation, places, transport)
     return {
         "itinerary": saved["itinerary"],
         "validation": validation,
@@ -45,6 +48,7 @@ def revalidate(request, saved, places, transport):
         "decided": saved.get("decided", []),
         "accepted": saved.get("accepted", []),
         "edited": saved.get("edited", False),
+        "swapped": saved.get("swapped", False),
         "unresolved": [m for d in decisions for m in d["messages"]],
         "status": "ok" if not decisions else "unresolved",
         "revisions": saved.get("revisions", 0),
@@ -67,10 +71,22 @@ def decide(site_dir, plan_id, choices, replan):
         return None, error
     accepted = list(dict.fromkeys(record.get("accepted", []) + chosen["accepted"]))
     if chosen["replan"]:
+        problem = date_problem(chosen["request"], chosen["request"]["date"])
+        if problem:
+            return None, problem
         saved = plan_result(replan(chosen["request"], _accepted_rules({"accepted": accepted})))
     else:
         saved = {**record, "conflicts": [], "pref_issues": []}
         saved.pop("unresolved", None)
+        if chosen["swaps"]:
+            itinerary = record["itinerary"]
+            for old, new in chosen["swaps"]:
+                itinerary = itinerary and fit_swap(itinerary, old, new, chosen["request"], places, transport)
+            before = len(current["validation"]["errors"])
+            if itinerary is None or len(validate(itinerary, chosen["request"], places, transport)["errors"]) > before:
+                return None, "這幾個景點一起換之後時間或預算排不下，請改選其他選項"
+            saved["itinerary"] = drop_stale_highlights(itinerary, [places[o]["name"] for o, _ in chosen["swaps"]])
+            saved["swapped"] = True
     saved = {**saved, "accepted": accepted, "decided": record.get("decided", []) + chosen["decided"]}
     save_plan(site_dir, plan_id, chosen["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
@@ -85,11 +101,36 @@ def _note(record, text):
     return list(dict.fromkeys(record.get("decided", []) + [text]))
 
 
+def rain_swap(site_dir, plan_id):
+    """改成雨天行程：室外景點換成排得下的室內景點，不呼叫 Claude，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
+
+    換法由伺服器依存好的行程重新算，不相信網頁送來的內容
+    """
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    places, transport = city_data(record["request"])
+    request = record["request"]
+    rain = rain_plan(record["itinerary"], request, places, transport)
+    if not rain["swaps"]:
+        return None, "沒有可以換成室內的景點"
+    text = "下雨改室內：" + "、".join(f"{places[o]['name']}換成{places[n]['name']}" for o, n in rain["swaps"])
+    if rain["budget"] > request["budget"]:
+        text += f"，預算加到 {money(rain['budget'], request)}"
+        request = {**request, "budget": rain["budget"]}
+    saved = {**record, "itinerary": rain["itinerary"], "swapped": True, "decided": _note(record, text)}
+    save_plan(site_dir, plan_id, request, saved, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
+
+
 def replan_plan(site_dir, plan_id, replan):
     """用同樣的需求請 Claude 重新排同一份行程，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)"""
     record = load_plan(site_dir, plan_id)
     if record is None:
         return None, "找不到這份行程"
+    problem = date_problem(record["request"], record["request"]["date"])
+    if problem:
+        return None, problem
     saved = {**plan_result(replan(record["request"], _accepted_rules(record))),
              "accepted": record.get("accepted", []), "decided": _note(record, "請 Claude 重新排一次")}
     save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
@@ -139,15 +180,18 @@ def edit_plan(site_dir, plan_id, stops):
     saved = {**record, "itinerary": {"date": record["request"]["date"], "stops": clean},
              "conflicts": [], "pref_issues": [], "edited": True, "decided": _note(record, "手動修改行程")}
     saved.pop("unresolved", None)
+    saved.pop("swapped", None)
     save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
 
 def plan_result(result):
     """plan_trip() 的結果裡，行程頁需要存下來的部分"""
+    preference = result.get("preference") or {}
+    issues = preference.get("issues", []) + preference.get("unchecked", [])
     return {
         **{k: result[k] for k in ("itinerary", "conflicts", "unresolved", "revisions", "llm_calls")},
-        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in (result.get("preference") or {}).get("issues", [])],
+        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in issues],
     }
 
 
@@ -165,9 +209,14 @@ def parse_request(form):
         return None, "沒有這個城市的資料"
     places = city_data({"city": city})[0]
     try:
-        date.fromisoformat(str(form.get("date", "")))
+        valid = date.fromisoformat(str(form.get("date", ""))).isoformat() == form["date"]  # 20270112 also parses
     except ValueError:
+        valid = False
+    if not valid:
         return None, "日期格式要是 YYYY-MM-DD"
+    problem = date_problem(city, form["date"])
+    if problem:
+        return None, problem
     for key in ("start_time", "end_time"):
         if not TIME_RE.match(str(form.get(key, ""))):
             return None, "時間格式要是 HH:MM"
@@ -225,12 +274,12 @@ def save_plan(site_dir, plan_id, request, saved, title=None):
         "title": title or default_title(request),
         "request": request,
         **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "pref_issues", "accepted", "decided",
-                                 "edited", "revisions", "llm_calls") if k in saved},
+                                 "edited", "swapped", "revisions", "llm_calls") if k in saved},
         "status": result["status"],
     }
     (plan_dir / f"{plan_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
     (plan_dir / f"{plan_id}.html").write_text(
-        render_html(result, request, places, home="../", journal_href=find_journal(site_dir, record),
+        render_html(result, request, places, transport=transport, home="../", journal_href=find_journal(site_dir, record),
                     plan_id=plan_id), encoding="utf-8")
     return f"plans/{plan_id}.html"
 
@@ -346,6 +395,14 @@ def _city_part(city, req, active):
     return part if active else re.sub(r"<(input|select) ", r"<\1 disabled ", part)
 
 
+def opening_days(cities):
+    """每個城市每個景點哪幾天有開，給表單即時提醒一定要去的景點休館，判斷方式和 find_conflicts 一樣"""
+    return {c["id"]: {p["id"]: {"name": p["name"], "days": [d for d, h in p["hours"].items() if h is not None],
+                                "closed": p.get("closed_dates", [])}
+                      for p in city_data({"city": c["id"]})[0].values()}
+            for c in cities}
+
+
 def render_plan_page(plans, request=None):
     """plans: list_plans() 的結果；request 是表單的預設值，city 決定一開始選哪個城市"""
     req = {**default_request((request or {}).get("city")), **(request or {})}
@@ -361,6 +418,9 @@ def render_plan_page(plans, request=None):
         for c in cities
     )
     defaults = json.dumps({c["id"]: c["default_request"] for c in cities})
+    first_day, last_day = date_range()
+    holidays = json.dumps({c["id"]: unchecked_holidays(c["id"]) for c in cities})
+    open_days = json.dumps(opening_days(cities), ensure_ascii=False).replace("</", "<\\/")
 
     pace = "".join(
         f'<label class="pick"><input type="radio" name="pace" value="{k}"{" checked" if req["pace"] == k else ""}>'
@@ -424,6 +484,10 @@ def render_plan_page(plans, request=None):
           background: var(--paper); border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }}
   .field input[type=number] {{ width: 110px; }}
   .citypart .field {{ max-width: 320px; }}
+  .must .pick.closed span {{ --c: var(--tomato); color: var(--tomato); text-decoration: line-through 2px; }}
+  .must .pick.closed input:checked + span {{ color: #fff; }}
+  .closed-hint {{ margin: 10px 0 0; color: var(--tomato); font-size: 15px; line-height: 1.6; }}
+  .closed-hint[hidden] {{ display: none; }}
   .field input:focus, .field select:focus {{ outline: none; border-color: var(--cobalt); }}
 {PICK_CSS}  .must {{ --c: var(--olive); }} .avoid {{ --c: var(--tomato); }} .pace {{ --c: var(--orange); }}
   .actions {{ display: flex; align-items: center; gap: 16px; margin-top: 8px; }}
@@ -457,7 +521,7 @@ def render_plan_page(plans, request=None):
     <fieldset>
       <legend>日期和時間</legend>
       <div class="row">
-        <label class="field"><span>日期</span><input type="date" name="date" value="{_e(req['date'])}" required></label>
+        <label class="field"><span>日期</span><input type="date" name="date" min="{first_day}" max="{last_day}" value="{_e(req['date'])}" required></label>
         <label class="field"><span>出發</span><input type="time" name="start_time" value="{_e(req['start_time'])}" required></label>
         <label class="field"><span>結束</span><input type="time" name="end_time" value="{_e(req['end_time'])}" required></label>
       </div>
@@ -474,6 +538,7 @@ def render_plan_page(plans, request=None):
       <div class="picks">{pace}</div>
     </fieldset>
     {city_parts}
+    <p class="closed-hint" id="closedHint" role="status" aria-live="polite" hidden></p>
     <div class="actions">
       <button class="chip orange" type="submit" id="submitBtn">排行程</button>
       <span id="status" role="status" aria-live="polite"></span>
@@ -491,6 +556,11 @@ def render_plan_page(plans, request=None):
   const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
   const CITY_DEFAULTS = {defaults};
+  const OPEN_DAYS = {open_days};
+  const UNCHECKED_HOLIDAYS = {holidays};  // closures on these days are not in the data yet
+  const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const DAY_ZH = {{ sun: "星期日", mon: "星期一", tue: "星期二", wed: "星期三", thu: "星期四", fri: "星期五", sat: "星期六" }};
+  const closedHint = document.getElementById("closedHint");
   let city = form.querySelector("input[name=city]:checked").value;
 
   function showCity(c) {{
@@ -508,7 +578,26 @@ def render_plan_page(plans, request=None):
     }}
     city = r.value;
     showCity(city);
+    checkClosed();
   }}));
+
+  // must-visit places closed on the chosen day are crossed out and named before anything is sent to Claude
+  function checkClosed() {{
+    const day = form.elements.date.value, key = day ? DAY_KEYS[new Date(day + "T12:00").getDay()] : null;
+    const names = [];
+    form.querySelectorAll(`.citypart[data-city="${{city}}"] input[name=must_visit]`).forEach(i => {{
+      const p = OPEN_DAYS[city][i.value];
+      const closed = Boolean(key) && (!p.days.includes(key) || p.closed.includes(day));
+      i.closest(".pick").classList.toggle("closed", closed);
+      if (closed && i.checked) names.push(p.name);
+    }});
+    const holiday = UNCHECKED_HOLIDAYS[city].includes(day) ? `還沒整理 ${{day}} 的節日休館資料，請選其他天` : "";
+    form.elements.date.setCustomValidity(holiday);
+    closedHint.textContent = holiday || (names.length ? `${{names.join("、")}}在 ${{day}}（${{DAY_ZH[key]}}）休館` : "");
+    closedHint.hidden = !closedHint.textContent;
+  }}
+  form.addEventListener("change", checkClosed);
+  checkClosed();
 
   function collect() {{
     const fd = new FormData(form);
@@ -527,7 +616,7 @@ def render_plan_page(plans, request=None):
     status.className = "";
     status.textContent = "Claude 排程中……";
     try {{
-      const data = await apiPost("api/plan", collect());
+      const data = await apiPostWatched("api/plan", collect(), status);
       location.href = data.href;
     }} catch (err) {{
       status.className = "error";

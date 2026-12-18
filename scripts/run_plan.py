@@ -15,8 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from planner.agent import plan_trip  # noqa: E402
-from planner.data import city_data, money, normalize_request, to_minutes  # noqa: E402
+from planner.data import city_data, date_problem, money, normalize_request, to_minutes  # noqa: E402
 from planner.render import highlights_of, render_html  # noqa: E402
+from planner.travel import transit_label  # noqa: E402
 from planner.validator import MEAL_RULES  # noqa: E402
 
 STEP_ZH = {"plan": "排出草稿", "check_preference": "偏好檢查", "validate": "程式檢查"}
@@ -37,9 +38,9 @@ def show_step(record):
         for m in record["output"]:
             print(f"    - {m}")
     elif step == "check_preference":
-        issues = [r for r in record["output"].get("results", []) if not r.get("pass")]
+        issues = record["output"]["issues"] + record["output"]["unchecked"]
         verdict = "通過" if not issues else f"{len(issues)} 個問題"
-        print(f"  偏好檢查：{verdict}（{record['meta']['seconds']} 秒）")
+        print(f"  偏好檢查：{verdict}" + (f"（{record['meta']['seconds']} 秒）" if "meta" in record else ""))
         for i in issues:
             print(f"    - [{i['rule']}] {i['message']}")
     else:
@@ -47,9 +48,9 @@ def show_step(record):
         print(f"→ {name}（{record['meta']['seconds']} 秒）")
 
 
-def print_itinerary(result, places, request):
+def print_itinerary(result, places, request, transport):
     legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
-    mode_zh = {"walk": "步行", "transit": "搭車", "none": ""}
+    mode_zh = {"walk": "步行", "transit": transit_label(transport, "搭車"), "none": ""}
     print("\n=== 最後的行程 ===")
     stops = result["itinerary"]["stops"]
     order = sorted(range(len(stops)), key=lambda i: to_minutes(stops[i]["start"]) if ":" in stops[i].get("start", "") else 0)
@@ -78,7 +79,8 @@ def print_itinerary(result, places, request):
     for w in result["validation"]["warnings"]:
         print(f"  提醒：{w['message']}")
 
-    reason = {"passed": "檢查都通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止"}[result["stop_reason"]]
+    reason = {"passed": "檢查都通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止",
+              "llm_error": f"Claude 中途沒有回應，保留目前最好的一版：{result['llm_error']}"}[result["stop_reason"]]
     print(f"\n狀態：{result['status']}（{reason}）｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次｜總共 {result['seconds']} 秒")
 
 
@@ -91,10 +93,13 @@ def main():
     with open(args.request, encoding="utf-8") as f:
         request = normalize_request(json.load(f))
     places, transport = city_data(request)
+    problem = date_problem(request, request["date"])
+    if problem:
+        sys.exit(problem)
 
     print(f"開始排程：{request['date']}，最多修正 {args.max_revisions} 次")
     result = plan_trip(request, places, transport, max_revisions=args.max_revisions, on_step=show_step)
-    print_itinerary(result, places, request)
+    print_itinerary(result, places, request, transport)
 
     out_dir = ROOT / "runs"
     out_dir.mkdir(exist_ok=True)
@@ -102,7 +107,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"request": request, "max_revisions": args.max_revisions, **result}, f, ensure_ascii=False, indent=2)
     html_path = out_path.with_suffix(".html")
-    html_path.write_text(render_html(result, request, places), encoding="utf-8")
+    html_path.write_text(render_html(result, request, places, transport=transport), encoding="utf-8")
     print(f"完整紀錄（含每一步的 Prompt）：{out_path.relative_to(ROOT)}")
     print(f"地圖和時間軸：{html_path.relative_to(ROOT)}（用瀏覽器打開）")
 

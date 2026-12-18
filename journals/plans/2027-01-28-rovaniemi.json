@@ -1,0 +1,83 @@
+{
+  "id": "2027-01-28-rovaniemi",
+  "title": "北極圈上的聖誕老人村",
+  "request": {
+    "date": "2027-01-28",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "nature",
+      "local_life"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "santa_claus_village"
+    ],
+    "avoid": [],
+    "budget": 230,
+    "breakfast_budget": 10,
+    "lunch_budget": 16,
+    "dinner_budget": 30,
+    "accommodation": 120,
+    "city": "rovaniemi",
+    "start_location": "lordi_square"
+  },
+  "itinerary": {
+    "date": "2027-01-28",
+    "stops": [
+      {
+        "type": "meal",
+        "start": "08:00",
+        "end": "08:30",
+        "meal": "breakfast"
+      },
+      {
+        "type": "place",
+        "place_id": "ounasvaara",
+        "start": "08:48",
+        "end": "10:18"
+      },
+      {
+        "type": "place",
+        "place_id": "santa_claus_village",
+        "start": "10:53",
+        "end": "12:53"
+      },
+      {
+        "type": "meal",
+        "start": "12:53",
+        "end": "13:38",
+        "meal": "lunch"
+      },
+      {
+        "type": "place",
+        "place_id": "arktikum",
+        "start": "14:14",
+        "end": "16:14"
+      },
+      {
+        "type": "place",
+        "place_id": "pilke",
+        "start": "16:16",
+        "end": "17:01"
+      },
+      {
+        "type": "meal",
+        "start": "17:30",
+        "end": "18:30",
+        "meal": "dinner"
+      }
+    ],
+    "highlights": [
+      "早上先到烏納斯瓦拉山看景，聖誕老人村開門後再前往",
+      "午餐安排在聖誕老人村，吃完直接搭車前往北極科學中心",
+      "北極科學中心與皮爾克科學館相鄰，可步行連排",
+      "聖誕老人村開門前先看山景，不浪費早上時間"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

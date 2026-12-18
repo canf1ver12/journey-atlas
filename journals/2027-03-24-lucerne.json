@@ -1,0 +1,110 @@
+{
+  "id": "2027-03-24-lucerne",
+  "title": "琉森的木橋和交通博物館",
+  "city": "Luzern",
+  "city_en": "LUCERNE",
+  "date": "2027-03-24",
+  "weekday": "星期三",
+  "season": "spring",
+  "theme_color": "#b86b7a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "卡貝爾木橋",
+    "lat": 47.0517,
+    "lng": 8.3074
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "hofkirche",
+      "name": "聖萊奧德伽爾教堂",
+      "name_en": "Church of St. Leodegar",
+      "start": "08:40",
+      "end": "09:00",
+      "icon": "church",
+      "price": 0,
+      "lat": 47.0548,
+      "lng": 8.3108,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Hofkirche%20St.%20Leodegar%2C%20Luzern",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "lion_monument",
+      "name": "獅子紀念碑",
+      "name_en": "Lion Monument",
+      "start": "09:10",
+      "end": "09:30",
+      "icon": "frame",
+      "price": 0,
+      "lat": 47.0585,
+      "lng": 8.3104,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=L%C3%B6wendenkmal%2C%20Luzern",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "swiss_transport_museum",
+      "name": "瑞士交通博物館",
+      "name_en": "Swiss Museum of Transport",
+      "start": "10:00",
+      "end": "13:00",
+      "icon": "gear",
+      "price": 35,
+      "lat": 47.0525,
+      "lng": 8.3369,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Verkehrshaus%20der%20Schweiz%2C%20Luzern",
+      "ticket_url": "https://www.verkehrshaus.ch/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "13:00",
+      "end": "13:50"
+    },
+    {
+      "kind": "place",
+      "id": "glacier_garden",
+      "name": "冰河公園",
+      "name_en": "Glacier Garden",
+      "start": "14:10",
+      "end": "15:25",
+      "icon": "gear",
+      "price": 22,
+      "lat": 47.0584,
+      "lng": 8.3108,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Gletschergarten%2C%20Luzern",
+      "ticket_url": "https://www.gletschergarten.ch/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "diary": {},
+  "html": "2027-03-24-lucerne.html"
+}

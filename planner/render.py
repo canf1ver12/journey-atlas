@@ -10,9 +10,12 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from planner.data import city_info, money, start_location, ticket_price, to_minutes, weekday_of
+from planner.data import city_data, city_info, money, start_location, ticket_price, to_minutes, weekday_of
 from planner.decisions import CATEGORY_ZH
+from planner.ics import to_ics
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
+from planner.swaps import rain_plan
+from planner.travel import transit_label
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
 
@@ -48,21 +51,54 @@ def highlights_of(itinerary):
         return [h.strip() for h in itinerary["highlights"] if h.strip()]
     text = itinerary.get("summary", "")
     parts = [p.strip(" ，,") for p in re.split(r"[。；;]", text)]
-    return [p for p in parts if p and not re.search(r"花費|預算|歐元|英鎊|€|£", p)]
+    return [p for p in parts if p and not re.search(r"花費|預算|歐元|英鎊|克朗|法郎|€|£|\bkr\b|Kč|CZK|CHF", p)]
+
+
+def _unsure(note):
+    """官網沒確認到的資料標出來，滑鼠移上去看哪裡不確定"""
+    return f'<span class="unsure" title="{_e(note)}" tabindex="0">資料待確認</span>'
 
 
 def _ticket_html(place, request):
+    unsure = "" if place.get("verified", True) else _unsure(place.get("note", ""))
     price = ticket_price(place, request["date"])
     if price == 0:
-        return '<span class="ticket free">免費</span>'
+        return '<span class="ticket free">免費</span>' + unsure
     label = f'門票 {money(price, request)}'
     if place.get("ticket_url"):
         return (f'<span class="ticket">{label}</span>'
-                f'<a href="{_e(place["ticket_url"])}" target="_blank" rel="noopener">購票網站</a>')
-    return f'<span class="ticket">{label}</span><span class="onsite">{_e(place.get("ticket_note", "現場購票"))}</span>'
+                f'<a href="{_e(place["ticket_url"])}" target="_blank" rel="noopener">購票網站</a>{unsure}')
+    return f'<span class="ticket">{label}</span><span class="onsite">{_e(place.get("ticket_note", "現場購票"))}</span>{unsure}'
 
 
-def _timeline(result, places, request):
+def _calendar_link(result, request, places):
+    city = city_info(request)
+    ics = to_ics(result["itinerary"], request, places, lambda p: google_maps_url(p, city))
+    name = f"journey-atlas-{request['date']}-{city['id']}.ics"
+    return (f'<a class="chip pink" download="{_e(name)}" '
+            f'href="data:text/calendar;charset=utf-8,{quote(ics)}">加到行事曆</a>')
+
+
+def _rain_section(result, request, places, transport, plan_id):
+    """下雨的話：室外景點換成哪個室內景點，純程式算，行程裡沒有室外景點就不顯示"""
+    rain = rain_plan(result["itinerary"], request, places, transport)
+    if not rain["swaps"] and all(reason == "就是出發地點" for _, reason in rain["kept"]):
+        return ""
+    slots = {s.get("place_id"): f'{s.get("start")} 到 {s.get("end")}'
+             for s in rain["itinerary"].get("stops", []) if s.get("type") == "place"}
+    rows = [f"<li>{_e(places[old]['name'])} 換成 {_e(places[new]['name'])}（{_e(slots.get(new, ''))}）</li>"
+            for old, new in rain["swaps"]]
+    rows += [f"<li>{_e(places[pid]['name'])}：{_e(reason)}，保留</li>" for pid, reason in rain["kept"]]
+    if rain["budget"] > request["budget"]:
+        rows.append(f"<li>室內門票比較貴，預算要加到 {_e(money(rain['budget'], request))}</li>")
+    button = ""
+    if plan_id and rain["swaps"]:
+        button = ('<div class="go"><button class="chip cobalt" type="button" id="rainBtn">改用雨天行程</button>'
+                  '<span role="status" aria-live="polite"></span></div>')
+    return f'<section class="note rain"><span class="tape">下雨的話</span><ul>{"".join(rows)}</ul>{button}</section>'
+
+
+def _timeline(result, places, request, transport):
     city = city_info(request)
     stops = result["itinerary"].get("stops", [])
     legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
@@ -82,7 +118,8 @@ def _timeline(result, places, request):
         s = stops[i]
         leg = legs.get(i)
         if leg and leg["minutes"]:
-            items.append(f'<li class="leg">{MODE_ZH[leg["mode"]]} {leg["minutes"]} 分鐘</li>')
+            mode = transit_label(transport, MODE_ZH["transit"]) if leg["mode"] == "transit" else MODE_ZH[leg["mode"]]
+            items.append(f'<li class="leg">{mode} {leg["minutes"]} 分鐘</li>')
 
         problem = "".join(f'<p class="problem">{_e(m)}</p>' for m in errors_by_stop.get(i, []))
         time_text = f'{_e(s.get("start"))} – {_e(s.get("end"))}'
@@ -163,7 +200,7 @@ DECIDE_JS = """<script>
     decideMsg.className = "";
     decideMsg.textContent = picked().some(r => r.dataset.replan) ? "Claude 重新排程中……" : "";
     try {
-      await apiPost("../api/decide", { plan_id: decide.dataset.plan, choices });
+      await apiPostWatched("../api/decide", { plan_id: decide.dataset.plan, choices }, decideMsg);
       location.reload();
     } catch (err) {
       decideMsg.className = "error";
@@ -241,7 +278,7 @@ EDIT_JS = """<script>
     msg.className = "";
     msg.textContent = busy;
     try {
-      await apiPost("../api/" + path, body);
+      await apiPostWatched("../api/" + path, body, msg);
       location.reload();
     } catch (err) {
       msg.className = "error";
@@ -268,10 +305,16 @@ EDIT_JS = """<script>
     openEditor(false);
     send("replan", { plan_id: editData.plan }, toolMsg, "Claude 重新排程中……", [editBtn, replanBtn]);
   });
+  const rainBtn = document.getElementById("rainBtn");
+  if (rainBtn) rainBtn.addEventListener("click", () => {
+    if (!confirm("把室外景點換成上面列的室內景點？手帳會一起更新")) return;
+    openEditor(false);
+    send("rain", { plan_id: editData.plan }, rainBtn.nextElementSibling, "換成室內景點中……", [rainBtn, editBtn, replanBtn]);
+  });
 </script>"""
 
 
-def _edit_tools(result, request, places, plan_id):
+def _edit_tools(result, request, places, plan_id, calendar=""):
     """行程頁上的「修改行程」和「重新排」，只在本機 scripts/serve.py 能用"""
     data = {
         "plan": plan_id,
@@ -283,7 +326,7 @@ def _edit_tools(result, request, places, plan_id):
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     tools = ('<div class="tools"><button class="chip cobalt" type="button" id="editBtn">修改行程</button>'
              '<button class="chip orange" type="button" id="replanBtn">重新排</button>'
-             '<span id="toolMsg" role="status" aria-live="polite"></span></div>')
+             f'{calendar}<span id="toolMsg" role="status" aria-live="polite"></span></div>')
     editor = ('<form class="note editor" id="editForm" hidden><span class="tape">修改行程</span>'
               '<div id="editRows"></div><div class="go">'
               '<button class="chip pink" type="button" id="addStop">加一站</button>'
@@ -313,12 +356,19 @@ def _decision_form(decisions, plan_id, places):
             f'<span role="status" aria-live="polite"></span></div></form>')
 
 
-def render_html(result, request, places, home=None, journal_href=None, plan_id=None):
+def render_html(result, request, places, home=None, journal_href=None, plan_id=None, transport=None):
     """home 是首頁所在資料夾的相對路徑（例如 "../"），有給才顯示回到地球、規劃行程的連結
 
     journal_href 是對應的手帳（相對於首頁），有給才顯示回到手帳
     plan_id 是存檔的行程，有給的話「需要你決定」會變成可以選的表單
+    transport 用來檢查雨天備案排不排得下，沒給就讀行程所在城市的資料
     """
+    if transport is None:
+        transport = city_data(request)[1]
+    fares_unsure = "" if transport["fares"].get("verified", True) else _unsure(transport["fares"].get("source", ""))
+    calendar = _calendar_link(result, request, places)
+    tools = _edit_tools(result, request, places, plan_id, calendar) if plan_id else f'<div class="tools">{calendar}</div>'
+    rain = _rain_section(result, request, places, transport, plan_id)
     cost = {k: money(v, request) for k, v in result["validation"]["cost"].items()}
     city_name = city_info(request)["name"]
     day_zh = WEEKDAY_ZH[weekday_of(request["date"])]
@@ -340,7 +390,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
         rows = "".join(f"<li>{_e(w['message'])}</li>" for w in result["validation"]["warnings"])
         warnings = f'<section class="note warn"><span class="tape">小提醒</span><ul>{rows}</ul></section>'
 
-    status_text = ("有需要你決定的地方" if not status_ok else "照你的決定排好" if result.get("accepted")
+    status_text = ("有需要你決定的地方" if not status_ok else "照你的決定排好" if result.get("accepted") or result.get("swapped")
                    else "照你的修改排好" if result.get("edited") else "全部檢查通過")
     raw = result["validation"]["cost"]
     over = raw["total"] > raw["budget"]
@@ -441,6 +491,12 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 {TAPE_CSS}  .conflict {{ --edge: #d98f80; --box: #fbefe9; }}
   .decided {{ --edge: #a9b1d8; }}
   .warn {{ --edge: #e2bb8a; }}
+  .rain {{ --edge: #9fb7cf; --box: #eef3f7; }}
+  .rain .tape {{ --tc: var(--cobalt); }}
+  .rain .go {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0 6px; }}
+  .rain [role=status] {{ font: 14px "Special Elite", monospace; color: var(--muted); }}
+  .rain [role=status].error {{ color: var(--tomato); }}
+  .unsure {{ color: var(--tomato); font-size: 12px; border-bottom: 1.5px dotted var(--tomato); cursor: help; margin-left: 6px; }}
   .conflict .tape {{ --tc: var(--tomato); }}
   .decided .tape {{ --tc: var(--cobalt); }}
 {PICK_CSS}{DECIDE_CSS}{EDIT_CSS}  .warn .tape {{ --tc: var(--orange); }}
@@ -460,13 +516,13 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 <main>
   <div class="mapwrap"><div id="map"></div></div>
   <div class="paper">
-    {_edit_tools(result, request, places, plan_id) if plan_id else ''}
+    {tools}
     <ol class="timeline">
-{_timeline(result, places, request)}
+{_timeline(result, places, request, transport)}
     </ol>
     <div class="stub">
       <span>門票</span><span>{cost['tickets']}</span>
-      <span>交通</span><span>{cost['transport']}</span>
+      <span>交通{fares_unsure}</span><span>{cost['transport']}</span>
       <span>餐費</span><span>{cost['meals']}</span>
       <span>住宿</span><span>{cost['accommodation']}</span>
       <span class="total">總計（預算 {cost['budget']}）</span><span class="total">{cost['total']}</span>
@@ -474,6 +530,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     {highlights}
     {conflicts}
     {warnings}
+    {rain}
   </div>
 </main>
 <footer>地圖資料 © OpenStreetMap contributors</footer>

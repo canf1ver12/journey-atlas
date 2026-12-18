@@ -1,0 +1,575 @@
+{
+  "meta": {
+    "city": "Helsinki",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "senate_square",
+      "name": "議會廣場",
+      "name_en": "Senate Square",
+      "name_local": "Senaatintori",
+      "lat": 60.1695,
+      "lng": 24.9524,
+      "categories": [
+        "architecture",
+        "history",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.myhelsinki.fi/",
+      "verified": false
+    },
+    {
+      "id": "helsinki_cathedral",
+      "name": "赫爾辛基主教座堂",
+      "name_en": "Helsinki Cathedral",
+      "name_local": "Helsingin tuomiokirkko",
+      "lat": 60.1704,
+      "lng": 24.9522,
+      "categories": [
+        "church",
+        "architecture",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "免費參觀，婚禮和禮拜時不開放。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.helsinginseurakunnat.fi/en",
+      "verified": false
+    },
+    {
+      "id": "uspenski_cathedral",
+      "name": "烏斯本斯基大教堂",
+      "name_en": "Uspenski Cathedral",
+      "name_local": "Uspenskin katedraali",
+      "lat": 60.1685,
+      "lng": 24.9595,
+      "categories": [
+        "church",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:30",
+          "16:00"
+        ],
+        "wed": [
+          "09:30",
+          "16:00"
+        ],
+        "thu": [
+          "09:30",
+          "16:00"
+        ],
+        "fri": [
+          "09:30",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "15:00"
+        ],
+        "sun": [
+          "12:00",
+          "15:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "週一休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.hos.fi/en/",
+      "verified": false
+    },
+    {
+      "id": "temppeliaukio_church",
+      "name": "岩石教堂",
+      "name_en": "Temppeliaukio Rock Church",
+      "name_local": "Temppeliaukion kirkko",
+      "lat": 60.173,
+      "lng": 24.9254,
+      "categories": [
+        "church",
+        "architecture",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "12:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "蓋在岩石裡的教堂，有音樂會時會提早關。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.temppeliaukionkirkko.fi/en",
+      "verified": false
+    },
+    {
+      "id": "ateneum",
+      "name": "阿黛濃美術館",
+      "name_en": "Ateneum Art Museum",
+      "name_local": "Ateneum",
+      "lat": 60.1702,
+      "lng": 24.9443,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 22,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "20:00"
+        ],
+        "thu": [
+          "10:00",
+          "20:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "芬蘭國家美術館的經典館，週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://ateneum.fi/en/",
+      "verified": false,
+      "ticket_url": "https://ateneum.fi/en/"
+    },
+    {
+      "id": "kiasma",
+      "name": "奇亞斯瑪當代美術館",
+      "name_en": "Kiasma Museum of Contemporary Art",
+      "name_local": "Kiasma",
+      "lat": 60.172,
+      "lng": 24.937,
+      "categories": [
+        "museum",
+        "art",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://kiasma.fi/en/",
+      "verified": false,
+      "ticket_url": "https://kiasma.fi/en/"
+    },
+    {
+      "id": "oodi_library",
+      "name": "頌歌中央圖書館",
+      "name_en": "Helsinki Central Library Oodi",
+      "name_local": "Oodi",
+      "lat": 60.1738,
+      "lng": 24.9381,
+      "categories": [
+        "architecture",
+        "design",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "22:00"
+        ],
+        "tue": [
+          "08:00",
+          "22:00"
+        ],
+        "wed": [
+          "08:00",
+          "22:00"
+        ],
+        "thu": [
+          "08:00",
+          "22:00"
+        ],
+        "fri": [
+          "08:00",
+          "22:00"
+        ],
+        "sat": [
+          "10:00",
+          "20:00"
+        ],
+        "sun": [
+          "10:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "免費，三樓的閱覽區可以看議會大廈。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://oodihelsinki.fi/en/",
+      "verified": false
+    },
+    {
+      "id": "old_market_hall",
+      "name": "老市場大廳",
+      "name_en": "Old Market Hall",
+      "name_local": "Vanha kauppahalli",
+      "lat": 60.1672,
+      "lng": 24.9536,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "18:00"
+        ],
+        "tue": [
+          "08:00",
+          "18:00"
+        ],
+        "wed": [
+          "08:00",
+          "18:00"
+        ],
+        "thu": [
+          "08:00",
+          "18:00"
+        ],
+        "fri": [
+          "08:00",
+          "18:00"
+        ],
+        "sat": [
+          "08:00",
+          "18:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "週日休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://vanhakauppahalli.fi/en/",
+      "verified": false
+    },
+    {
+      "id": "design_museum_helsinki",
+      "name": "設計博物館",
+      "name_en": "Design Museum Helsinki",
+      "name_local": "Designmuseo",
+      "lat": 60.163,
+      "lng": 24.9467,
+      "categories": [
+        "museum",
+        "design",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "11:00",
+          "20:00"
+        ],
+        "wed": [
+          "11:00",
+          "18:00"
+        ],
+        "thu": [
+          "11:00",
+          "18:00"
+        ],
+        "fri": [
+          "11:00",
+          "18:00"
+        ],
+        "sat": [
+          "11:00",
+          "18:00"
+        ],
+        "sun": [
+          "11:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.designmuseum.fi/en/",
+      "verified": false,
+      "ticket_url": "https://www.designmuseum.fi/en/"
+    },
+    {
+      "id": "suomenlinna",
+      "name": "芬蘭堡",
+      "name_en": "Suomenlinna Sea Fortress",
+      "name_local": "Suomenlinna",
+      "lat": 60.1454,
+      "lng": 24.9881,
+      "categories": [
+        "history",
+        "nature",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 150,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "世界遺產的海上要塞，從市場廣場搭 HSL 渡輪約 15 分鐘，島上博物館另外收費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.suomenlinna.fi/en/",
+      "verified": false
+    },
+    {
+      "id": "sibelius_monument",
+      "name": "西貝流士紀念碑",
+      "name_en": "Sibelius Monument",
+      "name_local": "Sibelius-monumentti",
+      "lat": 60.182,
+      "lng": 24.9133,
+      "categories": [
+        "art",
+        "park",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "在西貝流士公園裡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.myhelsinki.fi/",
+      "verified": false
+    }
+  ]
+}

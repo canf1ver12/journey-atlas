@@ -1,0 +1,587 @@
+{
+  "meta": {
+    "city": "Amsterdam",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "dam_square",
+      "name": "水壩廣場",
+      "name_en": "Dam Square",
+      "name_local": "De Dam",
+      "lat": 52.3731,
+      "lng": 4.8926,
+      "categories": [
+        "landmark",
+        "history",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.iamsterdam.com/en",
+      "verified": false
+    },
+    {
+      "id": "rijksmuseum",
+      "name": "國家博物館",
+      "name_en": "Rijksmuseum",
+      "name_local": "Rijksmuseum",
+      "lat": 52.36,
+      "lng": 4.8852,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 25,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "每天開，建議線上預約時段。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.rijksmuseum.nl/en",
+      "verified": false,
+      "ticket_url": "https://www.rijksmuseum.nl/en/tickets"
+    },
+    {
+      "id": "van_gogh_museum",
+      "name": "梵谷美術館",
+      "name_en": "Van Gogh Museum",
+      "name_local": "Van Gogh Museum",
+      "lat": 52.3584,
+      "lng": 4.8811,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 105,
+      "price": 22,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "只賣線上預約時段票，現場不賣票。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.vangoghmuseum.nl/en",
+      "verified": false,
+      "ticket_url": "https://www.vangoghmuseum.nl/en/tickets"
+    },
+    {
+      "id": "stedelijk",
+      "name": "市立現代美術館",
+      "name_en": "Stedelijk Museum",
+      "name_local": "Stedelijk Museum",
+      "lat": 52.358,
+      "lng": 4.8798,
+      "categories": [
+        "museum",
+        "art",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 22.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.stedelijk.nl/en",
+      "verified": false,
+      "ticket_url": "https://www.stedelijk.nl/en"
+    },
+    {
+      "id": "anne_frank_house",
+      "name": "安妮之家",
+      "name_en": "Anne Frank House",
+      "name_local": "Anne Frank Huis",
+      "lat": 52.3752,
+      "lng": 4.884,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 16,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "19:00"
+        ],
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "只賣線上預約時段票，通常幾週前就賣完。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.annefrank.org/en/",
+      "verified": false,
+      "ticket_url": "https://www.annefrank.org/en/museum/tickets/"
+    },
+    {
+      "id": "royal_palace_amsterdam",
+      "name": "阿姆斯特丹王宮",
+      "name_en": "Royal Palace Amsterdam",
+      "name_local": "Koninklijk Paleis Amsterdam",
+      "lat": 52.3732,
+      "lng": 4.8913,
+      "categories": [
+        "palace",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 12.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "王室活動時會臨時關閉。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.paleisamsterdam.nl/en/",
+      "verified": false,
+      "ticket_url": "https://www.paleisamsterdam.nl/en/"
+    },
+    {
+      "id": "oude_kerk",
+      "name": "舊教堂",
+      "name_en": "Oude Kerk",
+      "name_local": "Oude Kerk",
+      "lat": 52.3741,
+      "lng": 4.898,
+      "categories": [
+        "church",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 12.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "13:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "城裡最古老的建築，常有當代藝術展。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://oudekerk.nl/en/",
+      "verified": false,
+      "ticket_url": "https://oudekerk.nl/en/"
+    },
+    {
+      "id": "nemo_science_museum",
+      "name": "NEMO 科學博物館",
+      "name_en": "NEMO Science Museum",
+      "name_local": "NEMO Science Museum",
+      "lat": 52.3738,
+      "lng": 4.9123,
+      "categories": [
+        "museum",
+        "science",
+        "technology",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 17.5,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:30"
+        ],
+        "wed": [
+          "10:00",
+          "17:30"
+        ],
+        "thu": [
+          "10:00",
+          "17:30"
+        ],
+        "fri": [
+          "10:00",
+          "17:30"
+        ],
+        "sat": [
+          "10:00",
+          "17:30"
+        ],
+        "sun": [
+          "10:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "週一休館（學校假期除外），屋頂廣場免費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.nemosciencemuseum.nl/en/",
+      "verified": false,
+      "ticket_url": "https://www.nemosciencemuseum.nl/en/"
+    },
+    {
+      "id": "vondelpark",
+      "name": "馮德爾公園",
+      "name_en": "Vondelpark",
+      "name_local": "Vondelpark",
+      "lat": 52.358,
+      "lng": 4.8686,
+      "categories": [
+        "park",
+        "nature",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.iamsterdam.com/en",
+      "verified": false
+    },
+    {
+      "id": "albert_cuyp_market",
+      "name": "阿爾伯特蓋普市場",
+      "name_en": "Albert Cuyp Market",
+      "name_local": "Albert Cuypmarkt",
+      "lat": 52.3557,
+      "lng": 4.8946,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "露天市場，週日休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://albertcuyp-markt.amsterdam/",
+      "verified": false
+    },
+    {
+      "id": "a_dam_lookout",
+      "name": "A'DAM 觀景台",
+      "name_en": "A'DAM Lookout",
+      "name_local": "A'DAM Lookout",
+      "lat": 52.3842,
+      "lng": 4.902,
+      "categories": [
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 18.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "22:00"
+        ],
+        "tue": [
+          "10:00",
+          "22:00"
+        ],
+        "wed": [
+          "10:00",
+          "22:00"
+        ],
+        "thu": [
+          "10:00",
+          "22:00"
+        ],
+        "fri": [
+          "10:00",
+          "22:00"
+        ],
+        "sat": [
+          "10:00",
+          "22:00"
+        ],
+        "sun": [
+          "10:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "在 IJ 河對岸，從中央車站後面搭免費渡輪。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.adamlookout.com/",
+      "verified": false,
+      "ticket_url": "https://www.adamlookout.com/"
+    }
+  ]
+}

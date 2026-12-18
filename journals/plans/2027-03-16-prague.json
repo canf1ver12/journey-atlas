@@ -1,0 +1,89 @@
+{
+  "id": "2027-03-16-prague",
+  "title": "城堡和查理大橋",
+  "request": {
+    "date": "2027-03-16",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "prague_castle"
+    ],
+    "avoid": [],
+    "budget": 4200,
+    "breakfast_budget": 200,
+    "lunch_budget": 300,
+    "dinner_budget": 550,
+    "accommodation": 2000,
+    "city": "prague",
+    "start_location": "old_town_square"
+  },
+  "itinerary": {
+    "date": "2027-03-16",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "old_town_square",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "old_town_square",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "old_town_hall_tower",
+        "start": "09:00",
+        "end": "09:50"
+      },
+      {
+        "type": "place",
+        "place_id": "prague_castle",
+        "start": "10:06",
+        "end": "12:36"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "prague_castle",
+        "start": "12:36",
+        "end": "13:21"
+      },
+      {
+        "type": "place",
+        "place_id": "charles_bridge",
+        "start": "13:21",
+        "end": "13:51"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "charles_bridge",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "highlights": [
+      "先逛舊城廣場再上鐘樓，早上人少適合看天文鐘",
+      "城堡排在上午，避開下午人潮也有充裕參觀時間",
+      "午餐就近安排在城堡旁，減少來回奔波",
+      "查理大橋步行可達，晚餐也選在橋邊收尾"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [
+    "從第 2 站到舊市政廳鐘樓與天文鐘需要約 2 分鐘，最早 09:02 才能抵達，但行程排 09:00 開始",
+    "從第 5 站到查理大橋需要約 16 分鐘，最早 13:37 才能抵達，但行程排 13:21 開始"
+  ],
+  "revisions": 0,
+  "llm_calls": 1,
+  "status": "unresolved"
+}

@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "city": "Zurich",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "CHF",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "lindenhof",
+      "name": "林登霍夫丘",
+      "name_en": "Lindenhof",
+      "name_local": "Lindenhof",
+      "lat": 47.373,
+      "lng": 8.5408,
+      "categories": [
+        "viewpoint",
+        "history",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.zuerich.com/en",
+      "verified": false
+    },
+    {
+      "id": "grossmunster",
+      "name": "蘇黎世大教堂",
+      "name_en": "Grossmünster",
+      "name_local": "Grossmünster",
+      "lat": 47.37,
+      "lng": 8.544,
+      "categories": [
+        "church",
+        "history",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "12:30",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "教堂免費，價格是爬雙塔。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.grossmuenster.ch/en",
+      "verified": false
+    },
+    {
+      "id": "fraumunster",
+      "name": "聖母大教堂",
+      "name_en": "Fraumünster",
+      "name_local": "Fraumünster",
+      "lat": 47.3698,
+      "lng": 8.5413,
+      "categories": [
+        "church",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "12:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "夏卡爾設計的彩繪玻璃。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.fraumuenster.ch/en",
+      "verified": false
+    },
+    {
+      "id": "kunsthaus_zurich",
+      "name": "蘇黎世美術館",
+      "name_en": "Kunsthaus Zürich",
+      "name_local": "Kunsthaus Zürich",
+      "lat": 47.3703,
+      "lng": 8.5482,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 24,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "20:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.kunsthaus.ch/en/",
+      "verified": false,
+      "ticket_url": "https://www.kunsthaus.ch/en/"
+    },
+    {
+      "id": "swiss_national_museum",
+      "name": "瑞士國家博物館",
+      "name_en": "Swiss National Museum",
+      "name_local": "Landesmuseum Zürich",
+      "lat": 47.379,
+      "lng": 8.5404,
+      "categories": [
+        "museum",
+        "history",
+        "design",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 13,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "在中央車站旁邊，週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.landesmuseum.ch/en",
+      "verified": false,
+      "ticket_url": "https://www.landesmuseum.ch/en"
+    },
+    {
+      "id": "fifa_museum",
+      "name": "國際足總博物館",
+      "name_en": "FIFA Museum",
+      "name_local": "FIFA Museum",
+      "lat": 47.3638,
+      "lng": 8.5313,
+      "categories": [
+        "museum",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 26,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.fifamuseum.com/en/",
+      "verified": false,
+      "ticket_url": "https://www.fifamuseum.com/en/"
+    },
+    {
+      "id": "lindt_home_of_chocolate",
+      "name": "瑞士蓮巧克力之家",
+      "name_en": "Lindt Home of Chocolate",
+      "name_local": "Lindt Home of Chocolate",
+      "lat": 47.3225,
+      "lng": 8.5508,
+      "categories": [
+        "museum",
+        "food"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "在湖邊的 Kilchberg，建議線上預約。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.lindt-home-of-chocolate.com/",
+      "verified": false,
+      "ticket_url": "https://www.lindt-home-of-chocolate.com/"
+    },
+    {
+      "id": "lake_zurich_promenade",
+      "name": "蘇黎世湖畔步道",
+      "name_en": "Lake Zurich Promenade",
+      "name_local": "Seepromenade Utoquai",
+      "lat": 47.364,
+      "lng": 8.5465,
+      "categories": [
+        "nature",
+        "park",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "天氣好可以看到阿爾卑斯山。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.zuerich.com/en",
+      "verified": false
+    },
+    {
+      "id": "bahnhofstrasse",
+      "name": "班霍夫大街",
+      "name_en": "Bahnhofstrasse",
+      "name_local": "Bahnhofstrasse",
+      "lat": 47.3717,
+      "lng": 8.5389,
+      "categories": [
+        "shopping",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "20:00"
+        ],
+        "tue": [
+          "09:00",
+          "20:00"
+        ],
+        "wed": [
+          "09:00",
+          "20:00"
+        ],
+        "thu": [
+          "09:00",
+          "20:00"
+        ],
+        "fri": [
+          "09:00",
+          "20:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "精品街，商店週日休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.zuerich.com/en",
+      "verified": false
+    },
+    {
+      "id": "niederdorf",
+      "name": "尼德多夫老城區",
+      "name_en": "Niederdorf Old Town",
+      "name_local": "Niederdorf",
+      "lat": 47.3725,
+      "lng": 8.544,
+      "categories": [
+        "history",
+        "local_life",
+        "shopping"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "石板小巷，有很多小店和餐廳。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.zuerich.com/en",
+      "verified": false
+    },
+    {
+      "id": "uetliberg",
+      "name": "玉特利山",
+      "name_en": "Uetliberg",
+      "name_local": "Uetliberg",
+      "lat": 47.3497,
+      "lng": 8.4917,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 120,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "從中央車站搭 S10 約 20 分鐘，山頂觀景塔看整座城市和湖。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.uetliberg.ch/",
+      "verified": false
+    }
+  ]
+}

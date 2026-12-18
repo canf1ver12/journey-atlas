@@ -1,0 +1,647 @@
+{
+  "meta": {
+    "city": "Lisbon",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "praca_do_comercio",
+      "name": "商業廣場",
+      "name_en": "Commerce Square",
+      "name_local": "Praça do Comércio",
+      "lat": 38.7075,
+      "lng": -9.1364,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitlisboa.com/",
+      "verified": false
+    },
+    {
+      "id": "jeronimos_monastery",
+      "name": "熱羅尼莫斯修道院",
+      "name_en": "Jerónimos Monastery",
+      "name_local": "Mosteiro dos Jerónimos",
+      "lat": 38.6979,
+      "lng": -9.2068,
+      "categories": [
+        "church",
+        "history",
+        "architecture",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 18,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:30",
+          "17:30"
+        ],
+        "wed": [
+          "09:30",
+          "17:30"
+        ],
+        "thu": [
+          "09:30",
+          "17:30"
+        ],
+        "fri": [
+          "09:30",
+          "17:30"
+        ],
+        "sat": [
+          "09:30",
+          "17:30"
+        ],
+        "sun": [
+          "09:30",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "note": "10 月到 4 月 9:30 到 17:30，週一休館。教堂免費，價格是迴廊。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.museusemonumentos.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.museusemonumentos.pt/en/"
+    },
+    {
+      "id": "belem_tower",
+      "name": "貝倫塔",
+      "name_en": "Belém Tower",
+      "name_local": "Torre de Belém",
+      "lat": 38.6916,
+      "lng": -9.216,
+      "categories": [
+        "history",
+        "landmark",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:30",
+          "17:30"
+        ],
+        "wed": [
+          "09:30",
+          "17:30"
+        ],
+        "thu": [
+          "09:30",
+          "17:30"
+        ],
+        "fri": [
+          "09:30",
+          "17:30"
+        ],
+        "sat": [
+          "09:30",
+          "17:30"
+        ],
+        "sun": [
+          "09:30",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "note": "週一休館，塔內樓梯很窄，常常要排隊。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.museusemonumentos.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.museusemonumentos.pt/en/"
+    },
+    {
+      "id": "sao_jorge_castle",
+      "name": "聖喬治城堡",
+      "name_en": "São Jorge Castle",
+      "name_local": "Castelo de São Jorge",
+      "lat": 38.7139,
+      "lng": -9.1335,
+      "categories": [
+        "history",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 75,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "note": "11 月到 2 月 9:00 到 18:00。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://castelodesaojorge.pt/en/",
+      "verified": false,
+      "ticket_url": "https://castelodesaojorge.pt/en/"
+    },
+    {
+      "id": "lisbon_cathedral",
+      "name": "里斯本主教座堂",
+      "name_en": "Lisbon Cathedral",
+      "name_local": "Sé de Lisboa",
+      "lat": 38.7099,
+      "lng": -9.1332,
+      "categories": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週日有彌撒不開放參觀。價格含迴廊和寶物室。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.sedelisboa.pt/",
+      "verified": false
+    },
+    {
+      "id": "miradouro_santa_luzia",
+      "name": "聖露西亞觀景台",
+      "name_en": "Santa Luzia Viewpoint",
+      "name_local": "Miradouro de Santa Luzia",
+      "lat": 38.7118,
+      "lng": -9.1302,
+      "categories": [
+        "viewpoint",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "看阿爾法瑪區屋頂和河景。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitlisboa.com/",
+      "verified": false
+    },
+    {
+      "id": "national_tile_museum",
+      "name": "國立瓷磚博物館",
+      "name_en": "National Tile Museum",
+      "name_local": "Museu Nacional do Azulejo",
+      "lat": 38.7247,
+      "lng": -9.1137,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "note": "週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.museusemonumentos.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.museusemonumentos.pt/en/"
+    },
+    {
+      "id": "gulbenkian_museum",
+      "name": "古爾本基安美術館",
+      "name_en": "Calouste Gulbenkian Museum",
+      "name_local": "Museu Calouste Gulbenkian",
+      "lat": 38.7375,
+      "lng": -9.1545,
+      "categories": [
+        "museum",
+        "art",
+        "park"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": null,
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "note": "週二休館，花園免費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://gulbenkian.pt/en/museu/",
+      "verified": false,
+      "ticket_url": "https://gulbenkian.pt/en/museu/"
+    },
+    {
+      "id": "maat",
+      "name": "藝術建築科技博物館",
+      "name_en": "Museum of Art, Architecture and Technology",
+      "name_local": "MAAT",
+      "lat": 38.6957,
+      "lng": -9.1946,
+      "categories": [
+        "museum",
+        "art",
+        "design",
+        "architecture",
+        "technology"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 11,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:00"
+        ],
+        "tue": null,
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "19:00"
+        ],
+        "sat": [
+          "10:00",
+          "19:00"
+        ],
+        "sun": [
+          "10:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週二休館，屋頂步道免費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.maat.pt/en",
+      "verified": false,
+      "ticket_url": "https://www.maat.pt/en"
+    },
+    {
+      "id": "time_out_market",
+      "name": "時代廣場市場",
+      "name_en": "Time Out Market Lisbon",
+      "name_local": "Time Out Market Lisboa",
+      "lat": 38.7069,
+      "lng": -9.1459,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "23:59"
+        ],
+        "tue": [
+          "10:00",
+          "23:59"
+        ],
+        "wed": [
+          "10:00",
+          "23:59"
+        ],
+        "thu": [
+          "10:00",
+          "23:59"
+        ],
+        "fri": [
+          "10:00",
+          "23:59"
+        ],
+        "sat": [
+          "10:00",
+          "23:59"
+        ],
+        "sun": [
+          "10:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "美食街，吃東西算在餐費裡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.timeoutmarket.com/lisboa/en/",
+      "verified": false
+    },
+    {
+      "id": "santa_justa_lift",
+      "name": "聖胡斯塔升降機",
+      "name_en": "Santa Justa Lift",
+      "name_local": "Elevador de Santa Justa",
+      "lat": 38.7121,
+      "lng": -9.1394,
+      "categories": [
+        "viewpoint",
+        "landmark",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 6.1,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "21:00"
+        ],
+        "tue": [
+          "07:00",
+          "21:00"
+        ],
+        "wed": [
+          "07:00",
+          "21:00"
+        ],
+        "thu": [
+          "07:00",
+          "21:00"
+        ],
+        "fri": [
+          "07:00",
+          "21:00"
+        ],
+        "sat": [
+          "07:00",
+          "21:00"
+        ],
+        "sun": [
+          "07:00",
+          "21:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "價格是來回加觀景台，24 小時交通票可以搭。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.carris.pt/en/",
+      "verified": false
+    },
+    {
+      "id": "lx_factory",
+      "name": "LX Factory 文創園區",
+      "name_en": "LX Factory",
+      "name_local": "LX Factory",
+      "lat": 38.7034,
+      "lng": -9.1784,
+      "categories": [
+        "design",
+        "shopping",
+        "local_life",
+        "art"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "20:00"
+        ],
+        "tue": [
+          "10:00",
+          "20:00"
+        ],
+        "wed": [
+          "10:00",
+          "20:00"
+        ],
+        "thu": [
+          "10:00",
+          "20:00"
+        ],
+        "fri": [
+          "10:00",
+          "20:00"
+        ],
+        "sat": [
+          "10:00",
+          "20:00"
+        ],
+        "sun": [
+          "10:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "舊工廠改成的文創園區，店家時間各家不同。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://lxfactory.com/en/",
+      "verified": false
+    }
+  ]
+}

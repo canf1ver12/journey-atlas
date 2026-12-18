@@ -56,6 +56,8 @@ def run_one(scenario, base, places, transport, max_revisions, with_tools=True, d
                            check_preferences=not draft_only, with_tools=with_tools)
     except LLMError as e:
         return {"scenario": scenario["id"], "error": str(e)}
+    if result["stop_reason"] == "llm_error":  # an unfinished loop says nothing about the loop itself
+        return {"scenario": scenario["id"], "error": result["llm_error"]}
 
     steps = result["steps"]
     draft_check = next(s["output"] for s in steps if s["step"] == "validate")

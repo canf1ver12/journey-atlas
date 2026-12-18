@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "city": "Cesky Krumlov",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "CZK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "namesti_svornosti",
+      "name": "協和廣場",
+      "name_en": "Svornosti Square",
+      "name_local": "Náměstí Svornosti",
+      "lat": 48.8106,
+      "lng": 14.315,
+      "categories": [
+        "landmark",
+        "history",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ckrumlov.info/en/",
+      "verified": false
+    },
+    {
+      "id": "ck_castle_tower",
+      "name": "庫倫洛夫城堡塔和博物館",
+      "name_en": "Castle Tower and Museum",
+      "name_local": "Zámecká věž a muzeum",
+      "lat": 48.8125,
+      "lng": 14.315,
+      "categories": [
+        "palace",
+        "history",
+        "viewpoint",
+        "museum"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 180,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "09:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季城堡導覽路線關閉，只開城堡塔和博物館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.zamek-ceskykrumlov.cz/en",
+      "verified": false,
+      "ticket_url": "https://www.zamek-ceskykrumlov.cz/en"
+    },
+    {
+      "id": "cloak_bridge",
+      "name": "斗篷橋",
+      "name_en": "Cloak Bridge",
+      "name_local": "Plášťový most",
+      "lat": 48.8128,
+      "lng": 14.313,
+      "categories": [
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "三層拱橋連接城堡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ckrumlov.info/en/",
+      "verified": false
+    },
+    {
+      "id": "castle_garden_ck",
+      "name": "城堡花園",
+      "name_en": "Castle Garden",
+      "name_local": "Zámecká zahrada",
+      "lat": 48.8135,
+      "lng": 14.308,
+      "categories": [
+        "park",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": null,
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "11 月到 3 月關閉。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.zamek-ceskykrumlov.cz/en",
+      "verified": false
+    },
+    {
+      "id": "st_vitus_ck",
+      "name": "聖維特教堂",
+      "name_en": "St. Vitus Church",
+      "name_local": "Kostel sv. Víta",
+      "lat": 48.8095,
+      "lng": 14.3165,
+      "categories": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ckrumlov.info/en/",
+      "verified": false
+    },
+    {
+      "id": "egon_schiele_centrum",
+      "name": "席勒藝術中心",
+      "name_en": "Egon Schiele Art Centrum",
+      "name_local": "Egon Schiele Art Centrum",
+      "lat": 48.81,
+      "lng": 14.3135,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 220,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.esac.cz/en",
+      "verified": false,
+      "ticket_url": "https://www.esac.cz/en"
+    },
+    {
+      "id": "seminary_garden",
+      "name": "神學院花園",
+      "name_en": "Seminary Garden",
+      "name_local": "Seminární zahrada",
+      "lat": 48.81,
+      "lng": 14.317,
+      "categories": [
+        "viewpoint",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "拍城堡塔的經典角度。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ckrumlov.info/en/",
+      "verified": false
+    },
+    {
+      "id": "regional_museum_ck",
+      "name": "地方博物館",
+      "name_en": "Regional Museum",
+      "name_local": "Regionální muzeum",
+      "lat": 48.8095,
+      "lng": 14.317,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 100,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.muzeumck.cz/",
+      "verified": false
+    },
+    {
+      "id": "fotoatelier_seidel",
+      "name": "賽德爾照相館博物館",
+      "name_en": "Museum Fotoatelier Seidel",
+      "name_local": "Fotoatelier Seidel",
+      "lat": 48.809,
+      "lng": 14.31,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 200,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.seidel.cz/en/",
+      "verified": false,
+      "ticket_url": "https://www.seidel.cz/en/"
+    },
+    {
+      "id": "latran",
+      "name": "拉特蘭街",
+      "name_en": "Latrán Street",
+      "name_local": "Latrán",
+      "lat": 48.8115,
+      "lng": 14.316,
+      "categories": [
+        "local_life",
+        "shopping",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "城堡下的老街。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ckrumlov.info/en/",
+      "verified": false
+    },
+    {
+      "id": "krizova_hora",
+      "name": "十字架山",
+      "name_en": "Cross Hill",
+      "name_local": "Křížová hora",
+      "lat": 48.8085,
+      "lng": 14.324,
+      "categories": [
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "看整個小鎮和城堡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ckrumlov.info/en/",
+      "verified": false
+    }
+  ]
+}

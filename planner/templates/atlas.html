@@ -276,6 +276,7 @@ function closeDrawer() { drawer.classList.remove("open"); }
 document.getElementById("globeBtn").onclick = () => {
   highlight(null);
   closeDrawer();
+  showAll();   // a timeline pick hides later trips; back on the globe every flag returns
   map.flyTo({ center, zoom: GLOBE_ZOOM, pitch: 0, bearing: 0, duration: 2200 });
 };
 
@@ -483,8 +484,14 @@ if (trips.length) {
     if (map.getSource("routes")) map.getSource("routes").setData(routesGeoJSON());
     drawMarkers();
   };
+  var showAll = () => {
+    if (upto === trips.length - 1 && !fill.style.width) return;
+    setUpto(trips.length - 1);
+    fill.style.width = "";
+  };
 } else {
   var setUpto = () => drawMarkers();
+  var showAll = () => {};
 }
 </script>
 </body>

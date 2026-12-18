@@ -1,0 +1,510 @@
+{
+  "meta": {
+    "city": "Akureyri",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "ISK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "radhustorg",
+      "name": "市政廳廣場",
+      "name_en": "Ráðhústorg Square",
+      "name_local": "Ráðhústorg",
+      "lat": 65.6826,
+      "lng": -18.09,
+      "categories": [
+        "local_life",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "小鎮中心，紅綠燈是愛心形狀。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitakureyri.is/en",
+      "verified": false
+    },
+    {
+      "id": "akureyrarkirkja",
+      "name": "阿克雷里教堂",
+      "name_en": "Akureyri Church",
+      "name_local": "Akureyrarkirkja",
+      "lat": 65.6797,
+      "lng": -18.0911,
+      "categories": [
+        "church",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:00"
+        ],
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": null,
+        "sun": [
+          "10:00",
+          "13:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "跟雷克雅維克的哈爾格林姆教堂同一位建築師。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.akureyrarkirkja.is/",
+      "verified": false
+    },
+    {
+      "id": "lystigardurinn",
+      "name": "阿克雷里植物園",
+      "name_en": "Akureyri Botanical Garden",
+      "name_local": "Lystigarðurinn",
+      "lat": 65.678,
+      "lng": -18.0925,
+      "categories": [
+        "park",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天花都在雪下，雪景很漂亮。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.lystigardur.akureyri.is/",
+      "verified": false
+    },
+    {
+      "id": "akureyri_art_museum",
+      "name": "阿克雷里美術館",
+      "name_en": "Akureyri Art Museum",
+      "name_local": "Listasafnið á Akureyri",
+      "lat": 65.6801,
+      "lng": -18.0895,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 2200,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "12:00",
+          "17:00"
+        ],
+        "tue": [
+          "12:00",
+          "17:00"
+        ],
+        "wed": [
+          "12:00",
+          "17:00"
+        ],
+        "thu": [
+          "12:00",
+          "17:00"
+        ],
+        "fri": [
+          "12:00",
+          "17:00"
+        ],
+        "sat": [
+          "12:00",
+          "17:00"
+        ],
+        "sun": [
+          "12:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.listak.is/en",
+      "verified": false,
+      "ticket_url": "https://www.listak.is/en"
+    },
+    {
+      "id": "hof_akureyri",
+      "name": "霍夫文化中心",
+      "name_en": "Hof Cultural Centre",
+      "name_local": "Menningarhúsið Hof",
+      "lat": 65.6845,
+      "lng": -18.087,
+      "categories": [
+        "architecture",
+        "design",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "22:00"
+        ],
+        "tue": [
+          "09:00",
+          "22:00"
+        ],
+        "wed": [
+          "09:00",
+          "22:00"
+        ],
+        "thu": [
+          "09:00",
+          "22:00"
+        ],
+        "fri": [
+          "09:00",
+          "22:00"
+        ],
+        "sat": [
+          "09:00",
+          "22:00"
+        ],
+        "sun": [
+          "09:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "海邊的玄武岩外牆音樂廳，大廳免費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.mak.is/en",
+      "verified": false
+    },
+    {
+      "id": "akureyri_museum",
+      "name": "阿克雷里博物館",
+      "name_en": "Akureyri Museum",
+      "name_local": "Minjasafnið á Akureyri",
+      "lat": 65.6703,
+      "lng": -18.088,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 2400,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "13:00",
+          "16:00"
+        ],
+        "tue": [
+          "13:00",
+          "16:00"
+        ],
+        "wed": [
+          "13:00",
+          "16:00"
+        ],
+        "thu": [
+          "13:00",
+          "16:00"
+        ],
+        "fri": [
+          "13:00",
+          "16:00"
+        ],
+        "sat": [
+          "13:00",
+          "16:00"
+        ],
+        "sun": [
+          "13:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季開放時間短。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.minjasafn.is/en",
+      "verified": false,
+      "ticket_url": "https://www.minjasafn.is/en"
+    },
+    {
+      "id": "forest_lagoon",
+      "name": "森林溫泉",
+      "name_en": "Forest Lagoon",
+      "name_local": "Skógarböðin",
+      "lat": 65.668,
+      "lng": -18.053,
+      "categories": [
+        "nature",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 7990,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "12:00",
+          "22:00"
+        ],
+        "tue": [
+          "12:00",
+          "22:00"
+        ],
+        "wed": [
+          "12:00",
+          "22:00"
+        ],
+        "thu": [
+          "12:00",
+          "22:00"
+        ],
+        "fri": [
+          "12:00",
+          "22:00"
+        ],
+        "sat": [
+          "12:00",
+          "22:00"
+        ],
+        "sun": [
+          "12:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "在峽灣對面的森林裡，看得到小鎮。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.forestlagoon.is/",
+      "verified": false,
+      "ticket_url": "https://www.forestlagoon.is/"
+    },
+    {
+      "id": "christmas_garden",
+      "name": "聖誕花園",
+      "name_en": "Christmas Garden",
+      "name_local": "Jólagarðurinn",
+      "lat": 65.6,
+      "lng": -18.083,
+      "categories": [
+        "shopping",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "12:00",
+          "21:00"
+        ],
+        "tue": [
+          "12:00",
+          "21:00"
+        ],
+        "wed": [
+          "12:00",
+          "21:00"
+        ],
+        "thu": [
+          "12:00",
+          "21:00"
+        ],
+        "fri": [
+          "12:00",
+          "21:00"
+        ],
+        "sat": [
+          "12:00",
+          "21:00"
+        ],
+        "sun": [
+          "12:00",
+          "21:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "一整年都在賣聖誕節的東西。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.jolagardurinn.is/",
+      "verified": false
+    },
+    {
+      "id": "aviation_museum",
+      "name": "冰島航空博物館",
+      "name_en": "Icelandic Aviation Museum",
+      "name_local": "Flugsafn Íslands",
+      "lat": 65.66,
+      "lng": -18.077,
+      "categories": [
+        "museum",
+        "technology",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 2000,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": [
+          "13:00",
+          "17:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季只有週六開。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.flugsafn.is/",
+      "verified": false
+    },
+    {
+      "id": "kjarnaskogur",
+      "name": "卡納森林",
+      "name_en": "Kjarnaskógur Forest",
+      "name_local": "Kjarnaskógur",
+      "lat": 65.655,
+      "lng": -18.105,
+      "categories": [
+        "park",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天有越野滑雪道。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitakureyri.is/en",
+      "verified": false
+    }
+  ]
+}

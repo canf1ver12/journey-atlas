@@ -1,0 +1,85 @@
+{
+  "id": "2027-02-11-akureyri",
+  "title": "環島北部：阿克雷里泡森林溫泉",
+  "request": {
+    "date": "2027-02-11",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "nature",
+      "art"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "forest_lagoon"
+    ],
+    "avoid": [],
+    "budget": 48000,
+    "breakfast_budget": 2500,
+    "lunch_budget": 4000,
+    "dinner_budget": 7000,
+    "accommodation": 24000,
+    "city": "akureyri",
+    "start_location": "radhustorg"
+  },
+  "itinerary": {
+    "date": "2027-02-11",
+    "stops": [
+      {
+        "type": "meal",
+        "start": "08:00",
+        "end": "08:30",
+        "meal": "breakfast"
+      },
+      {
+        "type": "place",
+        "place_id": "lystigardurinn",
+        "start": "08:40",
+        "end": "09:20"
+      },
+      {
+        "type": "place",
+        "place_id": "akureyrarkirkja",
+        "start": "10:00",
+        "end": "10:30"
+      },
+      {
+        "type": "meal",
+        "start": "11:30",
+        "end": "12:15",
+        "meal": "lunch"
+      },
+      {
+        "type": "place",
+        "place_id": "akureyri_art_museum",
+        "start": "12:15",
+        "end": "13:15"
+      },
+      {
+        "type": "place",
+        "place_id": "forest_lagoon",
+        "start": "13:34",
+        "end": "15:04"
+      },
+      {
+        "type": "meal",
+        "start": "17:30",
+        "end": "18:30",
+        "meal": "dinner"
+      }
+    ],
+    "highlights": [
+      "先逛植物園，趁早上自然安靜時散步",
+      "教堂依開門時間安排，避免提早抵達空等",
+      "午餐安排在教堂與美術館之間，銜接順暢",
+      "森林溫泉排在下午，兼顧大自然與放鬆"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [
+    "從第 4 站到阿克雷里美術館需要約 2 分鐘，最早 12:17 才能抵達，但行程排 12:15 開始"
+  ],
+  "revisions": 0,
+  "llm_calls": 1,
+  "status": "unresolved"
+}

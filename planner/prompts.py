@@ -3,8 +3,8 @@
 import json
 
 from planner.data import city_info, currency_name, start_location, ticket_price, to_hhmm, to_minutes, weekday_of
-from planner.travel import estimate_leg
-from planner.validator import MEAL_RULES, WEEKDAY_ZH
+from planner.travel import estimate_leg, transit_label
+from planner.validator import LONG_GAP_MIN, MEAL_RULES, WEEKDAY_ZH
 
 # ---------- JSON Schema ----------
 
@@ -41,26 +41,14 @@ ITINERARY_SCHEMA = {
 HIGHLIGHTS_RULE = """highlights 用 2 到 4 點條列，每點一句話、25 個字以內，用繁體中文、台灣用語
 不要重複時間、花費、預算的數字，這些畫面上已經有了，只寫安排的理由，例如為什麼先去哪裡、避開了什麼"""
 
-PREFERENCE_RULES = ["interests", "pace", "must_visit", "avoid"]
-
-# 每條偏好都要回報 pass，ok 由程式依照 4 條結果算出來，不讓 Claude 自己判斷總結
+# interests 要看語意，交給 Claude 判斷；其他 3 條數得出來，由 planner/agent.py 用程式檢查
 PREFERENCE_SCHEMA = {
     "type": "object",
     "properties": {
-        "results": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "rule": {"type": "string", "enum": PREFERENCE_RULES},
-                    "pass": {"type": "boolean"},
-                    "message": {"type": "string"},
-                },
-                "required": ["rule", "pass", "message"],
-            },
-        },
+        "pass": {"type": "boolean"},
+        "message": {"type": "string"},
     },
-    "required": ["results"],
+    "required": ["pass", "message"],
 }
 
 PACE_RULES = {
@@ -68,6 +56,8 @@ PACE_RULES = {
     "normal": "普通：3 到 4 個景點",
     "packed": "緊湊：5 個以上景點",
 }
+# The same rules as numbers (min, max), None means no upper limit
+PACE_RANGE = {"relaxed": (2, 3), "normal": (3, 4), "packed": (5, None)}
 
 # ---------- System prompts ----------
 
@@ -76,10 +66,10 @@ PLANNER_SYSTEM = """你是一日行程規劃助手，城市寫在使用者需求
 你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好
 """ + HIGHLIGHTS_RULE
 
-CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程是否符合使用者的偏好
-你不需要檢查預算、時間、開放時間，那些由程式檢查
-4 條偏好都要各回報一筆結果：符合就把 pass 設成 true，不符合就設成 false
-不符合時，message 用繁體中文具體說明是哪個景點、哪條偏好、建議怎麼改
+CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程裡的景點是否符合使用者的興趣
+你不需要檢查預算、時間、開放時間、景點數量、一定要去和不想去的景點，那些由程式檢查
+符合就把 pass 設成 true，不符合就設成 false
+不符合時，message 用繁體中文具體說明是哪個景點不符合、建議怎麼改
 建議替換的景點只能從「當天有開的景點」裡面選"""
 
 REVISER_SYSTEM = """你是一日行程規劃助手，負責修正一份有問題的行程，城市寫在使用者需求裡
@@ -127,7 +117,7 @@ def _travel_block(request, places, transport):
     ids = list(places)
     if start_id not in ids:
         ids.insert(0, start_id)
-    mode_zh = {"walk": "步行", "transit": "大眾運輸"}
+    mode_zh = {"walk": "步行", "transit": transit_label(transport)}
     lines = []
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
@@ -153,7 +143,11 @@ def _rules_block(request, transport):
 {meals}
 7. 同一個景點只能排一次
 8. 只能用清單裡的 place_id
-交通費：每段「大眾運輸」算一次單程票 {fares['single_ride']:g} {unit}，總額超過一日票 {fares['day_ticket']:g} {unit}時以一日票計算，步行免費"""
+交通費：{fare_rule(fares, unit, transit_label(transport))}
+
+盡量做到（不能因此違反硬性規則或步調的景點數量）：
+- 兩站之間扣掉移動時間，空檔不要超過 {LONG_GAP_MIN} 分鐘，特別是下午最後一個景點到晚餐之間
+- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個"""
 
 
 def _request_block(request, places):
@@ -201,6 +195,14 @@ def _context(request, places, transport, with_tools=True):
 # ---------- 三種 Prompt ----------
 
 
+def fare_rule(fares, unit, label="大眾運輸"):
+    """交通費的算法，沒有一日票的城市就只算單程票；開車的城市每段算油錢和停車（fares.ride_name）"""
+    rule = f"每段「{label}」算一次{fares.get('ride_name', '單程票')} {fares['single_ride']:g} {unit}"
+    if fares.get("day_ticket") is not None:
+        rule += f"，總額超過一日票 {fares['day_ticket']:g} {unit}時以一日票計算"
+    return rule + "，步行免費"
+
+
 def planner_prompt(request, places, transport, with_tools=True):
     return f"""{_context(request, places, transport, with_tools)}
 
@@ -228,11 +230,8 @@ def checker_prompt(request, itinerary, places):
 
 當天有開的景點：{', '.join(open_ids)}
 
-請逐條檢查這 4 條偏好：
-1. interests：景點類別大致符合使用者興趣（不用每個都符合，但多數要符合）
-2. pace：景點數量符合步調（{PACE_RULES.get(request.get('pace', 'normal'))}）
-3. must_visit：一定要去的景點全部都有排
-4. avoid：不想去的景點或類別都沒有出現"""
+請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但多數要符合）
+使用者一定要去的景點不用算進去"""
 
 
 def reviser_prompt(request, itinerary, hard_errors, pref_issues, places, transport, warnings=(), with_tools=True):

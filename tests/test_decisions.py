@@ -115,7 +115,8 @@ def test_replanning_updates_the_same_plan(tmp_path):
 
     def replan(request, rules):
         seen.append((request["pace"], rules))
-        return plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([VALID_ITINERARY], [PREF_OK]), accepted_rules=rules)
+        relaxed = {**VALID_ITINERARY, "stops": [s for s in VALID_ITINERARY["stops"] if s.get("place_id") != "englischer_garten"]}
+        return plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([relaxed], [PREF_OK]), accepted_rules=rules)
 
     record, error = decide(tmp_path, "p1", {"pref:pace": {"option": "pace-relaxed"}}, replan)
     assert error is None and seen == [("relaxed", [])]
@@ -128,3 +129,9 @@ def test_plan_id_cannot_leave_the_folder(tmp_path):
     (tmp_path / "plans").mkdir()
     assert load_plan(tmp_path, "../secret") is None
     assert load_plan(tmp_path, None) is None
+
+
+def test_date_options_stay_inside_the_data():
+    from planner.decisions import _open_dates
+    assert _open_dates(PLACES["residenz"], {**BASE_REQUEST, "date": "2027-03-30"}, PLACES) == ["2027-03-31"]
+    assert "2026-12-26" not in _open_dates(PLACES["residenz"], {**BASE_REQUEST, "date": "2026-12-25"}, PLACES)

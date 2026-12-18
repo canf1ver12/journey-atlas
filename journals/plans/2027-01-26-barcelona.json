@@ -75,6 +75,12 @@
   "unresolved": [
     "行程共 4 個景點，只有 sagrada_familia（architecture, art）與 santa_maria_del_mar（architecture）符合 architecture、art 興趣，未達多數。la_boqueria（市場、美食）與 parc_ciutadella（自然、公園）與興趣無關。建議把 parc_ciutadella（13:47 到 14:47）換成 museu_picasso（藝術）或 casa_batllo（建築、藝術），兩者當天都有開；若想保留 parc_ciutadella 的時段，也可把 la_boqueria（10:50 到 11:35）換成 casa_batllo"
   ],
+  "pref_issues": [
+    {
+      "rule": "interests",
+      "message": "行程共 4 個景點，只有 sagrada_familia（architecture, art）與 santa_maria_del_mar（architecture）符合 architecture、art 興趣，未達多數。la_boqueria（市場、美食）與 parc_ciutadella（自然、公園）與興趣無關。建議把 parc_ciutadella（13:47 到 14:47）換成 museu_picasso（藝術）或 casa_batllo（建築、藝術），兩者當天都有開；若想保留 parc_ciutadella 的時段，也可把 la_boqueria（10:50 到 11:35）換成 casa_batllo"
+    }
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "unresolved"

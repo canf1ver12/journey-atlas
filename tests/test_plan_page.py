@@ -41,6 +41,32 @@ def test_parse_request_rejects_bad_input():
         assert req is None and err, f
 
 
+def test_parse_request_only_takes_dates_the_data_covers():
+    def ok(city, date):
+        return parse_request({**copy.deepcopy(default_request(city)), "date": date})[1] is None
+
+    assert ok("munich", "2026-12-01") and ok("munich", "2027-03-31")
+    assert not ok("munich", "2026-11-30") and not ok("munich", "2027-04-01")
+    assert not ok("munich", "20270112")
+    assert ok("london", "2026-12-25") and not ok("munich", "2026-12-25")  # only London lists Christmas closures
+    assert ok("munich", "2027-01-01") and not ok("prague", "2027-01-01")
+
+
+def test_plan_page_limits_the_date_field():
+    page = render_plan_page([])
+    assert 'min="2026-12-01" max="2027-03-31"' in page
+    holidays = json.loads(re.search(r"UNCHECKED_HOLIDAYS = (.*?);", page).group(1))
+    assert "2026-12-25" in holidays["prague"] and "2026-12-25" not in holidays["london"]
+
+
+def test_replan_refuses_dates_outside_the_data(tmp_path):
+    from planner.plan_page import replan_plan
+    old = {**BASE_REQUEST, "date": "2027-07-13"}
+    save_plan(tmp_path, "p1", old, {"itinerary": {**copy.deepcopy(VALID_ITINERARY), "date": "2027-07-13"}})
+    record, err = replan_plan(tmp_path, "p1", None)  # Claude is never asked
+    assert record is None and "冬季" in err
+
+
 def test_save_and_list_plans_round_trip(tmp_path):
     saved = {"itinerary": copy.deepcopy(VALID_ITINERARY), "conflicts": [], "revisions": 1, "llm_calls": 3}
     href = save_plan(tmp_path, "2027-01-12-test", BASE_REQUEST, saved, title="測試行程")
@@ -73,6 +99,14 @@ def test_itinerary_page_nav_only_with_home(tmp_path):
 def test_atlas_has_app_buttons():
     page = render_atlas_html([make()])
     assert "進入手帳" in page and "規劃行程" in page and "plan.html" in page
+
+
+def test_back_to_globe_shows_every_trip_again():
+    # a timeline pick hides later trips; the globe button has to bring them back
+    page = render_atlas_html([make()])
+    button = page[page.index('getElementById("globeBtn").onclick'):]
+    assert "showAll();" in button[:button.index("};")]
+    assert "var showAll = () =>" in page
 
 
 def test_journal_links_to_the_plan_with_the_same_stops(tmp_path):

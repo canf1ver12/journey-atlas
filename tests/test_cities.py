@@ -166,3 +166,43 @@ def test_saved_plan_lists_its_city(tmp_path):
     (plan,) = list_plans(tmp_path)
     assert plan["city"] == "倫敦" and plan["ok"]
     assert "倫敦一日行程" in (tmp_path / "plans" / "2027-01-12-london.html").read_text(encoding="utf-8")
+
+
+def test_all_cities_are_listed():
+    assert set(CITY_IDS) == {"munich", "london", "barcelona", "reykjavik", "lisbon", "stockholm", "helsinki",
+                             "amsterdam", "prague", "zurich", "ljubljana", "vik", "myvatn", "akureyri", "porto",
+                             "sintra", "rovaniemi", "lucerne", "bled", "cesky_krumlov"}
+
+
+@pytest.mark.parametrize("city, amount, text", [
+    ("reykjavik", 1400, "1400 kr"), ("stockholm", 43, "43 kr"), ("prague", 300, "300 CZK"), ("zurich", 4.6, "CHF 4.6"),
+])
+def test_money_in_the_new_currencies(city, amount, text):
+    assert money(amount, {"city": city}) == text
+
+
+def test_city_without_day_ticket_pays_every_ride():
+    from planner.prompts import fare_rule
+    from planner.travel import transport_cost
+    transport = city_data({"city": "ljubljana"})[1]
+    assert transport["fares"]["day_ticket"] is None
+    assert transport_cost(10, transport) == 13.0
+    assert "一日票" not in fare_rule(transport["fares"], "歐元")
+    assert "一日票 120" in fare_rule(city_data({"city": "prague"})[1]["fares"], "捷克克朗")
+
+
+def test_drafted_cities_are_marked_unverified():
+    for city in set(CITY_IDS) - {"munich", "london", "barcelona"}:
+        places, transport = city_data({"city": city})
+        assert not any(p["verified"] for p in places.values()) and transport["fares"]["verified"] is False
+
+
+def test_ring_road_towns_drive_instead_of_transit():
+    from planner.prompts import _travel_block, fare_rule
+    from planner.travel import transit_label
+    request = {"city": "vik", "date": "2027-01-19", "start_time": "09:00", "end_time": "21:00"}
+    places, transport = city_data(request)
+    assert transit_label(transport) == "開車"
+    assert fare_rule(transport["fares"], "冰島克朗", "開車").startswith("每段「開車」算一次油錢和停車 800")
+    assert "開車" in _travel_block(request, places, transport) and "大眾運輸" not in _travel_block(request, places, transport)
+    assert transit_label(city_data({"city": "london"})[1]) == "大眾運輸"

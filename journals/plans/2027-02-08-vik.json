@@ -1,0 +1,83 @@
+{
+  "id": "2027-02-08-vik",
+  "title": "環島第一站：南岸黑沙灘",
+  "request": {
+    "date": "2027-02-08",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "nature",
+      "viewpoint"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "reynisfjara"
+    ],
+    "avoid": [],
+    "budget": 48000,
+    "breakfast_budget": 2500,
+    "lunch_budget": 4000,
+    "dinner_budget": 7000,
+    "accommodation": 24000,
+    "city": "vik",
+    "start_location": "vik_church"
+  },
+  "itinerary": {
+    "date": "2027-02-08",
+    "stops": [
+      {
+        "type": "meal",
+        "start": "08:00",
+        "end": "08:30",
+        "meal": "breakfast"
+      },
+      {
+        "type": "place",
+        "place_id": "reynisfjara",
+        "start": "09:00",
+        "end": "10:00"
+      },
+      {
+        "type": "place",
+        "place_id": "dyrholaey",
+        "start": "10:15",
+        "end": "11:15"
+      },
+      {
+        "type": "place",
+        "place_id": "vik_black_beach",
+        "start": "11:30",
+        "end": "12:00"
+      },
+      {
+        "type": "meal",
+        "start": "12:00",
+        "end": "12:50",
+        "meal": "lunch"
+      },
+      {
+        "type": "place",
+        "place_id": "vik_church",
+        "start": "13:00",
+        "end": "13:20"
+      },
+      {
+        "type": "meal",
+        "start": "18:00",
+        "end": "19:00",
+        "meal": "dinner"
+      }
+    ],
+    "highlights": [
+      "一早先去雷尼斯黑沙灘，開門後就到，時間最充裕",
+      "依序接迪霍拉嶼與維克黑沙灘，同方向車程較短",
+      "午餐安排在黑沙灘之後，吃完步行回維克教堂",
+      "維克教堂步行可達，結束行程不用再開車"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

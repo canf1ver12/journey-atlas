@@ -1,0 +1,82 @@
+{
+  "id": "2027-03-24-lucerne",
+  "title": "琉森的木橋和交通博物館",
+  "request": {
+    "date": "2027-03-24",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "technology"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "swiss_transport_museum"
+    ],
+    "avoid": [],
+    "budget": 330,
+    "breakfast_budget": 15,
+    "lunch_budget": 26,
+    "dinner_budget": 42,
+    "accommodation": 170,
+    "city": "lucerne",
+    "start_location": "kapellbrucke"
+  },
+  "itinerary": {
+    "date": "2027-03-24",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "hofkirche",
+        "start": "08:40",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "lion_monument",
+        "start": "09:10",
+        "end": "09:30"
+      },
+      {
+        "type": "place",
+        "place_id": "swiss_transport_museum",
+        "start": "10:00",
+        "end": "13:00"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "13:00",
+        "end": "13:50"
+      },
+      {
+        "type": "place",
+        "place_id": "glacier_garden",
+        "start": "14:10",
+        "end": "15:25"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "先逛歷史教堂與獅子紀念碑，等交通博物館開門再入館",
+      "交通博物館是必去景點，排在開館後完整參觀",
+      "午餐與冰河公園之間留足移動時間，避免趕路"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

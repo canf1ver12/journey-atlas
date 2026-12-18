@@ -1,0 +1,641 @@
+{
+  "meta": {
+    "city": "Porto",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "aliados",
+      "name": "同盟大道",
+      "name_en": "Avenida dos Aliados",
+      "name_local": "Avenida dos Aliados",
+      "lat": 41.1469,
+      "lng": -8.6111,
+      "categories": [
+        "landmark",
+        "architecture",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "市政廳前的大道。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitporto.travel/",
+      "verified": false
+    },
+    {
+      "id": "livraria_lello",
+      "name": "萊羅書店",
+      "name_en": "Livraria Lello",
+      "name_local": "Livraria Lello",
+      "lat": 41.1469,
+      "lng": -8.6149,
+      "categories": [
+        "architecture",
+        "design",
+        "shopping"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "19:00"
+        ],
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "門票可以折抵買書，要排隊。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.livrarialello.pt/",
+      "verified": false,
+      "ticket_url": "https://www.livrarialello.pt/"
+    },
+    {
+      "id": "clerigos_tower",
+      "name": "牧師塔",
+      "name_en": "Clérigos Tower",
+      "name_local": "Torre dos Clérigos",
+      "lat": 41.1457,
+      "lng": -8.614,
+      "categories": [
+        "church",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "19:00"
+        ],
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.torredosclerigos.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.torredosclerigos.pt/en/"
+    },
+    {
+      "id": "sao_bento_station",
+      "name": "聖本篤車站",
+      "name_en": "São Bento Station",
+      "name_local": "Estação de São Bento",
+      "lat": 41.1456,
+      "lng": -8.6105,
+      "categories": [
+        "architecture",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "06:00",
+          "23:00"
+        ],
+        "tue": [
+          "06:00",
+          "23:00"
+        ],
+        "wed": [
+          "06:00",
+          "23:00"
+        ],
+        "thu": [
+          "06:00",
+          "23:00"
+        ],
+        "fri": [
+          "06:00",
+          "23:00"
+        ],
+        "sat": [
+          "06:00",
+          "23:00"
+        ],
+        "sun": [
+          "06:00",
+          "23:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "大廳的藍白瓷磚畫。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitporto.travel/",
+      "verified": false
+    },
+    {
+      "id": "porto_cathedral",
+      "name": "波多主教座堂",
+      "name_en": "Porto Cathedral",
+      "name_local": "Sé do Porto",
+      "lat": 41.1428,
+      "lng": -8.6112,
+      "categories": [
+        "church",
+        "history",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 3,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:30"
+        ],
+        "tue": [
+          "09:00",
+          "17:30"
+        ],
+        "wed": [
+          "09:00",
+          "17:30"
+        ],
+        "thu": [
+          "09:00",
+          "17:30"
+        ],
+        "fri": [
+          "09:00",
+          "17:30"
+        ],
+        "sat": [
+          "09:00",
+          "17:30"
+        ],
+        "sun": [
+          "09:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "教堂免費，價格是迴廊。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitporto.travel/",
+      "verified": false
+    },
+    {
+      "id": "ribeira",
+      "name": "里貝拉河岸",
+      "name_en": "Ribeira",
+      "name_local": "Ribeira",
+      "lat": 41.1405,
+      "lng": -8.613,
+      "categories": [
+        "local_life",
+        "viewpoint",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "杜羅河邊的彩色房子。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitporto.travel/",
+      "verified": false
+    },
+    {
+      "id": "dom_luis_bridge",
+      "name": "路易一世大橋",
+      "name_en": "Dom Luís I Bridge",
+      "name_local": "Ponte Luís I",
+      "lat": 41.1399,
+      "lng": -8.6094,
+      "categories": [
+        "landmark",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "上層走路過橋看河景。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitporto.travel/",
+      "verified": false
+    },
+    {
+      "id": "port_wine_cellar",
+      "name": "波特酒窖",
+      "name_en": "Taylor's Port Cellars",
+      "name_local": "Taylor's Port",
+      "lat": 41.1335,
+      "lng": -8.615,
+      "categories": [
+        "food",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 25,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "在對岸的加亞新城，導覽加品酒。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.taylor.pt/en/visit-taylors/",
+      "verified": false,
+      "ticket_url": "https://www.taylor.pt/en/visit-taylors/"
+    },
+    {
+      "id": "palacio_da_bolsa",
+      "name": "證券交易所宮",
+      "name_en": "Palácio da Bolsa",
+      "name_local": "Palácio da Bolsa",
+      "lat": 41.1413,
+      "lng": -8.6157,
+      "categories": [
+        "palace",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 12,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:30"
+        ],
+        "tue": [
+          "09:00",
+          "17:30"
+        ],
+        "wed": [
+          "09:00",
+          "17:30"
+        ],
+        "thu": [
+          "09:00",
+          "17:30"
+        ],
+        "fri": [
+          "09:00",
+          "17:30"
+        ],
+        "sat": [
+          "09:00",
+          "17:30"
+        ],
+        "sun": [
+          "09:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "只能跟導覽參觀。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.palaciodabolsa.com/en/",
+      "verified": false,
+      "ticket_url": "https://www.palaciodabolsa.com/en/"
+    },
+    {
+      "id": "serralves",
+      "name": "塞拉維斯當代美術館",
+      "name_en": "Serralves Museum",
+      "name_local": "Fundação de Serralves",
+      "lat": 41.1597,
+      "lng": -8.6598,
+      "categories": [
+        "museum",
+        "art",
+        "park",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 25,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "價格含美術館和公園。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.serralves.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.serralves.pt/en/"
+    },
+    {
+      "id": "mercado_bolhao",
+      "name": "波良市場",
+      "name_en": "Bolhão Market",
+      "name_local": "Mercado do Bolhão",
+      "lat": 41.1491,
+      "lng": -8.6064,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "20:00"
+        ],
+        "tue": [
+          "08:00",
+          "20:00"
+        ],
+        "wed": [
+          "08:00",
+          "20:00"
+        ],
+        "thu": [
+          "08:00",
+          "20:00"
+        ],
+        "fri": [
+          "08:00",
+          "20:00"
+        ],
+        "sat": [
+          "08:00",
+          "20:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "週日休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://mercadobolhao.pt/",
+      "verified": false
+    },
+    {
+      "id": "igreja_do_carmo",
+      "name": "加爾默羅教堂",
+      "name_en": "Carmo Church",
+      "name_local": "Igreja do Carmo",
+      "lat": 41.1471,
+      "lng": -8.6166,
+      "categories": [
+        "church",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "側牆的藍白瓷磚畫，價格含旁邊的隱藏小屋。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitporto.travel/",
+      "verified": false
+    }
+  ]
+}

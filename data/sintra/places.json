@@ -1,0 +1,484 @@
+{
+  "meta": {
+    "city": "Sintra",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "sintra_village",
+      "name": "辛特拉舊城",
+      "name_en": "Sintra Historic Centre",
+      "name_local": "Sintra Vila",
+      "lat": 38.798,
+      "lng": -9.388,
+      "categories": [
+        "history",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "從里斯本搭火車約 40 分鐘。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parquesdesintra.pt/en/",
+      "verified": false
+    },
+    {
+      "id": "pena_palace",
+      "name": "佩納宮",
+      "name_en": "Pena Palace",
+      "name_local": "Palácio da Pena",
+      "lat": 38.7876,
+      "lng": -9.3906,
+      "categories": [
+        "palace",
+        "architecture",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:00"
+        ],
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "18:00"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "價格含宮殿和公園，要預約入宮時段。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parquesdesintra.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.parquesdesintra.pt/en/"
+    },
+    {
+      "id": "moorish_castle",
+      "name": "摩爾人城堡",
+      "name_en": "Moorish Castle",
+      "name_local": "Castelo dos Mouros",
+      "lat": 38.7925,
+      "lng": -9.3891,
+      "categories": [
+        "history",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 75,
+      "price": 13,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:00"
+        ],
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "18:00"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "城牆步道很陡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parquesdesintra.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.parquesdesintra.pt/en/"
+    },
+    {
+      "id": "quinta_da_regaleira",
+      "name": "雷加萊拉莊園",
+      "name_en": "Quinta da Regaleira",
+      "name_local": "Quinta da Regaleira",
+      "lat": 38.7963,
+      "lng": -9.3961,
+      "categories": [
+        "palace",
+        "park",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:30"
+        ],
+        "tue": [
+          "10:00",
+          "17:30"
+        ],
+        "wed": [
+          "10:00",
+          "17:30"
+        ],
+        "thu": [
+          "10:00",
+          "17:30"
+        ],
+        "fri": [
+          "10:00",
+          "17:30"
+        ],
+        "sat": [
+          "10:00",
+          "17:30"
+        ],
+        "sun": [
+          "10:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "螺旋井和地下隧道。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.regaleira.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.regaleira.pt/en/"
+    },
+    {
+      "id": "sintra_national_palace",
+      "name": "辛特拉國家宮",
+      "name_en": "National Palace of Sintra",
+      "name_local": "Palácio Nacional de Sintra",
+      "lat": 38.7976,
+      "lng": -9.3907,
+      "categories": [
+        "palace",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 13,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:00"
+        ],
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "18:00"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "兩根白色大煙囪是廚房。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parquesdesintra.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.parquesdesintra.pt/en/"
+    },
+    {
+      "id": "monserrate_palace",
+      "name": "蒙塞拉特宮",
+      "name_en": "Monserrate Palace",
+      "name_local": "Palácio de Monserrate",
+      "lat": 38.7943,
+      "lng": -9.4215,
+      "categories": [
+        "palace",
+        "park",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:00"
+        ],
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "18:00"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parquesdesintra.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.parquesdesintra.pt/en/"
+    },
+    {
+      "id": "capuchos_convent",
+      "name": "卡普喬斯修道院",
+      "name_en": "Capuchos Convent",
+      "name_local": "Convento dos Capuchos",
+      "lat": 38.784,
+      "lng": -9.431,
+      "categories": [
+        "history",
+        "church",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "18:00"
+        ],
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "18:00"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "用軟木裝飾的小修道院。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parquesdesintra.pt/en/",
+      "verified": false,
+      "ticket_url": "https://www.parquesdesintra.pt/en/"
+    },
+    {
+      "id": "cabo_da_roca",
+      "name": "羅卡角",
+      "name_en": "Cabo da Roca",
+      "name_local": "Cabo da Roca",
+      "lat": 38.7804,
+      "lng": -9.4989,
+      "categories": [
+        "nature",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "歐洲大陸最西端。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitportugal.com/",
+      "verified": false
+    },
+    {
+      "id": "piriquita",
+      "name": "皮里奎塔甜點店",
+      "name_en": "Piriquita Pastry Shop",
+      "name_local": "Piriquita",
+      "lat": 38.798,
+      "lng": -9.3895,
+      "categories": [
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:30",
+          "20:00"
+        ],
+        "tue": [
+          "08:30",
+          "20:00"
+        ],
+        "wed": null,
+        "thu": [
+          "08:30",
+          "20:00"
+        ],
+        "fri": [
+          "08:30",
+          "20:00"
+        ],
+        "sat": [
+          "08:30",
+          "20:00"
+        ],
+        "sun": [
+          "08:30",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "辛特拉枕頭酥（travesseiro），吃東西算在餐費裡，週三休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.piriquita.pt/",
+      "verified": false
+    }
+  ]
+}

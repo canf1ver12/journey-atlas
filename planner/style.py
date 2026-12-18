@@ -64,4 +64,24 @@ API_JS = """async function apiPost(url, body) {
   if (!res.ok) throw new Error(data.error || "沒有存成功");
   return data;
 }
+// same as apiPost, and while waiting shows what the local server is doing (GET api/progress) and the seconds so far
+async function apiPostWatched(url, body, msg) {
+  const started = Date.now(), progressUrl = url.replace(/api\\/[a-z]+$/, "api/progress");
+  let text = msg.textContent, alive = true;
+  const tick = async () => {
+    try {
+      const d = await (await fetch(progressUrl)).json();
+      if (d.busy && d.text) text = d.text;
+    } catch (_) {}
+    if (!alive) return;
+    msg.textContent = `${text}（${Math.round((Date.now() - started) / 1000)} 秒）`;
+    setTimeout(tick, 1000);
+  };
+  if (location.protocol !== "file:") setTimeout(tick, 600);
+  try {
+    return await apiPost(url, body);
+  } finally {
+    alive = false;
+  }
+}
 """

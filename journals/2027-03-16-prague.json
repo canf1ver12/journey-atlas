@@ -1,0 +1,110 @@
+{
+  "id": "2027-03-16-prague",
+  "title": "城堡和查理大橋",
+  "city": "Praha",
+  "city_en": "PRAGUE",
+  "date": "2027-03-16",
+  "weekday": "星期二",
+  "season": "spring",
+  "theme_color": "#b86b7a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "舊城廣場",
+    "lat": 50.0875,
+    "lng": 14.4213
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "old_town_square",
+      "name": "舊城廣場",
+      "name_en": "Old Town Square",
+      "start": "08:00",
+      "end": "08:30",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 50.0875,
+      "lng": 14.4213,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:30",
+      "end": "09:00"
+    },
+    {
+      "kind": "place",
+      "id": "old_town_hall_tower",
+      "name": "舊市政廳鐘樓與天文鐘",
+      "name_en": "Old Town Hall and Astronomical Clock",
+      "start": "09:00",
+      "end": "09:50",
+      "icon": "tower",
+      "price": 300,
+      "lat": 50.087,
+      "lng": 14.4208,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A1%20radnice%2C%20Praha",
+      "ticket_url": "https://www.prague.eu/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "prague_castle",
+      "name": "布拉格城堡",
+      "name_en": "Prague Castle",
+      "start": "10:06",
+      "end": "12:36",
+      "icon": "church",
+      "price": 450,
+      "lat": 50.0909,
+      "lng": 14.4005,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Pra%C5%BEsk%C3%BD%20hrad%2C%20Praha",
+      "ticket_url": "https://www.hrad.cz/en/prague-castle-for-visitors",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:36",
+      "end": "13:21"
+    },
+    {
+      "kind": "place",
+      "id": "charles_bridge",
+      "name": "查理大橋",
+      "name_en": "Charles Bridge",
+      "start": "13:21",
+      "end": "13:51",
+      "icon": "tower",
+      "price": 0,
+      "lat": 50.0865,
+      "lng": 14.4114,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Karl%C5%AFv%20most%2C%20Praha",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-03-16-prague.html"
+}

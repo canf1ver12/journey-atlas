@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "city": "Ljubljana",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "preseren_square",
+      "name": "普雷舍倫廣場",
+      "name_en": "Prešeren Square",
+      "name_local": "Prešernov trg",
+      "lat": 46.0514,
+      "lng": 14.506,
+      "categories": [
+        "landmark",
+        "local_life",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    },
+    {
+      "id": "triple_bridge",
+      "name": "三重橋",
+      "name_en": "Triple Bridge",
+      "name_local": "Tromostovje",
+      "lat": 46.051,
+      "lng": 14.5064,
+      "categories": [
+        "architecture",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "建築師普雷契尼克的作品。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    },
+    {
+      "id": "ljubljana_castle",
+      "name": "盧比安納城堡",
+      "name_en": "Ljubljana Castle",
+      "name_local": "Ljubljanski grad",
+      "lat": 46.049,
+      "lng": 14.5085,
+      "categories": [
+        "history",
+        "viewpoint",
+        "landmark",
+        "museum"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 16,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "20:00"
+        ],
+        "tue": [
+          "10:00",
+          "20:00"
+        ],
+        "wed": [
+          "10:00",
+          "20:00"
+        ],
+        "thu": [
+          "10:00",
+          "20:00"
+        ],
+        "fri": [
+          "10:00",
+          "20:00"
+        ],
+        "sat": [
+          "10:00",
+          "20:00"
+        ],
+        "sun": [
+          "10:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "價格含上山纜車和城堡展覽，也可以走路上山。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ljubljanskigrad.si/en/",
+      "verified": false,
+      "ticket_url": "https://www.ljubljanskigrad.si/en/"
+    },
+    {
+      "id": "central_market_ljubljana",
+      "name": "中央市場",
+      "name_en": "Central Market",
+      "name_local": "Osrednja tržnica",
+      "lat": 46.0513,
+      "lng": 14.5094,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "16:00"
+        ],
+        "tue": [
+          "07:00",
+          "16:00"
+        ],
+        "wed": [
+          "07:00",
+          "16:00"
+        ],
+        "thu": [
+          "07:00",
+          "16:00"
+        ],
+        "fri": [
+          "07:00",
+          "16:00"
+        ],
+        "sat": [
+          "07:00",
+          "14:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "露天市場和普雷契尼克設計的拱廊，週日休息。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    },
+    {
+      "id": "dragon_bridge",
+      "name": "龍橋",
+      "name_en": "Dragon Bridge",
+      "name_local": "Zmajski most",
+      "lat": 46.0523,
+      "lng": 14.5104,
+      "categories": [
+        "landmark",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    },
+    {
+      "id": "st_nicholas_cathedral",
+      "name": "聖尼古拉主教座堂",
+      "name_en": "Ljubljana Cathedral",
+      "name_local": "Stolnica sv. Nikolaja",
+      "lat": 46.0509,
+      "lng": 14.5081,
+      "categories": [
+        "church",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "中午可能休息，彌撒時不開放參觀。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.lj-stolnica.rkc.si/",
+      "verified": false
+    },
+    {
+      "id": "national_gallery_slovenia",
+      "name": "斯洛維尼亞國家美術館",
+      "name_en": "National Gallery of Slovenia",
+      "name_local": "Narodna galerija",
+      "lat": 46.0534,
+      "lng": 14.501,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "20:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ng-slo.si/en",
+      "verified": false,
+      "ticket_url": "https://www.ng-slo.si/en"
+    },
+    {
+      "id": "city_museum_ljubljana",
+      "name": "盧比安納市立博物館",
+      "name_en": "City Museum of Ljubljana",
+      "name_local": "Mestni muzej Ljubljana",
+      "lat": 46.0471,
+      "lng": 14.5045,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://mgml.si/en/city-museum-of-ljubljana/",
+      "verified": false,
+      "ticket_url": "https://mgml.si/en/city-museum-of-ljubljana/"
+    },
+    {
+      "id": "plecnik_house",
+      "name": "普雷契尼克故居",
+      "name_en": "Plečnik House",
+      "name_local": "Plečnikova hiša",
+      "lat": 46.0448,
+      "lng": 14.499,
+      "categories": [
+        "architecture",
+        "design",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "只能跟導覽參觀，人數有限。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://mgml.si/en/plecnik-house/",
+      "verified": false,
+      "ticket_url": "https://mgml.si/en/plecnik-house/"
+    },
+    {
+      "id": "neboticnik",
+      "name": "摩天樓頂樓咖啡廳",
+      "name_en": "Nebotičnik Skyscraper",
+      "name_local": "Nebotičnik",
+      "lat": 46.0532,
+      "lng": 14.5036,
+      "categories": [
+        "viewpoint",
+        "food",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "23:59"
+        ],
+        "tue": [
+          "09:00",
+          "23:59"
+        ],
+        "wed": [
+          "09:00",
+          "23:59"
+        ],
+        "thu": [
+          "09:00",
+          "23:59"
+        ],
+        "fri": [
+          "09:00",
+          "23:59"
+        ],
+        "sat": [
+          "09:00",
+          "23:59"
+        ],
+        "sun": [
+          "09:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "頂樓露台免費上去，點飲料算在餐費裡。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    },
+    {
+      "id": "tivoli_park",
+      "name": "提沃利公園",
+      "name_en": "Tivoli Park",
+      "name_local": "Park Tivoli",
+      "lat": 46.0549,
+      "lng": 14.4966,
+      "categories": [
+        "park",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    },
+    {
+      "id": "metelkova",
+      "name": "梅特爾科瓦自治區",
+      "name_en": "Metelkova",
+      "name_local": "Metelkova mesto",
+      "lat": 46.0565,
+      "lng": 14.5165,
+      "categories": [
+        "art",
+        "local_life",
+        "design"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "舊軍營改成的塗鴉藝術區。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitljubljana.com/en/",
+      "verified": false
+    }
+  ]
+}
