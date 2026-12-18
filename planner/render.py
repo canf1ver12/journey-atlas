@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 from planner.data import city_data, city_info, money, start_location, ticket_price, to_minutes, weekday_of
 from planner.decisions import CATEGORY_ZH
+from planner.ics import to_ics
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.swaps import rain_plan
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
@@ -61,6 +62,14 @@ def _ticket_html(place, request):
         return (f'<span class="ticket">{label}</span>'
                 f'<a href="{_e(place["ticket_url"])}" target="_blank" rel="noopener">購票網站</a>')
     return f'<span class="ticket">{label}</span><span class="onsite">{_e(place.get("ticket_note", "現場購票"))}</span>'
+
+
+def _calendar_link(result, request, places):
+    city = city_info(request)
+    ics = to_ics(result["itinerary"], request, places, lambda p: google_maps_url(p, city))
+    name = f"journey-atlas-{request['date']}-{city['id']}.ics"
+    return (f'<a class="chip pink" download="{_e(name)}" '
+            f'href="data:text/calendar;charset=utf-8,{quote(ics)}">加到行事曆</a>')
 
 
 def _rain_section(result, request, places, transport, plan_id):
@@ -297,7 +306,7 @@ EDIT_JS = """<script>
 </script>"""
 
 
-def _edit_tools(result, request, places, plan_id):
+def _edit_tools(result, request, places, plan_id, calendar=""):
     """行程頁上的「修改行程」和「重新排」，只在本機 scripts/serve.py 能用"""
     data = {
         "plan": plan_id,
@@ -309,7 +318,7 @@ def _edit_tools(result, request, places, plan_id):
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     tools = ('<div class="tools"><button class="chip cobalt" type="button" id="editBtn">修改行程</button>'
              '<button class="chip orange" type="button" id="replanBtn">重新排</button>'
-             '<span id="toolMsg" role="status" aria-live="polite"></span></div>')
+             f'{calendar}<span id="toolMsg" role="status" aria-live="polite"></span></div>')
     editor = ('<form class="note editor" id="editForm" hidden><span class="tape">修改行程</span>'
               '<div id="editRows"></div><div class="go">'
               '<button class="chip pink" type="button" id="addStop">加一站</button>'
@@ -348,6 +357,8 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     """
     if transport is None:
         transport = city_data(request)[1]
+    calendar = _calendar_link(result, request, places)
+    tools = _edit_tools(result, request, places, plan_id, calendar) if plan_id else f'<div class="tools">{calendar}</div>'
     rain = _rain_section(result, request, places, transport, plan_id)
     cost = {k: money(v, request) for k, v in result["validation"]["cost"].items()}
     city_name = city_info(request)["name"]
@@ -495,7 +506,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 <main>
   <div class="mapwrap"><div id="map"></div></div>
   <div class="paper">
-    {_edit_tools(result, request, places, plan_id) if plan_id else ''}
+    {tools}
     <ol class="timeline">
 {_timeline(result, places, request)}
     </ol>
