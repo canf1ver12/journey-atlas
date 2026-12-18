@@ -10,6 +10,7 @@
             沒有偏好問題 → 完成
             有偏好問題 → 修正
         修正後的行程和修正前一模一樣 → 沒有進展，提早停止
+    交出歷次最好的一版：先比硬性錯誤數，再比偏好問題數，因為修正有可能越改越糟
     還有問題 → 列出無法解決的衝突交給使用者決定
 
 max_revisions=0 就是「只生成一次、不修正」
@@ -136,9 +137,10 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
     回傳：
     {
       "status": "ok" | "unresolved",
-      "itinerary": 最後的行程,
-      "validation": 最後一次程式檢查結果,
-      "preference": 最後一次偏好檢查結果（可能是 None）,
+      "itinerary": 歷次最好的行程,
+      "validation": 那一版的程式檢查結果,
+      "preference": 那一版的偏好檢查結果（有硬性錯誤時是 None）,
+      "best_revision": 那一版是第幾次修正，0 是草稿,
       "conflicts": 需求本身的矛盾,
       "unresolved": [無法解決的問題訊息],
       "stop_reason": "passed" | "max_revisions" | "no_progress",
@@ -176,7 +178,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
                     prompts.planner_prompt(plan_request, places, transport, with_tools), prompts.ITINERARY_SCHEMA)
 
     revisions = 0
-    validation, preference = None, None
+    best = None  # (score, revision, itinerary, validation, preference)
     stop_reason = "passed"
 
     while True:
@@ -188,6 +190,10 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         if validation["ok"] and check_preferences:
             preference = _check_preferences(call, record, plan_request, itinerary, places, accepted_rules)
             pref_issues = preference["issues"]
+
+        score = (len(validation["errors"]), len(pref_issues))
+        if best is None or score <= best[0]:  # on a tie the later one wins, it already answers some of the problems
+            best = (score, revisions, itinerary, validation, preference)
 
         if validation["ok"] and not pref_issues:
             stop_reason = "passed"
@@ -204,10 +210,10 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         if _same_stops(revised, itinerary):
             # Claude 認為已經沒辦法再改，繼續問只是浪費額度
             stop_reason = "no_progress"
-            itinerary = revised
             break
         itinerary = revised
 
+    _, best_revision, itinerary, validation, preference = best
     unresolved = list(conflicts)
     unresolved += [e["message"] for e in validation["errors"]]
     if preference and not preference["ok"]:
@@ -222,6 +228,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         "unresolved": unresolved,
         "stop_reason": stop_reason,
         "revisions": revisions,
+        "best_revision": best_revision,
         "llm_calls": calls,
         "seconds": round(time.time() - started, 1),
         "steps": steps,

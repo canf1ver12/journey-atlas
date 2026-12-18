@@ -136,6 +136,25 @@ def test_claude_is_not_asked_without_interests_or_when_accepted():
     assert run(FakeLLM([VALID_ITINERARY], []), accepted_rules=["interests"])["status"] == "ok"
 
 
+def without(meal):
+    return {**VALID_ITINERARY, "stops": [s for s in VALID_ITINERARY["stops"] if s.get("meal") != meal]}
+
+
+def test_keeps_the_best_version_when_a_revision_makes_it_worse():
+    # the draft only has a preference issue, the revision loses dinner
+    result = run(FakeLLM([VALID_ITINERARY, without("dinner")], [PREF_BAD]), max_revisions=1)
+    assert result["validation"]["ok"] and result["best_revision"] == 0 and result["revisions"] == 1
+    assert any(s.get("meal") == "dinner" for s in result["itinerary"]["stops"])
+    assert result["unresolved"] == [PREF_BAD["message"]]
+
+
+def test_keeps_the_best_version_when_it_stops_making_progress():
+    worse = {**without("dinner"), "stops": [s for s in without("dinner")["stops"] if s.get("meal") != "lunch"]}
+    result = run(FakeLLM([without("dinner"), worse, worse], []))
+    assert result["stop_reason"] == "no_progress" and result["best_revision"] == 0
+    assert len(result["validation"]["errors"]) == 1
+
+
 def test_precheck_finds_closed_must_visit():
     # 2027-02-09 狂歡節星期二王宮休館
     from planner.agent import precheck
