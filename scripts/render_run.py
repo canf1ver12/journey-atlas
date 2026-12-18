@@ -35,13 +35,13 @@ def main():
             request = normalize_request({**config["base"], **scenarios[row["scenario"]]["request"]})
             places, transport = city_data(request)
             out = path.parent / f"{row['scenario']}.html"
-            out.write_text(render_html(rebuild(request, row, places, transport), request, places), encoding="utf-8")
+            out.write_text(render_html(rebuild(request, row, places, transport), request, places, transport=transport), encoding="utf-8")
             print(out)
     else:
         request = normalize_request(data["request"])
         places, transport = city_data(request)
         out = path.with_suffix(".html")
-        out.write_text(render_html(rebuild(request, data, places, transport), request, places), encoding="utf-8")
+        out.write_text(render_html(rebuild(request, data, places, transport), request, places, transport=transport), encoding="utf-8")
         print(out)
 
 

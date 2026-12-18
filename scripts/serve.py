@@ -5,7 +5,7 @@
     python3 scripts/serve.py --port 9000
 
 排好的行程存到 journals/plans/，並且開一本手帳（沒有日記），出現在地球上
-行程頁上「需要你決定」的選擇、「修改行程」和「重新排」也由這裡處理，只有重排才會呼叫 Claude
+行程頁上「需要你決定」的選擇、「修改行程」「重新排」和「改用雨天行程」也由這裡處理，只有重排才會呼叫 Claude
 改過的行程會一起更新同一本手帳、地圖首頁和規劃行程頁的清單
 完整紀錄存到 runs/<時間>-web.json
 只聽 127.0.0.1，不對外開放
@@ -28,7 +28,7 @@ from planner.agent import plan_trip  # noqa: E402
 from planner.data import city_data  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
 from planner.plan_page import (  # noqa: E402
-    decide, edit_plan, load_plan, parse_request, plan_result, replan_plan, save_plan, write_plan_page)
+    decide, edit_plan, load_plan, parse_request, plan_result, rain_swap, replan_plan, save_plan, write_plan_page)
 
 MAX_BODY = 16 * 1024
 PLAN_LOCK = threading.Lock()  # one claude -p run at a time
@@ -76,18 +76,20 @@ def update_plan(body, change):
 
 
 def run_update(path, body):
-    """/api/decide、/api/edit、/api/replan"""
+    """/api/decide、/api/edit、/api/replan、/api/rain"""
     claude = lambda request, rules: ask_claude(request, rules)[1]  # noqa: E731
     if path == "/api/decide":
         return update_plan(body, lambda pid: decide(JOURNAL_DIR, pid, body.get("choices"), claude))
     if path == "/api/edit":
         return update_plan(body, lambda pid: edit_plan(JOURNAL_DIR, pid, body.get("stops")))
+    if path == "/api/rain":
+        return update_plan(body, lambda pid: rain_swap(JOURNAL_DIR, pid))
     return update_plan(body, lambda pid: replan_plan(JOURNAL_DIR, pid, claude))
 
 
 class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
-        if self.path not in ("/api/plan", "/api/decide", "/api/edit", "/api/replan"):
+        if self.path not in ("/api/plan", "/api/decide", "/api/edit", "/api/replan", "/api/rain"):
             return self.reply(404, {"error": "找不到這個網址"})
         origin = self.headers.get("Origin")
         if origin and origin != f"http://{self.headers.get('Host')}":

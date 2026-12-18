@@ -14,8 +14,9 @@ from pathlib import Path
 
 from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
 from planner.render import CRAYON_JS, render_html
+from planner.swaps import drop_stale_highlights, fit_swap, rain_plan
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.data import city_data, city_info, default_city, list_cities, normalize_request, start_location
+from planner.data import city_data, city_info, default_city, list_cities, money, normalize_request, start_location
 from planner.validator import MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
@@ -37,7 +38,7 @@ def _e(text):
 def revalidate(request, saved, places, transport):
     """用目前的規則重新檢查一次行程，補齊畫圖需要的資料"""
     validation = validate(saved["itinerary"], request, places, transport)
-    decisions = build_decisions(request, saved, validation, places)
+    decisions = build_decisions(request, saved, validation, places, transport)
     return {
         "itinerary": saved["itinerary"],
         "validation": validation,
@@ -45,6 +46,7 @@ def revalidate(request, saved, places, transport):
         "decided": saved.get("decided", []),
         "accepted": saved.get("accepted", []),
         "edited": saved.get("edited", False),
+        "swapped": saved.get("swapped", False),
         "unresolved": [m for d in decisions for m in d["messages"]],
         "status": "ok" if not decisions else "unresolved",
         "revisions": saved.get("revisions", 0),
@@ -71,6 +73,15 @@ def decide(site_dir, plan_id, choices, replan):
     else:
         saved = {**record, "conflicts": [], "pref_issues": []}
         saved.pop("unresolved", None)
+        if chosen["swaps"]:
+            itinerary = record["itinerary"]
+            for old, new in chosen["swaps"]:
+                itinerary = itinerary and fit_swap(itinerary, old, new, chosen["request"], places, transport)
+            before = len(current["validation"]["errors"])
+            if itinerary is None or len(validate(itinerary, chosen["request"], places, transport)["errors"]) > before:
+                return None, "這幾個景點一起換之後時間或預算排不下，請改選其他選項"
+            saved["itinerary"] = drop_stale_highlights(itinerary, [places[o]["name"] for o, _ in chosen["swaps"]])
+            saved["swapped"] = True
     saved = {**saved, "accepted": accepted, "decided": record.get("decided", []) + chosen["decided"]}
     save_plan(site_dir, plan_id, chosen["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
@@ -83,6 +94,28 @@ def _accepted_rules(record):
 def _note(record, text):
     """把這次做了什麼記到「你的決定」，同樣的事只記一次"""
     return list(dict.fromkeys(record.get("decided", []) + [text]))
+
+
+def rain_swap(site_dir, plan_id):
+    """改成雨天行程：室外景點換成排得下的室內景點，不呼叫 Claude，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
+
+    換法由伺服器依存好的行程重新算，不相信網頁送來的內容
+    """
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    places, transport = city_data(record["request"])
+    request = record["request"]
+    rain = rain_plan(record["itinerary"], request, places, transport)
+    if not rain["swaps"]:
+        return None, "沒有可以換成室內的景點"
+    text = "下雨改室內：" + "、".join(f"{places[o]['name']}換成{places[n]['name']}" for o, n in rain["swaps"])
+    if rain["budget"] > request["budget"]:
+        text += f"，預算加到 {money(rain['budget'], request)}"
+        request = {**request, "budget": rain["budget"]}
+    saved = {**record, "itinerary": rain["itinerary"], "swapped": True, "decided": _note(record, text)}
+    save_plan(site_dir, plan_id, request, saved, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
 
 
 def replan_plan(site_dir, plan_id, replan):
@@ -139,6 +172,7 @@ def edit_plan(site_dir, plan_id, stops):
     saved = {**record, "itinerary": {"date": record["request"]["date"], "stops": clean},
              "conflicts": [], "pref_issues": [], "edited": True, "decided": _note(record, "手動修改行程")}
     saved.pop("unresolved", None)
+    saved.pop("swapped", None)
     save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
@@ -225,12 +259,12 @@ def save_plan(site_dir, plan_id, request, saved, title=None):
         "title": title or default_title(request),
         "request": request,
         **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "pref_issues", "accepted", "decided",
-                                 "edited", "revisions", "llm_calls") if k in saved},
+                                 "edited", "swapped", "revisions", "llm_calls") if k in saved},
         "status": result["status"],
     }
     (plan_dir / f"{plan_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
     (plan_dir / f"{plan_id}.html").write_text(
-        render_html(result, request, places, home="../", journal_href=find_journal(site_dir, record),
+        render_html(result, request, places, transport=transport, home="../", journal_href=find_journal(site_dir, record),
                     plan_id=plan_id), encoding="utf-8")
     return f"plans/{plan_id}.html"
 

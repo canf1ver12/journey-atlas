@@ -8,6 +8,7 @@
     set      要改的需求欄位，例如 {"date": "2027-02-10"}
     remove   要從需求清單拿掉的項目，例如 {"must_visit": ["residenz"]}
     picks    可以勾選的項目：{"field", "mode": "add" | "remove", "items": [(id, 名稱)]}
+    swap     把行程裡的一個景點換成另一個 [舊 id, 新 id]，時段不變，不用請 Claude 重排
 
 網頁只會送回選項的 id，要改什麼由伺服器重新算出來，不相信網頁送來的內容
 """
@@ -17,6 +18,7 @@ from datetime import date, timedelta
 
 from planner.agent import find_conflicts
 from planner.data import money, to_hhmm, to_minutes, weekday_of
+from planner.swaps import is_avoided, is_open, swap_options
 from planner.validator import MEAL_RULES, WEEKDAY_ZH, required_meals
 
 CATEGORY_ZH = {
@@ -35,17 +37,13 @@ def _option(oid, label, replan=False, accept=False, **changes):
     return {"id": oid, "label": label, "replan": replan, "accept": accept, **changes}
 
 
-def _is_open(place, day):
-    return place["hours"].get(weekday_of(day)) is not None and day not in place.get("closed_dates", [])
-
-
 def _open_dates(place, request, places):
     """往後找最近幾天這個景點有開的日子，優先選所有一定要去的景點都有開的日子"""
     first = date.fromisoformat(request["date"])
     days = [(first + timedelta(days=n)).isoformat() for n in range(1, DATE_SEARCH_DAYS + 1)]
-    days = [d for d in days if _is_open(place, d)]
+    days = [d for d in days if is_open(place, d)]
     wanted = [places[p] for p in request.get("must_visit", []) if p in places]
-    return ([d for d in days if all(_is_open(p, d) for p in wanted)] or days)[:MAX_DATE_OPTIONS]
+    return ([d for d in days if all(is_open(p, d) for p in wanted)] or days)[:MAX_DATE_OPTIONS]
 
 
 def _conflict_decision(kind, pid, message, request, places):
@@ -106,13 +104,31 @@ def _hard_decisions(request, validation, places):
         yield {"id": f"hard:{kind}", "messages": messages, "options": options}
 
 
-def _preference_decision(rule, messages, request, itinerary, places):
+def _swaps(olds, request, itinerary, places, transport):
+    """把不符合偏好的景點換掉的選項，換完由程式檢查過，排得下才列出來"""
+    if transport is None:
+        return []
+    options = []
+    for old, new, budget in swap_options(itinerary, request, places, transport, olds):
+        label = f"把{places[old]['name']}換成{places[new]['name']}"
+        if budget > request["budget"]:
+            options.append(_option(f"swap-{old}-{new}", f"{label}，預算加到 {money(budget, request)}",
+                                   swap=[old, new], set={"budget": budget}))
+        else:
+            options.append(_option(f"swap-{old}-{new}", label, swap=[old, new]))
+    return options
+
+
+def _preference_decision(rule, messages, request, itinerary, places, transport=None):
     planned = [s["place_id"] for s in itinerary.get("stops", []) if s.get("type") == "place" and s.get("place_id") in places]
     keep = _option("accept", "這樣就好，保留現在的行程", accept=True)
     retry = _option("retry", "再排一次", replan=True)
     options = [keep]
+    must = set(request.get("must_visit", []))
     if rule == "interests":
         interests = request.get("interests", [])
+        off_plan = [p for p in planned if p not in must and not set(places[p]["categories"]) & set(interests)]
+        options += _swaps(off_plan, request, itinerary, places, transport)
         extra = sorted({c for p in planned for c in places[p]["categories"]} - set(interests))
         if extra:
             options.append(_option("widen", "多加幾個興趣", replan=True, picks={
@@ -126,6 +142,10 @@ def _preference_decision(rule, messages, request, itinerary, places):
     elif rule == "pace":
         options += [_option(f"pace-{k}", f"步調改成{v}", replan=True, set={"pace": k})
                     for k, v in PACE_ZH.items() if k != request.get("pace")]
+    elif rule == "avoid":
+        options += _swaps([p for p in planned if p not in must and is_avoided(places[p], request)],
+                          request, itinerary, places, transport)
+        options.append(retry)
     elif rule == "must_visit":
         missing = [p for p in request.get("must_visit", []) if p in places and p not in planned]
         if missing:
@@ -144,15 +164,18 @@ def _preference_issues(saved, conflict_messages, validation):
     return [{"rule": "other", "message": m} for m in saved.get("unresolved") or [] if m not in known]
 
 
-def build_decisions(request, saved, validation, places):
-    """列出這份行程還需要使用者決定的事，已經接受過的不再列出"""
+def build_decisions(request, saved, validation, places, transport=None):
+    """列出這份行程還需要使用者決定的事，已經接受過的不再列出
+
+    有給 transport 才列出換景點的選項，因為要先檢查換了之後排不排得下
+    """
     conflicts = find_conflicts(request, places)
     decisions = [_conflict_decision(kind, pid, message, request, places) for kind, pid, message in conflicts]
     decisions += _hard_decisions(request, validation, places)
     by_rule = {}
     for issue in _preference_issues(saved, [c[2] for c in conflicts], validation):
         by_rule.setdefault(issue["rule"], []).append(issue["message"])
-    decisions += [_preference_decision(rule, messages, request, saved["itinerary"], places)
+    decisions += [_preference_decision(rule, messages, request, saved["itinerary"], places, transport)
                   for rule, messages in by_rule.items()]
     accepted = set(saved.get("accepted", []))
     return [d for d in decisions if d["id"] not in accepted]
@@ -162,14 +185,15 @@ def apply_choices(request, decisions, choices):
     """套用使用者的選擇，choices = {決定 id: {"option": 選項 id, "picks": [勾選的項目]}}
 
     回傳 (結果, None) 或 (None, 錯誤訊息)
-    結果 = {"request": 新的需求, "accepted": [接受的決定 id], "replan": 要不要重排, "decided": [選了什麼]}
+    結果 = {"request": 新的需求, "accepted": [接受的決定 id], "replan": 要不要重排, "decided": [選了什麼],
+            "swaps": [[舊 id, 新 id]]}
     """
     if not decisions:
         return None, "這份行程沒有需要決定的地方"
     if not isinstance(choices, dict):
         return None, "選擇的格式不對"
     new = {**request, **{k: list(request.get(k, [])) for k in ("interests", "must_visit", "avoid")}}
-    changed, accepted, decided, replan = {}, [], [], False
+    changed, accepted, decided, replan, swaps = {}, [], [], False, []
     for d in decisions:
         choice = choices.get(d["id"])
         choice = choice if isinstance(choice, dict) else {}
@@ -195,9 +219,16 @@ def apply_choices(request, decisions, choices):
             else:
                 new[field] = [v for v in new[field] if v not in ids]
             label += "：" + "、".join(name for _, name in chosen)
+        if option.get("swap"):
+            old_id, new_id = option["swap"]
+            if any(old_id == o or new_id == n for o, n in swaps):
+                return None, "選的內容互相衝突，同一個景點只能換一次"
+            swaps.append([old_id, new_id])
         if option["accept"]:
             accepted.append(d["id"])
         replan = replan or option["replan"]
         decided.append(label)
+    if swaps and replan:
+        return None, "換景點和請 Claude 重新排不能一起選"
     new.update(changed)
-    return {"request": new, "accepted": accepted, "replan": replan, "decided": decided}, None
+    return {"request": new, "accepted": accepted, "replan": replan, "decided": decided, "swaps": swaps}, None

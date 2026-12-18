@@ -102,7 +102,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"request": request, "max_revisions": args.max_revisions, **result}, f, ensure_ascii=False, indent=2)
     html_path = out_path.with_suffix(".html")
-    html_path.write_text(render_html(result, request, places), encoding="utf-8")
+    html_path.write_text(render_html(result, request, places, transport=transport), encoding="utf-8")
     print(f"完整紀錄（含每一步的 Prompt）：{out_path.relative_to(ROOT)}")
     print(f"地圖和時間軸：{html_path.relative_to(ROOT)}（用瀏覽器打開）")
 
