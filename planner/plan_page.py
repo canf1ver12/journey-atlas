@@ -380,6 +380,14 @@ def _city_part(city, req, active):
     return part if active else re.sub(r"<(input|select) ", r"<\1 disabled ", part)
 
 
+def opening_days(cities):
+    """每個城市每個景點哪幾天有開，給表單即時提醒一定要去的景點休館，判斷方式和 find_conflicts 一樣"""
+    return {c["id"]: {p["id"]: {"name": p["name"], "days": [d for d, h in p["hours"].items() if h is not None],
+                                "closed": p.get("closed_dates", [])}
+                      for p in city_data({"city": c["id"]})[0].values()}
+            for c in cities}
+
+
 def render_plan_page(plans, request=None):
     """plans: list_plans() 的結果；request 是表單的預設值，city 決定一開始選哪個城市"""
     req = {**default_request((request or {}).get("city")), **(request or {})}
@@ -395,6 +403,7 @@ def render_plan_page(plans, request=None):
         for c in cities
     )
     defaults = json.dumps({c["id"]: c["default_request"] for c in cities})
+    open_days = json.dumps(opening_days(cities), ensure_ascii=False).replace("</", "<\\/")
 
     pace = "".join(
         f'<label class="pick"><input type="radio" name="pace" value="{k}"{" checked" if req["pace"] == k else ""}>'
@@ -458,6 +467,10 @@ def render_plan_page(plans, request=None):
           background: var(--paper); border: 2px dashed var(--line); border-radius: 8px 5px 9px 6px; }}
   .field input[type=number] {{ width: 110px; }}
   .citypart .field {{ max-width: 320px; }}
+  .must .pick.closed span {{ --c: var(--tomato); color: var(--tomato); text-decoration: line-through 2px; }}
+  .must .pick.closed input:checked + span {{ color: #fff; }}
+  .closed-hint {{ margin: 10px 0 0; color: var(--tomato); font-size: 15px; line-height: 1.6; }}
+  .closed-hint[hidden] {{ display: none; }}
   .field input:focus, .field select:focus {{ outline: none; border-color: var(--cobalt); }}
 {PICK_CSS}  .must {{ --c: var(--olive); }} .avoid {{ --c: var(--tomato); }} .pace {{ --c: var(--orange); }}
   .actions {{ display: flex; align-items: center; gap: 16px; margin-top: 8px; }}
@@ -508,6 +521,7 @@ def render_plan_page(plans, request=None):
       <div class="picks">{pace}</div>
     </fieldset>
     {city_parts}
+    <p class="closed-hint" id="closedHint" role="status" aria-live="polite" hidden></p>
     <div class="actions">
       <button class="chip orange" type="submit" id="submitBtn">排行程</button>
       <span id="status" role="status" aria-live="polite"></span>
@@ -525,6 +539,10 @@ def render_plan_page(plans, request=None):
   const NUMS = ["budget", "breakfast_budget", "lunch_budget", "dinner_budget", "accommodation"];
   const LISTS = ["interests", "must_visit", "avoid"];
   const CITY_DEFAULTS = {defaults};
+  const OPEN_DAYS = {open_days};
+  const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const DAY_ZH = {{ sun: "星期日", mon: "星期一", tue: "星期二", wed: "星期三", thu: "星期四", fri: "星期五", sat: "星期六" }};
+  const closedHint = document.getElementById("closedHint");
   let city = form.querySelector("input[name=city]:checked").value;
 
   function showCity(c) {{
@@ -542,7 +560,24 @@ def render_plan_page(plans, request=None):
     }}
     city = r.value;
     showCity(city);
+    checkClosed();
   }}));
+
+  // must-visit places closed on the chosen day are crossed out and named before anything is sent to Claude
+  function checkClosed() {{
+    const day = form.elements.date.value, key = day ? DAY_KEYS[new Date(day + "T12:00").getDay()] : null;
+    const names = [];
+    form.querySelectorAll(`.citypart[data-city="${{city}}"] input[name=must_visit]`).forEach(i => {{
+      const p = OPEN_DAYS[city][i.value];
+      const closed = Boolean(key) && (!p.days.includes(key) || p.closed.includes(day));
+      i.closest(".pick").classList.toggle("closed", closed);
+      if (closed && i.checked) names.push(p.name);
+    }});
+    closedHint.hidden = !names.length;
+    closedHint.textContent = names.length ? `${{names.join("、")}}在 ${{day}}（${{DAY_ZH[key]}}）休館` : "";
+  }}
+  form.addEventListener("change", checkClosed);
+  checkClosed();
 
   function collect() {{
     const fd = new FormData(form);
