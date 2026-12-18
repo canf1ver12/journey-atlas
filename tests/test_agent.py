@@ -8,6 +8,7 @@ from planner import prompts
 from planner.agent import check_countable_preferences, plan_trip
 from planner.data import load_places, load_transport
 from planner.llm import LLMError
+from planner.validator import LONG_GAP_MIN
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
 
 PLACES = load_places()
@@ -219,6 +220,12 @@ def test_planner_prompt_has_key_context():
     assert "alte_pinakothek" in text and "當天休館" in text
     assert "最後入場 16:00" in text         # 王宮博物館
     assert "marienplatz ↔ nymphenburg" in text
+
+
+def test_prompts_ask_to_avoid_long_gaps():
+    rule = f"空檔不要超過 {LONG_GAP_MIN} 分鐘"
+    assert rule in prompts.planner_prompt(BASE_REQUEST, PLACES, TRANSPORT)
+    assert rule in prompts.reviser_prompt(BASE_REQUEST, BROKEN_ITINERARY, [], [], PLACES, TRANSPORT)
 
 
 def test_no_tools_prompt_hides_hours_and_travel_table():

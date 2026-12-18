@@ -4,7 +4,7 @@ import json
 
 from planner.data import city_info, currency_name, start_location, ticket_price, to_hhmm, to_minutes, weekday_of
 from planner.travel import estimate_leg, transit_label
-from planner.validator import MEAL_RULES, WEEKDAY_ZH
+from planner.validator import LONG_GAP_MIN, MEAL_RULES, WEEKDAY_ZH
 
 # ---------- JSON Schema ----------
 
@@ -143,7 +143,11 @@ def _rules_block(request, transport):
 {meals}
 7. 同一個景點只能排一次
 8. 只能用清單裡的 place_id
-交通費：{fare_rule(fares, unit, transit_label(transport))}"""
+交通費：{fare_rule(fares, unit, transit_label(transport))}
+
+盡量做到（不能因此違反硬性規則或步調的景點數量）：
+- 兩站之間扣掉移動時間，空檔不要超過 {LONG_GAP_MIN} 分鐘，特別是下午最後一個景點到晚餐之間
+- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個"""
 
 
 def _request_block(request, places):
