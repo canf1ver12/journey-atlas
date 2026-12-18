@@ -1,0 +1,77 @@
+{
+  "id": "2027-01-19-london",
+  "title": "聖保羅和博物館的一天",
+  "request": {
+    "city": "london",
+    "date": "2027-01-19",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "budget": 200,
+    "breakfast_budget": 12,
+    "lunch_budget": 18,
+    "dinner_budget": 30,
+    "accommodation": 110,
+    "interests": [
+      "museum",
+      "history"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "st_pauls"
+    ],
+    "avoid": [],
+    "start_location": "trafalgar_square"
+  },
+  "itinerary": {
+    "date": "2027-01-19",
+    "stops": [
+      {
+        "type": "place",
+        "start": "08:00",
+        "end": "08:20",
+        "place_id": "trafalgar_square"
+      },
+      {
+        "type": "place",
+        "start": "08:40",
+        "end": "10:10",
+        "place_id": "st_pauls"
+      },
+      {
+        "type": "place",
+        "start": "10:25",
+        "end": "12:25",
+        "place_id": "tate_modern"
+      },
+      {
+        "type": "meal",
+        "start": "12:30",
+        "end": "13:30",
+        "meal": "lunch"
+      },
+      {
+        "type": "place",
+        "start": "13:50",
+        "end": "16:20",
+        "place_id": "british_museum"
+      },
+      {
+        "type": "meal",
+        "start": "17:30",
+        "end": "18:45",
+        "meal": "dinner"
+      }
+    ],
+    "highlights": [
+      "聖保羅大教堂開門後立即入內，避開上午人潮",
+      "步行接泰特現代美術館，省下一段大眾運輸",
+      "午餐安排在泰特附近，離開時不必另外移動",
+      "大英博物館排在午後，參觀結束後不必趕時間"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

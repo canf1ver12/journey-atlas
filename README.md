@@ -19,6 +19,7 @@
 
 - Python 3.12（伺服器和網站產生只用內建套件）
 - Claude Code CLI（`claude -p`），走 Claude 訂閱登入，不使用 API key
+- 模型：Claude Haiku 5.5（`claude-haiku-5-5`），排程、偏好檢查、修正、寫範例日記預設都用這個模型，可以用 `JOURNEY_MODEL` 換掉。`experiments/results/` 的實驗紀錄都是用這個模型跑的，每次呼叫的模型名稱記在紀錄的 `meta.model`
 - pytest（測試）
 - Leaflet 1.9.4、MapLibre GL JS 5、OpenStreetMap 圖磚（網頁從 CDN 載入）
 

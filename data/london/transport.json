@@ -19,7 +19,7 @@
     "single_ride": 3.1,
     "day_ticket": 8.9,
     "rule": "總交通費 = min(搭乘次數 × 單程票價, 每日上限)。用感應信用卡或 Oyster 付費，景點都在 Zone 1 到 2",
-    "source": "2026-03 起 Zone 1 尖峰單程 3.10、離峰 3.00（倫敦市政府 MD3464）。Zone 1 到 2 每日上限沒查到 2026 年官方數字，先用 8.90，2027 年 3 月票價還會再調整",
+    "source": "2026-03 起 Zone 1 尖峰單程 3.10、離峰 3.00（倫敦市政府 MD3464）。倫敦市長 2026 年票價公告寫 Travelcard 凍漲到 2027 年 3 月，所以每日上限不變；Zone 1 到 2 每日上限 8.90 取自第三方網站，官方頁面沒直接寫出數字",
     "source_url": "https://www.london.gov.uk/md3464-march-2026-transport-london-fare-changes",
     "verified": false,
     "ticket_url": "https://tfl.gov.uk/fares/how-to-pay-and-where-to-buy-tickets-and-oyster"

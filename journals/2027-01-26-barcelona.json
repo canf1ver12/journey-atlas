@@ -1,0 +1,103 @@
+{
+  "id": "2027-01-26-barcelona",
+  "title": "聖家堂和老城區散步",
+  "city": "Barcelona",
+  "city_en": "BARCELONA",
+  "date": "2027-01-26",
+  "weekday": "星期二",
+  "season": "winter",
+  "theme_color": "#6b4f6e",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "加泰隆尼亞廣場",
+    "lat": 41.387,
+    "lng": 2.17
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "sagrada_familia",
+      "name": "聖家堂",
+      "name_en": "Sagrada Família",
+      "start": "09:00",
+      "end": "10:30",
+      "icon": "church",
+      "price": 26,
+      "lat": 41.4036,
+      "lng": 2.1744,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Bas%C3%ADlica%20de%20la%20Sagrada%20Fam%C3%ADlia%2C%20Barcelona",
+      "ticket_url": "https://sagradafamilia.org/en/sagrada-familia-ticket",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "la_boqueria",
+      "name": "波蓋利亞市場",
+      "name_en": "La Boqueria Market",
+      "start": "10:50",
+      "end": "11:35",
+      "icon": "market",
+      "price": 0,
+      "lat": 41.3817,
+      "lng": 2.1716,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Mercat%20de%20Sant%20Josep%20-%20La%20Boqueria%2C%20Barcelona",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:40",
+      "end": "12:30"
+    },
+    {
+      "kind": "place",
+      "id": "santa_maria_del_mar",
+      "name": "海上聖母聖殿",
+      "name_en": "Basilica of Santa Maria del Mar",
+      "start": "12:50",
+      "end": "13:35",
+      "icon": "church",
+      "price": 8,
+      "lat": 41.3838,
+      "lng": 2.182,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Bas%C3%ADlica%20de%20Santa%20Maria%20del%20Mar%2C%20Barcelona",
+      "ticket_url": null,
+      "ticket_note": "現場購票"
+    },
+    {
+      "kind": "place",
+      "id": "parc_ciutadella",
+      "name": "城堡公園",
+      "name_en": "Parc de la Ciutadella",
+      "start": "13:47",
+      "end": "14:47",
+      "icon": "tree",
+      "price": 0,
+      "lat": 41.3881,
+      "lng": 2.1873,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Parc%20de%20la%20Ciutadella%2C%20Barcelona",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:30",
+      "end": "19:45"
+    }
+  ],
+  "diary": {},
+  "html": "2027-01-26-barcelona.html"
+}

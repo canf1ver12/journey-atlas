@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from planner.agent import plan_trip  # noqa: E402
-from planner.data import city_data, normalize_request, to_minutes  # noqa: E402
+from planner.data import city_data, money, normalize_request, to_minutes  # noqa: E402
 from planner.render import highlights_of, render_html  # noqa: E402
 from planner.validator import MEAL_RULES  # noqa: E402
 
@@ -47,7 +47,7 @@ def show_step(record):
         print(f"→ {name}（{record['meta']['seconds']} 秒）")
 
 
-def print_itinerary(result, places):
+def print_itinerary(result, places, request):
     legs = {leg["to_stop"]: leg for leg in result["validation"]["legs"]}
     mode_zh = {"walk": "步行", "transit": "搭車", "none": ""}
     print("\n=== 最後的行程 ===")
@@ -66,7 +66,7 @@ def print_itinerary(result, places):
 
     c = result["validation"]["cost"]
     print(f"\n花費：門票 {c['tickets']:g} + 交通 {c['transport']:g} + 餐費 {c['meals']:g} + 住宿 {c['accommodation']:g}"
-          f" = {c['total']:g} 歐元（預算 {c['budget']:g}）")
+          f" = {money(c['total'], request)}（預算 {money(c['budget'], request)}）")
     print("行程重點：")
     for h in highlights_of(result["itinerary"]):
         print(f"  ・{h}")
@@ -94,7 +94,7 @@ def main():
 
     print(f"開始排程：{request['date']}，最多修正 {args.max_revisions} 次")
     result = plan_trip(request, places, transport, max_revisions=args.max_revisions, on_step=show_step)
-    print_itinerary(result, places)
+    print_itinerary(result, places, request)
 
     out_dir = ROOT / "runs"
     out_dir.mkdir(exist_ok=True)

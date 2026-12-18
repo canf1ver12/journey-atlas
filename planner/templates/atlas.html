@@ -443,23 +443,43 @@ const fill = document.getElementById("fill");
 if (trips.length) {
   const first = new Date(trips[0].date), last = new Date(trips[trips.length - 1].date);
   const span = last - first;
-  const pos = t => span ? (new Date(t.date) - first) / span * 100 : 50;
+  // dots follow the dates, but trips on the same or nearby days are pushed apart so none hides under another
+  const DOT_GAP = 22;
+  let spots = [];
+  const spreadDots = () => {
+    const n = trips.length, g = DOT_GAP / Math.max(track.clientWidth, 1) * 100;
+    if (n === 1) { spots = [50]; return; }
+    if (g * (n - 1) >= 100) { spots = trips.map((_, i) => i / (n - 1) * 100); return; }
+    spots = trips.map(t => span ? (new Date(t.date) - first) / span * 100 : 50);
+    for (let i = 1; i < n; i++) spots[i] = Math.max(spots[i], spots[i - 1] + g);
+    spots[n - 1] = Math.min(spots[n - 1], 100);
+    for (let i = n - 2; i >= 0; i--) spots[i] = Math.min(spots[i], spots[i + 1] - g);
+    spots[0] = Math.max(spots[0], 0);
+    for (let i = 1; i < n; i++) spots[i] = Math.max(spots[i], spots[i - 1] + g);
+  };
+  const pos = i => spots[i];
+  const placeDots = () => {
+    spreadDots();
+    track.querySelectorAll(".tdot").forEach((d, i) => d.style.left = pos(i) + "%");
+    if (fill.style.width) fill.style.width = pos(upto) + "%";   // only once a trip has been picked
+  };
   trips.forEach((t, i) => {
     const d = document.createElement("span");
     d.className = "tdot";
     d.dataset.id = t.id;
-    d.style.left = pos(t) + "%";
     d.style.background = t.color;
-    d.title = `${t.date} ${t.title}`;
+    d.title = `${t.date} ${t.city} ${t.title}`;
     d.onclick = () => { setUpto(i); flyToTrip(t); };
     track.appendChild(d);
   });
+  placeDots();
+  addEventListener("resize", placeDots);
   document.getElementById("tFirst").textContent = trips[0].date;
   document.getElementById("tLast").textContent = trips.length > 1 ? trips[trips.length - 1].date : "";
   var setUpto = i => {
     upto = i;
     track.querySelectorAll(".tdot").forEach((d, k) => d.classList.toggle("off", k > i));
-    fill.style.width = pos(trips[i]) + "%";
+    fill.style.width = pos(i) + "%";
     if (map.getSource("routes")) map.getSource("routes").setData(routesGeoJSON());
     drawMarkers();
   };

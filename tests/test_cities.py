@@ -82,6 +82,19 @@ def test_start_location_defaults_per_city():
     assert start_location({"city": "london", "start_location": "hyde_park"}) == "hyde_park"
 
 
+def test_old_summary_drops_cost_sentences_in_any_currency():
+    from planner.render import highlights_of
+    assert highlights_of({"summary": "先看畫；門票 £27；總共 191 英鎊；再去散步"}) == ["先看畫", "再去散步"]
+
+
+def test_decision_text_shows_names_instead_of_ids():
+    from planner.render import readable
+    places = city_data({"city": "barcelona"})[0]
+    text = "只有 sagrada_familia（architecture, art）符合，建議把 parc_ciutadella 換成 museu_picasso"
+    assert readable(text, places) == "只有 聖家堂（建築, 藝術）符合，建議把 城堡公園 換成 畢卡索美術館"
+    assert readable("participate in the market_hall", places) == "participate in the market_hall"
+
+
 def test_legacy_euro_fields_are_renamed():
     assert normalize_request({"budget_eur": 100, "accommodation_eur": 50, "pace": "normal"}) == {
         "budget": 100, "accommodation": 50, "pace": "normal"}
