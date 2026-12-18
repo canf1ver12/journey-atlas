@@ -13,6 +13,8 @@
     交出歷次最好的一版：先比硬性錯誤數，再比偏好問題數，因為修正有可能越改越糟
     還有問題 → 列出無法解決的衝突交給使用者決定
 
+草稿排好之後 Claude 才失敗（例如逾時），就停在那裡，交出目前最好的一版，不丟掉已經排好的行程
+
 max_revisions=0 就是「只生成一次、不修正」
 check_preferences=False 和 with_tools=False 是實驗用的開關
 """
@@ -21,7 +23,7 @@ import time
 
 from planner import prompts
 from planner.data import weekday_of
-from planner.llm import call_claude
+from planner.llm import LLMError, call_claude
 from planner.swaps import is_avoided
 from planner.validator import WEEKDAY_ZH, validate
 
@@ -113,11 +115,16 @@ def _check_preferences(ask, record, request, itinerary, places, accepted_rules=(
     Claude 沒有給出結果時不當作通過，列在 unchecked，讓使用者自己看
     """
     results = [r for r in check_countable_preferences(request, itinerary, places) if r["rule"] not in accepted_rules]
-    entry, unchecked = {"step": "check_preference"}, []
+    entry, unchecked, llm_error = {"step": "check_preference"}, [], None
     if request.get("interests") and "interests" not in accepted_rules:
         user = prompts.checker_prompt(request, itinerary, places)
         for _ in range(INTEREST_ASKS):
-            answer, meta = ask(prompts.CHECKER_SYSTEM, user, prompts.PREFERENCE_SCHEMA)
+            try:
+                answer, meta = ask(prompts.CHECKER_SYSTEM, user, prompts.PREFERENCE_SCHEMA)
+            except LLMError as e:
+                llm_error = str(e)
+                unchecked = [{"rule": "interests", "message": "Claude 沒有回應，還沒檢查景點符不符合興趣，請自己看一下"}]
+                break
             entry.update(system=prompts.CHECKER_SYSTEM, user=user, meta=meta)
             if isinstance(answer.get("pass"), bool):
                 results.insert(0, {"rule": "interests", "pass": answer["pass"], "message": answer.get("message", "")})
@@ -126,6 +133,8 @@ def _check_preferences(ask, record, request, itinerary, places, accepted_rules=(
             unchecked = [{"rule": "interests", "message": "Claude 沒有回報景點符不符合興趣，請自己看一下"}]
     issues = [r for r in results if not r["pass"]]
     preference = {"ok": not issues and not unchecked, "issues": issues, "unchecked": unchecked, "results": results}
+    if llm_error:
+        preference["llm_error"] = llm_error
     record({**entry, "output": preference})
     return preference
 
@@ -143,7 +152,8 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
       "best_revision": 那一版是第幾次修正，0 是草稿,
       "conflicts": 需求本身的矛盾,
       "unresolved": [無法解決的問題訊息],
-      "stop_reason": "passed" | "max_revisions" | "no_progress",
+      "stop_reason": "passed" | "max_revisions" | "no_progress" | "llm_error",
+      "llm_error": 中途失敗的原因，沒有失敗就是 None（連草稿都排不出來時直接丟出 LLMError）,
       "revisions": 修正次數,
       "llm_calls": 呼叫 Claude 的次數,
       "seconds": 總耗時,
@@ -179,7 +189,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
 
     revisions = 0
     best = None  # (score, revision, itinerary, validation, preference)
-    stop_reason = "passed"
+    stop_reason, llm_error = "passed", None
 
     while True:
         validation = validate(itinerary, request, places, transport)
@@ -195,6 +205,9 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         if best is None or score <= best[0]:  # on a tie the later one wins, it already answers some of the problems
             best = (score, revisions, itinerary, validation, preference)
 
+        if preference and preference.get("llm_error"):
+            stop_reason, llm_error = "llm_error", preference["llm_error"]
+            break
         if validation["ok"] and not pref_issues:
             stop_reason = "passed"
             break
@@ -202,11 +215,15 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
             stop_reason = "max_revisions"
             break
 
+        try:
+            revised = ask(f"revise_{revisions + 1}", prompts.REVISER_SYSTEM,
+                          prompts.reviser_prompt(plan_request, itinerary, validation["errors"], pref_issues,
+                                                 places, transport, validation["warnings"], with_tools),
+                          prompts.ITINERARY_SCHEMA)
+        except LLMError as e:
+            stop_reason, llm_error = "llm_error", str(e)
+            break
         revisions += 1
-        revised = ask(f"revise_{revisions}", prompts.REVISER_SYSTEM,
-                      prompts.reviser_prompt(plan_request, itinerary, validation["errors"], pref_issues,
-                                             places, transport, validation["warnings"], with_tools),
-                      prompts.ITINERARY_SCHEMA)
         if _same_stops(revised, itinerary):
             # Claude 認為已經沒辦法再改，繼續問只是浪費額度
             stop_reason = "no_progress"
@@ -227,6 +244,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         "conflicts": conflicts,
         "unresolved": unresolved,
         "stop_reason": stop_reason,
+        "llm_error": llm_error,
         "revisions": revisions,
         "best_revision": best_revision,
         "llm_calls": calls,

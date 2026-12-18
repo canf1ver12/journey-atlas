@@ -78,7 +78,8 @@ def print_itinerary(result, places, request):
     for w in result["validation"]["warnings"]:
         print(f"  提醒：{w['message']}")
 
-    reason = {"passed": "檢查都通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止"}[result["stop_reason"]]
+    reason = {"passed": "檢查都通過", "max_revisions": "修正次數用完", "no_progress": "修正沒有進展，提早停止",
+              "llm_error": f"Claude 中途沒有回應，保留目前最好的一版：{result['llm_error']}"}[result["stop_reason"]]
     print(f"\n狀態：{result['status']}（{reason}）｜修正 {result['revisions']} 次｜呼叫 Claude {result['llm_calls']} 次｜總共 {result['seconds']} 秒")
 
 

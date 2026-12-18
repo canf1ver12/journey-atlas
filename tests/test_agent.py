@@ -2,9 +2,12 @@
 
 import copy
 
+import pytest
+
 from planner import prompts
 from planner.agent import check_countable_preferences, plan_trip
 from planner.data import load_places, load_transport
+from planner.llm import LLMError
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
 
 PLACES = load_places()
@@ -32,6 +35,8 @@ class FakeLLM:
             out = self.itineraries.pop(0)
         else:
             out = self.preferences.pop(0)
+        if isinstance(out, Exception):
+            raise out
         return copy.deepcopy({**out, "highlights": ["測試重點一", "測試重點二"]} if "stops" in out else out), {"seconds": 0}
 
 
@@ -153,6 +158,22 @@ def test_keeps_the_best_version_when_it_stops_making_progress():
     result = run(FakeLLM([without("dinner"), worse, worse], []))
     assert result["stop_reason"] == "no_progress" and result["best_revision"] == 0
     assert len(result["validation"]["errors"]) == 1
+
+
+def test_draft_survives_when_claude_fails_later():
+    result = run(FakeLLM([BROKEN_ITINERARY, LLMError("逾時")], []))
+    assert result["stop_reason"] == "llm_error" and result["llm_error"] == "逾時" and result["revisions"] == 0
+    assert result["itinerary"]["stops"] == BROKEN_ITINERARY["stops"]
+    assert any("10:00 才開門" in m for m in result["unresolved"])
+
+    result = run(FakeLLM([VALID_ITINERARY], [LLMError("逾時")]))
+    assert result["stop_reason"] == "llm_error" and result["status"] == "unresolved"
+    assert "還沒檢查" in result["unresolved"][0]
+
+
+def test_no_draft_at_all_still_raises():
+    with pytest.raises(LLMError):
+        run(FakeLLM([LLMError("逾時")], []))
 
 
 def test_precheck_finds_closed_must_visit():
