@@ -596,7 +596,7 @@ def render_plan_page(plans, request=None):
     status.className = "";
     status.textContent = "Claude 排程中……";
     try {{
-      const data = await apiPost("api/plan", collect());
+      const data = await apiPostWatched("api/plan", collect(), status);
       location.href = data.href;
     }} catch (err) {{
       status.className = "error";

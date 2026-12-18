@@ -198,7 +198,7 @@ DECIDE_JS = """<script>
     decideMsg.className = "";
     decideMsg.textContent = picked().some(r => r.dataset.replan) ? "Claude 重新排程中……" : "";
     try {
-      await apiPost("../api/decide", { plan_id: decide.dataset.plan, choices });
+      await apiPostWatched("../api/decide", { plan_id: decide.dataset.plan, choices }, decideMsg);
       location.reload();
     } catch (err) {
       decideMsg.className = "error";
@@ -276,7 +276,7 @@ EDIT_JS = """<script>
     msg.className = "";
     msg.textContent = busy;
     try {
-      await apiPost("../api/" + path, body);
+      await apiPostWatched("../api/" + path, body, msg);
       location.reload();
     } catch (err) {
       msg.className = "error";

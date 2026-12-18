@@ -54,6 +54,24 @@ def precheck(request, places):
     return [message for _, _, message in conflicts], {**request, "must_visit": keep}
 
 
+def step_progress(entry):
+    """排程進行到哪裡，給網頁顯示的一句話；entry 是 plan_trip 剛做完的那一步，回傳接下來在做什麼"""
+    step, output = entry["step"], entry.get("output")
+    if step == "precheck":
+        return "程式先找到需求的矛盾，Claude 排草稿中"
+    if step == "plan":
+        return "程式檢查草稿中"
+    if step.startswith("revise_"):
+        return f"程式檢查第 {step.split('_')[1]} 次修正中"
+    if step == "validate":
+        errors = len(output["errors"])
+        return f"程式找到 {errors} 個問題，Claude 修正中" if errors else "程式檢查通過，Claude 檢查偏好中"
+    if step == "check_preference":
+        issues = sum(1 for r in output.get("results", []) if not r.get("pass"))
+        return f"偏好有 {issues} 個問題，Claude 修正中" if issues else "全部檢查通過，存檔中"
+    return "排程中"
+
+
 def _same_stops(a, b):
     def key(it):
         return [(s.get("type"), s.get("place_id"), s.get("meal"), s.get("start"), s.get("end")) for s in it.get("stops", [])]

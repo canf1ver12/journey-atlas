@@ -6,6 +6,7 @@
 
 排好的行程存到 journals/plans/，並且開一本手帳（沒有日記），出現在地球上
 行程頁上「需要你決定」的選擇、「修改行程」「重新排」和「改用雨天行程」也由這裡處理，只有重排才會呼叫 Claude
+排程中可以用 GET /api/progress 看進行到哪一步
 改過的行程會一起更新同一本手帳、地圖首頁和規劃行程頁的清單
 完整紀錄存到 runs/<時間>-web.json
 只聽 127.0.0.1，不對外開放
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from make_journal import JOURNAL_DIR, journal_of, rebuild_atlas, sync_journal  # noqa: E402
-from planner.agent import plan_trip  # noqa: E402
+from planner.agent import plan_trip, step_progress  # noqa: E402
 from planner.data import city_data  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
 from planner.plan_page import (  # noqa: E402
@@ -32,13 +33,19 @@ from planner.plan_page import (  # noqa: E402
 
 MAX_BODY = 16 * 1024
 PLAN_LOCK = threading.Lock()  # one claude -p run at a time
+PROGRESS = {"busy": False, "text": ""}  # what the running plan is doing, read by GET /api/progress
 
 
 def ask_claude(request, accepted_rules=()):
     """請 Claude 排一次行程，景點和交通資料看需求的城市，完整紀錄存到 runs/"""
     places, transport = city_data(request)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    result = plan_trip(request, places, transport, accepted_rules=accepted_rules)
+    PROGRESS.update(busy=True, text="Claude 排草稿中")
+    try:
+        result = plan_trip(request, places, transport, accepted_rules=accepted_rules,
+                           on_step=lambda entry: PROGRESS.update(text=step_progress(entry)))
+    finally:
+        PROGRESS.update(busy=False, text="")
     runs = ROOT / "runs"
     runs.mkdir(exist_ok=True)
     record = {"request": request, "max_revisions": 3, **result}
@@ -88,6 +95,11 @@ def run_update(path, body):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/api/progress":
+            return self.reply(200, dict(PROGRESS))
+        super().do_GET()
+
     def do_POST(self):
         if self.path not in ("/api/plan", "/api/decide", "/api/edit", "/api/replan", "/api/rain"):
             return self.reply(404, {"error": "找不到這個網址"})
@@ -120,6 +132,10 @@ class Handler(SimpleHTTPRequestHandler):
         if error:
             return self.reply(400, {"error": error})
         self.reply(200, {"href": href})
+
+    def log_message(self, format, *args):
+        if not self.path.startswith("/api/progress"):  # polled every second while planning
+            super().log_message(format, *args)
 
     def reply(self, code, body):
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
