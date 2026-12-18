@@ -7,12 +7,13 @@
 
 ## 範圍（第一版）
 
-- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona），清單在 `data/cities.json`
+- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona）、雷克雅維克（Reykjavík）、里斯本（Lisboa）、斯德哥爾摩（Stockholm）、赫爾辛基（Helsinki）、阿姆斯特丹（Amsterdam）、布拉格（Praha）、蘇黎世（Zürich）、盧比安納（Ljubljana），清單在 `data/cities.json`
+- 後面 8 個城市的資料是 Claude 依 2025 年以前的資料草擬，全部標 `verified: false`，要由使用者對照官網確認後才改成 true
 - 行程長度：一天
 - 使用者：一個人的偏好
 - 景點資料：每個城市手動整理的 `data/<city>/places.json`，約 10 個景點，不呼叫外部地圖 API
-- 交通資料：每個城市的 `data/<city>/transport.json`，單程票價和一日票價
-- 金額：每個城市用當地幣別（慕尼黑和巴塞隆納是歐元、倫敦是英鎊），欄位名稱不帶幣別，顯示格式在 `cities.json` 的 `currency`
+- 交通資料：每個城市的 `data/<city>/transport.json`，單程票價和一日票價，沒有一日票的城市（盧比安納）`day_ticket` 是 null，每段都算單程票
+- 金額：每個城市用當地幣別（歐元、英鎊、冰島克朗、瑞典克朗、捷克克朗、瑞士法郎），欄位名稱不帶幣別，顯示格式在 `cities.json` 的 `currency`
 - 開放時間以冬季（11 月到 3 月）為準；官網沒確認到的資料標 `verified: false`，`note` 寫清楚哪裡不確定
 - 三餐和住宿：第一版只排時段和用預算估花費，不挑具體餐廳和旅館（之後擴充再加餐廳資料）
 - 執行環境：使用者自己的 Mac，執行時的 LLM 透過 `claude -p` 呼叫（走 Claude Pro 訂閱，不使用付費 API key）

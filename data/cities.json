@@ -68,6 +68,174 @@
         "dinner_budget": 25,
         "accommodation": 85
       }
+    },
+    {
+      "id": "reykjavik",
+      "name": "雷克雅維克",
+      "timezone": "Atlantic/Reykjavik",
+      "name_local": "Reykjavík",
+      "name_en": "REYKJAVIK",
+      "country": "冰島",
+      "currency": {
+        "code": "ISK",
+        "name": "冰島克朗",
+        "format": "{} kr"
+      },
+      "default_start": "laekjartorg",
+      "default_request": {
+        "budget": 52000,
+        "breakfast_budget": 2500,
+        "lunch_budget": 4000,
+        "dinner_budget": 7500,
+        "accommodation": 26000
+      }
+    },
+    {
+      "id": "lisbon",
+      "name": "里斯本",
+      "timezone": "Europe/Lisbon",
+      "name_local": "Lisboa",
+      "name_en": "LISBON",
+      "country": "葡萄牙",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "praca_do_comercio",
+      "default_request": {
+        "budget": 160,
+        "breakfast_budget": 6,
+        "lunch_budget": 14,
+        "dinner_budget": 22,
+        "accommodation": 80
+      }
+    },
+    {
+      "id": "stockholm",
+      "name": "斯德哥爾摩",
+      "timezone": "Europe/Stockholm",
+      "name_local": "Stockholm",
+      "name_en": "STOCKHOLM",
+      "country": "瑞典",
+      "currency": {
+        "code": "SEK",
+        "name": "瑞典克朗",
+        "format": "{} kr"
+      },
+      "default_start": "stortorget",
+      "default_request": {
+        "budget": 2800,
+        "breakfast_budget": 120,
+        "lunch_budget": 160,
+        "dinner_budget": 320,
+        "accommodation": 1300
+      }
+    },
+    {
+      "id": "helsinki",
+      "name": "赫爾辛基",
+      "timezone": "Europe/Helsinki",
+      "name_local": "Helsinki",
+      "name_en": "HELSINKI",
+      "country": "芬蘭",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "senate_square",
+      "default_request": {
+        "budget": 200,
+        "breakfast_budget": 10,
+        "lunch_budget": 15,
+        "dinner_budget": 30,
+        "accommodation": 100
+      }
+    },
+    {
+      "id": "amsterdam",
+      "name": "阿姆斯特丹",
+      "timezone": "Europe/Amsterdam",
+      "name_local": "Amsterdam",
+      "name_en": "AMSTERDAM",
+      "country": "荷蘭",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "dam_square",
+      "default_request": {
+        "budget": 240,
+        "breakfast_budget": 12,
+        "lunch_budget": 18,
+        "dinner_budget": 35,
+        "accommodation": 135
+      }
+    },
+    {
+      "id": "prague",
+      "name": "布拉格",
+      "timezone": "Europe/Prague",
+      "name_local": "Praha",
+      "name_en": "PRAGUE",
+      "country": "捷克",
+      "currency": {
+        "code": "CZK",
+        "name": "捷克克朗",
+        "format": "{} Kč"
+      },
+      "default_start": "old_town_square",
+      "default_request": {
+        "budget": 4200,
+        "breakfast_budget": 200,
+        "lunch_budget": 300,
+        "dinner_budget": 550,
+        "accommodation": 2000
+      }
+    },
+    {
+      "id": "zurich",
+      "name": "蘇黎世",
+      "timezone": "Europe/Zurich",
+      "name_local": "Zürich",
+      "name_en": "ZURICH",
+      "country": "瑞士",
+      "currency": {
+        "code": "CHF",
+        "name": "瑞士法郎",
+        "format": "CHF {}"
+      },
+      "default_start": "lindenhof",
+      "default_request": {
+        "budget": 340,
+        "breakfast_budget": 15,
+        "lunch_budget": 28,
+        "dinner_budget": 45,
+        "accommodation": 180
+      }
+    },
+    {
+      "id": "ljubljana",
+      "name": "盧比安納",
+      "timezone": "Europe/Ljubljana",
+      "name_local": "Ljubljana",
+      "name_en": "LJUBLJANA",
+      "country": "斯洛維尼亞",
+      "currency": {
+        "code": "EUR",
+        "name": "歐元",
+        "format": "{} €"
+      },
+      "default_start": "preseren_square",
+      "default_request": {
+        "budget": 150,
+        "breakfast_budget": 7,
+        "lunch_budget": 13,
+        "dinner_budget": 22,
+        "accommodation": 75
+      }
     }
   ]
 }

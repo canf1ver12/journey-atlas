@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "city": "Prague",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "CZK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "old_town_square",
+      "name": "舊城廣場",
+      "name_en": "Old Town Square",
+      "name_local": "Staroměstské náměstí",
+      "lat": 50.0875,
+      "lng": 14.4213,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.prague.eu/en",
+      "verified": false
+    },
+    {
+      "id": "old_town_hall_tower",
+      "name": "舊市政廳鐘樓與天文鐘",
+      "name_en": "Old Town Hall and Astronomical Clock",
+      "name_local": "Staroměstská radnice",
+      "lat": 50.087,
+      "lng": 14.4208,
+      "categories": [
+        "history",
+        "viewpoint",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 50,
+      "price": 300,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "11:00",
+          "21:00"
+        ],
+        "tue": [
+          "09:00",
+          "21:00"
+        ],
+        "wed": [
+          "09:00",
+          "21:00"
+        ],
+        "thu": [
+          "09:00",
+          "21:00"
+        ],
+        "fri": [
+          "09:00",
+          "21:00"
+        ],
+        "sat": [
+          "09:00",
+          "21:00"
+        ],
+        "sun": [
+          "09:00",
+          "21:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "整點看天文鐘報時，鐘樓上可以看整個廣場。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.prague.eu/en/object/places/1/old-town-hall",
+      "verified": false,
+      "ticket_url": "https://www.prague.eu/en"
+    },
+    {
+      "id": "charles_bridge",
+      "name": "查理大橋",
+      "name_en": "Charles Bridge",
+      "name_local": "Karlův most",
+      "lat": 50.0865,
+      "lng": 14.4114,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "白天人很多，清晨比較好拍照。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.prague.eu/en",
+      "verified": false
+    },
+    {
+      "id": "prague_castle",
+      "name": "布拉格城堡",
+      "name_en": "Prague Castle",
+      "name_local": "Pražský hrad",
+      "lat": 50.0909,
+      "lng": 14.4005,
+      "categories": [
+        "palace",
+        "history",
+        "architecture",
+        "church",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 450,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "16:00"
+        ],
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "09:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季（11 月到 3 月）9:00 到 16:00。價格是含聖維特大教堂、舊皇宮、黃金巷的基本路線。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.hrad.cz/en/prague-castle-for-visitors",
+      "verified": false,
+      "ticket_url": "https://www.hrad.cz/en/prague-castle-for-visitors"
+    },
+    {
+      "id": "jewish_museum_prague",
+      "name": "布拉格猶太博物館",
+      "name_en": "Jewish Museum in Prague",
+      "name_local": "Židovské muzeum v Praze",
+      "lat": 50.0901,
+      "lng": 14.418,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 550,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "16:30"
+        ],
+        "tue": [
+          "09:00",
+          "16:30"
+        ],
+        "wed": [
+          "09:00",
+          "16:30"
+        ],
+        "thu": [
+          "09:00",
+          "16:30"
+        ],
+        "fri": [
+          "09:00",
+          "16:30"
+        ],
+        "sat": null,
+        "sun": [
+          "09:00",
+          "16:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季 9:00 到 16:30，週六和猶太節日休館。一張票含幾座猶太會堂和舊猶太墓園。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.jewishmuseum.cz/en/",
+      "verified": false,
+      "ticket_url": "https://www.jewishmuseum.cz/en/"
+    },
+    {
+      "id": "national_museum_prague",
+      "name": "國家博物館",
+      "name_en": "National Museum",
+      "name_local": "Národní muzeum",
+      "lat": 50.079,
+      "lng": 14.431,
+      "categories": [
+        "museum",
+        "history",
+        "science",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 350,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "在瓦茨拉夫廣場上方。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.nm.cz/en",
+      "verified": false,
+      "ticket_url": "https://www.nm.cz/en"
+    },
+    {
+      "id": "municipal_house",
+      "name": "市民會館",
+      "name_en": "Municipal House",
+      "name_local": "Obecní dům",
+      "lat": 50.0877,
+      "lng": 14.428,
+      "categories": [
+        "architecture",
+        "art",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 350,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "新藝術風格，內部要跟導覽才看得到。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.obecnidum.cz/en/",
+      "verified": false,
+      "ticket_url": "https://www.obecnidum.cz/en/"
+    },
+    {
+      "id": "petrin_tower",
+      "name": "佩特任觀景塔",
+      "name_en": "Petřín Lookout Tower",
+      "name_local": "Petřínská rozhledna",
+      "lat": 50.0836,
+      "lng": 14.3951,
+      "categories": [
+        "viewpoint",
+        "park",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 220,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "在佩特任山頂，可以搭纜車上山（交通票可搭）。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.prague.city/en/",
+      "verified": false,
+      "ticket_url": "https://www.prague.city/en/"
+    },
+    {
+      "id": "dancing_house",
+      "name": "跳舞的房子",
+      "name_en": "Dancing House",
+      "name_local": "Tančící dům",
+      "lat": 50.0755,
+      "lng": 14.414,
+      "categories": [
+        "architecture",
+        "design",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "外觀免費，頂樓觀景台另外收費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.tancici-dum.cz/en/",
+      "verified": false
+    },
+    {
+      "id": "havelska_market",
+      "name": "哈維爾市場",
+      "name_en": "Havelská Market",
+      "name_local": "Havelské tržiště",
+      "lat": 50.0855,
+      "lng": 14.421,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "18:00"
+        ],
+        "tue": [
+          "08:00",
+          "18:00"
+        ],
+        "wed": [
+          "08:00",
+          "18:00"
+        ],
+        "thu": [
+          "08:00",
+          "18:00"
+        ],
+        "fri": [
+          "08:00",
+          "18:00"
+        ],
+        "sat": [
+          "08:00",
+          "18:00"
+        ],
+        "sun": [
+          "08:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "舊城裡的露天市場。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.prague.eu/en",
+      "verified": false
+    },
+    {
+      "id": "strahov_library",
+      "name": "斯特拉霍夫圖書館",
+      "name_en": "Strahov Library",
+      "name_local": "Strahovská knihovna",
+      "lat": 50.0862,
+      "lng": 14.3894,
+      "categories": [
+        "history",
+        "architecture",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 150,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "12:00 到 13:00 午休，只能站在門口看兩個大廳。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.strahovskyklaster.cz/en",
+      "verified": false,
+      "ticket_url": "https://www.strahovskyklaster.cz/en"
+    }
+  ]
+}

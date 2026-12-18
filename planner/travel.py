@@ -35,8 +35,11 @@ def estimate_leg(a, b, transport):
 
 
 def transport_cost(transit_rides, transport):
-    """搭乘次數乘單程票價，超過一日票價就改買一日票"""
+    """搭乘次數乘單程票價，超過一日票價就改買一日票；day_ticket 是 null 代表這個城市沒有一日票"""
     fares = transport["fares"]
     if transit_rides <= 0:
         return 0.0
-    return round(min(transit_rides * fares["single_ride"], fares["day_ticket"]), 2)
+    total = transit_rides * fares["single_ride"]
+    if fares.get("day_ticket") is not None:
+        total = min(total, fares["day_ticket"])
+    return round(total, 2)

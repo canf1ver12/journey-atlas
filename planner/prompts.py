@@ -153,7 +153,7 @@ def _rules_block(request, transport):
 {meals}
 7. 同一個景點只能排一次
 8. 只能用清單裡的 place_id
-交通費：每段「大眾運輸」算一次單程票 {fares['single_ride']:g} {unit}，總額超過一日票 {fares['day_ticket']:g} {unit}時以一日票計算，步行免費"""
+交通費：{fare_rule(fares, unit)}"""
 
 
 def _request_block(request, places):
@@ -199,6 +199,14 @@ def _context(request, places, transport, with_tools=True):
 
 
 # ---------- 三種 Prompt ----------
+
+
+def fare_rule(fares, unit):
+    """交通費的算法，沒有一日票的城市就只算單程票"""
+    rule = f"每段「大眾運輸」算一次單程票 {fares['single_ride']:g} {unit}"
+    if fares.get("day_ticket") is not None:
+        rule += f"，總額超過一日票 {fares['day_ticket']:g} {unit}時以一日票計算"
+    return rule + "，步行免費"
 
 
 def planner_prompt(request, places, transport, with_tools=True):

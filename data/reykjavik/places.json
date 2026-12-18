@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "city": "Reykjavík",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "ISK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2025 年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "laekjartorg",
+      "name": "雷克雅維克市中心廣場",
+      "name_en": "Lækjartorg Square",
+      "name_local": "Lækjartorg",
+      "lat": 64.1474,
+      "lng": -21.9381,
+      "categories": [
+        "landmark",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitreykjavik.is/",
+      "verified": false
+    },
+    {
+      "id": "hallgrimskirkja",
+      "name": "哈爾格林姆教堂",
+      "name_en": "Hallgrímskirkja",
+      "name_local": "Hallgrímskirkja",
+      "lat": 64.1417,
+      "lng": -21.9266,
+      "categories": [
+        "church",
+        "architecture",
+        "landmark",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 1400,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "教堂免費，價格是上鐘塔的門票。週日早上有禮拜。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.hallgrimskirkja.is/",
+      "verified": false,
+      "ticket_url": "https://www.hallgrimskirkja.is/"
+    },
+    {
+      "id": "harpa",
+      "name": "哈帕音樂廳",
+      "name_en": "Harpa Concert Hall",
+      "name_local": "Harpa",
+      "lat": 64.1504,
+      "lng": -21.9327,
+      "categories": [
+        "architecture",
+        "design",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "22:00"
+        ],
+        "tue": [
+          "10:00",
+          "22:00"
+        ],
+        "wed": [
+          "10:00",
+          "22:00"
+        ],
+        "thu": [
+          "10:00",
+          "22:00"
+        ],
+        "fri": [
+          "10:00",
+          "22:00"
+        ],
+        "sat": [
+          "10:00",
+          "22:00"
+        ],
+        "sun": [
+          "10:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "大廳免費參觀，導覽和表演另外付費。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.harpa.is/en",
+      "verified": false
+    },
+    {
+      "id": "sun_voyager",
+      "name": "太陽航海者",
+      "name_en": "Sun Voyager",
+      "name_local": "Sólfar",
+      "lat": 64.1476,
+      "lng": -21.9223,
+      "categories": [
+        "art",
+        "landmark",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "海邊的鋼雕，冬天風很大。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitreykjavik.is/",
+      "verified": false
+    },
+    {
+      "id": "national_museum_iceland",
+      "name": "冰島國家博物館",
+      "name_en": "National Museum of Iceland",
+      "name_local": "Þjóðminjasafn Íslands",
+      "lat": 64.1416,
+      "lng": -21.9486,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 3000,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季（9 月 16 日到 4 月 30 日）週一休館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://www.thjodminjasafn.is/english",
+      "verified": false,
+      "ticket_url": "https://www.thjodminjasafn.is/english"
+    },
+    {
+      "id": "perlan",
+      "name": "珍珠樓",
+      "name_en": "Perlan Museum",
+      "name_local": "Perlan",
+      "lat": 64.129,
+      "lng": -21.9187,
+      "categories": [
+        "museum",
+        "science",
+        "nature",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 5490,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "22:00"
+        ],
+        "tue": [
+          "09:00",
+          "22:00"
+        ],
+        "wed": [
+          "09:00",
+          "22:00"
+        ],
+        "thu": [
+          "09:00",
+          "22:00"
+        ],
+        "fri": [
+          "09:00",
+          "22:00"
+        ],
+        "sat": [
+          "09:00",
+          "22:00"
+        ],
+        "sun": [
+          "09:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "冰川冰洞和極光天象館，頂樓觀景台。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://perlan.is/",
+      "verified": false,
+      "ticket_url": "https://perlan.is/tickets/"
+    },
+    {
+      "id": "hafnarhus",
+      "name": "雷克雅維克美術館港口館",
+      "name_en": "Reykjavík Art Museum Hafnarhús",
+      "name_local": "Hafnarhús",
+      "lat": 64.1497,
+      "lng": -21.9411,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 2550,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "一張票當天可以進三個館（港口館、Kjarvalsstaðir、Ásmundarsafn）。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://listasafnreykjavikur.is/en",
+      "verified": false,
+      "ticket_url": "https://listasafnreykjavikur.is/en"
+    },
+    {
+      "id": "settlement_exhibition",
+      "name": "871±2 開墾展覽館",
+      "name_en": "Settlement Exhibition 871±2",
+      "name_local": "Landnámssýningin",
+      "lat": 64.1475,
+      "lng": -21.9425,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 2500,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "地下室保存維京時代的長屋遺跡，屬於雷克雅維克市立博物館。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://borgarsogusafn.is/en/settlement-exhibition",
+      "verified": false
+    },
+    {
+      "id": "tjornin",
+      "name": "托寧湖",
+      "name_en": "Reykjavík Pond",
+      "name_local": "Tjörnin",
+      "lat": 64.1442,
+      "lng": -21.9425,
+      "categories": [
+        "nature",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "市政廳旁邊的湖，冬天常結冰。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitreykjavik.is/",
+      "verified": false
+    },
+    {
+      "id": "laugavegur",
+      "name": "勞加維格購物街",
+      "name_en": "Laugavegur Street",
+      "name_local": "Laugavegur",
+      "lat": 64.1446,
+      "lng": -21.929,
+      "categories": [
+        "shopping",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "主要購物街，商店時間各家不同。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://visitreykjavik.is/",
+      "verified": false
+    },
+    {
+      "id": "kolaportid",
+      "name": "Kolaportið 跳蚤市場",
+      "name_en": "Kolaportið Flea Market",
+      "name_local": "Kolaportið",
+      "lat": 64.1497,
+      "lng": -21.9395,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": [
+          "11:00",
+          "17:00"
+        ],
+        "sun": [
+          "11:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "只有週末開。Claude 依 2025 年以前的資料草擬，還沒對照官網",
+      "source": "https://kolaportid.is/",
+      "verified": false
+    }
+  ]
+}
