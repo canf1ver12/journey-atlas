@@ -184,7 +184,7 @@
       "currency": {
         "code": "CZK",
         "name": "捷克克朗",
-        "format": "{} Kč"
+        "format": "{} CZK"
       },
       "default_start": "old_town_square",
       "default_request": {

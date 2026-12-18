@@ -174,7 +174,7 @@ def test_all_eleven_cities_are_listed():
 
 
 @pytest.mark.parametrize("city, amount, text", [
-    ("reykjavik", 1400, "1400 kr"), ("stockholm", 43, "43 kr"), ("prague", 300, "300 Kč"), ("zurich", 4.6, "CHF 4.6"),
+    ("reykjavik", 1400, "1400 kr"), ("stockholm", 43, "43 kr"), ("prague", 300, "300 CZK"), ("zurich", 4.6, "CHF 4.6"),
 ])
 def test_money_in_the_new_currencies(city, amount, text):
     assert money(amount, {"city": city}) == text
