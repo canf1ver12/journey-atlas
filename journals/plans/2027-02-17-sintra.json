@@ -1,0 +1,79 @@
+{
+  "id": "2027-02-17-sintra",
+  "title": "辛特拉的童話宮殿",
+  "request": {
+    "date": "2027-02-17",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "palace",
+      "viewpoint"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "pena_palace"
+    ],
+    "avoid": [],
+    "budget": 170,
+    "breakfast_budget": 6,
+    "lunch_budget": 14,
+    "dinner_budget": 22,
+    "accommodation": 80,
+    "city": "sintra",
+    "start_location": "sintra_village"
+  },
+  "itinerary": {
+    "date": "2027-02-17",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "sintra_village",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "moorish_castle",
+        "start": "09:30",
+        "end": "10:45"
+      },
+      {
+        "type": "place",
+        "place_id": "pena_palace",
+        "start": "10:55",
+        "end": "12:55"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "pena_palace",
+        "start": "13:00",
+        "end": "13:45"
+      },
+      {
+        "type": "place",
+        "place_id": "quinta_da_regaleira",
+        "start": "14:05",
+        "end": "15:35"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "quinta_da_regaleira",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "先去摩爾人城堡，開門後直接前往，避開後來的人潮",
+      "午餐安排在佩納宮旁，用餐後不必再移動",
+      "雷加萊拉莊園放在下午，步行可達，節奏不趕"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

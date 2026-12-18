@@ -1,0 +1,86 @@
+{
+  "id": "2027-02-18-porto",
+  "title": "波多的書店和河岸",
+  "request": {
+    "date": "2027-02-18",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "architecture",
+      "food"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "livraria_lello"
+    ],
+    "avoid": [],
+    "budget": 150,
+    "breakfast_budget": 6,
+    "lunch_budget": 13,
+    "dinner_budget": 20,
+    "accommodation": 75,
+    "city": "porto",
+    "start_location": "aliados"
+  },
+  "itinerary": {
+    "date": "2027-02-18",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "aliados",
+        "start": "08:00",
+        "end": "08:15"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "aliados",
+        "start": "08:15",
+        "end": "08:45"
+      },
+      {
+        "type": "place",
+        "place_id": "livraria_lello",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "type": "place",
+        "place_id": "palacio_da_bolsa",
+        "start": "09:45",
+        "end": "10:30"
+      },
+      {
+        "type": "place",
+        "place_id": "mercado_bolhao",
+        "start": "10:55",
+        "end": "11:35"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "mercado_bolhao",
+        "start": "11:35",
+        "end": "12:20"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "mercado_bolhao",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "highlights": [
+      "一早先到萊羅書店，趁開門後人少拍照又不排隊",
+      "證券交易所宮接在書店後，建築動線順路又不用折返",
+      "波良市場排在午餐前，邊逛邊看在地食材最有感",
+      "步行串起所有景點，下午留白方便自由散步或提早吃晚餐"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "2027-01-28-rovaniemi",
+  "title": "北極圈上的聖誕老人村",
+  "city": "Rovaniemi",
+  "city_en": "ROVANIEMI",
+  "date": "2027-01-28",
+  "weekday": "星期四",
+  "season": "winter",
+  "theme_color": "#3d5a5c",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "洛迪廣場",
+    "lat": 66.5,
+    "lng": 25.727
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "ounasvaara",
+      "name": "烏納斯瓦拉山",
+      "name_en": "Ounasvaara Hill",
+      "start": "08:48",
+      "end": "10:18",
+      "icon": "tree",
+      "price": 0,
+      "lat": 66.497,
+      "lng": 25.77,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Ounasvaara%2C%20Rovaniemi",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "santa_claus_village",
+      "name": "聖誕老人村",
+      "name_en": "Santa Claus Village",
+      "start": "10:53",
+      "end": "12:53",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 66.5436,
+      "lng": 25.8473,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Joulupukin%20Pajakyl%C3%A4%2C%20Rovaniemi",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:53",
+      "end": "13:38"
+    },
+    {
+      "kind": "place",
+      "id": "arktikum",
+      "name": "北極科學中心",
+      "name_en": "Arktikum",
+      "start": "14:14",
+      "end": "16:14",
+      "icon": "gear",
+      "price": 20,
+      "lat": 66.511,
+      "lng": 25.724,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Arktikum%2C%20Rovaniemi",
+      "ticket_url": "https://www.arktikum.fi/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "pilke",
+      "name": "皮爾克科學館",
+      "name_en": "Pilke Science Centre",
+      "start": "16:16",
+      "end": "17:01",
+      "icon": "gear",
+      "price": 0,
+      "lat": 66.5112,
+      "lng": 25.7262,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Pilke%2C%20Rovaniemi",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-01-28-rovaniemi.html"
+}

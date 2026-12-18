@@ -1,0 +1,110 @@
+{
+  "id": "2027-02-08-vik",
+  "title": "環島第一站：南岸黑沙灘",
+  "city": "Vík í Mýrdal",
+  "city_en": "VIK",
+  "date": "2027-02-08",
+  "weekday": "星期一",
+  "season": "winter",
+  "theme_color": "#2c4a6e",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "維克教堂",
+    "lat": 63.4199,
+    "lng": -19.008
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "reynisfjara",
+      "name": "雷尼斯黑沙灘",
+      "name_en": "Reynisfjara Beach",
+      "start": "09:00",
+      "end": "10:00",
+      "icon": "tree",
+      "price": 0,
+      "lat": 63.4044,
+      "lng": -19.044,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Reynisfjara%2C%20V%C3%ADk%20%C3%AD%20M%C3%BDrdal",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "dyrholaey",
+      "name": "迪霍拉嶼",
+      "name_en": "Dyrhólaey",
+      "start": "10:15",
+      "end": "11:15",
+      "icon": "tree",
+      "price": 0,
+      "lat": 63.4024,
+      "lng": -19.129,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Dyrh%C3%B3laey%2C%20V%C3%ADk%20%C3%AD%20M%C3%BDrdal",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "vik_black_beach",
+      "name": "維克黑沙灘",
+      "name_en": "Vík Black Sand Beach",
+      "start": "11:30",
+      "end": "12:00",
+      "icon": "tree",
+      "price": 0,
+      "lat": 63.4155,
+      "lng": -19.009,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=V%C3%ADkurfjara%2C%20V%C3%ADk%20%C3%AD%20M%C3%BDrdal",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:00",
+      "end": "12:50"
+    },
+    {
+      "kind": "place",
+      "id": "vik_church",
+      "name": "維克教堂",
+      "name_en": "Vík Church",
+      "start": "13:00",
+      "end": "13:20",
+      "icon": "church",
+      "price": 0,
+      "lat": 63.4199,
+      "lng": -19.008,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=V%C3%ADkurkirkja%2C%20V%C3%ADk%20%C3%AD%20M%C3%BDrdal",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "diary": {},
+  "html": "2027-02-08-vik.html"
+}
