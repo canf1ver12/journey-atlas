@@ -5,7 +5,7 @@
 """
 
 import json
-from datetime import date
+from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -68,6 +68,30 @@ def _city_data(city_id):
 def city_data(request):
     """一份需求所在城市的 (places, transport)，同一個城市只讀一次檔案，不要修改回傳的內容"""
     return _city_data(city_info(request)["id"])
+
+
+def date_range():
+    """可以排的第一天和最後一天，開放時間只整理了這段期間"""
+    dates = _city_file()["dates"]
+    return dates["first"], dates["last"]
+
+
+def unchecked_holidays(city):
+    """範圍內還沒整理休館資料的節日：這個城市沒有任何景點把那天寫進 closed_dates"""
+    first, last = (date.fromisoformat(d) for d in date_range())
+    known = {d for p in city_data({"city": city_info(city)["id"]})[0].values() for d in p.get("closed_dates", [])}
+    days = [(first + timedelta(days=n)).isoformat() for n in range((last - first).days + 1)]
+    return [d for d in days if d[5:] in _city_file()["dates"]["holidays"] and d not in known]
+
+
+def date_problem(city, date_str):
+    """這一天為什麼不能排，可以排就回傳 None"""
+    first, last = date_range()
+    if not first <= date_str <= last:
+        return f"目前只有冬季的開放時間，日期要在 {first} 到 {last} 之間"
+    if date_str in unchecked_holidays(city):
+        return f"{city_info(city)['name']}還沒整理 {date_str} 的節日休館資料，請選其他天"
+    return None
 
 
 def start_location(request):

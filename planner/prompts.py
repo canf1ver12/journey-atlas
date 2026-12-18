@@ -41,26 +41,14 @@ ITINERARY_SCHEMA = {
 HIGHLIGHTS_RULE = """highlights 用 2 到 4 點條列，每點一句話、25 個字以內，用繁體中文、台灣用語
 不要重複時間、花費、預算的數字，這些畫面上已經有了，只寫安排的理由，例如為什麼先去哪裡、避開了什麼"""
 
-PREFERENCE_RULES = ["interests", "pace", "must_visit", "avoid"]
-
-# 每條偏好都要回報 pass，ok 由程式依照 4 條結果算出來，不讓 Claude 自己判斷總結
+# interests 要看語意，交給 Claude 判斷；其他 3 條數得出來，由 planner/agent.py 用程式檢查
 PREFERENCE_SCHEMA = {
     "type": "object",
     "properties": {
-        "results": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "rule": {"type": "string", "enum": PREFERENCE_RULES},
-                    "pass": {"type": "boolean"},
-                    "message": {"type": "string"},
-                },
-                "required": ["rule", "pass", "message"],
-            },
-        },
+        "pass": {"type": "boolean"},
+        "message": {"type": "string"},
     },
-    "required": ["results"],
+    "required": ["pass", "message"],
 }
 
 PACE_RULES = {
@@ -68,6 +56,8 @@ PACE_RULES = {
     "normal": "普通：3 到 4 個景點",
     "packed": "緊湊：5 個以上景點",
 }
+# The same rules as numbers (min, max), None means no upper limit
+PACE_RANGE = {"relaxed": (2, 3), "normal": (3, 4), "packed": (5, None)}
 
 # ---------- System prompts ----------
 
@@ -76,10 +66,10 @@ PLANNER_SYSTEM = """你是一日行程規劃助手，城市寫在使用者需求
 你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好
 """ + HIGHLIGHTS_RULE
 
-CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程是否符合使用者的偏好
-你不需要檢查預算、時間、開放時間，那些由程式檢查
-4 條偏好都要各回報一筆結果：符合就把 pass 設成 true，不符合就設成 false
-不符合時，message 用繁體中文具體說明是哪個景點、哪條偏好、建議怎麼改
+CHECKER_SYSTEM = """你是旅遊行程的偏好檢查員，只檢查行程裡的景點是否符合使用者的興趣
+你不需要檢查預算、時間、開放時間、景點數量、一定要去和不想去的景點，那些由程式檢查
+符合就把 pass 設成 true，不符合就設成 false
+不符合時，message 用繁體中文具體說明是哪個景點不符合、建議怎麼改
 建議替換的景點只能從「當天有開的景點」裡面選"""
 
 REVISER_SYSTEM = """你是一日行程規劃助手，負責修正一份有問題的行程，城市寫在使用者需求裡
@@ -236,11 +226,8 @@ def checker_prompt(request, itinerary, places):
 
 當天有開的景點：{', '.join(open_ids)}
 
-請逐條檢查這 4 條偏好：
-1. interests：景點類別大致符合使用者興趣（不用每個都符合，但多數要符合）
-2. pace：景點數量符合步調（{PACE_RULES.get(request.get('pace', 'normal'))}）
-3. must_visit：一定要去的景點全部都有排
-4. avoid：不想去的景點或類別都沒有出現"""
+請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但多數要符合）
+使用者一定要去的景點不用算進去"""
 
 
 def reviser_prompt(request, itinerary, hard_errors, pref_issues, places, transport, warnings=(), with_tools=True):

@@ -16,6 +16,7 @@ import argparse
 import json
 import sys
 import threading
+import traceback
 from datetime import datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -82,9 +83,17 @@ def update_plan(body, change):
     return f"plans/{plan_id}.html", None
 
 
+def replan_claude(request, accepted_rules):
+    """重排已經存好的行程：Claude 中途失敗就不換掉原本的行程，沒排完的草稿留在 runs/"""
+    _, result = ask_claude(request, accepted_rules)
+    if result["stop_reason"] == "llm_error":
+        raise LLMError(f"原本的行程沒有改變。{result['llm_error']}")
+    return result
+
+
 def run_update(path, body):
     """/api/decide、/api/edit、/api/replan、/api/rain"""
-    claude = lambda request, rules: ask_claude(request, rules)[1]  # noqa: E731
+    claude = replan_claude
     if path == "/api/decide":
         return update_plan(body, lambda pid: decide(JOURNAL_DIR, pid, body.get("choices"), claude))
     if path == "/api/edit":
@@ -127,6 +136,9 @@ class Handler(SimpleHTTPRequestHandler):
                 href, error = run_update(self.path, body)
         except LLMError as e:
             return self.reply(502, {"error": f"Claude 沒有回應：{e}"})
+        except Exception:  # without a reply the page would say the server is not running
+            traceback.print_exc()
+            return self.reply(500, {"error": "本機伺服器出錯了，詳細原因在執行 serve.py 的終端機"})
         finally:
             PLAN_LOCK.release()
         if error:

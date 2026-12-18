@@ -17,7 +17,7 @@ import math
 from datetime import date, timedelta
 
 from planner.agent import find_conflicts
-from planner.data import money, to_hhmm, to_minutes, weekday_of
+from planner.data import date_problem, money, to_hhmm, to_minutes, weekday_of
 from planner.swaps import is_avoided, is_open, swap_options
 from planner.validator import MEAL_RULES, WEEKDAY_ZH, required_meals
 
@@ -41,7 +41,7 @@ def _open_dates(place, request, places):
     """往後找最近幾天這個景點有開的日子，優先選所有一定要去的景點都有開的日子"""
     first = date.fromisoformat(request["date"])
     days = [(first + timedelta(days=n)).isoformat() for n in range(1, DATE_SEARCH_DAYS + 1)]
-    days = [d for d in days if is_open(place, d)]
+    days = [d for d in days if is_open(place, d) and not date_problem(request, d)]
     wanted = [places[p] for p in request.get("must_visit", []) if p in places]
     return ([d for d in days if all(is_open(p, d) for p in wanted)] or days)[:MAX_DATE_OPTIONS]
 

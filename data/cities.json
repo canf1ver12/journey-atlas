@@ -4,6 +4,12 @@
     "money_note": "金額一律用這個城市的當地幣別，format 的 {} 會換成數字",
     "timezone_note": "timezone 是 IANA 時區名稱，匯出行事曆時用"
   },
+  "dates": {
+    "note": "可以排的日期範圍，因為開放時間只整理了冬季。holidays 是常常休館的日子（月-日），城市裡沒有任何景點把那天寫進 closed_dates，就當作還沒整理、不能排",
+    "first": "2026-12-01",
+    "last": "2027-03-31",
+    "holidays": ["12-24", "12-25", "12-26", "01-01"]
+  },
   "default": "munich",
   "cities": [
     {

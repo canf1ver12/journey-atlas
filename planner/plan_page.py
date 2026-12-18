@@ -16,7 +16,9 @@ from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisio
 from planner.render import CRAYON_JS, render_html
 from planner.swaps import drop_stale_highlights, fit_swap, rain_plan
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.data import city_data, city_info, default_city, list_cities, money, normalize_request, start_location
+from planner.data import (
+    city_data, city_info, date_problem, date_range, default_city, list_cities, money, normalize_request, start_location,
+    unchecked_holidays)
 from planner.validator import MEAL_RULES, validate
 
 DEFAULT_REQUEST = {
@@ -69,6 +71,9 @@ def decide(site_dir, plan_id, choices, replan):
         return None, error
     accepted = list(dict.fromkeys(record.get("accepted", []) + chosen["accepted"]))
     if chosen["replan"]:
+        problem = date_problem(chosen["request"], chosen["request"]["date"])
+        if problem:
+            return None, problem
         saved = plan_result(replan(chosen["request"], _accepted_rules({"accepted": accepted})))
     else:
         saved = {**record, "conflicts": [], "pref_issues": []}
@@ -123,6 +128,9 @@ def replan_plan(site_dir, plan_id, replan):
     record = load_plan(site_dir, plan_id)
     if record is None:
         return None, "找不到這份行程"
+    problem = date_problem(record["request"], record["request"]["date"])
+    if problem:
+        return None, problem
     saved = {**plan_result(replan(record["request"], _accepted_rules(record))),
              "accepted": record.get("accepted", []), "decided": _note(record, "請 Claude 重新排一次")}
     save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
@@ -179,9 +187,11 @@ def edit_plan(site_dir, plan_id, stops):
 
 def plan_result(result):
     """plan_trip() 的結果裡，行程頁需要存下來的部分"""
+    preference = result.get("preference") or {}
+    issues = preference.get("issues", []) + preference.get("unchecked", [])
     return {
         **{k: result[k] for k in ("itinerary", "conflicts", "unresolved", "revisions", "llm_calls")},
-        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in (result.get("preference") or {}).get("issues", [])],
+        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in issues],
     }
 
 
@@ -199,9 +209,14 @@ def parse_request(form):
         return None, "沒有這個城市的資料"
     places = city_data({"city": city})[0]
     try:
-        date.fromisoformat(str(form.get("date", "")))
+        valid = date.fromisoformat(str(form.get("date", ""))).isoformat() == form["date"]  # 20270112 also parses
     except ValueError:
+        valid = False
+    if not valid:
         return None, "日期格式要是 YYYY-MM-DD"
+    problem = date_problem(city, form["date"])
+    if problem:
+        return None, problem
     for key in ("start_time", "end_time"):
         if not TIME_RE.match(str(form.get(key, ""))):
             return None, "時間格式要是 HH:MM"
@@ -403,6 +418,8 @@ def render_plan_page(plans, request=None):
         for c in cities
     )
     defaults = json.dumps({c["id"]: c["default_request"] for c in cities})
+    first_day, last_day = date_range()
+    holidays = json.dumps({c["id"]: unchecked_holidays(c["id"]) for c in cities})
     open_days = json.dumps(opening_days(cities), ensure_ascii=False).replace("</", "<\\/")
 
     pace = "".join(
@@ -504,7 +521,7 @@ def render_plan_page(plans, request=None):
     <fieldset>
       <legend>日期和時間</legend>
       <div class="row">
-        <label class="field"><span>日期</span><input type="date" name="date" value="{_e(req['date'])}" required></label>
+        <label class="field"><span>日期</span><input type="date" name="date" min="{first_day}" max="{last_day}" value="{_e(req['date'])}" required></label>
         <label class="field"><span>出發</span><input type="time" name="start_time" value="{_e(req['start_time'])}" required></label>
         <label class="field"><span>結束</span><input type="time" name="end_time" value="{_e(req['end_time'])}" required></label>
       </div>
@@ -540,6 +557,7 @@ def render_plan_page(plans, request=None):
   const LISTS = ["interests", "must_visit", "avoid"];
   const CITY_DEFAULTS = {defaults};
   const OPEN_DAYS = {open_days};
+  const UNCHECKED_HOLIDAYS = {holidays};  // closures on these days are not in the data yet
   const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const DAY_ZH = {{ sun: "星期日", mon: "星期一", tue: "星期二", wed: "星期三", thu: "星期四", fri: "星期五", sat: "星期六" }};
   const closedHint = document.getElementById("closedHint");
@@ -573,8 +591,10 @@ def render_plan_page(plans, request=None):
       i.closest(".pick").classList.toggle("closed", closed);
       if (closed && i.checked) names.push(p.name);
     }});
-    closedHint.hidden = !names.length;
-    closedHint.textContent = names.length ? `${{names.join("、")}}在 ${{day}}（${{DAY_ZH[key]}}）休館` : "";
+    const holiday = UNCHECKED_HOLIDAYS[city].includes(day) ? `還沒整理 ${{day}} 的節日休館資料，請選其他天` : "";
+    form.elements.date.setCustomValidity(holiday);
+    closedHint.textContent = holiday || (names.length ? `${{names.join("、")}}在 ${{day}}（${{DAY_ZH[key]}}）休館` : "");
+    closedHint.hidden = !closedHint.textContent;
   }}
   form.addEventListener("change", checkClosed);
   checkClosed();
