@@ -3,7 +3,7 @@
 import copy
 
 from planner import prompts
-from planner.agent import plan_trip
+from planner.agent import check_countable_preferences, plan_trip
 from planner.data import load_places, load_transport
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY
 
@@ -14,13 +14,8 @@ TRANSPORT = load_transport()
 BROKEN_ITINERARY = copy.deepcopy(VALID_ITINERARY)
 BROKEN_ITINERARY["stops"][2].update(start="09:30", end="11:30")
 
-PREF_OK = {"results": [{"rule": r, "pass": True, "message": "符合"} for r in prompts.PREFERENCE_RULES]}
-PREF_BAD = {"results": [
-    {"rule": "interests", "pass": True, "message": "符合"},
-    {"rule": "pace", "pass": True, "message": "符合"},
-    {"rule": "must_visit", "pass": False, "message": "沒有排德意志博物館"},
-    {"rule": "avoid", "pass": True, "message": "符合"},
-]}
+PREF_OK = {"pass": True, "message": "符合"}
+PREF_BAD = {"pass": False, "message": "英國花園不符合興趣，可以換成德意志博物館"}
 
 
 class FakeLLM:
@@ -102,15 +97,43 @@ def test_stops_early_when_revision_makes_no_progress():
     assert result["llm_calls"] == 2
 
 
-def test_preference_ok_is_decided_by_program():
-    # 4 條都 pass 才算通過，不看 Claude 自己的總結
-    revised = copy.deepcopy(VALID_ITINERARY)
-    revised["stops"][6].update(start="18:15", end="19:15")
-    fake = FakeLLM([VALID_ITINERARY, revised], [PREF_BAD, PREF_OK])
-    result = run(fake)
-    first_check = next(s for s in result["steps"] if s["step"] == "check_preference")
-    assert first_check["output"]["results"][2]["pass"] is False
-    assert result["revisions"] == 1
+def test_program_catches_missing_must_visit_even_if_claude_passes():
+    request = {**BASE_REQUEST, "must_visit": ["deutsches_museum"]}
+    result = plan_trip(request, PLACES, TRANSPORT, max_revisions=0, llm=FakeLLM([VALID_ITINERARY], [PREF_OK]))
+    assert result["status"] == "unresolved"
+    assert [i["rule"] for i in result["preference"]["issues"]] == ["must_visit"]
+    assert "德意志博物館" in result["unresolved"][0]
+
+
+def test_program_counts_pace_and_avoid():
+    def failed(**changes):
+        results = check_countable_preferences({**BASE_REQUEST, **changes}, VALID_ITINERARY, PLACES)
+        return [r["rule"] for r in results if not r["pass"]]
+
+    assert failed() == []  # 4 places
+    assert failed(pace="relaxed") == ["pace"]
+    assert failed(pace="packed") == ["pace"]
+    assert failed(avoid=["residenz"]) == ["avoid"]
+    assert failed(avoid=["church"]) == ["avoid"]
+    assert failed(avoid=["church"], must_visit=["frauenkirche"]) == []  # must-visit wins
+
+
+def test_missing_verdict_is_asked_again():
+    result = run(FakeLLM([VALID_ITINERARY], [{}, PREF_OK]))
+    assert result["status"] == "ok" and result["llm_calls"] == 3
+
+
+def test_missing_verdict_is_never_a_pass():
+    from planner.plan_page import plan_result
+    result = run(FakeLLM([VALID_ITINERARY], [{}, {}]))
+    assert result["status"] == "unresolved" and result["revisions"] == 0
+    assert [i["rule"] for i in plan_result(result)["pref_issues"]] == ["interests"]
+
+
+def test_claude_is_not_asked_without_interests_or_when_accepted():
+    request = {**BASE_REQUEST, "interests": []}
+    assert plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([VALID_ITINERARY], []))["llm_calls"] == 1
+    assert run(FakeLLM([VALID_ITINERARY], []), accepted_rules=["interests"])["status"] == "ok"
 
 
 def test_precheck_finds_closed_must_visit():

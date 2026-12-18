@@ -37,9 +37,9 @@ def show_step(record):
         for m in record["output"]:
             print(f"    - {m}")
     elif step == "check_preference":
-        issues = [r for r in record["output"].get("results", []) if not r.get("pass")]
+        issues = record["output"]["issues"] + record["output"]["unchecked"]
         verdict = "通過" if not issues else f"{len(issues)} 個問題"
-        print(f"  偏好檢查：{verdict}（{record['meta']['seconds']} 秒）")
+        print(f"  偏好檢查：{verdict}" + (f"（{record['meta']['seconds']} 秒）" if "meta" in record else ""))
         for i in issues:
             print(f"    - [{i['rule']}] {i['message']}")
     else:

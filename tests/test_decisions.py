@@ -115,7 +115,8 @@ def test_replanning_updates_the_same_plan(tmp_path):
 
     def replan(request, rules):
         seen.append((request["pace"], rules))
-        return plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([VALID_ITINERARY], [PREF_OK]), accepted_rules=rules)
+        relaxed = {**VALID_ITINERARY, "stops": [s for s in VALID_ITINERARY["stops"] if s.get("place_id") != "englischer_garten"]}
+        return plan_trip(request, PLACES, TRANSPORT, llm=FakeLLM([relaxed], [PREF_OK]), accepted_rules=rules)
 
     record, error = decide(tmp_path, "p1", {"pref:pace": {"option": "pace-relaxed"}}, replan)
     assert error is None and seen == [("relaxed", [])]

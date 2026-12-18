@@ -179,9 +179,11 @@ def edit_plan(site_dir, plan_id, stops):
 
 def plan_result(result):
     """plan_trip() 的結果裡，行程頁需要存下來的部分"""
+    preference = result.get("preference") or {}
+    issues = preference.get("issues", []) + preference.get("unchecked", [])
     return {
         **{k: result[k] for k in ("itinerary", "conflicts", "unresolved", "revisions", "llm_calls")},
-        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in (result.get("preference") or {}).get("issues", [])],
+        "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in issues],
     }
 
 

@@ -6,7 +6,7 @@
     最多修正 max_revisions 次：
         硬性錯誤 = validator 檢查（程式）
         有硬性錯誤 → 直接修正，這輪先不做偏好檢查，省一次呼叫
-        沒有硬性錯誤 → Claude 偏好檢查（4 條各回報 pass，是否全部通過由程式判斷）
+        沒有硬性錯誤 → 偏好檢查（步調、一定要去、不想去由程式檢查，興趣問 Claude）
             沒有偏好問題 → 完成
             有偏好問題 → 修正
         修正後的行程和修正前一模一樣 → 沒有進展，提早停止
@@ -21,6 +21,7 @@ import time
 from planner import prompts
 from planner.data import weekday_of
 from planner.llm import call_claude
+from planner.swaps import is_avoided
 from planner.validator import WEEKDAY_ZH, validate
 
 
@@ -68,7 +69,7 @@ def step_progress(entry):
         return f"程式找到 {errors} 個問題，Claude 修正中" if errors else "程式檢查通過，Claude 檢查偏好中"
     if step == "check_preference":
         issues = sum(1 for r in output.get("results", []) if not r.get("pass"))
-        return f"偏好有 {issues} 個問題，Claude 修正中" if issues else "全部檢查通過，存檔中"
+        return f"偏好有 {issues} 個問題，Claude 修正中" if issues else "檢查完了，存檔中"
     return "排程中"
 
 
@@ -78,14 +79,54 @@ def _same_stops(a, b):
     return key(a) == key(b)
 
 
-def _check_preferences(ask, request, itinerary, places, accepted_rules=()):
-    raw = ask("check_preference", prompts.CHECKER_SYSTEM,
-              prompts.checker_prompt(request, itinerary, places), prompts.PREFERENCE_SCHEMA)
-    results = raw.get("results", [])
-    issues = [r for r in results if not r.get("pass") and r.get("rule") not in accepted_rules]
-    missing = set(prompts.PREFERENCE_RULES) - {r.get("rule") for r in results}
-    # Claude 漏掉某條沒回報時，不當作問題，只記錄下來
-    return {"ok": not issues, "issues": issues, "results": results, "missing_rules": sorted(missing)}
+def check_countable_preferences(request, itinerary, places):
+    """步調、一定要去、不想去：數得出來的偏好由程式檢查，不交給 Claude"""
+    planned = [s.get("place_id") for s in itinerary.get("stops", []) if s.get("type") == "place"]
+    must = request.get("must_visit", [])
+
+    def names(ids):
+        return "、".join(places[i]["name"] if i in places else str(i) for i in ids)
+
+    pace = request.get("pace", "normal")
+    low, high = prompts.PACE_RANGE[pace]
+    pace_ok = len(planned) >= low and (high is None or len(planned) <= high)
+    missing = [p for p in must if p not in planned]
+    # a place that is both must-visit and avoided is reported by find_conflicts, and must-visit wins
+    unwanted = [p for p in planned if p in places and p not in must and is_avoided(places[p], request)]
+    return [
+        {"rule": "pace", "pass": pace_ok,
+         "message": "符合" if pace_ok else f"排了 {len(planned)} 個景點，不符合步調（{prompts.PACE_RULES[pace]}）"},
+        {"rule": "must_visit", "pass": not missing,
+         "message": "符合" if not missing else f"沒有排一定要去的{names(missing)}"},
+        {"rule": "avoid", "pass": not unwanted,
+         "message": "符合" if not unwanted else f"排了不想去的{names(unwanted)}"},
+    ]
+
+
+INTEREST_ASKS = 2  # ask once more when Claude's answer has no verdict
+
+
+def _check_preferences(ask, record, request, itinerary, places, accepted_rules=()):
+    """興趣問 Claude，其他由程式檢查；已經接受的偏好不檢查，沒選興趣就不用問
+
+    Claude 沒有給出結果時不當作通過，列在 unchecked，讓使用者自己看
+    """
+    results = [r for r in check_countable_preferences(request, itinerary, places) if r["rule"] not in accepted_rules]
+    entry, unchecked = {"step": "check_preference"}, []
+    if request.get("interests") and "interests" not in accepted_rules:
+        user = prompts.checker_prompt(request, itinerary, places)
+        for _ in range(INTEREST_ASKS):
+            answer, meta = ask(prompts.CHECKER_SYSTEM, user, prompts.PREFERENCE_SCHEMA)
+            entry.update(system=prompts.CHECKER_SYSTEM, user=user, meta=meta)
+            if isinstance(answer.get("pass"), bool):
+                results.insert(0, {"rule": "interests", "pass": answer["pass"], "message": answer.get("message", "")})
+                break
+        else:
+            unchecked = [{"rule": "interests", "message": "Claude 沒有回報景點符不符合興趣，請自己看一下"}]
+    issues = [r for r in results if not r["pass"]]
+    preference = {"ok": not issues and not unchecked, "issues": issues, "unchecked": unchecked, "results": results}
+    record({**entry, "output": preference})
+    return preference
 
 
 def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_step=None,
@@ -115,8 +156,15 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         if on_step:
             on_step(entry)
 
+    calls = 0
+
+    def call(system, user, schema):
+        nonlocal calls
+        calls += 1
+        return llm(system, user, schema)
+
     def ask(step_name, system, user, schema):
-        output, meta = llm(system, user, schema)
+        output, meta = call(system, user, schema)
         record({"step": step_name, "system": system, "user": user, "output": output, "meta": meta})
         return output
 
@@ -138,7 +186,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         pref_issues = []
         preference = None
         if validation["ok"] and check_preferences:
-            preference = _check_preferences(ask, plan_request, itinerary, places, accepted_rules)
+            preference = _check_preferences(call, record, plan_request, itinerary, places, accepted_rules)
             pref_issues = preference["issues"]
 
         if validation["ok"] and not pref_issues:
@@ -163,7 +211,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
     unresolved = list(conflicts)
     unresolved += [e["message"] for e in validation["errors"]]
     if preference and not preference["ok"]:
-        unresolved += [i["message"] for i in preference["issues"]]
+        unresolved += [i["message"] for i in preference["issues"] + preference["unchecked"]]
 
     return {
         "status": "ok" if not unresolved else "unresolved",
@@ -174,7 +222,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         "unresolved": unresolved,
         "stop_reason": stop_reason,
         "revisions": revisions,
-        "llm_calls": sum(1 for s in steps if "meta" in s),
+        "llm_calls": calls,
         "seconds": round(time.time() - started, 1),
         "steps": steps,
     }
