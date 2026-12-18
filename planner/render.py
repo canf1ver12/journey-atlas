@@ -11,8 +11,17 @@ from pathlib import Path
 from urllib.parse import quote
 
 from planner.data import city_info, money, start_location, ticket_price, to_minutes, weekday_of
+from planner.decisions import CATEGORY_ZH
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
+
+
+def readable(text, places):
+    """Claude 的說明常常直接寫景點 id 和類別 id（parc_ciutadella、architecture），顯示前換成中文名稱"""
+    names = {**CATEGORY_ZH, **{pid: p["name"] for pid, p in places.items()}}
+    pattern = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True))) + r")(?![A-Za-z0-9_])")
+    return pattern.sub(lambda m: names[m.group(1)], text)
+
 
 CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
 
@@ -284,7 +293,7 @@ def _edit_tools(result, request, places, plan_id):
     return tools + editor + f'<script type="application/json" id="editData">{data_json}</script>'
 
 
-def _decision_form(decisions, plan_id):
+def _decision_form(decisions, plan_id, places):
     """每個問題一組單選，有些選項底下還有可以勾選的項目"""
     groups = []
     for n, d in enumerate(decisions):
@@ -297,7 +306,7 @@ def _decision_form(decisions, plan_id):
                 items = "".join(f'<label class="pick"><input type="checkbox" value="{_e(i)}"><span>{_e(name)}</span></label>'
                                 for i, name in o["picks"]["items"])
                 subs += f'<div class="sub picks" data-for="{oid}">{items}</div>'
-        text = "".join(f"<p>{_e(m)}</p>" for m in d["messages"])
+        text = "".join(f"<p>{_e(readable(m, places))}</p>" for m in d["messages"])
         groups.append(f'<fieldset>{text}<div class="picks">{options}{subs}</div></fieldset>')
     return (f'<form class="note conflict decide" id="decideForm" data-plan="{_e(plan_id)}"><span class="tape">需要你決定</span>'
             f'{"".join(groups)}<div class="go"><button class="chip orange" type="submit">就這樣決定</button>'
@@ -317,9 +326,9 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
 
     conflicts = ""
     if plan_id and result.get("decisions"):
-        conflicts = _decision_form(result["decisions"], plan_id)
+        conflicts = _decision_form(result["decisions"], plan_id, places)
     elif result["unresolved"]:
-        rows = "".join(f"<li>{_e(m)}</li>" for m in result["unresolved"])
+        rows = "".join(f"<li>{_e(readable(m, places))}</li>" for m in result["unresolved"])
         conflicts = f'<section class="note conflict"><span class="tape">需要你決定</span><ul>{rows}</ul></section>'
 
     if result.get("decided"):
