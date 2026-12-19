@@ -1,0 +1,121 @@
+{
+  "id": "2027-03-06-bergen",
+  "title": "卑爾根木屋和山頂黃昏",
+  "city": "Bergen",
+  "city_en": "BERGEN",
+  "date": "2027-03-06",
+  "weekday": "星期六",
+  "season": "spring",
+  "theme_color": "#5f86a8",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "布呂根木屋碼頭",
+    "lat": 60.3974,
+    "lng": 5.3235
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:30",
+      "end": "09:00"
+    },
+    {
+      "kind": "place",
+      "id": "bryggen",
+      "name": "布呂根木屋碼頭",
+      "name_en": "Bryggen Hanseatic Wharf",
+      "start": "09:00",
+      "end": "10:00",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 60.3974,
+      "lng": 5.3235,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Bryggen%2C%20Bergen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "kode_rasmus_meyer",
+      "name": "Kode 美術館 Rasmus Meyer 館",
+      "name_en": "Kode Rasmus Meyer",
+      "start": "11:00",
+      "end": "12:30",
+      "icon": "frame",
+      "price": 200,
+      "lat": 60.38948,
+      "lng": 5.32755,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Kode%20Rasmus%20Meyer%2C%20Bergen",
+      "ticket_url": "https://www.kodebergen.no/en/billetter",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:30",
+      "end": "13:15"
+    },
+    {
+      "kind": "place",
+      "id": "bergenhus_fortress",
+      "name": "卑爾根堡壘",
+      "name_en": "Bergenhus Fortress",
+      "start": "13:31",
+      "end": "14:51",
+      "icon": "tree",
+      "price": 0,
+      "lat": 60.4003,
+      "lng": 5.318,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Bergenhus%20festning%2C%20Bergen",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "floyen",
+      "name": "弗洛伊恩山纜車和觀景台",
+      "name_en": "Fløibanen Funicular and Mount Fløyen",
+      "start": "15:10",
+      "end": "17:00",
+      "icon": "tree",
+      "price": 145,
+      "lat": 60.3946,
+      "lng": 5.3428,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Fl%C3%B8yen%2C%20Bergen",
+      "ticket_url": "https://www.floyen.no/en/floibanen/buy-tickets",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:45"
+    }
+  ],
+  "diary": {
+    "title": "卑爾根木屋和山頂黃昏",
+    "intro": "今天的行程排得滿滿的 但每一站都很值得",
+    "entries": {
+      "bryggen": "木屋的紅黃牆面一排排 走著走著就忘了時間",
+      "kode_rasmus_meyer": "在美術館裡慢慢看畫 每幅都想多停一下",
+      "bergenhus_fortress": "堡壘的石牆很厚 走一圈感覺時間慢下來了",
+      "floyen": "搭纜車往上爬 整座城市鋪在海邊 超級療癒"
+    },
+    "outro": "晚餐後慢慢走回去 腳好酸但心情很滿足",
+    "generated_by": "Claude（範例日記，可以直接修改）"
+  },
+  "html": "2027-03-06-bergen.html"
+}

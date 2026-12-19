@@ -1,0 +1,85 @@
+{
+  "id": "2027-03-06-bergen",
+  "title": "卑爾根木屋和山頂黃昏",
+  "request": {
+    "city": "bergen",
+    "date": "2027-03-06",
+    "start_time": "08:30",
+    "end_time": "21:00",
+    "interests": [
+      "viewpoint",
+      "history",
+      "art"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "floyen"
+    ],
+    "avoid": [],
+    "budget": 2600,
+    "breakfast_budget": 110,
+    "lunch_budget": 190,
+    "dinner_budget": 330,
+    "accommodation": 1200,
+    "start_location": "bryggen"
+  },
+  "itinerary": {
+    "date": "2027-03-06",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "bryggen",
+        "start": "09:00",
+        "end": "10:00"
+      },
+      {
+        "type": "place",
+        "place_id": "kode_rasmus_meyer",
+        "start": "11:00",
+        "end": "12:30"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:30",
+        "end": "13:15"
+      },
+      {
+        "type": "place",
+        "place_id": "bergenhus_fortress",
+        "start": "13:31",
+        "end": "14:51"
+      },
+      {
+        "type": "place",
+        "place_id": "floyen",
+        "start": "15:10",
+        "end": "17:00"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:45"
+      }
+    ],
+    "highlights": [
+      "先逛布呂根，走路到美術館，等開館前的空檔不長",
+      "美術館等開館後入場，不用提早枯等",
+      "下午堡壘接弗洛伊恩山，黃昏前上山看市區",
+      "晚餐就在山下接續，最後一站不用再移動"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "tuned": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}
