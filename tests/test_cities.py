@@ -227,3 +227,14 @@ def test_default_budget_covers_a_day_with_lunch_and_dinner(city):
     ]}
     result = validate(itinerary, request, places, transport)
     assert result["ok"], result["errors"]
+
+
+def test_pages_say_which_data_nobody_has_checked():
+    from planner.data import all_cities_note, checked_counts, data_note
+    assert "還沒人工核對" in data_note("bergen")
+    assert "還沒人工核對" not in data_note("barcelona")
+    done, total = checked_counts("munich")
+    assert f"{total} 個景點裡有 {done} 個" in data_note("munich")
+    unchecked = sum(1 for c in CITY_IDS if checked_counts(c)[0] == 0)
+    assert f"其他 {unchecked} 個城市" in all_cities_note()
+    assert all_cities_note() in render_plan_page([])

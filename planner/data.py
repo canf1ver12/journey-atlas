@@ -94,6 +94,32 @@ def date_problem(city, date_str):
     return None
 
 
+def checked_counts(city):
+    """(對照過官網的景點數, 全部景點數)"""
+    places = city_data({"city": city_info(city)["id"]})[0].values()
+    return sum(p["verified"] for p in places), len(places)
+
+
+def data_note(city):
+    """行程頁頁尾的一句話：這個城市的資料有沒有人對照過官網"""
+    done, total = checked_counts(city)
+    if done == total:
+        return "景點開放時間和票價整理自官網，可能會變動，出發前請再確認"
+    if done:
+        return f"{total} 個景點裡有 {done} 個對照過官網，其他由 Claude 整理，還沒人工核對，出發前請再確認"
+    return "開放時間和票價由 Claude 整理，還沒人工核對，出發前請再看官網"
+
+
+def all_cities_note():
+    """規劃行程頁的一句話：哪些城市的資料對照過官網"""
+    counts = {c["name"]: checked_counts(c["id"]) for c in list_cities()}
+    full = [name for name, (done, total) in counts.items() if done == total]
+    part = [f"{name}對照了 {done}/{total} 個" for name, (done, total) in counts.items() if 0 < done < total]
+    rest = sum(1 for done, _ in counts.values() if not done)
+    text = f"{'、'.join(full)}的景點都對照過官網" + "".join(f"，{p}" for p in part)
+    return f"{text}；其他 {rest} 個城市的開放時間和票價由 Claude 整理，還沒人工核對，出發前請再看官網" if rest else text
+
+
 def start_location(request):
     """需求的出發地點，沒寫就用城市的預設出發地點"""
     return request.get("start_location") or city_info(request)["default_start"]

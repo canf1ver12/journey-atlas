@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from planner.data import city_data, city_info, money, start_location, ticket_price, to_minutes, weekday_of
+from planner.data import city_data, city_info, data_note, money, start_location, ticket_price, to_minutes, weekday_of
 from planner.decisions import CATEGORY_ZH
 from planner.ics import to_ics
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
@@ -508,7 +508,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   .conflict .tape {{ --tc: var(--tomato); }}
   .decided .tape {{ --tc: var(--cobalt); }}
 {PICK_CSS}{DECIDE_CSS}{EDIT_CSS}  .warn .tape {{ --tc: var(--orange); }}
-  footer {{ padding: 0 32px 28px; color: var(--muted); font: 12px "Special Elite", monospace; }}
+  footer {{ padding: 0 32px 28px; color: var(--muted); font: 12px/1.8 "Special Elite", monospace; }}
   .pin {{ display: block; overflow: visible; }}
   .leaflet-popup-content {{ font-family: -apple-system, "PingFang TC", sans-serif; }}
   @media (max-width: 900px) {{ main {{ grid-template-columns: 1fr; }} #map {{ height: 420px; }} }}
@@ -541,7 +541,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     {rain}
   </div>
 </main>
-<footer>地圖資料 © OpenStreetMap contributors</footer>
+<footer>{data_note(request)}<br>地圖資料 © OpenStreetMap contributors</footer>
 <script>{crayon}</script>
 <script>{API_JS}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
