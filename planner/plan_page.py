@@ -19,7 +19,7 @@ from planner.swaps import drop_stale_highlights, fit_swap, rain_plan
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
 from planner.tune import tune_itinerary
 from planner.data import (
-    all_cities_note, city_data, city_info, date_problem, date_range, default_city, list_cities, money, normalize_request, start_location,
+    city_data, city_info, date_problem, date_range, default_city, list_cities, money, normalize_request, start_location,
     unchecked_holidays)
 from planner.validator import MEAL_RULES, validate
 
@@ -554,7 +554,6 @@ def render_plan_page(plans, request=None):
   .trip .d {{ font: 13px "Special Elite", monospace; color: var(--muted); }}
   .trip .t small {{ margin-left: 8px; font-size: 12px; color: var(--muted); }}
   .trip .chip {{ font-size: 14px; padding: 1px 10px 3px; }}
-  footer {{ padding: 0 32px 28px; color: var(--muted); font-size: 13px; line-height: 1.7; }}
   @media (max-width: 900px) {{ main {{ grid-template-columns: 1fr; }} }}
 </style>
 </head>
@@ -599,7 +598,6 @@ def render_plan_page(plans, request=None):
   </form>
   {trips_html}
 </main>
-<footer>{_e(all_cities_note())}</footer>
 <script>{crayon}</script>
 <script>{API_JS}</script>
 <script>
