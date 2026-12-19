@@ -643,7 +643,13 @@ function crayonFlagSVG(o) {
 // ---------- 手帳本的尺寸和封面 ----------
 // 內容座標固定是 1200x740（左右各一頁），紙張再往外延伸到整個畫面
 const CP_BOOK = { w: 1200, h: 740 };
+const CP_SINGLE = 700;   // 比這個窄的畫面（手機）一次只看一頁
 function cpBookFit(vw, vh, bare) {
+  if (!bare && vw < CP_SINGLE) {
+    const t = 104, b = 60, scale = vw / (CP_BOOK.w / 2), h = CP_BOOK.h * scale, slack = vh - t - b - h;
+    const top = t + Math.max(0, slack * .3);
+    return { single: true, scale, scroll: slack < 0, left: 0, top, w: CP_BOOK.w * scale, h, below: Math.max(b, vh - top - h) };
+  }
   // 上面留給按鈕列，下面留給翻頁
   const t = bare ? 0 : 64, b = bare ? 0 : 56, ah = vh - t - b;
   const fit = Math.min(vw / (CP_BOOK.w + 24), ah / CP_BOOK.h, 1.6);
@@ -659,9 +665,9 @@ function cpCoverHTML(o) {
     <i style="position:absolute;inset:-12px;z-index:-1;background:${cpEsc(o.color)};filter:url(#cp-crayon)"><\/i>
     <i style="position:absolute;left:0;top:0;bottom:0;width:5vw;background:rgba(30,30,30,.18);border-right:4px dashed rgba(248,247,243,.7)"><\/i>
     <i style="position:absolute;right:4vw;top:0;bottom:0;width:18px;background:rgba(30,30,30,.6)"><\/i>
-    <div style="position:relative;isolation:isolate;max-width:70vw;padding:34px 48px 36px;color:${CP.ink};transform:rotate(-1.2deg);text-align:center">
+    <div style="position:relative;isolation:isolate;max-width:70vw;padding:34px min(48px,6vw) 36px;color:${CP.ink};transform:rotate(-1.2deg);text-align:center">
       <i style="position:absolute;inset:0;z-index:-1;background:#FCF5E4;border-radius:6px;filter:url(#cp-crayon)"><\/i>
-      <b style="display:block;font:400 46px/1.25 'Gochi Hand','Kaiti TC','BiauKai',cursive">${cpEsc(o.title || "")}<\/b>
+      <b style="display:block;font:400 clamp(28px,7vw,46px)/1.25 'Gochi Hand','Kaiti TC','BiauKai',cursive">${cpEsc(o.title || "")}<\/b>
       <span style="display:block;margin-top:12px;font:400 21px/1.4 'Special Elite',monospace;color:#6b665c">${cpEsc([o.city, o.date].filter(Boolean).join("・"))}<\/span>
     <\/div>
   <\/div>`;

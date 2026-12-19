@@ -119,3 +119,9 @@ def test_journal_page_does_not_label_the_ai_diary():
     journal = make(diary={"title": "冬日", "intro": "好冷", "entries": {}, "outro": "晚安",
                           "generated_by": "Claude（範例日記，可以直接修改）"})
     assert "AI 生成" not in render_journal_html(journal)
+
+
+def test_phone_shows_one_page_at_a_time():
+    page = render_journal_html(make())
+    assert "vw < CP_SINGLE" in page and 'classList.toggle("single"' in page
+    assert "@media screen {\n    .single" in page  # printing keeps the two-page layout

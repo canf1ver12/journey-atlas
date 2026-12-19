@@ -210,6 +210,23 @@
     .bar { gap: 8px; padding: 0 10px; overflow-x: auto; }
     .cbtn { font-size: 15px; padding: 7px 12px 8px; flex: none; }
   }
+  /* a phone shows one page at a time: the stage slides sideways, saved positions stay the same */
+  @media screen {
+    .single #desk.scroll { overflow: hidden auto; }
+    .single .bar { height: auto; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 8px 8px 0; overflow: visible; }
+    .single .bar .gap { display: none; }
+    .single .tray { top: 96px; }
+    .single .head h1 { font-size: 38px; text-wrap: balance; }
+    .single .head .meta { font-size: 21px; }
+    .single .tl { left: 24px; right: 30px; top: 216px; height: calc(510px + min(var(--bb) * .5, 160px)); }
+    .single .tl::before { left: 92px; }
+    .single .tl .row { max-height: 96px; }
+    .single .tl time { width: 76px; font-size: 24px; flex: none; }
+    .single .tl .dot { left: 84px; }
+    .single .tl .what { margin-left: 44px; }
+    .single .tl .what b { font-size: 29px; }
+    .single .tl .what small { font-size: 18px; }
+  }
   @media print {
     @page { size: A4 landscape; margin: 8mm; }
     html, body { height: auto; overflow: visible; background: #fff; }
@@ -704,7 +721,13 @@ function crayonFlagSVG(o) {
 // ---------- 手帳本的尺寸和封面 ----------
 // 內容座標固定是 1200x740（左右各一頁），紙張再往外延伸到整個畫面
 const CP_BOOK = { w: 1200, h: 740 };
+const CP_SINGLE = 700;   // 比這個窄的畫面（手機）一次只看一頁
 function cpBookFit(vw, vh, bare) {
+  if (!bare && vw < CP_SINGLE) {
+    const t = 104, b = 60, scale = vw / (CP_BOOK.w / 2), h = CP_BOOK.h * scale, slack = vh - t - b - h;
+    const top = t + Math.max(0, slack * .3);
+    return { single: true, scale, scroll: slack < 0, left: 0, top, w: CP_BOOK.w * scale, h, below: Math.max(b, vh - top - h) };
+  }
   // 上面留給按鈕列，下面留給翻頁
   const t = bare ? 0 : 64, b = bare ? 0 : 56, ah = vh - t - b;
   const fit = Math.min(vw / (CP_BOOK.w + 24), ah / CP_BOOK.h, 1.6);
@@ -720,9 +743,9 @@ function cpCoverHTML(o) {
     <i style="position:absolute;inset:-12px;z-index:-1;background:${cpEsc(o.color)};filter:url(#cp-crayon)"><\/i>
     <i style="position:absolute;left:0;top:0;bottom:0;width:5vw;background:rgba(30,30,30,.18);border-right:4px dashed rgba(248,247,243,.7)"><\/i>
     <i style="position:absolute;right:4vw;top:0;bottom:0;width:18px;background:rgba(30,30,30,.6)"><\/i>
-    <div style="position:relative;isolation:isolate;max-width:70vw;padding:34px 48px 36px;color:${CP.ink};transform:rotate(-1.2deg);text-align:center">
+    <div style="position:relative;isolation:isolate;max-width:70vw;padding:34px min(48px,6vw) 36px;color:${CP.ink};transform:rotate(-1.2deg);text-align:center">
       <i style="position:absolute;inset:0;z-index:-1;background:#FCF5E4;border-radius:6px;filter:url(#cp-crayon)"><\/i>
-      <b style="display:block;font:400 46px/1.25 'Gochi Hand','Kaiti TC','BiauKai',cursive">${cpEsc(o.title || "")}<\/b>
+      <b style="display:block;font:400 clamp(28px,7vw,46px)/1.25 'Gochi Hand','Kaiti TC','BiauKai',cursive">${cpEsc(o.title || "")}<\/b>
       <span style="display:block;margin-top:12px;font:400 21px/1.4 'Special Elite',monospace;color:#6b665c">${cpEsc([o.city, o.date].filter(Boolean).join("・"))}<\/span>
     <\/div>
   <\/div>`;
@@ -943,11 +966,13 @@ function drag(el) {
     const sx = e.clientX, sy = e.clientY, link = e.target.closest("a");
     let far = false;
     const [w, ht] = size(el), left = el.offsetLeft, bx = sideRoom();
+    // 一次只看一頁時，不讓東西拖到看不見的那一頁
+    const [lo, hi] = fit.single ? [side * 600 - 10, side * 600 + 610 - w] : [-10 - bx, 1210 + bx - w];
     let dx = 0, dy = 0;
     const move = ev => {
       far ||= Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5;
       if (link && !far) return;
-      dx = clampTo(left + (ev.clientX - sx) / fit.scale, -10 - bx, 1210 + bx - w) - left;
+      dx = clampTo(left + (ev.clientX - sx) / fit.scale, lo, hi) - left;
       dy = clampTo(el._y + (ev.clientY - sy) / fit.scale, -10, 750 - ht) - el._y;
       el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${el._r}deg) scale(${el._s * 1.03})`;
     };
@@ -1190,12 +1215,24 @@ function render() {
 }
 
 // ---------- 翻頁 ----------
-let cur = 0, turning = false;
+let cur = 0, side = 0, turning = false;   // side：手機一次一頁時，0 是左頁，1 是右頁
 function showSpread() {
   spreads.forEach((s, i) => s.el.classList.toggle("on", i === cur));
-  $("pageNo").textContent = `${cur + 1} / ${spreads.length}`;
-  $("prev").disabled = cur === 0;
-  $("next").disabled = cur === spreads.length - 1;
+  const n = fit.single ? cur * 2 + side : cur, total = spreads.length * (fit.single ? 2 : 1);
+  $("pageNo").textContent = `${n + 1} / ${total}`;
+  $("prev").disabled = n === 0;
+  $("next").disabled = n === total - 1;
+}
+function turnBy(d) {
+  if (!fit.single) return turnTo(cur + d);
+  const to = cur * 2 + side + d;
+  if (turning || to < 0 || to >= spreads.length * 2) return;
+  document.activeElement?.blur?.();
+  cur = to >> 1; side = to % 2;
+  $("desk").scrollTop = 0;
+  layout();
+  showSpread();
+  if (!REDUCE) $("stage").animate([{ transform: `translateX(${d * 100}vw)` }, { transform: "none" }], { duration: 320, easing: "ease-out" });
 }
 function half(i, side) {
   const box = h("div", "half"), copy = spreads[i].el.cloneNode(true);
@@ -1243,8 +1280,9 @@ async function turnTo(to) {
 function layout() {
   fit = cpBookFit(innerWidth, innerHeight, PREVIEW);
   const b = $("book").style;
+  document.body.classList.toggle("single", !!fit.single);
   $("desk").classList.toggle("scroll", fit.scroll);
-  Object.assign($("stage").style, { left: fit.left + "px", top: fit.top + "px", width: fit.w + "px", height: fit.h + "px" });
+  Object.assign($("stage").style, { left: fit.left - (fit.single ? side * innerWidth : 0) + "px", top: fit.top + "px", width: fit.w + "px", height: fit.h + "px" });
   b.transform = `scale(${fit.scale})`;
   // 紙張往外延伸到畫面邊緣的距離，換算成書本自己的座標
   b.setProperty("--bx", fit.left / fit.scale + "px");
@@ -1280,7 +1318,7 @@ function addItem(a) {
   if (turning) return;
   a.key = "add-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
   a.spread = cur;
-  a.x = Math.round(760 + Math.random() * 220);
+  a.x = Math.round((fit.single ? 80 + side * 600 : 760) + Math.random() * 220);
   a.y = Math.round(240 + Math.random() * 160);
   a.rot = Math.round(Math.random() * 16 - 8);
   state.added.push(a);
@@ -1381,8 +1419,8 @@ if (!PREVIEW) {
   $("trayBtn").onclick = () => toggleTray($("tray").hidden);
   autoCloseTray();
   $("customColor").oninput = e => { state.color = e.target.value; applyColor(state.color); save(); };
-  $("prev").onclick = () => turnTo(cur - 1);
-  $("next").onclick = () => turnTo(cur + 1);
+  $("prev").onclick = () => turnBy(-1);
+  $("next").onclick = () => turnBy(1);
   $("print").onclick = () => print();
   $("reset").onclick = () => {
     if (turning || !confirm("要把手帳恢復成預設嗎？你寫的字和原本框裡的照片會保留，加的貼紙和拍立得會移除")) return;
@@ -1396,10 +1434,11 @@ if (!PREVIEW) {
     if (e.key === "Escape" && !$("shelf").hidden) { toggleShelf(false); $("shelfBtn").focus(); return; }
     if (e.key === "Escape" && !$("tray").hidden) { toggleTray(false); $("trayBtn").focus(); return; }
     if (e.target.closest?.("[contenteditable], input")) return;
-    if (e.key === "ArrowRight") turnTo(cur + 1);
-    if (e.key === "ArrowLeft") turnTo(cur - 1);
+    if (e.key === "ArrowRight") turnBy(1);
+    if (e.key === "ArrowLeft") turnBy(-1);
   });
-  addEventListener("resize", layout);
+  addEventListener("resize", () => { layout(); showSpread(); });
+  $("desk").addEventListener("scroll", e => { if (fit.single) e.target.scrollLeft = 0; });   // focus must not reveal the other page
   openBook();
 }
 </script>
