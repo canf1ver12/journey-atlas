@@ -75,18 +75,33 @@
     background: rgba(248,247,243,.9); border-radius: 18px 22px 16px 24px;
     box-shadow: 0 8px 22px rgba(0,0,0,.3);
   }
-  #track { position: relative; height: 22px; }
+  #track { position: relative; height: 22px; cursor: pointer; touch-action: pan-y; }
   #track .base, #fill { position: absolute; top: 10px; left: 0; height: 3px; border-radius: 2px; }
   #track .base { right: 0; background: #cfc9bd; }
   #fill { background: var(--cobalt-d); width: 0; transition: width .4s; }
   .tdot {
-    position: absolute; top: 3px; width: 17px; height: 17px; margin-left: -8px; border-radius: 50%;
+    position: absolute; top: 3px; width: 17px; height: 17px; margin: 0 0 0 -8px; padding: 0; border-radius: 50%;
     border: 3px solid var(--paper); box-shadow: 0 0 0 1.5px var(--ink); cursor: pointer;
     transition: transform .15s, opacity .3s;
   }
-  .tdot:hover, .tdot.picked { transform: scale(1.35); }
+  .tdot.near, .tdot.picked { transform: scale(1.35); z-index: 1; }
+  .tdot:focus-visible { outline: 3px dashed var(--orange); outline-offset: 3px; }
   .tdot.off { opacity: .35; }
-  .tlabels { display: flex; justify-content: space-between; font-size: 13px; color: #6b665c; }
+  .tlabels { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #6b665c; white-space: nowrap; }
+  #tPicked { color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+  /* paper label that floats above the dot under the pointer */
+  #tip {
+    position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 1; isolation: isolate; pointer-events: none;
+    width: max-content; max-width: min(340px, calc(100vw - 32px)); padding: 9px 18px 11px; text-align: center;
+    visibility: hidden; opacity: 0; transition: opacity .12s;
+  }
+  #tip.on { visibility: visible; opacity: 1; }
+  #tip::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px 16px 11px 15px;
+    background: var(--paper); border: 3px solid var(--c, var(--cobalt)); filter: url(#cp-crayon);
+  }
+  #tip b { display: block; font-family: "Gochi Hand", cursive; font-weight: 400; font-size: 21px; line-height: 1.25; color: var(--ink); }
+  #tip span { font-size: 13px; color: #6b665c; }
 
   /* drawer floats on paper with rounded corners */
   aside.drawer {
@@ -205,7 +220,8 @@
 
 <div class="timeline">
   <div id="track"><div class="base"></div><div id="fill"></div></div>
-  <div class="tlabels"><span id="tFirst"></span><span id="tLast"></span></div>
+  <div id="tip" aria-hidden="true"><b></b><span></span></div>
+  <div class="tlabels"><span id="tFirst"></span><span id="tPicked"></span><span id="tLast"></span></div>
 </div>
 
 <div id="opening"><span></span></div>
@@ -459,19 +475,52 @@ if (trips.length) {
     for (let i = 1; i < n; i++) spots[i] = Math.max(spots[i], spots[i - 1] + g);
   };
   const pos = i => spots[i];
+  const cityOf = t => t.city_zh && t.city_zh !== t.city ? `${t.city_zh} ${t.city}` : t.city;
+  const tip = document.getElementById("tip");
+  const dots = () => [...track.querySelectorAll(".tdot")];
+  const hideTip = () => {
+    tip.classList.remove("on");
+    dots().forEach(d => d.classList.remove("near"));
+  };
+  const showTip = i => {
+    const t = trips[i], bar = track.parentElement.getBoundingClientRect(), r = track.getBoundingClientRect();
+    tip.querySelector("b").textContent = t.title;
+    tip.querySelector("span").textContent = `${cityOf(t)}・${t.date}（${t.weekday}）`;
+    tip.style.setProperty("--c", t.color);
+    const x = r.left + r.width * pos(i) / 100 - tip.offsetWidth / 2;   // centred on the dot, kept on screen
+    tip.style.left = Math.max(16, Math.min(x, innerWidth - tip.offsetWidth - 16)) - bar.left + "px";
+    tip.classList.add("on");
+    dots().forEach((d, k) => d.classList.toggle("near", k === i));
+  };
   const placeDots = () => {
     spreadDots();
     track.querySelectorAll(".tdot").forEach((d, i) => d.style.left = pos(i) + "%");
     if (fill.style.width) fill.style.width = pos(upto) + "%";   // only once a trip has been picked
   };
   trips.forEach((t, i) => {
-    const d = document.createElement("span");
+    const d = document.createElement("button");
+    d.type = "button";
     d.className = "tdot";
     d.dataset.id = t.id;
     d.style.background = t.color;
-    d.title = `${t.date} ${t.city} ${t.title}`;
-    d.onclick = () => { setUpto(i); flyToTrip(t); };
+    d.setAttribute("aria-label", `${t.date} ${cityOf(t)} ${t.title}`);
+    d.onfocus = () => { if (d.matches(":focus-visible")) showTip(i); };
+    d.onblur = hideTip;
     track.appendChild(d);
+  });
+  // the dots are packed tightly, so the whole track reacts and the nearest dot answers
+  const nearest = x => {
+    const r = track.getBoundingClientRect(), at = (x - r.left) / r.width * 100;
+    return spots.reduce((best, s, i) => Math.abs(s - at) < Math.abs(spots[best] - at) ? i : best, 0);
+  };
+  track.addEventListener("pointermove", e => showTip(nearest(e.clientX)));
+  track.addEventListener("pointerleave", hideTip);
+  track.addEventListener("click", e => {
+    const i = e.detail ? nearest(e.clientX) : dots().indexOf(e.target);   // detail is 0 for the keyboard
+    if (i < 0) return;
+    setUpto(i);
+    document.getElementById("tPicked").textContent = `${trips[i].date} ${trips[i].title}`;
+    flyToTrip(trips[i]);
   });
   placeDots();
   addEventListener("resize", placeDots);
@@ -485,6 +534,7 @@ if (trips.length) {
     drawMarkers();
   };
   var showAll = () => {
+    document.getElementById("tPicked").textContent = "";
     if (upto === trips.length - 1 && !fill.style.width) return;
     setUpto(trips.length - 1);
     fill.style.width = "";
