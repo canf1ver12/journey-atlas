@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "city": "Vienna",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "stephansplatz",
+      "name": "史蒂芬廣場",
+      "name_en": "Stephansplatz",
+      "name_local": "Stephansplatz",
+      "lat": 48.2086,
+      "lng": 16.3725,
+      "categories": [
+        "landmark",
+        "local_life",
+        "shopping"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "舊城中心，旁邊就是格拉本大街。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.wien.info/en",
+      "verified": false
+    },
+    {
+      "id": "stephansdom",
+      "name": "聖史蒂芬大教堂",
+      "name_en": "St. Stephen's Cathedral",
+      "name_local": "Domkirche St. Stephan",
+      "lat": 48.2085,
+      "lng": 16.3735,
+      "categories": [
+        "church",
+        "architecture",
+        "history",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "06:00",
+          "22:00"
+        ],
+        "tue": [
+          "06:00",
+          "22:00"
+        ],
+        "wed": [
+          "06:00",
+          "22:00"
+        ],
+        "thu": [
+          "06:00",
+          "22:00"
+        ],
+        "fri": [
+          "06:00",
+          "22:00"
+        ],
+        "sat": [
+          "06:00",
+          "22:00"
+        ],
+        "sun": [
+          "07:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "中殿前段免費，登塔和完整參觀另外收費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.stephanskirche.at/",
+      "verified": false
+    },
+    {
+      "id": "schoenbrunn",
+      "name": "美泉宮",
+      "name_en": "Schönbrunn Palace",
+      "name_local": "Schloss Schönbrunn",
+      "lat": 48.1848,
+      "lng": 16.3122,
+      "categories": [
+        "palace",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 34,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:30",
+          "17:00"
+        ],
+        "tue": [
+          "08:30",
+          "17:00"
+        ],
+        "wed": [
+          "08:30",
+          "17:00"
+        ],
+        "thu": [
+          "08:30",
+          "17:00"
+        ],
+        "fri": [
+          "08:30",
+          "17:00"
+        ],
+        "sat": [
+          "08:30",
+          "17:00"
+        ],
+        "sun": [
+          "08:30",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "價格是參觀較多房間的行程，要先訂時段。花園免費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.schoenbrunn.at/en/",
+      "verified": false,
+      "ticket_url": "https://www.schoenbrunn.at/en/"
+    },
+    {
+      "id": "upper_belvedere",
+      "name": "上美景宮",
+      "name_en": "Upper Belvedere",
+      "name_local": "Oberes Belvedere",
+      "lat": 48.1915,
+      "lng": 16.3809,
+      "categories": [
+        "palace",
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 19.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "克林姆的《吻》在這裡。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.belvedere.at/en",
+      "verified": false,
+      "ticket_url": "https://www.belvedere.at/en"
+    },
+    {
+      "id": "khm_vienna",
+      "name": "藝術史博物館",
+      "name_en": "Kunsthistorisches Museum",
+      "name_local": "Kunsthistorisches Museum",
+      "lat": 48.2038,
+      "lng": 16.3616,
+      "categories": [
+        "museum",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 23,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "21:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "布勒哲爾收藏。9 月到 5 月週一休館，週四開到 21:00。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.khm.at/en/",
+      "verified": false,
+      "ticket_url": "https://www.khm.at/en/"
+    },
+    {
+      "id": "hofburg_sisi",
+      "name": "霍夫堡與西西博物館",
+      "name_en": "Hofburg and Sisi Museum",
+      "name_local": "Hofburg",
+      "lat": 48.2077,
+      "lng": 16.3655,
+      "categories": [
+        "palace",
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:30"
+        ],
+        "tue": [
+          "09:00",
+          "17:30"
+        ],
+        "wed": [
+          "09:00",
+          "17:30"
+        ],
+        "thu": [
+          "09:00",
+          "17:30"
+        ],
+        "fri": [
+          "09:00",
+          "17:30"
+        ],
+        "sat": [
+          "09:00",
+          "17:30"
+        ],
+        "sun": [
+          "09:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "皇帝寓所加上西西博物館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.sisimuseum-hofburg.at/en/",
+      "verified": false,
+      "ticket_url": "https://www.sisimuseum-hofburg.at/en/"
+    },
+    {
+      "id": "austrian_library",
+      "name": "奧地利國家圖書館國事廳",
+      "name_en": "State Hall of the Austrian National Library",
+      "name_local": "Prunksaal",
+      "lat": 48.2061,
+      "lng": 16.3668,
+      "categories": [
+        "architecture",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 11,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "21:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "巴洛克風格的圖書館大廳，10 月到 5 月週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.onb.ac.at/en/museums/state-hall",
+      "verified": false,
+      "ticket_url": "https://www.onb.ac.at/en/museums/state-hall"
+    },
+    {
+      "id": "albertina",
+      "name": "阿爾貝蒂娜博物館",
+      "name_en": "Albertina",
+      "name_local": "Albertina",
+      "lat": 48.2046,
+      "lng": 16.3681,
+      "categories": [
+        "museum",
+        "art",
+        "palace"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 19.9,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "21:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "21:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "莫內到畢卡索的常設展，週三和週五開到 21:00。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.albertina.at/en/",
+      "verified": false,
+      "ticket_url": "https://www.albertina.at/en/"
+    },
+    {
+      "id": "leopold_museum",
+      "name": "利奧波德博物館",
+      "name_en": "Leopold Museum",
+      "name_local": "Leopold Museum",
+      "lat": 48.2025,
+      "lng": 16.3589,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 19,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": null,
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "席勒收藏，在博物館區，週二休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.leopoldmuseum.org/en",
+      "verified": false,
+      "ticket_url": "https://www.leopoldmuseum.org/en"
+    },
+    {
+      "id": "karlskirche",
+      "name": "卡爾教堂",
+      "name_en": "Karlskirche",
+      "name_local": "Karlskirche",
+      "lat": 48.1982,
+      "lng": 16.3719,
+      "categories": [
+        "church",
+        "architecture",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 9.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": [
+          "09:00",
+          "18:00"
+        ],
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "12:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "巴洛克圓頂教堂。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.karlskirche.eu/en/",
+      "verified": false,
+      "ticket_url": "https://www.karlskirche.eu/en/"
+    },
+    {
+      "id": "naschmarkt",
+      "name": "納許市場",
+      "name_en": "Naschmarkt",
+      "name_local": "Naschmarkt",
+      "lat": 48.1985,
+      "lng": 16.3633,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "06:00",
+          "19:30"
+        ],
+        "tue": [
+          "06:00",
+          "19:30"
+        ],
+        "wed": [
+          "06:00",
+          "19:30"
+        ],
+        "thu": [
+          "06:00",
+          "19:30"
+        ],
+        "fri": [
+          "06:00",
+          "19:30"
+        ],
+        "sat": [
+          "06:00",
+          "17:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "攤位時間不一，週日休息，週六早上有跳蚤市場。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.wien.info/en",
+      "verified": false
+    },
+    {
+      "id": "wiener_riesenrad",
+      "name": "普拉特摩天輪",
+      "name_en": "Vienna Giant Ferris Wheel",
+      "name_local": "Wiener Riesenrad",
+      "lat": 48.2166,
+      "lng": 16.3959,
+      "categories": [
+        "viewpoint",
+        "landmark",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 14.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:45"
+        ],
+        "tue": [
+          "10:00",
+          "19:45"
+        ],
+        "wed": [
+          "10:00",
+          "19:45"
+        ],
+        "thu": [
+          "10:00",
+          "19:45"
+        ],
+        "fri": [
+          "10:00",
+          "19:45"
+        ],
+        "sat": [
+          "10:00",
+          "19:45"
+        ],
+        "sun": [
+          "10:00",
+          "19:45"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "1897 年的摩天輪，冬天營業時間比較短。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://wienerriesenrad.com/en/",
+      "verified": false,
+      "ticket_url": "https://wienerriesenrad.com/en/"
+    }
+  ]
+}

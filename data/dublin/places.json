@@ -1,0 +1,587 @@
+{
+  "meta": {
+    "city": "Dublin",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "hapenny_bridge",
+      "name": "半便士橋與聖殿酒吧區",
+      "name_en": "Ha'penny Bridge and Temple Bar",
+      "name_local": "Ha'penny Bridge",
+      "lat": 53.3463,
+      "lng": -6.2631,
+      "categories": [
+        "landmark",
+        "local_life",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "利菲河上的白色鐵橋，南岸就是聖殿酒吧區。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitdublin.com/",
+      "verified": false
+    },
+    {
+      "id": "trinity_book_of_kells",
+      "name": "三一學院與凱爾經",
+      "name_en": "Trinity College and the Book of Kells",
+      "name_local": "Trinity College Dublin",
+      "lat": 53.3439,
+      "lng": -6.2546,
+      "categories": [
+        "history",
+        "architecture",
+        "museum"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 25,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "17:00"
+        ],
+        "tue": [
+          "09:30",
+          "17:00"
+        ],
+        "wed": [
+          "09:30",
+          "17:00"
+        ],
+        "thu": [
+          "09:30",
+          "17:00"
+        ],
+        "fri": [
+          "09:30",
+          "17:00"
+        ],
+        "sat": [
+          "09:30",
+          "17:00"
+        ],
+        "sun": [
+          "12:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "價格含老圖書館長廳。長廳在整修，大部分的書已經搬走，要先訂時段。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visittrinity.ie/",
+      "verified": false,
+      "ticket_url": "https://www.visittrinity.ie/"
+    },
+    {
+      "id": "dublin_castle",
+      "name": "都柏林城堡",
+      "name_en": "Dublin Castle",
+      "name_local": "Dublin Castle",
+      "lat": 53.3429,
+      "lng": -6.2674,
+      "categories": [
+        "palace",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:45",
+          "17:45"
+        ],
+        "tue": [
+          "09:45",
+          "17:45"
+        ],
+        "wed": [
+          "09:45",
+          "17:45"
+        ],
+        "thu": [
+          "09:45",
+          "17:45"
+        ],
+        "fri": [
+          "09:45",
+          "17:45"
+        ],
+        "sat": [
+          "09:45",
+          "17:45"
+        ],
+        "sun": [
+          "09:45",
+          "17:45"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "國事廳，有國家活動時會關閉。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.dublincastle.ie/",
+      "verified": false,
+      "ticket_url": "https://www.dublincastle.ie/"
+    },
+    {
+      "id": "chester_beatty",
+      "name": "切斯特比替圖書館",
+      "name_en": "Chester Beatty",
+      "name_local": "Chester Beatty",
+      "lat": 53.3421,
+      "lng": -6.2675,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:45",
+          "17:30"
+        ],
+        "wed": [
+          "09:45",
+          "20:00"
+        ],
+        "thu": [
+          "09:45",
+          "17:30"
+        ],
+        "fri": [
+          "09:45",
+          "17:30"
+        ],
+        "sat": [
+          "09:45",
+          "17:30"
+        ],
+        "sun": [
+          "12:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "亞洲和中東的手抄本，免費，11 月到 2 月週一休館，這裡 3 月也當作休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://chesterbeatty.ie/",
+      "verified": false
+    },
+    {
+      "id": "national_museum_archaeology",
+      "name": "愛爾蘭國家考古博物館",
+      "name_en": "National Museum of Ireland – Archaeology",
+      "name_local": "National Museum of Ireland – Archaeology",
+      "lat": 53.3404,
+      "lng": -6.2549,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "13:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "13:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "凱爾特黃金和沼澤古屍，免費，週日和週一下午才開。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.museum.ie/en-ie/museums/archaeology",
+      "verified": false
+    },
+    {
+      "id": "national_gallery_ireland",
+      "name": "愛爾蘭國家美術館",
+      "name_en": "National Gallery of Ireland",
+      "name_local": "National Gallery of Ireland",
+      "lat": 53.3409,
+      "lng": -6.2525,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "11:00",
+          "17:30"
+        ],
+        "tue": [
+          "09:15",
+          "17:30"
+        ],
+        "wed": [
+          "09:15",
+          "17:30"
+        ],
+        "thu": [
+          "09:15",
+          "20:30"
+        ],
+        "fri": [
+          "09:15",
+          "17:30"
+        ],
+        "sat": [
+          "09:15",
+          "17:30"
+        ],
+        "sun": [
+          "11:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "常設展免費，有維梅爾和卡拉瓦喬。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.nationalgallery.ie/",
+      "verified": false
+    },
+    {
+      "id": "st_patricks_dublin",
+      "name": "聖派翠克大教堂",
+      "name_en": "St Patrick's Cathedral",
+      "name_local": "St Patrick's Cathedral",
+      "lat": 53.3395,
+      "lng": -6.2715,
+      "categories": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 50,
+      "price": 11,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "17:00"
+        ],
+        "tue": [
+          "09:30",
+          "17:00"
+        ],
+        "wed": [
+          "09:30",
+          "17:00"
+        ],
+        "thu": [
+          "09:30",
+          "17:00"
+        ],
+        "fri": [
+          "09:30",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "13:00",
+          "14:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "《格列佛遊記》的作者曾經是這裡的教長，週日只有禮拜之間的空檔開放。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.stpatrickscathedral.ie/",
+      "verified": false,
+      "ticket_url": "https://www.stpatrickscathedral.ie/"
+    },
+    {
+      "id": "kilmainham_gaol",
+      "name": "基爾曼漢姆監獄",
+      "name_en": "Kilmainham Gaol",
+      "name_local": "Kilmainham Gaol",
+      "lat": 53.3419,
+      "lng": -6.3097,
+      "categories": [
+        "history",
+        "museum"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 8,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "17:15"
+        ],
+        "tue": [
+          "09:30",
+          "17:15"
+        ],
+        "wed": [
+          "09:30",
+          "17:15"
+        ],
+        "thu": [
+          "09:30",
+          "17:15"
+        ],
+        "fri": [
+          "09:30",
+          "17:15"
+        ],
+        "sat": [
+          "09:30",
+          "17:15"
+        ],
+        "sun": [
+          "09:30",
+          "17:15"
+        ]
+      },
+      "last_entry_before_close_min": 75,
+      "closed_dates": [],
+      "note": "愛爾蘭獨立運動的重要地點，只能跟導覽，票很快就賣完。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.kilmainhamgaolmuseum.ie/",
+      "verified": false,
+      "ticket_url": "https://www.kilmainhamgaolmuseum.ie/"
+    },
+    {
+      "id": "guinness_storehouse",
+      "name": "健力士展覽館",
+      "name_en": "Guinness Storehouse",
+      "name_local": "Guinness Storehouse",
+      "lat": 53.3419,
+      "lng": -6.2867,
+      "categories": [
+        "food",
+        "museum",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 26,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:00"
+        ],
+        "tue": [
+          "10:00",
+          "19:00"
+        ],
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:30",
+          "20:00"
+        ],
+        "sat": [
+          "09:30",
+          "20:00"
+        ],
+        "sun": [
+          "09:30",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 120,
+      "closed_dates": [],
+      "note": "價格含頂樓酒吧一杯飲料，票價看日期和時段浮動。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.guinness-storehouse.com/en",
+      "verified": false,
+      "ticket_url": "https://www.guinness-storehouse.com/en"
+    },
+    {
+      "id": "epic_museum",
+      "name": "EPIC 愛爾蘭移民博物館",
+      "name_en": "EPIC The Irish Emigration Museum",
+      "name_local": "EPIC The Irish Emigration Museum",
+      "lat": 53.3478,
+      "lng": -6.2483,
+      "categories": [
+        "museum",
+        "history",
+        "technology"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 22,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:45"
+        ],
+        "tue": [
+          "10:00",
+          "18:45"
+        ],
+        "wed": [
+          "10:00",
+          "18:45"
+        ],
+        "thu": [
+          "10:00",
+          "18:45"
+        ],
+        "fri": [
+          "10:00",
+          "18:45"
+        ],
+        "sat": [
+          "10:00",
+          "18:45"
+        ],
+        "sun": [
+          "10:00",
+          "18:45"
+        ]
+      },
+      "last_entry_before_close_min": 105,
+      "closed_dates": [],
+      "note": "互動式展覽，講愛爾蘭人移民到世界各地的故事。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://epicchq.com/",
+      "verified": false,
+      "ticket_url": "https://epicchq.com/"
+    },
+    {
+      "id": "st_stephens_green",
+      "name": "聖史蒂芬綠地",
+      "name_en": "St Stephen's Green",
+      "name_local": "St Stephen's Green",
+      "lat": 53.3382,
+      "lng": -6.2591,
+      "categories": [
+        "park",
+        "nature",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:30",
+          "16:30"
+        ],
+        "tue": [
+          "07:30",
+          "16:30"
+        ],
+        "wed": [
+          "07:30",
+          "16:30"
+        ],
+        "thu": [
+          "07:30",
+          "16:30"
+        ],
+        "fri": [
+          "07:30",
+          "16:30"
+        ],
+        "sat": [
+          "07:30",
+          "16:30"
+        ],
+        "sun": [
+          "09:30",
+          "16:30"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "天黑就關門，這裡用冬天最早的時間。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitdublin.com/",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "2027-01-23-brussels",
+  "title": "大廣場、漫畫和週末古董市集",
+  "city": "Bruxelles",
+  "city_en": "BRUSSELS",
+  "date": "2027-01-23",
+  "weekday": "星期六",
+  "season": "winter",
+  "theme_color": "#3d5a5c",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "布魯塞爾大廣場",
+    "lat": 50.8467,
+    "lng": 4.3525
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "sablon_market",
+      "name": "薩布隆古董市集",
+      "name_en": "Sablon Antiques Market",
+      "start": "09:00",
+      "end": "10:00",
+      "icon": "market",
+      "price": 0,
+      "lat": 50.8409,
+      "lng": 4.3553,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=March%C3%A9%20du%20Sablon%2C%20Bruxelles",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "comics_art_museum",
+      "name": "比利時漫畫藝術中心",
+      "name_en": "Comics Art Museum",
+      "start": "10:21",
+      "end": "11:51",
+      "icon": "frame",
+      "price": 14,
+      "lat": 50.851,
+      "lng": 4.36,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Centre%20Belge%20de%20la%20Bande%20Dessin%C3%A9e%2C%20Bruxelles",
+      "ticket_url": "https://www.comicscenter.net/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:55",
+      "end": "12:40"
+    },
+    {
+      "kind": "place",
+      "id": "old_masters_brussels",
+      "name": "老大師博物館",
+      "name_en": "Royal Museums of Fine Arts – Old Masters",
+      "start": "12:58",
+      "end": "14:38",
+      "icon": "frame",
+      "price": 10,
+      "lat": 50.8418,
+      "lng": 4.3577,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20Old%20Masters%2C%20Bruxelles",
+      "ticket_url": "https://fine-arts-museum.be/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "magritte_museum",
+      "name": "馬格利特博物館",
+      "name_en": "Magritte Museum",
+      "start": "14:40",
+      "end": "16:10",
+      "icon": "frame",
+      "price": 12,
+      "lat": 50.8424,
+      "lng": 4.359,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20Magritte%2C%20Bruxelles",
+      "ticket_url": "https://www.musee-magritte-museum.be/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "19:00"
+    }
+  ],
+  "diary": {},
+  "html": "2027-01-23-brussels.html"
+}

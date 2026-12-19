@@ -1,0 +1,110 @@
+{
+  "id": "2027-02-04-athens",
+  "title": "衛城和普拉卡老街",
+  "city": "Αθήνα",
+  "city_en": "ATHENS",
+  "date": "2027-02-04",
+  "weekday": "星期四",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "憲法廣場與國會",
+    "lat": 37.9755,
+    "lng": 23.7348
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "acropolis",
+      "name": "雅典衛城",
+      "name_en": "Acropolis of Athens",
+      "start": "08:50",
+      "end": "10:50",
+      "icon": "tower",
+      "price": 30,
+      "lat": 37.9715,
+      "lng": 23.7257,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=%CE%91%CE%BA%CF%81%CF%8C%CF%80%CE%BF%CE%BB%CE%B7%20%CE%91%CE%B8%CE%B7%CE%BD%CF%8E%CE%BD%2C%20%CE%91%CE%B8%CE%AE%CE%BD%CE%B1",
+      "ticket_url": "https://hhticket.gr/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "acropolis_museum",
+      "name": "衛城博物館",
+      "name_en": "Acropolis Museum",
+      "start": "11:00",
+      "end": "13:00",
+      "icon": "frame",
+      "price": 10,
+      "lat": 37.9684,
+      "lng": 23.7285,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF%20%CE%91%CE%BA%CF%81%CF%8C%CF%80%CE%BF%CE%BB%CE%B7%CF%82%2C%20%CE%91%CE%B8%CE%AE%CE%BD%CE%B1",
+      "ticket_url": "https://www.theacropolismuseum.gr/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "13:00",
+      "end": "13:50"
+    },
+    {
+      "kind": "place",
+      "id": "plaka",
+      "name": "普拉卡老城區",
+      "name_en": "Plaka",
+      "start": "14:00",
+      "end": "15:30",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 37.9725,
+      "lng": 23.73,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=%CE%A0%CE%BB%CE%AC%CE%BA%CE%B1%2C%20%CE%91%CE%B8%CE%AE%CE%BD%CE%B1",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "syntagma_square",
+      "name": "憲法廣場與國會",
+      "name_en": "Syntagma Square and Parliament",
+      "start": "15:40",
+      "end": "16:40",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 37.9755,
+      "lng": 23.7348,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1%20%CE%A3%CF%85%CE%BD%CF%84%CE%AC%CE%B3%CE%BC%CE%B1%CF%84%CE%BF%CF%82%2C%20%CE%91%CE%B8%CE%AE%CE%BD%CE%B1",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-02-04-athens.html"
+}

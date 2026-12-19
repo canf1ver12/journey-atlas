@@ -1,0 +1,85 @@
+{
+  "id": "2027-01-21-paris",
+  "title": "羅浮宮和聖母院",
+  "request": {
+    "date": "2027-01-21",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "art",
+      "architecture"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "louvre"
+    ],
+    "avoid": [],
+    "budget": 250,
+    "breakfast_budget": 10,
+    "lunch_budget": 20,
+    "dinner_budget": 35,
+    "accommodation": 130,
+    "city": "paris",
+    "start_location": "ile_de_la_cite"
+  },
+  "itinerary": {
+    "date": "2027-01-21",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "ile_de_la_cite",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "place_id": "ile_de_la_cite",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "notre_dame_paris",
+        "start": "09:12",
+        "end": "10:12"
+      },
+      {
+        "type": "place",
+        "place_id": "louvre",
+        "start": "10:27",
+        "end": "13:27"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "place_id": "louvre",
+        "start": "13:27",
+        "end": "14:12"
+      },
+      {
+        "type": "place",
+        "place_id": "musee_orsay",
+        "start": "14:26",
+        "end": "16:26"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "place_id": "musee_orsay",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "highlights": [
+      "先逛西堤島與聖母院，建築看完再走去羅浮宮",
+      "羅浮宮安排在上午到午後，午餐就在館內解決",
+      "奧塞與羅浮宮步行可達，全程只有一段需搭車"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 1,
+  "llm_calls": 3,
+  "status": "ok"
+}

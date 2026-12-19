@@ -1,0 +1,110 @@
+{
+  "id": "2027-01-15-dublin",
+  "title": "凱爾經和凱爾特黃金",
+  "city": "Dublin",
+  "city_en": "DUBLIN",
+  "date": "2027-01-15",
+  "weekday": "星期五",
+  "season": "winter",
+  "theme_color": "#3d5a5c",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "半便士橋與聖殿酒吧區",
+    "lat": 53.3463,
+    "lng": -6.2631
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:45"
+    },
+    {
+      "kind": "place",
+      "id": "national_gallery_ireland",
+      "name": "愛爾蘭國家美術館",
+      "name_en": "National Gallery of Ireland",
+      "start": "09:15",
+      "end": "10:45",
+      "icon": "frame",
+      "price": 0,
+      "lat": 53.3409,
+      "lng": -6.2525,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=National%20Gallery%20of%20Ireland%2C%20Dublin",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "trinity_book_of_kells",
+      "name": "三一學院與凱爾經",
+      "name_en": "Trinity College and the Book of Kells",
+      "start": "10:52",
+      "end": "12:22",
+      "icon": "museum",
+      "price": 25,
+      "lat": 53.3439,
+      "lng": -6.2546,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Trinity%20College%20Dublin%2C%20Dublin",
+      "ticket_url": "https://www.visittrinity.ie/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:30",
+      "end": "13:30"
+    },
+    {
+      "kind": "place",
+      "id": "national_museum_archaeology",
+      "name": "愛爾蘭國家考古博物館",
+      "name_en": "National Museum of Ireland – Archaeology",
+      "start": "13:37",
+      "end": "15:07",
+      "icon": "museum",
+      "price": 0,
+      "lat": 53.3404,
+      "lng": -6.2549,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=National%20Museum%20of%20Ireland%20%E2%80%93%20Archaeology%2C%20Dublin",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "chester_beatty",
+      "name": "切斯特比替圖書館",
+      "name_en": "Chester Beatty",
+      "start": "15:22",
+      "end": "16:52",
+      "icon": "frame",
+      "price": 0,
+      "lat": 53.3421,
+      "lng": -6.2675,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Chester%20Beatty%2C%20Dublin",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-01-15-dublin.html"
+}

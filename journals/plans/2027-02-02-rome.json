@@ -1,0 +1,82 @@
+{
+  "id": "2027-02-02-rome",
+  "title": "競技場和萬神殿",
+  "request": {
+    "date": "2027-02-02",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "colosseum"
+    ],
+    "avoid": [],
+    "budget": 200,
+    "breakfast_budget": 6,
+    "lunch_budget": 16,
+    "dinner_budget": 28,
+    "accommodation": 100,
+    "city": "rome",
+    "start_location": "piazza_venezia"
+  },
+  "itinerary": {
+    "date": "2027-02-02",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:40"
+      },
+      {
+        "type": "place",
+        "place_id": "piazza_venezia",
+        "start": "09:30",
+        "end": "10:00"
+      },
+      {
+        "type": "place",
+        "place_id": "colosseum",
+        "start": "10:16",
+        "end": "13:16"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "13:20",
+        "end": "14:10"
+      },
+      {
+        "type": "place",
+        "place_id": "pantheon_rome",
+        "start": "14:30",
+        "end": "15:15"
+      },
+      {
+        "type": "place",
+        "place_id": "castel_sant_angelo",
+        "start": "15:40",
+        "end": "17:10"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:40"
+      }
+    ],
+    "highlights": [
+      "競技場排在上午體力充沛時參觀，且停留最久",
+      "萬神殿與聖天使堡步行可達，下午移動順暢不費力",
+      "所有景點都符合歷史與建築興趣，行程不硬塞其他類別"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 1,
+  "llm_calls": 3,
+  "status": "ok"
+}

@@ -1,0 +1,633 @@
+{
+  "meta": {
+    "city": "Paris",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "ile_de_la_cite",
+      "name": "西堤島與新橋",
+      "name_en": "Île de la Cité and Pont Neuf",
+      "name_local": "Île de la Cité",
+      "lat": 48.8566,
+      "lng": 2.343,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "巴黎最早的發源地，新橋是塞納河上現存最老的橋。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://parisjetaime.com/eng/",
+      "verified": false
+    },
+    {
+      "id": "notre_dame_paris",
+      "name": "巴黎聖母院",
+      "name_en": "Notre-Dame de Paris",
+      "name_local": "Cathédrale Notre-Dame de Paris",
+      "lat": 48.853,
+      "lng": 2.3499,
+      "categories": [
+        "church",
+        "architecture",
+        "history",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:50",
+          "19:00"
+        ],
+        "tue": [
+          "07:50",
+          "19:00"
+        ],
+        "wed": [
+          "07:50",
+          "19:00"
+        ],
+        "thu": [
+          "07:50",
+          "22:00"
+        ],
+        "fri": [
+          "07:50",
+          "19:00"
+        ],
+        "sat": [
+          "08:15",
+          "19:30"
+        ],
+        "sun": [
+          "08:15",
+          "19:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "2024 年 12 月重新開放。免費入場，建議先在官網預約時段，沒預約要排隊。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.notredamedeparis.fr/en/",
+      "verified": false
+    },
+    {
+      "id": "sainte_chapelle",
+      "name": "聖禮拜堂",
+      "name_en": "Sainte-Chapelle",
+      "name_local": "Sainte-Chapelle",
+      "lat": 48.8554,
+      "lng": 2.345,
+      "categories": [
+        "church",
+        "architecture",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 22,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 40,
+      "closed_dates": [],
+      "note": "整面的彩繪玻璃，入口有安檢。價格是歐洲經濟區以外旅客的票價，歐洲經濟區居民比較便宜。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.sainte-chapelle.fr/en",
+      "verified": false,
+      "ticket_url": "https://www.sainte-chapelle.fr/en"
+    },
+    {
+      "id": "louvre",
+      "name": "羅浮宮",
+      "name_en": "Louvre Museum",
+      "name_local": "Musée du Louvre",
+      "lat": 48.8606,
+      "lng": 2.3376,
+      "categories": [
+        "museum",
+        "art",
+        "history",
+        "palace"
+      ],
+      "indoor": true,
+      "duration_min": 180,
+      "price": 32,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": null,
+        "wed": [
+          "09:00",
+          "21:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "21:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "週二休館，週三和週五開到 21:00，要先訂時段。價格是 2026 年起歐洲經濟區以外旅客的票價，歐洲經濟區居民是 22 歐元。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.louvre.fr/en",
+      "verified": false,
+      "ticket_url": "https://www.louvre.fr/en"
+    },
+    {
+      "id": "musee_orsay",
+      "name": "奧塞美術館",
+      "name_en": "Musée d'Orsay",
+      "name_local": "Musée d'Orsay",
+      "lat": 48.86,
+      "lng": 2.3266,
+      "categories": [
+        "museum",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 16,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:30",
+          "18:00"
+        ],
+        "wed": [
+          "09:30",
+          "18:00"
+        ],
+        "thu": [
+          "09:30",
+          "21:45"
+        ],
+        "fri": [
+          "09:30",
+          "18:00"
+        ],
+        "sat": [
+          "09:30",
+          "18:00"
+        ],
+        "sun": [
+          "09:30",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "舊火車站改建，印象派收藏。週一休館，週四開到 21:45。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.musee-orsay.fr/en",
+      "verified": false,
+      "ticket_url": "https://www.musee-orsay.fr/en"
+    },
+    {
+      "id": "orangerie",
+      "name": "橘園美術館",
+      "name_en": "Musée de l'Orangerie",
+      "name_local": "Musée de l'Orangerie",
+      "lat": 48.8638,
+      "lng": 2.3227,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 12.5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "18:00"
+        ],
+        "tue": null,
+        "wed": [
+          "09:00",
+          "18:00"
+        ],
+        "thu": [
+          "09:00",
+          "18:00"
+        ],
+        "fri": [
+          "09:00",
+          "18:00"
+        ],
+        "sat": [
+          "09:00",
+          "18:00"
+        ],
+        "sun": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "莫內的睡蓮，週二休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.musee-orangerie.fr/en",
+      "verified": false,
+      "ticket_url": "https://www.musee-orangerie.fr/en"
+    },
+    {
+      "id": "arc_de_triomphe",
+      "name": "凱旋門",
+      "name_en": "Arc de Triomphe",
+      "name_local": "Arc de Triomphe",
+      "lat": 48.8738,
+      "lng": 2.295,
+      "categories": [
+        "landmark",
+        "viewpoint",
+        "history",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 16,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "22:30"
+        ],
+        "tue": [
+          "10:00",
+          "22:30"
+        ],
+        "wed": [
+          "10:00",
+          "22:30"
+        ],
+        "thu": [
+          "10:00",
+          "22:30"
+        ],
+        "fri": [
+          "10:00",
+          "22:30"
+        ],
+        "sat": [
+          "10:00",
+          "22:30"
+        ],
+        "sun": [
+          "10:00",
+          "22:30"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "要爬樓梯上屋頂，可以看香榭麗舍大道。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.paris-arc-de-triomphe.fr/en",
+      "verified": false,
+      "ticket_url": "https://www.paris-arc-de-triomphe.fr/en"
+    },
+    {
+      "id": "eiffel_tower",
+      "name": "艾菲爾鐵塔",
+      "name_en": "Eiffel Tower",
+      "name_local": "Tour Eiffel",
+      "lat": 48.8584,
+      "lng": 2.2945,
+      "categories": [
+        "landmark",
+        "viewpoint",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 120,
+      "price": 36.7,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "23:00"
+        ],
+        "tue": [
+          "09:30",
+          "23:00"
+        ],
+        "wed": [
+          "09:30",
+          "23:00"
+        ],
+        "thu": [
+          "09:30",
+          "23:00"
+        ],
+        "fri": [
+          "09:30",
+          "23:00"
+        ],
+        "sat": [
+          "09:30",
+          "23:00"
+        ],
+        "sun": [
+          "09:30",
+          "23:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "價格是搭電梯到頂樓，只到二樓比較便宜。冬天風大時頂樓會關閉，要先訂票。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.toureiffel.paris/en",
+      "verified": false,
+      "ticket_url": "https://www.toureiffel.paris/en"
+    },
+    {
+      "id": "sacre_coeur",
+      "name": "聖心堂與蒙馬特",
+      "name_en": "Sacré-Cœur and Montmartre",
+      "name_local": "Basilique du Sacré-Cœur",
+      "lat": 48.8867,
+      "lng": 2.3431,
+      "categories": [
+        "church",
+        "viewpoint",
+        "architecture",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "06:30",
+          "22:30"
+        ],
+        "tue": [
+          "06:30",
+          "22:30"
+        ],
+        "wed": [
+          "06:30",
+          "22:30"
+        ],
+        "thu": [
+          "06:30",
+          "22:30"
+        ],
+        "fri": [
+          "06:30",
+          "22:30"
+        ],
+        "sat": [
+          "06:30",
+          "22:30"
+        ],
+        "sun": [
+          "06:30",
+          "22:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "教堂免費，圓頂另外收費。前面的台階可以看整個巴黎。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.sacre-coeur-montmartre.com/english/",
+      "verified": false
+    },
+    {
+      "id": "musee_carnavalet",
+      "name": "卡納瓦雷博物館",
+      "name_en": "Musée Carnavalet",
+      "name_local": "Musée Carnavalet",
+      "lat": 48.8576,
+      "lng": 2.3626,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "瑪黑區的巴黎歷史博物館，常設展免費，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.carnavalet.paris.fr/en",
+      "verified": false
+    },
+    {
+      "id": "enfants_rouges",
+      "name": "紅孩兒市場",
+      "name_en": "Marché des Enfants Rouges",
+      "name_local": "Marché des Enfants-Rouges",
+      "lat": 48.863,
+      "lng": 2.362,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "08:30",
+          "20:30"
+        ],
+        "wed": [
+          "08:30",
+          "20:30"
+        ],
+        "thu": [
+          "08:30",
+          "20:30"
+        ],
+        "fri": [
+          "08:30",
+          "20:30"
+        ],
+        "sat": [
+          "08:30",
+          "20:30"
+        ],
+        "sun": [
+          "08:30",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "巴黎最老的室內市場，有各國熟食攤，週一休息。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://parisjetaime.com/eng/",
+      "verified": false
+    },
+    {
+      "id": "jardin_luxembourg",
+      "name": "盧森堡公園",
+      "name_en": "Luxembourg Gardens",
+      "name_local": "Jardin du Luxembourg",
+      "lat": 48.8462,
+      "lng": 2.3372,
+      "categories": [
+        "park",
+        "nature",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:15",
+          "16:45"
+        ],
+        "tue": [
+          "08:15",
+          "16:45"
+        ],
+        "wed": [
+          "08:15",
+          "16:45"
+        ],
+        "thu": [
+          "08:15",
+          "16:45"
+        ],
+        "fri": [
+          "08:15",
+          "16:45"
+        ],
+        "sat": [
+          "08:15",
+          "16:45"
+        ],
+        "sun": [
+          "08:15",
+          "16:45"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "開關門時間跟著日出日落調整，冬天大約 16:30 到 18:00 關門。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://jardin.senat.fr/en.html",
+      "verified": false
+    }
+  ]
+}

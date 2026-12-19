@@ -1,0 +1,110 @@
+{
+  "id": "2027-01-21-paris",
+  "title": "羅浮宮和聖母院",
+  "city": "Paris",
+  "city_en": "PARIS",
+  "date": "2027-01-21",
+  "weekday": "星期四",
+  "season": "winter",
+  "theme_color": "#6b4f6e",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "西堤島與新橋",
+    "lat": 48.8566,
+    "lng": 2.343
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "ile_de_la_cite",
+      "name": "西堤島與新橋",
+      "name_en": "Île de la Cité and Pont Neuf",
+      "start": "08:00",
+      "end": "08:30",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 48.8566,
+      "lng": 2.343,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=%C3%8Ele%20de%20la%20Cit%C3%A9%2C%20Paris",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:30",
+      "end": "09:00"
+    },
+    {
+      "kind": "place",
+      "id": "notre_dame_paris",
+      "name": "巴黎聖母院",
+      "name_en": "Notre-Dame de Paris",
+      "start": "09:12",
+      "end": "10:12",
+      "icon": "church",
+      "price": 0,
+      "lat": 48.853,
+      "lng": 2.3499,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Cath%C3%A9drale%20Notre-Dame%20de%20Paris%2C%20Paris",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "louvre",
+      "name": "羅浮宮",
+      "name_en": "Louvre Museum",
+      "start": "10:27",
+      "end": "13:27",
+      "icon": "palace",
+      "price": 32,
+      "lat": 48.8606,
+      "lng": 2.3376,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%2C%20Paris",
+      "ticket_url": "https://www.louvre.fr/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "13:27",
+      "end": "14:12"
+    },
+    {
+      "kind": "place",
+      "id": "musee_orsay",
+      "name": "奧塞美術館",
+      "name_en": "Musée d'Orsay",
+      "start": "14:26",
+      "end": "16:26",
+      "icon": "frame",
+      "price": 16,
+      "lat": 48.86,
+      "lng": 2.3266,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%27Orsay%2C%20Paris",
+      "ticket_url": "https://www.musee-orsay.fr/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-01-21-paris.html"
+}

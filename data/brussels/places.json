@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "city": "Brussels",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "grand_place",
+      "name": "布魯塞爾大廣場",
+      "name_en": "Grand-Place",
+      "name_local": "Grand-Place",
+      "lat": 50.8467,
+      "lng": 4.3525,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "被金碧輝煌的行會大樓圍起來，晚上有打燈。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visit.brussels/en",
+      "verified": false
+    },
+    {
+      "id": "manneken_pis",
+      "name": "尿尿小童",
+      "name_en": "Manneken Pis",
+      "name_local": "Manneken-Pis",
+      "lat": 50.845,
+      "lng": 4.35,
+      "categories": [
+        "landmark",
+        "art"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "雕像很小，節日會換衣服。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visit.brussels/en",
+      "verified": false
+    },
+    {
+      "id": "galeries_saint_hubert",
+      "name": "聖于貝爾長廊",
+      "name_en": "Royal Saint-Hubert Galleries",
+      "name_local": "Galeries Royales Saint-Hubert",
+      "lat": 50.848,
+      "lng": 4.355,
+      "categories": [
+        "shopping",
+        "architecture",
+        "food"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:00"
+        ],
+        "tue": [
+          "10:00",
+          "19:00"
+        ],
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "19:00"
+        ],
+        "sat": [
+          "10:00",
+          "19:00"
+        ],
+        "sun": [
+          "10:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "19 世紀的玻璃屋頂商店街，有很多巧克力店。通道更早就開，這裡用大部分商店的時間。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.grsh.be/en",
+      "verified": false
+    },
+    {
+      "id": "brussels_cathedral",
+      "name": "聖彌額爾聖古都勒大教堂",
+      "name_en": "Cathedral of St. Michael and St. Gudula",
+      "name_local": "Cathédrale Saints-Michel-et-Gudule",
+      "lat": 50.8479,
+      "lng": 4.3601,
+      "categories": [
+        "church",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:30",
+          "18:00"
+        ],
+        "tue": [
+          "07:30",
+          "18:00"
+        ],
+        "wed": [
+          "07:30",
+          "18:00"
+        ],
+        "thu": [
+          "07:30",
+          "18:00"
+        ],
+        "fri": [
+          "07:30",
+          "18:00"
+        ],
+        "sat": [
+          "08:00",
+          "18:00"
+        ],
+        "sun": [
+          "13:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "免費，週日上午有彌撒，這裡只算下午開放。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.cathedralisbruxellensis.be/en",
+      "verified": false
+    },
+    {
+      "id": "magritte_museum",
+      "name": "馬格利特博物館",
+      "name_en": "Magritte Museum",
+      "name_local": "Musée Magritte",
+      "lat": 50.8424,
+      "lng": 4.359,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 12,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "11:00",
+          "18:00"
+        ],
+        "sun": [
+          "11:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "超現實主義畫家馬格利特的收藏，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.musee-magritte-museum.be/en",
+      "verified": false,
+      "ticket_url": "https://www.musee-magritte-museum.be/en"
+    },
+    {
+      "id": "old_masters_brussels",
+      "name": "老大師博物館",
+      "name_en": "Royal Museums of Fine Arts – Old Masters",
+      "name_local": "Musée Old Masters",
+      "lat": 50.8418,
+      "lng": 4.3577,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "11:00",
+          "18:00"
+        ],
+        "sun": [
+          "11:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "布勒哲爾和魯本斯，週一休館，部分展廳在整修。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://fine-arts-museum.be/en",
+      "verified": false,
+      "ticket_url": "https://fine-arts-museum.be/en"
+    },
+    {
+      "id": "mim_brussels",
+      "name": "樂器博物館",
+      "name_en": "Musical Instruments Museum",
+      "name_local": "Musée des Instruments de Musique",
+      "lat": 50.8427,
+      "lng": 4.3592,
+      "categories": [
+        "museum",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:30",
+          "17:00"
+        ],
+        "wed": [
+          "09:30",
+          "17:00"
+        ],
+        "thu": [
+          "09:30",
+          "17:00"
+        ],
+        "fri": [
+          "09:30",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "新藝術風格的舊百貨公司大樓，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.mim.be/en",
+      "verified": false,
+      "ticket_url": "https://www.mim.be/en"
+    },
+    {
+      "id": "comics_art_museum",
+      "name": "比利時漫畫藝術中心",
+      "name_en": "Comics Art Museum",
+      "name_local": "Centre Belge de la Bande Dessinée",
+      "lat": 50.851,
+      "lng": 4.36,
+      "categories": [
+        "museum",
+        "art",
+        "design",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 14,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "丁丁和藍色小精靈的故鄉，房子是霍塔設計的，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.comicscenter.net/en",
+      "verified": false,
+      "ticket_url": "https://www.comicscenter.net/en"
+    },
+    {
+      "id": "atomium",
+      "name": "原子塔",
+      "name_en": "Atomium",
+      "name_local": "Atomium",
+      "lat": 50.8949,
+      "lng": 4.3415,
+      "categories": [
+        "landmark",
+        "architecture",
+        "viewpoint",
+        "science"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 17,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "1958 年世界博覽會留下的建築，搭地鐵 6 號線到 Heysel。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://atomium.be/en",
+      "verified": false,
+      "ticket_url": "https://atomium.be/en"
+    },
+    {
+      "id": "horta_museum",
+      "name": "霍塔博物館",
+      "name_en": "Horta Museum",
+      "name_local": "Musée Horta",
+      "lat": 50.8242,
+      "lng": 4.3556,
+      "categories": [
+        "museum",
+        "architecture",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 14,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "14:00",
+          "17:30"
+        ],
+        "wed": [
+          "14:00",
+          "17:30"
+        ],
+        "thu": [
+          "14:00",
+          "17:30"
+        ],
+        "fri": [
+          "14:00",
+          "17:30"
+        ],
+        "sat": [
+          "11:00",
+          "17:30"
+        ],
+        "sun": [
+          "11:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "建築師霍塔的自宅，平日下午才開，人數有限要先訂票。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.hortamuseum.be/en",
+      "verified": false,
+      "ticket_url": "https://www.hortamuseum.be/en"
+    },
+    {
+      "id": "cinquantenaire",
+      "name": "五十週年紀念公園與汽車世界",
+      "name_en": "Cinquantenaire Park and Autoworld",
+      "name_local": "Parc du Cinquantenaire",
+      "lat": 50.8408,
+      "lng": 4.393,
+      "categories": [
+        "park",
+        "technology",
+        "museum",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 17,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "價格是公園裡的汽車博物館 Autoworld，只看凱旋門和公園免費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.autoworld.be/en",
+      "verified": false,
+      "ticket_url": "https://www.autoworld.be/en"
+    },
+    {
+      "id": "sablon_market",
+      "name": "薩布隆古董市集",
+      "name_en": "Sablon Antiques Market",
+      "name_local": "Marché du Sablon",
+      "lat": 50.8409,
+      "lng": 4.3553,
+      "categories": [
+        "market",
+        "local_life",
+        "shopping"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "15:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "只有週末有，周圍是巧克力名店。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visit.brussels/en",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "2027-01-30-dubrovnik",
+  "title": "冬天的城牆和老城",
+  "city": "Dubrovnik",
+  "city_en": "DUBROVNIK",
+  "date": "2027-01-30",
+  "weekday": "星期六",
+  "season": "winter",
+  "theme_color": "#2c4a6e",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "史特拉敦大街",
+    "lat": 42.6413,
+    "lng": 18.1086
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:40"
+    },
+    {
+      "kind": "place",
+      "id": "dubrovnik_walls",
+      "name": "杜布羅夫尼克城牆",
+      "name_en": "Walls of Dubrovnik",
+      "start": "09:00",
+      "end": "11:20",
+      "icon": "tower",
+      "price": 20,
+      "lat": 42.6417,
+      "lng": 18.1068,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Dubrova%C4%8Dke%20gradske%20zidine%2C%20Dubrovnik",
+      "ticket_url": "https://www.wallsofdubrovnik.com/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "franciscan_monastery",
+      "name": "方濟會修道院與老藥局",
+      "name_en": "Franciscan Monastery and Old Pharmacy",
+      "start": "11:21",
+      "end": "12:01",
+      "icon": "church",
+      "price": 6,
+      "lat": 42.6419,
+      "lng": 18.1073,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Franjeva%C4%8Dki%20samostan%20Mala%20bra%C4%87a%2C%20Dubrovnik",
+      "ticket_url": "https://tzdubrovnik.hr/lang/en/index.html",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:05",
+      "end": "12:50"
+    },
+    {
+      "kind": "place",
+      "id": "old_port_dubrovnik",
+      "name": "老港口",
+      "name_en": "Old Port",
+      "start": "13:00",
+      "end": "13:40",
+      "icon": "tower",
+      "price": 0,
+      "lat": 42.641,
+      "lng": 18.112,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Stara%20luka%2C%20Dubrovnik",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "modern_art_dubrovnik",
+      "name": "現代美術館",
+      "name_en": "Museum of Modern Art Dubrovnik",
+      "start": "15:00",
+      "end": "16:30",
+      "icon": "frame",
+      "price": 10,
+      "lat": 42.6418,
+      "lng": 18.1178,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Umjetni%C4%8Dka%20galerija%20Dubrovnik%2C%20Dubrovnik",
+      "ticket_url": "https://www.ugdubrovnik.hr/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:45"
+    }
+  ],
+  "diary": {},
+  "html": "2027-01-30-dubrovnik.html"
+}

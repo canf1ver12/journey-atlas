@@ -85,6 +85,7 @@ def test_start_location_defaults_per_city():
 def test_old_summary_drops_cost_sentences_in_any_currency():
     from planner.render import highlights_of
     assert highlights_of({"summary": "先看畫；門票 £27；總共 191 英鎊；再去散步"}) == ["先看畫", "再去散步"]
+    assert highlights_of({"summary": "先泡溫泉；門票 13200 Ft；票價 59 PLN；約 3000 福林；再去散步"}) == ["先泡溫泉", "再去散步"]
 
 
 def test_decision_text_shows_names_instead_of_ids():
@@ -171,11 +172,14 @@ def test_saved_plan_lists_its_city(tmp_path):
 def test_all_cities_are_listed():
     assert set(CITY_IDS) == {"munich", "london", "barcelona", "reykjavik", "lisbon", "stockholm", "helsinki",
                              "amsterdam", "prague", "zurich", "ljubljana", "vik", "myvatn", "akureyri", "porto",
-                             "sintra", "rovaniemi", "lucerne", "bled", "cesky_krumlov"}
+                             "sintra", "rovaniemi", "lucerne", "bled", "cesky_krumlov", "paris", "rome", "vienna",
+                             "budapest", "krakow", "athens", "copenhagen", "oslo", "brussels", "dublin",
+                             "dubrovnik", "tallinn"}
 
 
 @pytest.mark.parametrize("city, amount, text", [
     ("reykjavik", 1400, "1400 kr"), ("stockholm", 43, "43 kr"), ("prague", 300, "300 CZK"), ("zurich", 4.6, "CHF 4.6"),
+    ("budapest", 72000, "72000 Ft"), ("krakow", 59, "59 PLN"), ("copenhagen", 140, "140 kr"), ("oslo", 46, "46 kr"),
 ])
 def test_money_in_the_new_currencies(city, amount, text):
     assert money(amount, {"city": city}) == text
@@ -206,3 +210,18 @@ def test_ring_road_towns_drive_instead_of_transit():
     assert fare_rule(transport["fares"], "冰島克朗", "開車").startswith("每段「開車」算一次油錢和停車 800")
     assert "開車" in _travel_block(request, places, transport) and "大眾運輸" not in _travel_block(request, places, transport)
     assert transit_label(city_data({"city": "london"})[1]) == "大眾運輸"
+
+
+@pytest.mark.parametrize("city", CITY_IDS)
+def test_default_budget_covers_a_day_with_lunch_and_dinner(city):
+    info = city_info(city)
+    places, transport = city_data({"city": city})
+    request = {"city": city, "date": "2027-01-20", "start_time": "08:00", "end_time": "21:00",
+               "interests": [], "pace": "normal", "must_visit": [], "avoid": [], **info["default_request"]}
+    itinerary = {"date": "2027-01-20", "stops": [
+        {"type": "place", "place_id": info["default_start"], "start": "10:00", "end": "10:30"},
+        {"type": "meal", "meal": "lunch", "start": "12:00", "end": "13:00"},
+        {"type": "meal", "meal": "dinner", "start": "18:00", "end": "19:00"},
+    ]}
+    result = validate(itinerary, request, places, transport)
+    assert result["ok"], result["errors"]

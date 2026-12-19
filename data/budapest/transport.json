@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "note": "第一版不呼叫地圖 API，用兩點直線距離估算移動時間和費用",
+    "compiled_on": "2026-12-19"
+  },
+  "walking": {
+    "max_distance_km": 1.2,
+    "speed_kmh": 4.5,
+    "detour_factor": 1.3,
+    "note": "1.2 公里內走路。直線距離乘 1.3 模擬實際路線會繞路"
+  },
+  "transit": {
+    "speed_kmh": 20,
+    "overhead_min": 10,
+    "detour_factor": 1.3,
+    "note": "超過 1.2 公里搭大眾運輸。加 10 分鐘走到車站和等車的時間"
+  },
+  "fares": {
+    "single_ride": 500,
+    "day_ticket": 2750,
+    "rule": "總交通費 = min(搭乘次數 × 單程票價, 24 小時票)。單程票轉乘要另外買",
+    "source": "BKK 票價（Claude 依 2026 年上半年以前的資料草擬，還沒對照官網）",
+    "source_url": "https://bkk.hu/en/tickets-and-passes/",
+    "verified": false,
+    "ticket_url": "https://bkk.hu/en/tickets-and-passes/"
+  }
+}

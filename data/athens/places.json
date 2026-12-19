@@ -1,0 +1,596 @@
+{
+  "meta": {
+    "city": "Athens",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "syntagma_square",
+      "name": "憲法廣場與國會",
+      "name_en": "Syntagma Square and Parliament",
+      "name_local": "Πλατεία Συντάγματος",
+      "lat": 37.9755,
+      "lng": 23.7348,
+      "categories": [
+        "landmark",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "整點在國會前的無名戰士紀念碑有衛兵交接。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.thisisathens.org/",
+      "verified": false
+    },
+    {
+      "id": "acropolis",
+      "name": "雅典衛城",
+      "name_en": "Acropolis of Athens",
+      "name_local": "Ακρόπολη Αθηνών",
+      "lat": 37.9715,
+      "lng": 23.7257,
+      "categories": [
+        "history",
+        "architecture",
+        "landmark",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 120,
+      "price": 30,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "17:00"
+        ],
+        "tue": [
+          "08:00",
+          "17:00"
+        ],
+        "wed": [
+          "08:00",
+          "17:00"
+        ],
+        "thu": [
+          "08:00",
+          "17:00"
+        ],
+        "fri": [
+          "08:00",
+          "17:00"
+        ],
+        "sat": [
+          "08:00",
+          "17:00"
+        ],
+        "sun": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-03-25"
+      ],
+      "note": "帕德嫩神殿在山頂，大理石地面很滑。要先訂時段。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://hhticket.gr/",
+      "verified": false,
+      "ticket_url": "https://hhticket.gr/"
+    },
+    {
+      "id": "acropolis_museum",
+      "name": "衛城博物館",
+      "name_en": "Acropolis Museum",
+      "name_local": "Μουσείο Ακρόπολης",
+      "lat": 37.9684,
+      "lng": 23.7285,
+      "categories": [
+        "museum",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "22:00"
+        ],
+        "sat": [
+          "09:00",
+          "20:00"
+        ],
+        "sun": [
+          "09:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "冬季票價比夏季便宜，週五開到 22:00。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.theacropolismuseum.gr/en",
+      "verified": false,
+      "ticket_url": "https://www.theacropolismuseum.gr/en"
+    },
+    {
+      "id": "ancient_agora",
+      "name": "古市集",
+      "name_en": "Ancient Agora of Athens",
+      "name_local": "Αρχαία Αγορά",
+      "lat": 37.9755,
+      "lng": 23.7219,
+      "categories": [
+        "history",
+        "architecture",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "17:00"
+        ],
+        "tue": [
+          "08:00",
+          "17:00"
+        ],
+        "wed": [
+          "08:00",
+          "17:00"
+        ],
+        "thu": [
+          "08:00",
+          "17:00"
+        ],
+        "fri": [
+          "08:00",
+          "17:00"
+        ],
+        "sat": [
+          "08:00",
+          "17:00"
+        ],
+        "sun": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-03-25"
+      ],
+      "note": "赫菲斯托斯神殿保存得很完整。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://hhticket.gr/",
+      "verified": false,
+      "ticket_url": "https://hhticket.gr/"
+    },
+    {
+      "id": "national_archaeological_athens",
+      "name": "國家考古博物館",
+      "name_en": "National Archaeological Museum",
+      "name_local": "Εθνικό Αρχαιολογικό Μουσείο",
+      "lat": 37.9891,
+      "lng": 23.7326,
+      "categories": [
+        "museum",
+        "history",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 12,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:30",
+          "15:30"
+        ],
+        "tue": [
+          "13:00",
+          "20:00"
+        ],
+        "wed": [
+          "08:30",
+          "15:30"
+        ],
+        "thu": [
+          "08:30",
+          "15:30"
+        ],
+        "fri": [
+          "08:30",
+          "15:30"
+        ],
+        "sat": [
+          "08:30",
+          "15:30"
+        ],
+        "sun": [
+          "08:30",
+          "15:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-03-25"
+      ],
+      "note": "阿伽門農黃金面具在這裡，週二下午才開。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.namuseum.gr/en/",
+      "verified": false,
+      "ticket_url": "https://www.namuseum.gr/en/"
+    },
+    {
+      "id": "temple_olympian_zeus",
+      "name": "奧林匹亞宙斯神殿",
+      "name_en": "Temple of Olympian Zeus",
+      "name_local": "Στήλες Ολυμπίου Διός",
+      "lat": 37.9693,
+      "lng": 23.7331,
+      "categories": [
+        "history",
+        "architecture",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "17:00"
+        ],
+        "tue": [
+          "08:00",
+          "17:00"
+        ],
+        "wed": [
+          "08:00",
+          "17:00"
+        ],
+        "thu": [
+          "08:00",
+          "17:00"
+        ],
+        "fri": [
+          "08:00",
+          "17:00"
+        ],
+        "sat": [
+          "08:00",
+          "17:00"
+        ],
+        "sun": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-03-25"
+      ],
+      "note": "剩下 15 根大柱子，從圍欄外也看得到。修復工程期間會搭鷹架。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://hhticket.gr/",
+      "verified": false,
+      "ticket_url": "https://hhticket.gr/"
+    },
+    {
+      "id": "panathenaic_stadium",
+      "name": "帕那辛奈克體育場",
+      "name_en": "Panathenaic Stadium",
+      "name_local": "Παναθηναϊκό Στάδιο",
+      "lat": 37.9683,
+      "lng": 23.7411,
+      "categories": [
+        "history",
+        "landmark",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 12,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "17:00"
+        ],
+        "tue": [
+          "08:00",
+          "17:00"
+        ],
+        "wed": [
+          "08:00",
+          "17:00"
+        ],
+        "thu": [
+          "08:00",
+          "17:00"
+        ],
+        "fri": [
+          "08:00",
+          "17:00"
+        ],
+        "sat": [
+          "08:00",
+          "17:00"
+        ],
+        "sun": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "1896 年第一屆現代奧運的場地，全部用大理石蓋成。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.panathenaicstadium.gr/en/",
+      "verified": false,
+      "ticket_url": "https://www.panathenaicstadium.gr/en/"
+    },
+    {
+      "id": "benaki_museum",
+      "name": "貝納基博物館",
+      "name_en": "Benaki Museum of Greek Culture",
+      "name_local": "Μουσείο Μπενάκη",
+      "lat": 37.9759,
+      "lng": 23.7404,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 12,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": null,
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "23:59"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "從古代到近代的希臘文物，週二休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.benaki.org/index.php?lang=en",
+      "verified": false,
+      "ticket_url": "https://www.benaki.org/index.php?lang=en"
+    },
+    {
+      "id": "varvakios_market",
+      "name": "瓦爾瓦基奧斯中央市場",
+      "name_en": "Varvakios Central Market",
+      "name_local": "Βαρβάκειος Αγορά",
+      "lat": 37.9803,
+      "lng": 23.7272,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "18:00"
+        ],
+        "tue": [
+          "07:00",
+          "18:00"
+        ],
+        "wed": [
+          "07:00",
+          "18:00"
+        ],
+        "thu": [
+          "07:00",
+          "18:00"
+        ],
+        "fri": [
+          "07:00",
+          "18:00"
+        ],
+        "sat": [
+          "07:00",
+          "18:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "賣魚、肉和橄欖，裡面有小餐館，週日休息。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.thisisathens.org/",
+      "verified": false
+    },
+    {
+      "id": "plaka",
+      "name": "普拉卡老城區",
+      "name_en": "Plaka",
+      "name_local": "Πλάκα",
+      "lat": 37.9725,
+      "lng": 23.73,
+      "categories": [
+        "local_life",
+        "history",
+        "shopping"
+      ],
+      "indoor": false,
+      "duration_min": 50,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "衛城山腳下的老街。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.thisisathens.org/",
+      "verified": false
+    },
+    {
+      "id": "lycabettus_hill",
+      "name": "利卡維多斯山",
+      "name_en": "Mount Lycabettus",
+      "name_local": "Λυκαβηττός",
+      "lat": 37.9819,
+      "lng": 23.743,
+      "categories": [
+        "viewpoint",
+        "nature",
+        "park"
+      ],
+      "indoor": false,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "走路上山免費，纜車另外收費，傍晚可以看衛城。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.thisisathens.org/",
+      "verified": false
+    }
+  ]
+}

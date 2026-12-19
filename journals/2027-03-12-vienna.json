@@ -1,0 +1,110 @@
+{
+  "id": "2027-03-12-vienna",
+  "title": "克林姆和哈布斯堡宮殿",
+  "city": "Wien",
+  "city_en": "VIENNA",
+  "date": "2027-03-12",
+  "weekday": "星期五",
+  "season": "spring",
+  "theme_color": "#5f86a8",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "史蒂芬廣場",
+    "lat": 48.2086,
+    "lng": 16.3725
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "stephansdom",
+      "name": "聖史蒂芬大教堂",
+      "name_en": "St. Stephen's Cathedral",
+      "start": "08:32",
+      "end": "09:17",
+      "icon": "church",
+      "price": 0,
+      "lat": 48.2085,
+      "lng": 16.3735,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Domkirche%20St.%20Stephan%2C%20Wien",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "albertina",
+      "name": "阿爾貝蒂娜博物館",
+      "name_en": "Albertina",
+      "start": "10:00",
+      "end": "11:40",
+      "icon": "palace",
+      "price": 19.9,
+      "lat": 48.2046,
+      "lng": 16.3681,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Albertina%2C%20Wien",
+      "ticket_url": "https://www.albertina.at/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:40",
+      "end": "12:25"
+    },
+    {
+      "kind": "place",
+      "id": "karlskirche",
+      "name": "卡爾教堂",
+      "name_en": "Karlskirche",
+      "start": "12:39",
+      "end": "13:24",
+      "icon": "church",
+      "price": 9.5,
+      "lat": 48.1982,
+      "lng": 16.3719,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Karlskirche%2C%20Wien",
+      "ticket_url": "https://www.karlskirche.eu/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "upper_belvedere",
+      "name": "上美景宮",
+      "name_en": "Upper Belvedere",
+      "start": "13:42",
+      "end": "16:12",
+      "icon": "palace",
+      "price": 19.5,
+      "lat": 48.1915,
+      "lng": 16.3809,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Oberes%20Belvedere%2C%20Wien",
+      "ticket_url": "https://www.belvedere.at/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:40"
+    }
+  ],
+  "diary": {},
+  "html": "2027-03-12-vienna.html"
+}

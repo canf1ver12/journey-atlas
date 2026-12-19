@@ -1,0 +1,110 @@
+{
+  "id": "2027-02-27-oslo",
+  "title": "孟克和峽灣邊的歌劇院",
+  "city": "Oslo",
+  "city_en": "OSLO",
+  "date": "2027-02-27",
+  "weekday": "星期六",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "卡爾約翰大街與王宮外觀",
+    "lat": 59.9139,
+    "lng": 10.7408
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "karl_johans_gate",
+      "name": "卡爾約翰大街與王宮外觀",
+      "name_en": "Karl Johans gate and the Royal Palace",
+      "start": "08:30",
+      "end": "09:00",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 59.9139,
+      "lng": 10.7408,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Karl%20Johans%20gate%2C%20Oslo",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "oslo_opera_house",
+      "name": "奧斯陸歌劇院",
+      "name_en": "Oslo Opera House",
+      "start": "09:18",
+      "end": "10:00",
+      "icon": "tower",
+      "price": 0,
+      "lat": 59.9075,
+      "lng": 10.7532,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Operahuset%2C%20Oslo",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "munch_museum",
+      "name": "孟克美術館",
+      "name_en": "MUNCH",
+      "start": "10:04",
+      "end": "12:04",
+      "icon": "frame",
+      "price": 220,
+      "lat": 59.9058,
+      "lng": 10.7551,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Munchmuseet%2C%20Oslo",
+      "ticket_url": "https://www.munchmuseet.no/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:10",
+      "end": "13:00"
+    },
+    {
+      "kind": "place",
+      "id": "norway_national_museum",
+      "name": "挪威國家博物館",
+      "name_en": "National Museum",
+      "start": "13:20",
+      "end": "16:20",
+      "icon": "frame",
+      "price": 220,
+      "lat": 59.9114,
+      "lng": 10.729,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Nasjonalmuseet%2C%20Oslo",
+      "ticket_url": "https://www.nasjonalmuseet.no/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:40"
+    }
+  ],
+  "diary": {},
+  "html": "2027-02-27-oslo.html"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "2027-03-12-vienna",
+  "title": "克林姆和哈布斯堡宮殿",
+  "request": {
+    "date": "2027-03-12",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "palace",
+      "art"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "upper_belvedere"
+    ],
+    "avoid": [],
+    "budget": 210,
+    "breakfast_budget": 10,
+    "lunch_budget": 16,
+    "dinner_budget": 28,
+    "accommodation": 105,
+    "city": "vienna",
+    "start_location": "stephansplatz"
+  },
+  "itinerary": {
+    "date": "2027-03-12",
+    "stops": [
+      {
+        "type": "meal",
+        "start": "08:00",
+        "end": "08:30",
+        "meal": "breakfast",
+        "place_id": "stephansplatz"
+      },
+      {
+        "type": "place",
+        "start": "08:32",
+        "end": "09:17",
+        "place_id": "stephansdom"
+      },
+      {
+        "type": "place",
+        "start": "10:00",
+        "end": "11:40",
+        "place_id": "albertina"
+      },
+      {
+        "type": "meal",
+        "start": "11:40",
+        "end": "12:25",
+        "meal": "lunch",
+        "place_id": "albertina"
+      },
+      {
+        "type": "place",
+        "start": "12:39",
+        "end": "13:24",
+        "place_id": "karlskirche"
+      },
+      {
+        "type": "place",
+        "start": "13:42",
+        "end": "16:12",
+        "place_id": "upper_belvedere"
+      },
+      {
+        "type": "meal",
+        "start": "17:30",
+        "end": "18:40",
+        "meal": "dinner",
+        "place_id": "upper_belvedere"
+      }
+    ],
+    "highlights": [
+      "先逛大教堂暖身，等阿爾貝蒂娜開門時間剛好銜接",
+      "全程步行，不搭大眾運輸，交通零負擔",
+      "上美景宮排在下午，停留拉長，晚餐前不會空等",
+      "午餐安排在阿爾貝蒂娜附近，接著走去卡爾教堂"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}
