@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "city": "Copenhagen",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "DKK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "radhuspladsen",
+      "name": "市政廳廣場",
+      "name_en": "City Hall Square",
+      "name_local": "Rådhuspladsen",
+      "lat": 55.6761,
+      "lng": 12.5683,
+      "categories": [
+        "landmark",
+        "architecture",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "斯特羅里耶步行街的起點。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitcopenhagen.com/",
+      "verified": false
+    },
+    {
+      "id": "nyhavn",
+      "name": "新港",
+      "name_en": "Nyhavn",
+      "name_local": "Nyhavn",
+      "lat": 55.6798,
+      "lng": 12.5907,
+      "categories": [
+        "landmark",
+        "history",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "彩色房子排在運河邊。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitcopenhagen.com/",
+      "verified": false
+    },
+    {
+      "id": "rosenborg_castle",
+      "name": "羅森堡宮",
+      "name_en": "Rosenborg Castle",
+      "name_local": "Rosenborg Slot",
+      "lat": 55.6858,
+      "lng": 12.5772,
+      "categories": [
+        "palace",
+        "history",
+        "museum"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 140,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "丹麥王冠珠寶在地下室，冬天週一休館，要先訂時段。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.kongernessamling.dk/en/rosenborg/",
+      "verified": false,
+      "ticket_url": "https://www.kongernessamling.dk/en/rosenborg/"
+    },
+    {
+      "id": "danish_national_museum",
+      "name": "丹麥國家博物館",
+      "name_en": "National Museum of Denmark",
+      "name_local": "Nationalmuseet",
+      "lat": 55.6747,
+      "lng": 12.5747,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 140,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "維京人和史前文物，冬天週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://en.natmus.dk/",
+      "verified": false,
+      "ticket_url": "https://en.natmus.dk/"
+    },
+    {
+      "id": "ny_carlsberg_glyptotek",
+      "name": "新嘉士伯美術館",
+      "name_en": "Ny Carlsberg Glyptotek",
+      "name_local": "Ny Carlsberg Glyptotek",
+      "lat": 55.6729,
+      "lng": 12.5722,
+      "categories": [
+        "museum",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 125,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "21:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "中庭是種滿棕櫚樹的溫室，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://glyptoteket.com/",
+      "verified": false,
+      "ticket_url": "https://glyptoteket.com/"
+    },
+    {
+      "id": "smk_denmark",
+      "name": "丹麥國立美術館",
+      "name_en": "SMK – National Gallery of Denmark",
+      "name_local": "Statens Museum for Kunst",
+      "lat": 55.6888,
+      "lng": 12.5787,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 130,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "20:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "週一休館，週三開到 20:00。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.smk.dk/en/",
+      "verified": false,
+      "ticket_url": "https://www.smk.dk/en/"
+    },
+    {
+      "id": "designmuseum_danmark",
+      "name": "丹麥設計博物館",
+      "name_en": "Designmuseum Danmark",
+      "name_local": "Designmuseum Danmark",
+      "lat": 55.6868,
+      "lng": 12.5931,
+      "categories": [
+        "museum",
+        "design",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 130,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "20:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "丹麥椅子和家具設計，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://designmuseum.dk/en/",
+      "verified": false,
+      "ticket_url": "https://designmuseum.dk/en/"
+    },
+    {
+      "id": "rundetaarn",
+      "name": "圓塔",
+      "name_en": "Round Tower",
+      "name_local": "Rundetaarn",
+      "lat": 55.6814,
+      "lng": 12.5757,
+      "categories": [
+        "viewpoint",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 60,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "21:00"
+        ],
+        "wed": [
+          "10:00",
+          "21:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "沿著螺旋坡道走上去，冬天週二和週三晚上開放天文台。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.rundetaarn.dk/en/",
+      "verified": false,
+      "ticket_url": "https://www.rundetaarn.dk/en/"
+    },
+    {
+      "id": "christiansborg",
+      "name": "克里斯蒂安堡宮",
+      "name_en": "Christiansborg Palace",
+      "name_local": "Christiansborg Slot",
+      "lat": 55.6759,
+      "lng": 12.5804,
+      "categories": [
+        "palace",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 130,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "價格是皇家接待廳，遺址和馬廄另外收費。接待外賓時會臨時關閉，冬天週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://kongeligeslotte.dk/en/palaces-and-gardens/christiansborg-palace.html",
+      "verified": false,
+      "ticket_url": "https://kongeligeslotte.dk/en/palaces-and-gardens/christiansborg-palace.html"
+    },
+    {
+      "id": "amalienborg",
+      "name": "阿美琳堡與衛兵交接",
+      "name_en": "Amalienborg",
+      "name_local": "Amalienborg Slotsplads",
+      "lat": 55.6841,
+      "lng": 12.593,
+      "categories": [
+        "palace",
+        "landmark",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "廣場免費，12:00 有衛兵交接，裡面的博物館另外收費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitcopenhagen.com/",
+      "verified": false
+    },
+    {
+      "id": "torvehallerne",
+      "name": "托維哈勒納市場",
+      "name_en": "Torvehallerne",
+      "name_local": "Torvehallerne",
+      "lat": 55.6838,
+      "lng": 12.5696,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 50,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:00"
+        ],
+        "tue": [
+          "10:00",
+          "19:00"
+        ],
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "19:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "11:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "兩棟玻璃屋裡的美食市場，有開放式三明治。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://torvehallernekbh.dk/",
+      "verified": false
+    },
+    {
+      "id": "little_mermaid",
+      "name": "小美人魚像",
+      "name_en": "The Little Mermaid",
+      "name_local": "Den Lille Havfrue",
+      "lat": 55.6929,
+      "lng": 12.5993,
+      "categories": [
+        "landmark",
+        "art"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "在港口邊，旁邊是卡斯特雷特堡壘。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.visitcopenhagen.com/",
+      "verified": false
+    }
+  ]
+}

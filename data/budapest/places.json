@@ -1,0 +1,643 @@
+{
+  "meta": {
+    "city": "Budapest",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "HUF",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "deak_ter",
+      "name": "戴阿克廣場",
+      "name_en": "Deák Ferenc Square",
+      "name_local": "Deák Ferenc tér",
+      "lat": 47.4975,
+      "lng": 19.0546,
+      "categories": [
+        "landmark",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "三條地鐵線交會的市中心。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.budapestinfo.hu/en/",
+      "verified": false
+    },
+    {
+      "id": "hungarian_parliament",
+      "name": "匈牙利國會大廈",
+      "name_en": "Hungarian Parliament Building",
+      "name_local": "Országház",
+      "lat": 47.5071,
+      "lng": 19.0457,
+      "categories": [
+        "architecture",
+        "history",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 14000,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "16:00"
+        ],
+        "tue": [
+          "08:00",
+          "16:00"
+        ],
+        "wed": [
+          "08:00",
+          "16:00"
+        ],
+        "thu": [
+          "08:00",
+          "16:00"
+        ],
+        "fri": [
+          "08:00",
+          "16:00"
+        ],
+        "sat": [
+          "08:00",
+          "16:00"
+        ],
+        "sun": [
+          "08:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [
+        "2027-03-15"
+      ],
+      "note": "只能跟導覽，要先訂票。價格是歐盟以外旅客的票價，國會開會或國定活動時會停止參觀。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.parlament.hu/en/web/visitors",
+      "verified": false,
+      "ticket_url": "https://www.parlament.hu/en/web/visitors"
+    },
+    {
+      "id": "st_stephens_basilica",
+      "name": "聖伊什特萬聖殿",
+      "name_en": "St. Stephen's Basilica",
+      "name_local": "Szent István-bazilika",
+      "lat": 47.5009,
+      "lng": 19.0539,
+      "categories": [
+        "church",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 2600,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:30"
+        ],
+        "tue": [
+          "09:00",
+          "17:30"
+        ],
+        "wed": [
+          "09:00",
+          "17:30"
+        ],
+        "thu": [
+          "09:00",
+          "17:30"
+        ],
+        "fri": [
+          "09:00",
+          "17:30"
+        ],
+        "sat": [
+          "09:00",
+          "17:30"
+        ],
+        "sun": [
+          "13:00",
+          "17:30"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "價格是進教堂，登頂和珍寶館另外收費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.bazilika.biz/en",
+      "verified": false,
+      "ticket_url": "https://www.bazilika.biz/en"
+    },
+    {
+      "id": "fishermans_bastion",
+      "name": "漁人堡",
+      "name_en": "Fisherman's Bastion",
+      "name_local": "Halászbástya",
+      "lat": 47.5022,
+      "lng": 19.0348,
+      "categories": [
+        "viewpoint",
+        "landmark",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "隔著多瑙河看國會大廈，大部分露台免費，冬天上層通常也不收費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.budapestinfo.hu/en/",
+      "verified": false
+    },
+    {
+      "id": "matthias_church",
+      "name": "馬提亞斯教堂",
+      "name_en": "Matthias Church",
+      "name_local": "Mátyás-templom",
+      "lat": 47.5019,
+      "lng": 19.0342,
+      "categories": [
+        "church",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 3100,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "12:00"
+        ],
+        "sun": [
+          "13:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "彩色磁磚屋頂，週六下午常辦婚禮不開放。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.matyas-templom.hu/en",
+      "verified": false,
+      "ticket_url": "https://www.matyas-templom.hu/en"
+    },
+    {
+      "id": "hungarian_national_gallery",
+      "name": "匈牙利國家美術館",
+      "name_en": "Hungarian National Gallery",
+      "name_local": "Magyar Nemzeti Galéria",
+      "lat": 47.4961,
+      "lng": 19.0396,
+      "categories": [
+        "museum",
+        "art",
+        "palace"
+      ],
+      "indoor": true,
+      "duration_min": 100,
+      "price": 5400,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "在布達城堡裡，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://en.mng.hu/",
+      "verified": false,
+      "ticket_url": "https://en.mng.hu/"
+    },
+    {
+      "id": "dohany_synagogue",
+      "name": "菸草街會堂",
+      "name_en": "Dohány Street Synagogue",
+      "name_local": "Dohány utcai zsinagóga",
+      "lat": 47.4959,
+      "lng": 19.0607,
+      "categories": [
+        "history",
+        "architecture",
+        "church"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 13500,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:00"
+        ],
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "14:00"
+        ],
+        "sat": null,
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "歐洲最大的猶太會堂，週六和猶太節日不開放，週五提早關。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.dohany-zsinagoga.hu/en",
+      "verified": false,
+      "ticket_url": "https://www.dohany-zsinagoga.hu/en"
+    },
+    {
+      "id": "szechenyi_baths",
+      "name": "塞切尼溫泉浴場",
+      "name_en": "Széchenyi Thermal Bath",
+      "name_local": "Széchenyi gyógyfürdő",
+      "lat": 47.5186,
+      "lng": 19.0824,
+      "categories": [
+        "local_life",
+        "architecture",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 150,
+      "price": 13200,
+      "price_rules": [
+        {
+          "weekday": "sat",
+          "price": 14800
+        },
+        {
+          "weekday": "sun",
+          "price": 14800
+        }
+      ],
+      "hours": {
+        "mon": [
+          "07:00",
+          "20:00"
+        ],
+        "tue": [
+          "07:00",
+          "20:00"
+        ],
+        "wed": [
+          "07:00",
+          "20:00"
+        ],
+        "thu": [
+          "07:00",
+          "20:00"
+        ],
+        "fri": [
+          "07:00",
+          "20:00"
+        ],
+        "sat": [
+          "08:00",
+          "20:00"
+        ],
+        "sun": [
+          "08:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "冬天也能泡戶外溫泉池，週末票價比較貴，這裡用平日票價。要自備泳衣和拖鞋。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.szechenyifurdo.hu/",
+      "verified": false,
+      "ticket_url": "https://www.szechenyifurdo.hu/"
+    },
+    {
+      "id": "heroes_square",
+      "name": "英雄廣場",
+      "name_en": "Heroes' Square",
+      "name_local": "Hősök tere",
+      "lat": 47.515,
+      "lng": 19.0778,
+      "categories": [
+        "landmark",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "旁邊就是城市公園和塞切尼浴場。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.budapestinfo.hu/en/",
+      "verified": false
+    },
+    {
+      "id": "central_market_budapest",
+      "name": "中央市場",
+      "name_en": "Great Market Hall",
+      "name_local": "Központi Vásárcsarnok",
+      "lat": 47.487,
+      "lng": 19.0586,
+      "categories": [
+        "market",
+        "food",
+        "architecture",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "06:00",
+          "17:00"
+        ],
+        "tue": [
+          "06:00",
+          "18:00"
+        ],
+        "wed": [
+          "06:00",
+          "18:00"
+        ],
+        "thu": [
+          "06:00",
+          "18:00"
+        ],
+        "fri": [
+          "06:00",
+          "18:00"
+        ],
+        "sat": [
+          "06:00",
+          "15:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "樓上有熟食攤和紀念品，週日休息。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.budapestinfo.hu/en/",
+      "verified": false
+    },
+    {
+      "id": "house_of_terror",
+      "name": "恐怖之屋博物館",
+      "name_en": "House of Terror Museum",
+      "name_local": "Terror Háza",
+      "lat": 47.5069,
+      "lng": 19.0652,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 4000,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "納粹和共產時期的歷史，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.terrorhaza.hu/en",
+      "verified": false,
+      "ticket_url": "https://www.terrorhaza.hu/en"
+    },
+    {
+      "id": "shoes_on_the_danube",
+      "name": "多瑙河畔之鞋",
+      "name_en": "Shoes on the Danube Bank",
+      "name_local": "Cipők a Duna-parton",
+      "lat": 47.504,
+      "lng": 19.0446,
+      "categories": [
+        "history",
+        "art",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 15,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "紀念二戰時在河邊遇害的猶太人。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.budapestinfo.hu/en/",
+      "verified": false
+    }
+  ]
+}

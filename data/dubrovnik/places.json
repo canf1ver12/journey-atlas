@@ -1,0 +1,651 @@
+{
+  "meta": {
+    "city": "Dubrovnik",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "stradun",
+      "name": "史特拉敦大街",
+      "name_en": "Stradun",
+      "name_local": "Stradun",
+      "lat": 42.6413,
+      "lng": 18.1086,
+      "categories": [
+        "landmark",
+        "history",
+        "shopping",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "老城的主街，從派勒城門走到鐘樓。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://tzdubrovnik.hr/lang/en/index.html",
+      "verified": false
+    },
+    {
+      "id": "dubrovnik_walls",
+      "name": "杜布羅夫尼克城牆",
+      "name_en": "Walls of Dubrovnik",
+      "name_local": "Dubrovačke gradske zidine",
+      "lat": 42.6417,
+      "lng": 18.1068,
+      "categories": [
+        "history",
+        "viewpoint",
+        "landmark",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 120,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "15:00"
+        ],
+        "tue": [
+          "09:00",
+          "15:00"
+        ],
+        "wed": [
+          "09:00",
+          "15:00"
+        ],
+        "thu": [
+          "09:00",
+          "15:00"
+        ],
+        "fri": [
+          "09:00",
+          "15:00"
+        ],
+        "sat": [
+          "09:00",
+          "15:00"
+        ],
+        "sun": [
+          "09:00",
+          "15:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "整圈大約 2 公里。價格是 11 月到 2 月的冬季票價，3 月起可能漲到大約兩倍。風雨大會關閉。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.wallsofdubrovnik.com/",
+      "verified": false,
+      "ticket_url": "https://www.wallsofdubrovnik.com/"
+    },
+    {
+      "id": "fort_lovrijenac",
+      "name": "洛夫里耶納茨堡壘",
+      "name_en": "Fort Lovrijenac",
+      "name_local": "Tvrđava Lovrijenac",
+      "lat": 42.6405,
+      "lng": 18.1043,
+      "categories": [
+        "history",
+        "viewpoint",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "15:00"
+        ],
+        "tue": [
+          "09:00",
+          "15:00"
+        ],
+        "wed": [
+          "09:00",
+          "15:00"
+        ],
+        "thu": [
+          "09:00",
+          "15:00"
+        ],
+        "fri": [
+          "09:00",
+          "15:00"
+        ],
+        "sat": [
+          "09:00",
+          "15:00"
+        ],
+        "sun": [
+          "09:00",
+          "15:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "建在懸崖上的堡壘。買城牆票通常可以免費進去，這裡用單獨買票的價格。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.wallsofdubrovnik.com/",
+      "verified": false,
+      "ticket_url": "https://www.wallsofdubrovnik.com/"
+    },
+    {
+      "id": "rectors_palace",
+      "name": "總督府",
+      "name_en": "Rector's Palace",
+      "name_local": "Knežev dvor",
+      "lat": 42.6404,
+      "lng": 18.1106,
+      "categories": [
+        "palace",
+        "museum",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "09:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "拉古薩共和國總督住的地方，冬天週一可能休館，這裡當作不開。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.dumus.hr/en/",
+      "verified": false,
+      "ticket_url": "https://www.dumus.hr/en/"
+    },
+    {
+      "id": "franciscan_monastery",
+      "name": "方濟會修道院與老藥局",
+      "name_en": "Franciscan Monastery and Old Pharmacy",
+      "name_local": "Franjevački samostan Mala braća",
+      "lat": 42.6419,
+      "lng": 18.1073,
+      "categories": [
+        "church",
+        "history",
+        "museum",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 6,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "14:00"
+        ],
+        "tue": [
+          "09:00",
+          "14:00"
+        ],
+        "wed": [
+          "09:00",
+          "14:00"
+        ],
+        "thu": [
+          "09:00",
+          "14:00"
+        ],
+        "fri": [
+          "09:00",
+          "14:00"
+        ],
+        "sat": [
+          "09:00",
+          "14:00"
+        ],
+        "sun": [
+          "09:00",
+          "14:00"
+        ]
+      },
+      "last_entry_before_close_min": 20,
+      "closed_dates": [],
+      "note": "1317 年開始營業的藥局，迴廊很漂亮，冬天提早關。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://tzdubrovnik.hr/lang/en/index.html",
+      "verified": false,
+      "ticket_url": "https://tzdubrovnik.hr/lang/en/index.html"
+    },
+    {
+      "id": "dominican_monastery",
+      "name": "道明會修道院",
+      "name_en": "Dominican Monastery",
+      "name_local": "Dominikanski samostan",
+      "lat": 42.6424,
+      "lng": 18.1111,
+      "categories": [
+        "church",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 20,
+      "closed_dates": [],
+      "note": "有提香的畫和安靜的迴廊。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://tzdubrovnik.hr/lang/en/index.html",
+      "verified": false,
+      "ticket_url": "https://tzdubrovnik.hr/lang/en/index.html"
+    },
+    {
+      "id": "dubrovnik_cathedral",
+      "name": "聖母升天大教堂",
+      "name_en": "Dubrovnik Cathedral",
+      "name_local": "Katedrala Uznesenja Marijina",
+      "lat": 42.6399,
+      "lng": 18.1103,
+      "categories": [
+        "church",
+        "architecture",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "17:00"
+        ],
+        "tue": [
+          "08:00",
+          "17:00"
+        ],
+        "wed": [
+          "08:00",
+          "17:00"
+        ],
+        "thu": [
+          "08:00",
+          "17:00"
+        ],
+        "fri": [
+          "08:00",
+          "17:00"
+        ],
+        "sat": [
+          "08:00",
+          "17:00"
+        ],
+        "sun": [
+          "11:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "教堂免費，珍寶館另外收費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://tzdubrovnik.hr/lang/en/index.html",
+      "verified": false
+    },
+    {
+      "id": "gundulic_market",
+      "name": "貢杜利奇廣場市集",
+      "name_en": "Gundulić Square Market",
+      "name_local": "Gundulićeva poljana",
+      "lat": 42.6404,
+      "lng": 18.1097,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "13:00"
+        ],
+        "tue": [
+          "07:00",
+          "13:00"
+        ],
+        "wed": [
+          "07:00",
+          "13:00"
+        ],
+        "thu": [
+          "07:00",
+          "13:00"
+        ],
+        "fri": [
+          "07:00",
+          "13:00"
+        ],
+        "sat": [
+          "07:00",
+          "13:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "早上的農夫市集，賣無花果乾和橙皮糖，週日沒有。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://tzdubrovnik.hr/lang/en/index.html",
+      "verified": false
+    },
+    {
+      "id": "old_port_dubrovnik",
+      "name": "老港口",
+      "name_en": "Old Port",
+      "name_local": "Stara luka",
+      "lat": 42.641,
+      "lng": 18.112,
+      "categories": [
+        "landmark",
+        "viewpoint",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "可以走到防波堤盡頭看海。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://tzdubrovnik.hr/lang/en/index.html",
+      "verified": false
+    },
+    {
+      "id": "modern_art_dubrovnik",
+      "name": "現代美術館",
+      "name_en": "Museum of Modern Art Dubrovnik",
+      "name_local": "Umjetnička galerija Dubrovnik",
+      "lat": 42.6418,
+      "lng": 18.1178,
+      "categories": [
+        "museum",
+        "art",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 10,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "20:00"
+        ],
+        "wed": [
+          "09:00",
+          "20:00"
+        ],
+        "thu": [
+          "09:00",
+          "20:00"
+        ],
+        "fri": [
+          "09:00",
+          "20:00"
+        ],
+        "sat": [
+          "09:00",
+          "20:00"
+        ],
+        "sun": [
+          "09:00",
+          "20:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "在老城東邊的海邊別墅，有露台，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.ugdubrovnik.hr/",
+      "verified": false,
+      "ticket_url": "https://www.ugdubrovnik.hr/"
+    },
+    {
+      "id": "dubrovnik_cable_car",
+      "name": "瑟爾德山纜車",
+      "name_en": "Dubrovnik Cable Car",
+      "name_local": "Žičara Dubrovnik",
+      "lat": 42.6431,
+      "lng": 18.112,
+      "categories": [
+        "viewpoint",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 75,
+      "price": 27,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "16:00"
+        ],
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "09:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-18",
+        "2027-01-19",
+        "2027-01-20",
+        "2027-01-21",
+        "2027-01-22",
+        "2027-01-23",
+        "2027-01-24",
+        "2027-01-25",
+        "2027-01-26",
+        "2027-01-27",
+        "2027-01-28",
+        "2027-01-29",
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "note": "來回票價。每年 1 月通常整月停駛保養，風大也會停駛。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.dubrovnikcablecar.com/",
+      "verified": false,
+      "ticket_url": "https://www.dubrovnikcablecar.com/"
+    },
+    {
+      "id": "lokrum_island",
+      "name": "洛克魯姆島",
+      "name_en": "Lokrum Island",
+      "name_local": "Lokrum",
+      "lat": 42.627,
+      "lng": 18.122,
+      "categories": [
+        "nature",
+        "park",
+        "history"
+      ],
+      "indoor": false,
+      "duration_min": 180,
+      "price": 30,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": null,
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "渡輪只開春天到秋天（約 4 月到 11 月），冬季不開放。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.lokrum.hr/en/",
+      "verified": false,
+      "ticket_url": "https://www.lokrum.hr/en/"
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+{
+  "meta": {
+    "city": "Rome",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "EUR",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "piazza_venezia",
+      "name": "威尼斯廣場與祖國祭壇",
+      "name_en": "Piazza Venezia and Altar of the Fatherland",
+      "name_local": "Altare della Patria",
+      "lat": 41.8946,
+      "lng": 12.4831,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "19:30"
+        ],
+        "tue": [
+          "09:30",
+          "19:30"
+        ],
+        "wed": [
+          "09:30",
+          "19:30"
+        ],
+        "thu": [
+          "09:30",
+          "19:30"
+        ],
+        "fri": [
+          "09:30",
+          "19:30"
+        ],
+        "sat": [
+          "09:30",
+          "19:30"
+        ],
+        "sun": [
+          "09:30",
+          "19:30"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [],
+      "note": "紀念堂的階梯和露台免費，搭電梯上頂樓另外收費。廣場在蓋地鐵站，動線可能改變。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://vive.cultura.gov.it/en",
+      "verified": false
+    },
+    {
+      "id": "colosseum",
+      "name": "羅馬競技場與古羅馬廣場",
+      "name_en": "Colosseum and Roman Forum",
+      "name_local": "Colosseo",
+      "lat": 41.8902,
+      "lng": 12.4922,
+      "categories": [
+        "history",
+        "landmark",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 180,
+      "price": 18,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:30",
+          "16:30"
+        ],
+        "tue": [
+          "08:30",
+          "16:30"
+        ],
+        "wed": [
+          "08:30",
+          "16:30"
+        ],
+        "thu": [
+          "08:30",
+          "16:30"
+        ],
+        "fri": [
+          "08:30",
+          "16:30"
+        ],
+        "sat": [
+          "08:30",
+          "16:30"
+        ],
+        "sun": [
+          "08:30",
+          "16:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "一張票含古羅馬廣場和帕拉提諾山，要先訂時段。3 月開始關門時間會往後延，這裡用冬天最早的時間。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://colosseo.it/en/",
+      "verified": false,
+      "ticket_url": "https://colosseo.it/en/"
+    },
+    {
+      "id": "pantheon_rome",
+      "name": "萬神殿",
+      "name_en": "Pantheon",
+      "name_local": "Pantheon",
+      "lat": 41.8986,
+      "lng": 12.4769,
+      "categories": [
+        "architecture",
+        "history",
+        "church",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 5,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "19:00"
+        ],
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "古羅馬的混凝土圓頂，彌撒時間不開放參觀。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.pantheonroma.com/en/",
+      "verified": false,
+      "ticket_url": "https://www.pantheonroma.com/en/"
+    },
+    {
+      "id": "trevi_fountain",
+      "name": "特雷維噴泉",
+      "name_en": "Trevi Fountain",
+      "name_local": "Fontana di Trevi",
+      "lat": 41.9009,
+      "lng": 12.4833,
+      "categories": [
+        "landmark",
+        "art",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 20,
+      "price": 2,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "11:30",
+          "22:00"
+        ],
+        "tue": [
+          "09:00",
+          "22:00"
+        ],
+        "wed": [
+          "09:00",
+          "22:00"
+        ],
+        "thu": [
+          "09:00",
+          "22:00"
+        ],
+        "fri": [
+          "11:30",
+          "22:00"
+        ],
+        "sat": [
+          "09:00",
+          "22:00"
+        ],
+        "sun": [
+          "09:00",
+          "22:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "2026 年 2 月起走到水池邊要買 2 歐元的票，只在上方廣場看是免費的。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.turismoroma.it/en",
+      "verified": false,
+      "ticket_url": "https://www.turismoroma.it/en"
+    },
+    {
+      "id": "vatican_museums",
+      "name": "梵蒂岡博物館與西斯汀禮拜堂",
+      "name_en": "Vatican Museums and Sistine Chapel",
+      "name_local": "Musei Vaticani",
+      "lat": 41.9065,
+      "lng": 12.4536,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 180,
+      "price": 25,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "08:00",
+          "20:00"
+        ],
+        "tue": [
+          "08:00",
+          "20:00"
+        ],
+        "wed": [
+          "08:00",
+          "20:00"
+        ],
+        "thu": [
+          "08:00",
+          "20:00"
+        ],
+        "fri": [
+          "08:00",
+          "20:00"
+        ],
+        "sat": [
+          "08:00",
+          "20:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 120,
+      "closed_dates": [
+        "2027-01-06",
+        "2027-02-11",
+        "2027-03-19",
+        "2027-03-29"
+      ],
+      "note": "價格含線上訂票費 5 歐元。週日休館，只有每個月最後一個週日上午免費開放，這裡當作不開。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.museivaticani.va/content/museivaticani/en.html",
+      "verified": false,
+      "ticket_url": "https://www.museivaticani.va/content/museivaticani/en.html"
+    },
+    {
+      "id": "st_peters_basilica",
+      "name": "聖伯多祿大教堂",
+      "name_en": "St. Peter's Basilica",
+      "name_local": "Basilica di San Pietro",
+      "lat": 41.9022,
+      "lng": 12.4539,
+      "categories": [
+        "church",
+        "architecture",
+        "art",
+        "landmark"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "19:00"
+        ],
+        "tue": [
+          "07:00",
+          "19:00"
+        ],
+        "wed": [
+          "07:00",
+          "19:00"
+        ],
+        "thu": [
+          "07:00",
+          "19:00"
+        ],
+        "fri": [
+          "07:00",
+          "19:00"
+        ],
+        "sat": [
+          "07:00",
+          "19:00"
+        ],
+        "sun": [
+          "07:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "免費但要排安檢，肩膀和膝蓋要遮住。週三上午教宗接見群眾時可能不開放。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.basilicasanpietro.va/en/",
+      "verified": false
+    },
+    {
+      "id": "castel_sant_angelo",
+      "name": "聖天使堡",
+      "name_en": "Castel Sant'Angelo",
+      "name_local": "Castel Sant'Angelo",
+      "lat": 41.9031,
+      "lng": 12.4663,
+      "categories": [
+        "history",
+        "museum",
+        "viewpoint",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 16,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "19:30"
+        ],
+        "wed": [
+          "09:00",
+          "19:30"
+        ],
+        "thu": [
+          "09:00",
+          "19:30"
+        ],
+        "fri": [
+          "09:00",
+          "19:30"
+        ],
+        "sat": [
+          "09:00",
+          "19:30"
+        ],
+        "sun": [
+          "09:00",
+          "19:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "頂樓可以看台伯河和聖伯多祿大教堂，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.castelsantangelo.com/",
+      "verified": false,
+      "ticket_url": "https://www.castelsantangelo.com/"
+    },
+    {
+      "id": "galleria_borghese",
+      "name": "波格賽美術館",
+      "name_en": "Galleria Borghese",
+      "name_local": "Galleria Borghese",
+      "lat": 41.9142,
+      "lng": 12.4921,
+      "categories": [
+        "museum",
+        "art",
+        "palace"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 18,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 75,
+      "closed_dates": [],
+      "note": "一定要先訂時段，每個時段 2 小時。週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://galleriaborghese.cultura.gov.it/en/",
+      "verified": false,
+      "ticket_url": "https://galleriaborghese.cultura.gov.it/en/"
+    },
+    {
+      "id": "capitoline_museums",
+      "name": "卡比托利歐博物館",
+      "name_en": "Capitoline Museums",
+      "name_local": "Musei Capitolini",
+      "lat": 41.893,
+      "lng": 12.4826,
+      "categories": [
+        "museum",
+        "history",
+        "art",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 15,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:30",
+          "19:30"
+        ],
+        "tue": [
+          "09:30",
+          "19:30"
+        ],
+        "wed": [
+          "09:30",
+          "19:30"
+        ],
+        "thu": [
+          "09:30",
+          "19:30"
+        ],
+        "fri": [
+          "09:30",
+          "19:30"
+        ],
+        "sat": [
+          "09:30",
+          "19:30"
+        ],
+        "sun": [
+          "09:30",
+          "19:30"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "從裡面可以俯瞰古羅馬廣場，有特展時票價比較高。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.museicapitolini.org/en",
+      "verified": false,
+      "ticket_url": "https://www.museicapitolini.org/en"
+    },
+    {
+      "id": "campo_de_fiori",
+      "name": "鮮花廣場市集",
+      "name_en": "Campo de' Fiori Market",
+      "name_local": "Campo de' Fiori",
+      "lat": 41.8956,
+      "lng": 12.4722,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "14:00"
+        ],
+        "tue": [
+          "07:00",
+          "14:00"
+        ],
+        "wed": [
+          "07:00",
+          "14:00"
+        ],
+        "thu": [
+          "07:00",
+          "14:00"
+        ],
+        "fri": [
+          "07:00",
+          "14:00"
+        ],
+        "sat": [
+          "07:00",
+          "14:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "早上的露天市集，週日沒有。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.turismoroma.it/en",
+      "verified": false
+    },
+    {
+      "id": "piazza_navona",
+      "name": "納沃納廣場",
+      "name_en": "Piazza Navona",
+      "name_local": "Piazza Navona",
+      "lat": 41.8992,
+      "lng": 12.4731,
+      "categories": [
+        "landmark",
+        "art",
+        "architecture"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "貝尼尼的四河噴泉。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.turismoroma.it/en",
+      "verified": false
+    },
+    {
+      "id": "trastevere",
+      "name": "特拉斯提弗列與聖母大殿",
+      "name_en": "Trastevere and Santa Maria Basilica",
+      "name_local": "Basilica di Santa Maria in Trastevere",
+      "lat": 41.8894,
+      "lng": 12.4696,
+      "categories": [
+        "local_life",
+        "church",
+        "food"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:30",
+          "20:30"
+        ],
+        "tue": [
+          "07:30",
+          "20:30"
+        ],
+        "wed": [
+          "07:30",
+          "20:30"
+        ],
+        "thu": [
+          "07:30",
+          "20:30"
+        ],
+        "fri": [
+          "07:30",
+          "20:30"
+        ],
+        "sat": [
+          "07:30",
+          "20:30"
+        ],
+        "sun": [
+          "07:30",
+          "20:30"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "教堂裡有金色的馬賽克，周圍巷子很多餐館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.turismoroma.it/en",
+      "verified": false
+    }
+  ]
+}

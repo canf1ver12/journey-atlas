@@ -51,7 +51,7 @@ def highlights_of(itinerary):
         return [h.strip() for h in itinerary["highlights"] if h.strip()]
     text = itinerary.get("summary", "")
     parts = [p.strip(" ，,") for p in re.split(r"[。；;]", text)]
-    return [p for p in parts if p and not re.search(r"花費|預算|歐元|英鎊|克朗|法郎|€|£|\bkr\b|Kč|CZK|CHF", p)]
+    return [p for p in parts if p and not re.search(r"花費|預算|歐元|英鎊|克朗|法郎|福林|茲羅提|€|£|\bkr\b|Kč|CZK|CHF|\bFt\b|HUF|zł|PLN", p)]
 
 
 def _unsure(note):

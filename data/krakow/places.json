@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "city": "Krakow",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "PLN",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 依 2026 年上半年以前的資料草擬，全部還沒對照官網（verified: false），請使用者對照官網確認",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "rynek_glowny",
+      "name": "中央集市廣場",
+      "name_en": "Main Market Square",
+      "name_local": "Rynek Główny",
+      "lat": 50.0617,
+      "lng": 19.9373,
+      "categories": [
+        "landmark",
+        "history",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "歐洲最大的中世紀廣場之一。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://krakow.travel/en",
+      "verified": false
+    },
+    {
+      "id": "cloth_hall",
+      "name": "紡織會館",
+      "name_en": "Cloth Hall",
+      "name_local": "Sukiennice",
+      "lat": 50.0617,
+      "lng": 19.9369,
+      "categories": [
+        "market",
+        "shopping",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 30,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "一樓是賣琥珀和手工藝品的攤位，免費逛，樓上美術館另外收費。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://krakow.travel/en",
+      "verified": false
+    },
+    {
+      "id": "st_marys_krakow",
+      "name": "聖母聖殿",
+      "name_en": "St. Mary's Basilica",
+      "name_local": "Kościół Mariacki",
+      "lat": 50.0617,
+      "lng": 19.9394,
+      "categories": [
+        "church",
+        "art",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "11:30",
+          "18:00"
+        ],
+        "tue": [
+          "11:30",
+          "18:00"
+        ],
+        "wed": [
+          "11:30",
+          "18:00"
+        ],
+        "thu": [
+          "11:30",
+          "18:00"
+        ],
+        "fri": [
+          "11:30",
+          "18:00"
+        ],
+        "sat": [
+          "11:30",
+          "18:00"
+        ],
+        "sun": [
+          "14:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [
+        "2027-03-28"
+      ],
+      "note": "木雕主祭壇是鎮堂之寶，整點有號手在塔上吹號。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://mariacki.com/en/",
+      "verified": false,
+      "ticket_url": "https://mariacki.com/en/"
+    },
+    {
+      "id": "rynek_underground",
+      "name": "集市廣場地下博物館",
+      "name_en": "Rynek Underground Museum",
+      "name_local": "Podziemia Rynku",
+      "lat": 50.0614,
+      "lng": 19.9378,
+      "categories": [
+        "museum",
+        "history",
+        "technology"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 42,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "19:00"
+        ],
+        "tue": [
+          "10:00",
+          "14:00"
+        ],
+        "wed": [
+          "10:00",
+          "19:00"
+        ],
+        "thu": [
+          "10:00",
+          "19:00"
+        ],
+        "fri": [
+          "10:00",
+          "19:00"
+        ],
+        "sat": [
+          "10:00",
+          "19:00"
+        ],
+        "sun": [
+          "10:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 75,
+      "closed_dates": [
+        "2027-01-11",
+        "2027-02-08",
+        "2027-03-08",
+        "2027-03-28"
+      ],
+      "note": "每個月第二個週一休館，週二提早關，人數有限要先訂票。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://muzeumkrakowa.pl/en",
+      "verified": false,
+      "ticket_url": "https://muzeumkrakowa.pl/en"
+    },
+    {
+      "id": "wawel_castle",
+      "name": "瓦維爾城堡",
+      "name_en": "Wawel Royal Castle",
+      "name_local": "Zamek Królewski na Wawelu",
+      "lat": 50.054,
+      "lng": 19.9354,
+      "categories": [
+        "palace",
+        "history",
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 59,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "09:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2027-03-28"
+      ],
+      "note": "每個展間分開賣票，價格用主要展間估算。冬天週一大部分展間不開。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://wawel.krakow.pl/en",
+      "verified": false,
+      "ticket_url": "https://wawel.krakow.pl/en"
+    },
+    {
+      "id": "wawel_cathedral",
+      "name": "瓦維爾大教堂",
+      "name_en": "Wawel Cathedral",
+      "name_local": "Katedra Wawelska",
+      "lat": 50.0546,
+      "lng": 19.9354,
+      "categories": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 25,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "16:00"
+        ],
+        "tue": [
+          "09:00",
+          "16:00"
+        ],
+        "wed": [
+          "09:00",
+          "16:00"
+        ],
+        "thu": [
+          "09:00",
+          "16:00"
+        ],
+        "fri": [
+          "09:00",
+          "16:00"
+        ],
+        "sat": [
+          "09:00",
+          "16:00"
+        ],
+        "sun": [
+          "12:30",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2027-03-28"
+      ],
+      "note": "波蘭國王加冕和下葬的地方，可以爬上齊格蒙特鐘樓。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.katedra-wawelska.pl/en/",
+      "verified": false,
+      "ticket_url": "https://www.katedra-wawelska.pl/en/"
+    },
+    {
+      "id": "czartoryski_museum",
+      "name": "恰爾托雷斯基博物館",
+      "name_en": "Czartoryski Museum",
+      "name_local": "Muzeum Książąt Czartoryskich",
+      "lat": 50.0647,
+      "lng": 19.94,
+      "categories": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 65,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 45,
+      "closed_dates": [
+        "2027-03-28"
+      ],
+      "note": "達文西的《抱銀貂的女子》在這裡，週一休館。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://mnk.pl/branch/the-princes-czartoryski-museum",
+      "verified": false,
+      "ticket_url": "https://mnk.pl/branch/the-princes-czartoryski-museum"
+    },
+    {
+      "id": "schindler_factory",
+      "name": "辛德勒工廠博物館",
+      "name_en": "Oskar Schindler's Enamel Factory",
+      "name_local": "Fabryka Emalia Oskara Schindlera",
+      "lat": 50.0474,
+      "lng": 19.9617,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 120,
+      "price": 40,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "14:00"
+        ],
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "19:00"
+        ],
+        "fri": [
+          "09:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "19:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 90,
+      "closed_dates": [
+        "2027-01-05",
+        "2027-02-02",
+        "2027-03-02",
+        "2027-03-28"
+      ],
+      "note": "講二戰占領時期的克拉科夫，週一提早關，每個月第一個週二休館，要先訂票。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://muzeumkrakowa.pl/en",
+      "verified": false,
+      "ticket_url": "https://muzeumkrakowa.pl/en"
+    },
+    {
+      "id": "old_synagogue_krakow",
+      "name": "老猶太會堂",
+      "name_en": "Old Synagogue",
+      "name_local": "Stara Synagoga",
+      "lat": 50.0514,
+      "lng": 19.9487,
+      "categories": [
+        "history",
+        "museum",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 20,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "14:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [],
+      "note": "在卡齊米日區，波蘭現存最老的猶太會堂。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://muzeumkrakowa.pl/en",
+      "verified": false,
+      "ticket_url": "https://muzeumkrakowa.pl/en"
+    },
+    {
+      "id": "stary_kleparz",
+      "name": "老克萊帕日市場",
+      "name_en": "Stary Kleparz Market",
+      "name_local": "Stary Kleparz",
+      "lat": 50.0672,
+      "lng": 19.9418,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "06:00",
+          "18:00"
+        ],
+        "tue": [
+          "06:00",
+          "18:00"
+        ],
+        "wed": [
+          "06:00",
+          "18:00"
+        ],
+        "thu": [
+          "06:00",
+          "18:00"
+        ],
+        "fri": [
+          "06:00",
+          "18:00"
+        ],
+        "sat": [
+          "06:00",
+          "16:00"
+        ],
+        "sun": null
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "當地人買菜的市場，有煙燻羊乳酪，週日休息。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://krakow.travel/en",
+      "verified": false
+    },
+    {
+      "id": "wieliczka_mine",
+      "name": "維利奇卡鹽礦",
+      "name_en": "Wieliczka Salt Mine",
+      "name_local": "Kopalnia Soli „Wieliczka”",
+      "lat": 49.9834,
+      "lng": 20.0555,
+      "categories": [
+        "history",
+        "nature",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 180,
+      "price": 143,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "17:00"
+        ],
+        "tue": [
+          "09:00",
+          "17:00"
+        ],
+        "wed": [
+          "09:00",
+          "17:00"
+        ],
+        "thu": [
+          "09:00",
+          "17:00"
+        ],
+        "fri": [
+          "09:00",
+          "17:00"
+        ],
+        "sat": [
+          "09:00",
+          "17:00"
+        ],
+        "sun": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2027-03-28"
+      ],
+      "note": "離市區約 12 公里，只能跟導覽，路程約 3 公里、走 800 階樓梯。價格是外語導覽票。Claude 依 2026 年上半年以前的資料草擬，還沒對照官網",
+      "source": "https://www.wieliczka-saltmine.com/",
+      "verified": false,
+      "ticket_url": "https://www.wieliczka-saltmine.com/"
+    }
+  ]
+}
