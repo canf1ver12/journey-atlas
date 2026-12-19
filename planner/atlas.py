@@ -11,6 +11,7 @@
 import json
 from pathlib import Path
 
+from planner.data import list_cities
 from planner.style import PAPER_BG
 
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "atlas.html"
@@ -20,6 +21,7 @@ CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
 def collect(journals):
     """回傳 (trips, cities, places)，trips 依日期排序"""
     trips, cities, places = [], {}, {}
+    city_zh = {c["name_local"]: c["name"] for c in list_cities()}
     for j in sorted(journals, key=lambda x: (x["date"], x["id"])):
         stops = [it for it in j["items"] if it["kind"] == "place"]
         title = (j.get("diary") or {}).get("title") or j["title"]
@@ -29,6 +31,7 @@ def collect(journals):
             "weekday": j["weekday"],
             "title": title,
             "city": j["city"],
+            "city_zh": city_zh.get(j["city"], j["city"]),
             "color": j.get("theme_color", "#2c4a6e"),
             "href": j["html"],
             "route": [[j["start"]["lat"], j["start"]["lng"]]] + [[s["lat"], s["lng"]] for s in stops],

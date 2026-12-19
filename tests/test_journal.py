@@ -74,6 +74,12 @@ def test_atlas_html_renders():
     assert '"trips": [{' in page and "Journey Atlas" in page
 
 
+def test_timeline_dots_have_a_label_with_title_and_city():
+    page = render_atlas_html([make()])
+    assert 'id="tip"' in page and 'id="tPicked"' in page
+    assert collect([make()])[0][0]["city_zh"] == "慕尼黑"
+
+
 def test_slugify():
     assert slugify("s1_monday_museums") == "s1-monday-museums"
     assert slugify("請求") == "trip"
