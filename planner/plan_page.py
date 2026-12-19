@@ -12,10 +12,12 @@ import re
 from datetime import date
 from pathlib import Path
 
-from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions
+from planner.agent import find_conflicts
+from planner.decisions import CATEGORY_ZH, PACE_ZH, apply_choices, build_decisions, preference_issues
 from planner.render import CRAYON_JS, render_html
 from planner.swaps import drop_stale_highlights, fit_swap, rain_plan
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
+from planner.tune import tune_itinerary
 from planner.data import (
     city_data, city_info, date_problem, date_range, default_city, list_cities, money, normalize_request, start_location,
     unchecked_holidays)
@@ -206,6 +208,34 @@ def edit_plan(site_dir, plan_id, stops):
     return load_plan(site_dir, plan_id), None
 
 
+# "（13:47 到 14:47）" in Claude's preference message, no longer true after the times change
+OLD_TIMES_RE = re.compile(r"（\d\d:\d\d 到 \d\d:\d\d）")
+
+
+def tune_plan(site_dir, plan_id):
+    """對存好的行程做程式微調，不呼叫 Claude，回傳 (更新後的紀錄, None) 或 (None, 沒有改的原因)
+
+    使用者決定過或手動改過的行程不動，免得蓋掉使用者的選擇
+    """
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    if any(record.get(k) for k in ("decided", "edited", "swapped", "accepted")):
+        return None, "使用者決定或修改過，不動"
+    request = record["request"]
+    places, transport = city_data(request)
+    itinerary, changes = tune_itinerary(record["itinerary"], request, places, transport)
+    if not changes:
+        return None, "不用微調"
+    saved = {**record, "itinerary": itinerary, "tuned": record.get("tuned", []) + changes}
+    conflicts = [message for _, _, message in find_conflicts(request, places)]
+    issues = preference_issues(record, conflicts, validate(record["itinerary"], request, places, transport))
+    saved.pop("unresolved", None)  # the validator lists what is left again
+    saved["pref_issues"] = [{**i, "message": OLD_TIMES_RE.sub("", i["message"])} for i in issues]
+    save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
+
+
 def plan_result(result):
     """plan_trip() 的結果裡，行程頁需要存下來的部分"""
     preference = result.get("preference") or {}
@@ -213,6 +243,7 @@ def plan_result(result):
     return {
         **{k: result[k] for k in ("itinerary", "conflicts", "unresolved", "revisions", "llm_calls")},
         "pref_issues": [{"rule": i["rule"], "message": i["message"]} for i in issues],
+        "tuned": result.get("tuned", []),
     }
 
 
@@ -295,7 +326,7 @@ def save_plan(site_dir, plan_id, request, saved, title=None):
         "title": title or default_title(request),
         "request": request,
         **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "pref_issues", "accepted", "decided",
-                                 "edited", "swapped", "before_rain", "revisions", "llm_calls") if k in saved},
+                                 "edited", "swapped", "before_rain", "tuned", "revisions", "llm_calls") if k in saved},
         "status": result["status"],
     }
     (plan_dir / f"{plan_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")

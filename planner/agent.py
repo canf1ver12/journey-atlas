@@ -10,12 +10,14 @@
             沒有偏好問題 → 完成
             有偏好問題 → 修正
         修正後的行程和修正前一模一樣 → 沒有進展，提早停止
+    草稿和每次修正之後都先做程式微調（planner/tune.py）：差幾分鐘的衝突、太長的空檔、太短的停留由程式解決
+    微調之後還有景點停留不到建議時間的一半，就請 Claude 修正一次，改不了只留下提醒，不算沒通過
     交出歷次最好的一版：先比硬性錯誤數，再比偏好問題數，因為修正有可能越改越糟
     還有問題 → 列出無法解決的衝突交給使用者決定
 
 草稿排好之後 Claude 才失敗（例如逾時），就停在那裡，交出目前最好的一版，不丟掉已經排好的行程
 
-max_revisions=0 就是「只生成一次、不修正」
+max_revisions=0 就是「只生成一次、不修正」，也不做程式微調
 check_preferences=False 和 with_tools=False 是實驗用的開關
 """
 
@@ -25,6 +27,7 @@ from planner import prompts
 from planner.data import weekday_of
 from planner.llm import LLMError, call_claude
 from planner.swaps import is_avoided
+from planner.tune import tune_itinerary
 from planner.validator import WEEKDAY_ZH, validate
 
 
@@ -70,6 +73,8 @@ def step_progress(entry):
     if step == "validate":
         errors = len(output["errors"])
         return f"程式找到 {errors} 個問題，Claude 修正中" if errors else "程式檢查通過，Claude 檢查偏好中"
+    if step == "tune":
+        return "程式微調時間中"
     if step == "check_preference":
         issues = sum(1 for r in output.get("results", []) if not r.get("pass"))
         return f"偏好有 {issues} 個問題，Claude 修正中" if issues else "檢查完了，存檔中"
@@ -152,6 +157,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
       "best_revision": 那一版是第幾次修正，0 是草稿,
       "conflicts": 需求本身的矛盾,
       "unresolved": [無法解決的問題訊息],
+      "tuned": [那一版程式微調做了什麼],
       "stop_reason": "passed" | "max_revisions" | "no_progress" | "llm_error",
       "llm_error": 中途失敗的原因，沒有失敗就是 None（連草稿都排不出來時直接丟出 LLMError）,
       "revisions": 修正次數,
@@ -188,12 +194,20 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
                     prompts.planner_prompt(plan_request, places, transport, with_tools), prompts.ITINERARY_SCHEMA)
 
     revisions = 0
-    best = None  # (score, revision, itinerary, validation, preference)
+    best = None  # (score, revision, itinerary, validation, preference, tuned)
+    stay_asked = False  # a visit that is too short is worth one revision, not all of them
     stop_reason, llm_error = "passed", None
 
     while True:
         validation = validate(itinerary, request, places, transport)
         record({"step": "validate", "output": validation})
+        tuned = []
+        if with_tools and max_revisions > 0:
+            itinerary, tuned = tune_itinerary(itinerary, plan_request, places, transport)
+            if tuned:
+                record({"step": "tune", "output": {"changes": tuned, "itinerary": itinerary}})
+                validation = validate(itinerary, request, places, transport)
+                record({"step": "validate", "output": validation})
 
         pref_issues = []
         preference = None
@@ -201,36 +215,41 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
             preference = _check_preferences(call, record, plan_request, itinerary, places, accepted_rules)
             pref_issues = preference["issues"]
 
-        score = (len(validation["errors"]), len(pref_issues))
+        short = [{"rule": "stay", "message": w["message"]} for w in validation["warnings"] if w["code"] == "short_stay"]
+        score = (len(validation["errors"]), len(pref_issues), len(short))
         if best is None or score <= best[0]:  # on a tie the later one wins, it already answers some of the problems
-            best = (score, revisions, itinerary, validation, preference)
+            best = (score, revisions, itinerary, validation, preference, tuned)
 
         if preference and preference.get("llm_error"):
             stop_reason, llm_error = "llm_error", preference["llm_error"]
             break
-        if validation["ok"] and not pref_issues:
+        passed = validation["ok"] and not pref_issues
+        if passed and (not short or stay_asked or revisions >= max_revisions):
             stop_reason = "passed"
             break
         if revisions >= max_revisions:
             stop_reason = "max_revisions"
             break
 
+        if passed:
+            stay_asked, pref_issues = True, short
         try:
             revised = ask(f"revise_{revisions + 1}", prompts.REVISER_SYSTEM,
                           prompts.reviser_prompt(plan_request, itinerary, validation["errors"], pref_issues,
                                                  places, transport, validation["warnings"], with_tools),
                           prompts.ITINERARY_SCHEMA)
         except LLMError as e:
-            stop_reason, llm_error = "llm_error", str(e)
+            if not passed:  # only the optional fix failed, the plan itself is fine
+                stop_reason, llm_error = "llm_error", str(e)
             break
         revisions += 1
         if _same_stops(revised, itinerary):
             # Claude 認為已經沒辦法再改，繼續問只是浪費額度
-            stop_reason = "no_progress"
+            stop_reason = "passed" if passed else "no_progress"
             break
         itinerary = revised
 
-    _, best_revision, itinerary, validation, preference = best
+    _, best_revision, itinerary, validation, preference, tuned = best
     unresolved = list(conflicts)
     unresolved += [e["message"] for e in validation["errors"]]
     if preference and not preference["ok"]:
@@ -243,6 +262,7 @@ def plan_trip(request, places, transport, max_revisions=3, llm=call_claude, on_s
         "preference": preference,
         "conflicts": conflicts,
         "unresolved": unresolved,
+        "tuned": tuned,
         "stop_reason": stop_reason,
         "llm_error": llm_error,
         "revisions": revisions,

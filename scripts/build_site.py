@@ -35,12 +35,14 @@ def seed_plans():
         s = scenarios[row["scenario"]]
         request = {**config["base"], **s["request"]}
         saved = load_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}")
-        if saved and saved.get("decided"):  # keep what the user decided on the page
+        if saved and (saved.get("decided") or saved.get("tuned")):  # keep the user's decisions and tune_plans.py
             continue
         yield save_plan(SITE, f"{request['date']}-{slugify(row['scenario'])}", request, row, title=s["title"])
     if EXAMPLE_RUN.exists():  # runs/ is not in git
         data = json.loads(EXAMPLE_RUN.read_text(encoding="utf-8"))
-        yield save_plan(SITE, f"{data['request']['date']}-basic", data["request"], data)
+        plan_id = f"{data['request']['date']}-basic"
+        if not (load_plan(SITE, plan_id) or {}).get("tuned"):
+            yield save_plan(SITE, plan_id, data["request"], data)
 
 
 def rerender_saved_plans(done):

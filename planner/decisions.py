@@ -156,7 +156,7 @@ def _preference_decision(rule, messages, request, itinerary, places, transport=N
     return {"id": f"pref:{rule}", "messages": messages, "options": options}
 
 
-def _preference_issues(saved, conflict_messages, validation):
+def preference_issues(saved, conflict_messages, validation):
     if "pref_issues" in saved:
         return saved["pref_issues"]
     # 舊紀錄只存了訊息，扣掉程式找得出來的，剩下的就是偏好問題
@@ -173,7 +173,7 @@ def build_decisions(request, saved, validation, places, transport=None):
     decisions = [_conflict_decision(kind, pid, message, request, places) for kind, pid, message in conflicts]
     decisions += _hard_decisions(request, validation, places)
     by_rule = {}
-    for issue in _preference_issues(saved, [c[2] for c in conflicts], validation):
+    for issue in preference_issues(saved, [c[2] for c in conflicts], validation):
         by_rule.setdefault(issue["rule"], []).append(issue["message"])
     decisions += [_preference_decision(rule, messages, request, saved["itinerary"], places, transport)
                   for rule, messages in by_rule.items()]

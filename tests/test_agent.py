@@ -22,6 +22,12 @@ PREF_OK = {"pass": True, "message": "符合"}
 PREF_BAD = {"pass": False, "message": "英國花園不符合興趣，可以換成德意志博物館"}
 
 
+@pytest.fixture(autouse=True)
+def no_tuning(monkeypatch):
+    """These tests are about Claude's revision loop; the tuning that would fix the drafts first is in test_tune.py"""
+    monkeypatch.setattr("planner.agent.tune_itinerary", lambda itinerary, *args: (itinerary, []))
+
+
 class FakeLLM:
     """依照收到的 schema 依序回傳預先準備好的答案"""
 

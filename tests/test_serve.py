@@ -22,6 +22,12 @@ from tests.test_agent import BROKEN_ITINERARY, FakeLLM  # noqa: E402
 from tests.test_validator import BASE_REQUEST, VALID_ITINERARY  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def no_tuning(monkeypatch):
+    """These tests are about Claude's revision loop; the tuning that would fix the drafts first is in test_tune.py"""
+    monkeypatch.setattr("planner.agent.tune_itinerary", lambda itinerary, *args: (itinerary, []))
+
+
 @pytest.fixture
 def site(tmp_path, monkeypatch):
     journals = tmp_path / "journals"
