@@ -2,7 +2,7 @@
 
 用 LLM 排歐洲 33 個城市和小鎮的一日行程，再由程式檢查預算、開放時間和三餐時段，用 AI 檢查偏好，有問題就自動修正，排好的行程會做成蠟筆風的旅行手帳，放在 3D 地球首頁上
 
-會驗證LLM 排行程 + 程式檢查 + AI 檢查偏好 + 自動修正能不能排出不超支、不撞開放時間的一日行程
+這個專案想驗證「LLM 排行程、程式檢查、AI 檢查偏好、自動修正」能不能排出不超支、不撞開放時間的一日行程
 
 ## 功能 (Features)
 
@@ -20,7 +20,15 @@
 - 一日行程頁：Leaflet 地圖、時間軸、門票價格和購票網站、Google 地圖連結、花費明細
 - 「加到行事曆」下載 `.ics` 檔，每一站變成一個行程，時間用城市的時區
 - 旅行手帳：攤開的書，可以拖曳貼紙、寫日記、放照片、換主題色，編輯只存在自己的瀏覽器；手機上一次顯示一頁
+- 範例日記由 Claude 寫，程式檢查提到的景點和時間有沒有和行程對上，沒過就重寫，最多 2 次，還是不對的句子會拿掉
 - 地圖首頁：MapLibre GL JS 的 3D 地球，用蠟筆旗子標出去過的城市和景點，下方有時間軸，滑過去會浮出行程標題、城市和日期；可以用關鍵字搜尋手帳，選了會飛過去並打開側邊欄
+
+## 資料來源與限制
+
+- 33 個城市裡，倫敦和巴塞隆納的景點都對照過官網，慕尼黑對照了 10 個裡的 5 個，倫敦的交通票價還沒對照
+- 其他 30 個城市的開放時間和票價由 Claude 整理，還沒人工核對，可能有錯，出發前請再看官網。哪一筆還沒核對、資料從哪裡來，寫在 `data/<city>/` 的 `verified`、`note`、`source`
+- 規劃行程頁最下面和每一頁行程的頁尾都有寫這件事，數字直接從資料檔算
+- 移動時間用直線距離估算，沒有接地圖 API
 
 ## 使用技術 (Tech Stack)
 
@@ -117,7 +125,7 @@ python3 scripts/run_experiment.py --scenarios experiments/scenarios_cities.json 
 # 把跑過的結果重新畫成 HTML，不花訂閱額度
 python3 scripts/render_run.py experiments/results/20261210-145815/raw.json
 
-# 把行程做成手帳，加 --diary 會請 Claude 寫範例日記
+# 把行程做成手帳，加 --diary 會請 Claude 寫範例日記，程式檢查沒過會重寫，每本花 1 到 3 次額度
 python3 scripts/make_journal.py experiments/results/20261210-145815/raw.json --diary
 
 # 重新產生整個網站（journals/），不花訂閱額度
@@ -165,6 +173,7 @@ python3 scripts/tune_plans.py
 │   ├── render.py         # 一日行程頁
 │   ├── plan_page.py      # 規劃行程頁、行程存檔、手動修改和重排
 │   ├── journal.py        # 行程變手帳頁、請 Claude 寫範例日記
+│   ├── diary_check.py    # 範例日記的程式檢查（純程式）
 │   ├── atlas.py          # 地圖首頁
 │   ├── style.py          # 共用的蠟筆紙底紋、紙膠帶、按鈕樣式
 │   ├── travel.py         # 移動時間估算
@@ -176,7 +185,9 @@ python3 scripts/tune_plans.py
 ├── design/               # 設計草稿頁面
 ├── tests/                # pytest
 ├── .github/workflows/    # 發布 journals/ 到 GitHub Pages
-└── CLAUDE.md             # 專案規格和開發規則
+├── .claude/skills/       # 畫面規格，改到相關頁面時才讀
+├── AGENTS.md             # 專案規格和開發規則
+└── CLAUDE.md             # 只有一行 @AGENTS.md
 ```
 
 `runs/`（每次執行的完整紀錄）和 `devlog/`（開發日誌）不放進 git
