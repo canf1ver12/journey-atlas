@@ -7,8 +7,8 @@
 
 ## 範圍（第一版）
 
-- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona）、雷克雅維克（Reykjavík）、里斯本（Lisboa）、斯德哥爾摩（Stockholm）、赫爾辛基（Helsinki）、阿姆斯特丹（Amsterdam）、布拉格（Praha）、蘇黎世（Zürich）、盧比安納（Ljubljana），加上冰島環島的維克（Vík）、米湖（Mývatn）、阿克雷里（Akureyri），還有波多（Porto）、辛特拉（Sintra）、羅瓦涅米（Rovaniemi）、琉森（Luzern）、布萊德（Bled）、庫倫洛夫（Český Krumlov），以及巴黎（Paris）、羅馬（Roma）、維也納（Wien）、布達佩斯（Budapest）、克拉科夫（Kraków）、雅典（Αθήνα）、哥本哈根（København）、奧斯陸（Oslo）、布魯塞爾（Bruxelles）、都柏林（Dublin）、杜布羅夫尼克（Dubrovnik）、塔林（Tallinn），共 32 個，清單在 `data/cities.json`
-- 慕尼黑、倫敦、巴塞隆納以外的城市資料是 Claude 草擬（前 17 個依 2025 年以前的資料，後 12 個依 2026 年上半年以前的資料），全部標 `verified: false`，要由使用者對照官網確認後才改成 true
+- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona）、雷克雅維克（Reykjavík）、里斯本（Lisboa）、斯德哥爾摩（Stockholm）、赫爾辛基（Helsinki）、阿姆斯特丹（Amsterdam）、布拉格（Praha）、蘇黎世（Zürich）、盧比安納（Ljubljana），加上冰島環島的維克（Vík）、米湖（Mývatn）、阿克雷里（Akureyri），還有波多（Porto）、辛特拉（Sintra）、羅瓦涅米（Rovaniemi）、琉森（Luzern）、布萊德（Bled）、庫倫洛夫（Český Krumlov），以及巴黎（Paris）、羅馬（Roma）、維也納（Wien）、布達佩斯（Budapest）、克拉科夫（Kraków）、雅典（Αθήνα）、哥本哈根（København）、奧斯陸（Oslo）、布魯塞爾（Bruxelles）、都柏林（Dublin）、杜布羅夫尼克（Dubrovnik）、塔林（Tallinn）、卑爾根（Bergen），共 33 個，清單在 `data/cities.json`
+- 慕尼黑、倫敦、巴塞隆納以外的城市資料是 Claude 草擬（前 17 個依 2025 年以前的資料，再來 12 個依 2026 年上半年以前的資料，卑爾根是 2026-12-19 查官網和遊客中心的開放時間表），全部標 `verified: false`，要由使用者對照官網確認後才改成 true
 - 行程長度：一天
 - 使用者：一個人的偏好
 - 景點資料：每個城市手動整理的 `data/<city>/places.json`，約 10 個景點，不呼叫外部地圖 API
