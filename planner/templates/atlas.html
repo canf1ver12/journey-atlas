@@ -68,6 +68,31 @@
 
   .tools { position: fixed; z-index: 3; top: 22px; right: 16px; display: flex; gap: 10px; }
 
+  /* search panel under the tools */
+  #search {
+    position: fixed; z-index: 5; top: 74px; right: 16px; width: 330px; max-width: calc(100vw - 32px); padding: 14px;
+    border-radius: 16px 20px 14px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); __PAPER__
+  }
+  #search[hidden] { display: none; }
+  #query {
+    width: 100%; padding: 9px 14px 10px; border: 2.5px solid var(--cobalt); border-radius: 12px 15px 11px 14px;
+    background: var(--paper); color: var(--ink); font: 400 18px/1.3 "Gochi Hand", cursive; outline: none;
+  }
+  #query:focus { border-color: var(--orange); }
+  #query::-webkit-search-cancel-button { cursor: pointer; }
+  #results { max-height: min(56vh, 430px); overflow-y: auto; scrollbar-width: thin; }
+  #results:not(:empty) { margin-top: 10px; }
+  #results p { margin: 6px 6px 2px; font-size: 14px; color: #6b665c; }
+  .hit {
+    display: block; width: 100%; padding: 8px 10px 9px 14px; border: 0; border-left: 7px solid var(--c); border-radius: 4px 10px 10px 4px;
+    background: none; color: var(--ink); text-align: left; cursor: pointer;
+  }
+  .hit + .hit { margin-top: 5px; }
+  .hit:hover, .hit:focus-visible { background: rgba(227,196,110,.4); outline: none; }
+  .hit b { display: block; font: 400 19px/1.25 "Gochi Hand", cursive; }
+  .hit small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #6b665c; }
+  a.cover.found { outline: 3px dashed var(--orange); outline-offset: 5px; border-radius: 6px; }
+
   /* floating timeline */
   .timeline {
     position: fixed; z-index: 3; left: 50%; bottom: 40px; transform: translateX(-50%);
@@ -185,6 +210,10 @@
     .stamp { width: 170px; }
     .actions { bottom: 116px; gap: 10px; }
     .cbtn { font-size: 18px; padding: 8px 18px 10px; }
+    .tools { top: 14px; left: 190px; flex-wrap: wrap; justify-content: flex-end; gap: 6px 8px; }
+    .cbtn.small { font-size: 14px; padding: 6px 10px 7px; }
+    .maplibregl-ctrl-top-right { top: 100px; }
+    #search { top: 98px; }
     aside.drawer { left: 16px; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -212,6 +241,7 @@
 </div>
 
 <div class="tools">
+  <button class="cbtn small" id="searchBtn" aria-expanded="false" aria-controls="search">搜尋手帳</button>
   <button class="cbtn small" id="globeBtn">回到地球</button>
   <button class="cbtn small" id="spinBtn">停止轉動</button>
 </div>
@@ -219,6 +249,11 @@
 <div class="actions">
   <button class="cbtn" id="journalsBtn">進入手帳</button>
   <a class="cbtn orange" id="planBtn" href="plan.html">規劃行程</a>
+</div>
+
+<div id="search" role="search" hidden>
+  <input type="search" id="query" aria-label="搜尋手帳" placeholder="城市、景點、日期" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
 </div>
 
 <aside class="drawer" id="drawer" aria-live="polite">
@@ -297,6 +332,7 @@ const drawerBody = document.getElementById("drawerBody");
 function closeDrawer() { drawer.classList.remove("open"); }
 
 document.getElementById("globeBtn").onclick = () => {
+  flight++;
   highlight(null);
   closeDrawer();
   showAll();   // a timeline pick hides later trips; back on the globe every flag returns
@@ -387,7 +423,9 @@ function highlight(id) {
   document.querySelectorAll(".tdot").forEach(d => d.classList.toggle("picked", d.dataset.id === id));
 }
 
-function flyToTrip(t) {
+let flight = 0;   // a newer flight cancels what the older one was going to open
+function flyToTrip(t, arrive = () => openDrawer(t.city, [t.id])) {
+  const mine = ++flight;
   stopSpin();
   closeDrawer();
   const pts = t.route.length ? t.route : [[cities.find(c => c.name === t.city)?.lat ?? center[1],
@@ -399,8 +437,9 @@ function flyToTrip(t) {
   map.flyTo({ center: cam.center, zoom: Math.min(cam.zoom, 15), pitch: 50, bearing: -18,
               duration: 3800, curve: 1.7, essential: true });
   map.once("moveend", () => {
+    if (mine !== flight) return;
     highlight(t.id);
-    openDrawer(t.city, [t.id]);
+    arrive();
     map.easeTo({ pitch: 30, bearing: 0, duration: 1600 });
   });
 }
@@ -469,7 +508,7 @@ if (trips.length) {
   const DOT_GAP = 28, MONTH_GAP = 18;
   const scroller = document.getElementById("scroll"), picked = document.getElementById("tPicked");
   const newMonth = i => i === 0 || trips[i].date.slice(0, 7) !== trips[i - 1].date.slice(0, 7);
-  let spots = [];
+  let spots = [], pickedAt = 0;
   const spreadDots = () => {
     const n = trips.length;
     if (n === 1) { spots = [50]; return; }
@@ -489,7 +528,7 @@ if (trips.length) {
   };
   // the picked trip's name sits under its dot, kept inside the track
   const placePicked = () => {
-    const x = track.clientWidth * pos(upto) / 100 - picked.offsetWidth / 2;
+    const x = track.clientWidth * pos(pickedAt) / 100 - picked.offsetWidth / 2;
     picked.style.left = Math.max(-8, Math.min(x, track.clientWidth - picked.offsetWidth + 8)) + "px";
   };
   const pos = i => spots[i];
@@ -547,9 +586,7 @@ if (trips.length) {
     const i = e.detail ? nearest(e.clientX) : dots().indexOf(e.target);   // detail is 0 for the keyboard
     if (i < 0) return;
     setUpto(i);
-    picked.textContent = `${trips[i].date} ${trips[i].title}`;
-    placePicked();
-    scroller.scrollTo({ left: track.clientWidth * pos(i) / 100 - scroller.clientWidth / 2 + 30, behavior: "smooth" });
+    nameOnTimeline(i);
     flyToTrip(trips[i]);
   });
   placeDots();
@@ -567,6 +604,12 @@ if (trips.length) {
     if (map.getSource("routes")) map.getSource("routes").setData(routesGeoJSON());
     drawMarkers();
   };
+  var nameOnTimeline = i => {
+    pickedAt = i;
+    picked.textContent = `${trips[i].date} ${trips[i].title}`;
+    placePicked();
+    scroller.scrollTo({ left: track.clientWidth * pos(i) / 100 - scroller.clientWidth / 2 + 30, behavior: "smooth" });
+  };
   var showAll = () => {
     picked.textContent = "";
     if (upto === trips.length - 1 && !fill.style.width) return;
@@ -575,8 +618,96 @@ if (trips.length) {
   };
 } else {
   var setUpto = () => drawMarkers();
+  var nameOnTimeline = () => {};
   var showAll = () => {};
 }
+
+// search: every word has to match somewhere in the journal, accents and case do not matter
+const searchBox = document.getElementById("search"), query = document.getElementById("query");
+const searchBtn = document.getElementById("searchBtn"), results = document.getElementById("results");
+const PLAIN = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "臺": "台" };
+const fold = s => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[øæœßłđðþ臺]/g, c => PLAIN[c]);
+const myWords = t => {   // what the user wrote in the journal, kept in this browser only
+  try {
+    const s = JSON.parse(localStorage.getItem("journey-atlas:journal:" + t.id)) || {};
+    return [...Object.values(s.text || {}), ...(s.added || []).map(a => a.text)].filter(Boolean).join(" ");
+  } catch (_) { return ""; }
+};
+let index = [];
+function buildIndex() {
+  index = trips.map(t => {
+    const [y, m, d] = t.date.split("-");
+    return {
+      t,
+      main: fold([t.title, t.city, t.city_zh, t.city_en, t.country, t.date, `${y}/${+m}/${+d}`, `${y}年${+m}月${+d}日`, t.weekday].join(" ")),
+      stops: places.filter(p => p.trips.includes(t.id)).map(p => ({ name: p.name, text: fold(p.name + " " + p.name_en) })),
+      notes: fold(t.notes + " " + myWords(t)),
+    };
+  });
+}
+function findTrips(text) {
+  const words = fold(text).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return index.map(e => {
+    const stops = new Set();
+    let rank = 0;
+    for (const w of words) {
+      if (e.main.includes(w)) continue;
+      const here = e.stops.filter(s => s.text.includes(w));
+      if (here.length) { here.forEach(s => stops.add(s.name)); rank = Math.max(rank, 1); }
+      else if (e.notes.includes(w)) rank = 2;
+      else return null;
+    }
+    return { t: e.t, rank, stops: [...stops] };
+  }).filter(Boolean).sort((a, b) => a.rank - b.rank || b.t.date.localeCompare(a.t.date));
+}
+function showResults() {
+  const text = query.value.trim(), hits = findTrips(text);
+  results.innerHTML = hits.map(({ t, stops }) => `<button type="button" class="hit" data-id="${esc(t.id)}" style="--c:${esc(t.color)}">
+    <b>${esc(t.title)}</b><small>${esc(t.city_zh === t.city ? t.city : t.city_zh + " " + t.city)}・${esc(t.date)}（${esc(t.weekday.slice(-1))}）</small>
+    ${stops.length ? `<small>${esc(stops.slice(0, 3).join("、"))}</small>` : ""}</button>`).join("")
+    || (text ? `<p>找不到「${esc(text)}」</p>` : "");
+  results.scrollTop = 0;
+}
+function toggleSearch(open) {
+  searchBox.hidden = !open;
+  searchBtn.setAttribute("aria-expanded", open);
+  if (!open) return;
+  closeDrawer();
+  buildIndex();
+  showResults();
+  query.focus();
+  query.select();
+}
+// fly to the found journal, then open its city in the drawer and scroll to that cover
+function goToTrip(t) {
+  toggleSearch(false);
+  showAll();
+  nameOnTimeline(trips.indexOf(t));
+  flyToTrip(t, () => {
+    openDrawer(t.city, cities.find(c => c.name === t.city).trips);
+    const cover = drawerBody.querySelector(`a.cover[data-id="${CSS.escape(t.id)}"]`);
+    cover.classList.add("found");
+    drawer.scrollTo({ top: cover.offsetTop - 24, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+}
+searchBtn.onclick = () => toggleSearch(searchBox.hidden);
+query.addEventListener("input", showResults);
+results.addEventListener("click", e => {
+  const hit = e.target.closest(".hit");
+  if (hit) goToTrip(tripById[hit.dataset.id]);
+});
+searchBox.addEventListener("keydown", e => {
+  if (e.isComposing || e.keyCode === 229) return;   // Enter that only confirms Chinese input
+  if (e.key === "Escape") { toggleSearch(false); searchBtn.focus(); return; }
+  const hits = [...results.querySelectorAll(".hit")], at = hits.indexOf(document.activeElement);
+  if (e.key === "Enter" && e.target === query && hits.length) { e.preventDefault(); hits[0].click(); }
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step || !hits.length) return;
+  e.preventDefault();
+  (at + step < 0 ? query : hits[Math.min(at + step, hits.length - 1)]).focus();
+});
+addEventListener("pointerdown", e => { if (!e.target.closest("#search, #searchBtn")) toggleSearch(false); });
 </script>
 </body>
 </html>

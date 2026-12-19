@@ -125,3 +125,13 @@ def test_phone_shows_one_page_at_a_time():
     page = render_journal_html(make())
     assert "vw < CP_SINGLE" in page and 'classList.toggle("single"' in page
     assert "@media screen {\n    .single" in page  # printing keeps the two-page layout
+
+
+def test_atlas_search_covers_city_names_country_and_diary():
+    journal = {**make(), "diary": {"title": "老城散步", "intro": "今天很冷", "entries": {"residenz": "金色房間"}, "outro": "晚安"}}
+    trip = collect([journal])[0][0]
+    assert (trip["city_zh"], trip["city_en"], trip["country"]) == ("慕尼黑", "MUNICH", "德國")
+    assert trip["notes"] == "今天很冷 金色房間 晚安"
+    assert collect([make()])[0][0]["notes"] == ""
+    page = render_atlas_html([journal])
+    assert 'id="searchBtn"' in page and 'id="query"' in page

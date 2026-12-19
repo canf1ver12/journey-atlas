@@ -6,6 +6,7 @@
 - 整頁就是地球，下方有「進入手帳」「規劃行程」按鈕和橫向時間軸
 - 點時間軸上的某一趟，只顯示到那一天為止的足跡，地球飛到那趟旅行
 - 從首頁打開手帳時有翻開書本的轉場動畫
+- 「搜尋手帳」用關鍵字找手帳，選了會飛過去，側邊欄捲到那一本
 """
 
 import json
@@ -21,17 +22,22 @@ CRAYON_JS = Path(__file__).resolve().parent / "templates" / "crayon-stickers.js"
 def collect(journals):
     """回傳 (trips, cities, places)，trips 依日期排序"""
     trips, cities, places = [], {}, {}
-    city_zh = {c["name_local"]: c["name"] for c in list_cities()}
+    known = {c["name_local"]: c for c in list_cities()}
     for j in sorted(journals, key=lambda x: (x["date"], x["id"])):
         stops = [it for it in j["items"] if it["kind"] == "place"]
-        title = (j.get("diary") or {}).get("title") or j["title"]
+        diary = j.get("diary") or {}
+        title = diary.get("title") or j["title"]
+        info = known.get(j["city"], {})
         trip = {
             "id": j["id"],
             "date": j["date"],
             "weekday": j["weekday"],
             "title": title,
             "city": j["city"],
-            "city_zh": city_zh.get(j["city"], j["city"]),
+            "city_zh": info.get("name", j["city"]),
+            "city_en": info.get("name_en", ""),
+            "country": info.get("country", ""),
+            "notes": " ".join(filter(None, [diary.get("intro"), *diary.get("entries", {}).values(), diary.get("outro")])),
             "color": j.get("theme_color", "#2c4a6e"),
             "href": j["html"],
             "route": [[j["start"]["lat"], j["start"]["lng"]]] + [[s["lat"], s["lng"]] for s in stops],
