@@ -95,7 +95,6 @@
   .rain .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0 6px; }
   .rain [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
   .rain [role=status].error { color: var(--tomato); }
-  .unsure { color: var(--tomato); font-size: 12px; border-bottom: 1.5px dotted var(--tomato); cursor: help; margin-left: 6px; }
   .conflict .tape { --tc: var(--tomato); }
   .decided .tape { --tc: var(--cobalt); }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -167,7 +166,7 @@
 <li id="stop-deutsches_museum" class="stop place"><span class="num">2</span><div><span class="time">09:18 – 12:18</span><h3>德意志博物館</h3><p class="en">Deutsches Museum</p><p class="links"><span class="ticket">門票 18 €</span><a href="https://tickets.deutsches-museum.de/en/Event/Kachel/deutsches-museum-muenchen/26247" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Deutsches%20Museum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li id="stop-lunch" class="stop meal"><span class="num meal-mark">午</span><div><span class="time">12:20 – 13:05</span><h3>午餐</h3></div></li>
 <li class="leg">搭車 15 分鐘</li>
-<li id="stop-residenz" class="stop place"><span class="num">3</span><div><span class="time">13:20 – 15:20</span><h3>慕尼黑王宮博物館</h3><p class="en">Residenz Museum (Munich Residence)</p><p class="links"><span class="ticket">門票 10 €</span><a href="https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm" target="_blank" rel="noopener">購票網站</a><span class="unsure" title="冬季（10/19 到 3 月）10:00 到 17:00，最後入場 16:00。只算王宮博物館，不含珍寶館" tabindex="0">資料待確認</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Residenzmuseum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
+<li id="stop-residenz" class="stop place"><span class="num">3</span><div><span class="time">13:20 – 15:20</span><h3>慕尼黑王宮博物館</h3><p class="en">Residenz Museum (Munich Residence)</p><p class="links"><span class="ticket">門票 10 €</span><a href="https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm" target="_blank" rel="noopener">購票網站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Residenzmuseum%2C%20M%C3%BCnchen" target="_blank" rel="noopener">Google 地圖</a></p></div></li>
 <li id="stop-dinner" class="stop meal"><span class="num meal-mark">晚</span><div><span class="time">18:00 – 19:00</span><h3>晚餐</h3></div></li>
     </ol>
     <div class="stub">
@@ -813,6 +812,11 @@ async function apiPostWatched(url, body, msg) {
     if (!confirm("把室外景點換成上面列的室內景點？手帳會一起更新")) return;
     openEditor(false);
     send("rain", { plan_id: editData.plan }, rainBtn.nextElementSibling, "換成室內景點中……", [rainBtn, editBtn, replanBtn]);
+  });
+  const sunBtn = document.getElementById("sunBtn");
+  if (sunBtn) sunBtn.addEventListener("click", () => {
+    openEditor(false);
+    send("rain-undo", { plan_id: editData.plan }, sunBtn.nextElementSibling, "改回原本的行程中……", [sunBtn, editBtn, replanBtn]);
   });
 </script>
 </body>

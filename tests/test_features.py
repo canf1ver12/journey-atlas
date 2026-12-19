@@ -1,4 +1,4 @@
-"""換景點、雨天備案、行事曆、排程進度、表單休館提醒、資料待確認標記"""
+"""換景點、雨天備案、行事曆、排程進度、表單休館提醒"""
 
 import copy
 import json
@@ -9,7 +9,7 @@ from planner.agent import step_progress
 from planner.data import city_data, to_minutes
 from planner.decisions import apply_choices
 from planner.ics import to_ics
-from planner.plan_page import decide, load_plan, opening_days, rain_swap, render_plan_page, revalidate, save_plan
+from planner.plan_page import decide, load_plan, edit_plan, opening_days, rain_swap, rain_undo, render_plan_page, revalidate, save_plan
 from planner.render import google_maps_url, render_html
 from planner.swaps import fit_swap, rain_plan, swap_options
 from planner.validator import validate
@@ -120,6 +120,29 @@ def test_rain_swap_saves_the_indoor_plan(tmp_path):
     assert rain_swap(tmp_path, "missing")[1]
 
 
+def test_rain_undo_puts_the_original_plan_back(tmp_path):
+    plan_id = saved_plan(tmp_path)
+    original = load_plan(tmp_path, plan_id)
+    page_path = tmp_path / "plans" / f"{plan_id}.html"
+    assert rain_undo(tmp_path, plan_id)[1]  # not a rainy plan yet
+    rain_swap(tmp_path, plan_id)
+    page = page_path.read_text(encoding="utf-8")
+    assert 'id="sunBtn"' in page and 'id="rainBtn"' not in page and "改回去會恢復：城堡公園" in page
+    record, error = rain_undo(tmp_path, plan_id)
+    assert error is None and record == original
+    page = page_path.read_text(encoding="utf-8")
+    assert 'id="rainBtn"' in page and 'id="sunBtn"' not in page
+    assert rain_undo(tmp_path, "missing")[1]
+
+
+def test_editing_a_rainy_plan_drops_the_way_back(tmp_path):
+    plan_id = saved_plan(tmp_path)
+    record, _ = rain_swap(tmp_path, plan_id)
+    record, error = edit_plan(tmp_path, plan_id, record["itinerary"]["stops"])
+    assert error is None and "before_rain" not in record
+    assert rain_undo(tmp_path, plan_id)[1]
+
+
 def test_itinerary_page_shows_rain_section_only_with_outdoor_places():
     page = render_html(revalidate(REQUEST, BARCELONA, PLACES, TRANSPORT), REQUEST, PLACES, transport=TRANSPORT)
     assert "下雨的話" in page and "城堡公園 換成 畢卡索美術館" in page and "rainBtn" not in page
@@ -175,21 +198,7 @@ def test_opening_days_match_the_data():
     assert 'id="closedHint"' in page and "OPEN_DAYS" in page
 
 
-# unverified data
-
-def test_unverified_prices_and_fares_are_marked():
-    munich = {"city": "munich", "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget": 180,
-              "breakfast_budget": 10, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 90}
-    places, transport = city_data(munich)
-    itinerary = {"date": "2027-01-12", "stops": [{"type": "place", "place_id": "alter_peter", "start": "10:00", "end": "10:45"}]}
-    page = render_html(revalidate(munich, {"itinerary": itinerary}, places, transport), munich, places, transport=transport)
-    assert "資料待確認" in page
-    london = {**munich, "city": "london"}
-    places, transport = city_data(london)
-    itinerary = {"date": "2027-01-12", "stops": [{"type": "place", "place_id": "british_museum", "start": "10:00", "end": "11:00"}]}
-    page = render_html(revalidate(london, {"itinerary": itinerary}, places, transport), london, places, transport=transport)
-    assert page.count("資料待確認") == 1  # only the London day cap, every London place is verified
-
+# saved plans
 
 def test_saved_plan_round_trip_keeps_swapped(tmp_path):
     plan_id = saved_plan(tmp_path, {**BARCELONA, "swapped": True})

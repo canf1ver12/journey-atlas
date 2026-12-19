@@ -95,7 +95,6 @@
   .rain .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0 6px; }
   .rain [role=status] { font: 14px "Special Elite", monospace; color: var(--muted); }
   .rain [role=status].error { color: var(--tomato); }
-  .unsure { color: var(--tomato); font-size: 12px; border-bottom: 1.5px dotted var(--tomato); cursor: help; margin-left: 6px; }
   .conflict .tape { --tc: var(--tomato); }
   .decided .tape { --tc: var(--cobalt); }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -812,6 +811,11 @@ async function apiPostWatched(url, body, msg) {
     if (!confirm("把室外景點換成上面列的室內景點？手帳會一起更新")) return;
     openEditor(false);
     send("rain", { plan_id: editData.plan }, rainBtn.nextElementSibling, "換成室內景點中……", [rainBtn, editBtn, replanBtn]);
+  });
+  const sunBtn = document.getElementById("sunBtn");
+  if (sunBtn) sunBtn.addEventListener("click", () => {
+    openEditor(false);
+    send("rain-undo", { plan_id: editData.plan }, sunBtn.nextElementSibling, "改回原本的行程中……", [sunBtn, editBtn, replanBtn]);
   });
 </script>
 </body>

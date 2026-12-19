@@ -14,7 +14,7 @@
       "szechenyi_baths"
     ],
     "avoid": [],
-    "budget": 72000,
+    "budget": 82500,
     "breakfast_budget": 3000,
     "lunch_budget": 5000,
     "dinner_budget": 9000,
@@ -27,7 +27,7 @@
     "stops": [
       {
         "type": "place",
-        "place_id": "fishermans_bastion",
+        "place_id": "hungarian_parliament",
         "start": "08:17",
         "end": "08:57"
       },
@@ -65,7 +65,6 @@
       }
     ],
     "highlights": [
-      "先去漁人堡，趁早上人少，景觀與晨光都好",
       "塞切尼溫泉排在上午，泡足時間後再吃午餐",
       "兩座教堂都要下午才開，排在後段避免空等",
       "聖伊什特萬聖殿留到傍晚，銜接晚餐前空檔短"
@@ -73,6 +72,82 @@
   },
   "conflicts": [],
   "unresolved": [],
+  "decided": [
+    "下雨改室內：漁人堡換成匈牙利國會大廈，預算加到 82500 Ft"
+  ],
+  "swapped": true,
+  "before_rain": {
+    "request": {
+      "date": "2027-03-14",
+      "start_time": "08:00",
+      "end_time": "21:00",
+      "interests": [
+        "local_life",
+        "architecture"
+      ],
+      "pace": "normal",
+      "must_visit": [
+        "szechenyi_baths"
+      ],
+      "avoid": [],
+      "budget": 72000,
+      "breakfast_budget": 3000,
+      "lunch_budget": 5000,
+      "dinner_budget": 9000,
+      "accommodation": 32000,
+      "city": "budapest",
+      "start_location": "deak_ter"
+    },
+    "itinerary": {
+      "date": "2027-03-14",
+      "stops": [
+        {
+          "type": "place",
+          "place_id": "fishermans_bastion",
+          "start": "08:17",
+          "end": "08:57"
+        },
+        {
+          "type": "place",
+          "place_id": "szechenyi_baths",
+          "start": "09:23",
+          "end": "11:53"
+        },
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "place_id": "szechenyi_baths",
+          "start": "11:53",
+          "end": "12:38"
+        },
+        {
+          "type": "place",
+          "place_id": "matthias_church",
+          "start": "13:04",
+          "end": "14:34"
+        },
+        {
+          "type": "place",
+          "place_id": "st_stephens_basilica",
+          "start": "14:50",
+          "end": "16:50"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "place_id": "st_stephens_basilica",
+          "start": "17:30",
+          "end": "18:30"
+        }
+      ],
+      "highlights": [
+        "先去漁人堡，趁早上人少，景觀與晨光都好",
+        "塞切尼溫泉排在上午，泡足時間後再吃午餐",
+        "兩座教堂都要下午才開，排在後段避免空等",
+        "聖伊什特萬聖殿留到傍晚，銜接晚餐前空檔短"
+      ]
+    }
+  },
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

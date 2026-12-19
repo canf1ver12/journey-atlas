@@ -14,7 +14,7 @@ from planner.data import city_data, city_info, money, start_location, ticket_pri
 from planner.decisions import CATEGORY_ZH
 from planner.ics import to_ics
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.swaps import rain_plan
+from planner.swaps import planned_places, rain_plan
 from planner.travel import transit_label
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
@@ -54,21 +54,15 @@ def highlights_of(itinerary):
     return [p for p in parts if p and not re.search(r"花費|預算|歐元|英鎊|克朗|法郎|福林|茲羅提|€|£|\bkr\b|Kč|CZK|CHF|\bFt\b|HUF|zł|PLN", p)]
 
 
-def _unsure(note):
-    """官網沒確認到的資料標出來，滑鼠移上去看哪裡不確定"""
-    return f'<span class="unsure" title="{_e(note)}" tabindex="0">資料待確認</span>'
-
-
 def _ticket_html(place, request):
-    unsure = "" if place.get("verified", True) else _unsure(place.get("note", ""))
     price = ticket_price(place, request["date"])
     if price == 0:
-        return '<span class="ticket free">免費</span>' + unsure
+        return '<span class="ticket free">免費</span>'
     label = f'門票 {money(price, request)}'
     if place.get("ticket_url"):
         return (f'<span class="ticket">{label}</span>'
-                f'<a href="{_e(place["ticket_url"])}" target="_blank" rel="noopener">購票網站</a>{unsure}')
-    return f'<span class="ticket">{label}</span><span class="onsite">{_e(place.get("ticket_note", "現場購票"))}</span>{unsure}'
+                f'<a href="{_e(place["ticket_url"])}" target="_blank" rel="noopener">購票網站</a>')
+    return f'<span class="ticket">{label}</span><span class="onsite">{_e(place.get("ticket_note", "現場購票"))}</span>'
 
 
 def _calendar_link(result, request, places):
@@ -80,7 +74,18 @@ def _calendar_link(result, request, places):
 
 
 def _rain_section(result, request, places, transport, plan_id):
-    """下雨的話：室外景點換成哪個室內景點，純程式算，行程裡沒有室外景點就不顯示"""
+    """下雨的話：室外景點換成哪個室內景點，純程式算，行程裡沒有室外景點就不顯示
+
+    已經改用雨天行程的話，列出改回去會恢復的景點和按鈕
+    """
+    before = result.get("before_rain")
+    if plan_id and before:
+        now = planned_places(result["itinerary"])
+        back = [places[p]["name"] for p in planned_places(before["itinerary"]) if p not in now and p in places]
+        return ('<section class="note rain"><span class="tape">下雨的話</span><ul><li>現在是雨天行程</li>'
+                f'<li>改回去會恢復：{_e("、".join(back))}</li></ul>'
+                '<div class="go"><button class="chip cobalt" type="button" id="sunBtn">改回沒下雨的行程</button>'
+                '<span role="status" aria-live="polite"></span></div></section>')
     rain = rain_plan(result["itinerary"], request, places, transport)
     if not rain["swaps"] and all(reason == "就是出發地點" for _, reason in rain["kept"]):
         return ""
@@ -311,6 +316,11 @@ EDIT_JS = """<script>
     openEditor(false);
     send("rain", { plan_id: editData.plan }, rainBtn.nextElementSibling, "換成室內景點中……", [rainBtn, editBtn, replanBtn]);
   });
+  const sunBtn = document.getElementById("sunBtn");
+  if (sunBtn) sunBtn.addEventListener("click", () => {
+    openEditor(false);
+    send("rain-undo", { plan_id: editData.plan }, sunBtn.nextElementSibling, "改回原本的行程中……", [sunBtn, editBtn, replanBtn]);
+  });
 </script>"""
 
 
@@ -365,7 +375,6 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     """
     if transport is None:
         transport = city_data(request)[1]
-    fares_unsure = "" if transport["fares"].get("verified", True) else _unsure(transport["fares"].get("source", ""))
     calendar = _calendar_link(result, request, places)
     tools = _edit_tools(result, request, places, plan_id, calendar) if plan_id else f'<div class="tools">{calendar}</div>'
     rain = _rain_section(result, request, places, transport, plan_id)
@@ -496,7 +505,6 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
   .rain .go {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0 6px; }}
   .rain [role=status] {{ font: 14px "Special Elite", monospace; color: var(--muted); }}
   .rain [role=status].error {{ color: var(--tomato); }}
-  .unsure {{ color: var(--tomato); font-size: 12px; border-bottom: 1.5px dotted var(--tomato); cursor: help; margin-left: 6px; }}
   .conflict .tape {{ --tc: var(--tomato); }}
   .decided .tape {{ --tc: var(--cobalt); }}
 {PICK_CSS}{DECIDE_CSS}{EDIT_CSS}  .warn .tape {{ --tc: var(--orange); }}
@@ -522,7 +530,7 @@ def render_html(result, request, places, home=None, journal_href=None, plan_id=N
     </ol>
     <div class="stub">
       <span>門票</span><span>{cost['tickets']}</span>
-      <span>交通{fares_unsure}</span><span>{cost['transport']}</span>
+      <span>交通</span><span>{cost['transport']}</span>
       <span>餐費</span><span>{cost['meals']}</span>
       <span>住宿</span><span>{cost['accommodation']}</span>
       <span class="total">總計（預算 {cost['budget']}）</span><span class="total">{cost['total']}</span>

@@ -49,6 +49,7 @@ def revalidate(request, saved, places, transport):
         "accepted": saved.get("accepted", []),
         "edited": saved.get("edited", False),
         "swapped": saved.get("swapped", False),
+        "before_rain": saved.get("before_rain"),
         "unresolved": [m for d in decisions for m in d["messages"]],
         "status": "ok" if not decisions else "unresolved",
         "revisions": saved.get("revisions", 0),
@@ -88,6 +89,7 @@ def decide(site_dir, plan_id, choices, replan):
             saved["itinerary"] = drop_stale_highlights(itinerary, [places[o]["name"] for o, _ in chosen["swaps"]])
             saved["swapped"] = True
     saved = {**saved, "accepted": accepted, "decided": record.get("decided", []) + chosen["decided"]}
+    saved.pop("before_rain", None)  # the plan moved on, going back would lose this decision
     save_plan(site_dir, plan_id, chosen["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
@@ -101,10 +103,14 @@ def _note(record, text):
     return list(dict.fromkeys(record.get("decided", []) + [text]))
 
 
+# what rain_swap changes, kept in before_rain so rain_undo can put it back
+RAIN_KEYS = ("request", "itinerary", "decided", "swapped")
+
+
 def rain_swap(site_dir, plan_id):
     """改成雨天行程：室外景點換成排得下的室內景點，不呼叫 Claude，回傳 (更新後的紀錄, None) 或 (None, 錯誤訊息)
 
-    換法由伺服器依存好的行程重新算，不相信網頁送來的內容
+    換法由伺服器依存好的行程重新算，不相信網頁送來的內容。原本的行程存在 before_rain，rain_undo 可以改回來
     """
     record = load_plan(site_dir, plan_id)
     if record is None:
@@ -118,8 +124,22 @@ def rain_swap(site_dir, plan_id):
     if rain["budget"] > request["budget"]:
         text += f"，預算加到 {money(rain['budget'], request)}"
         request = {**request, "budget": rain["budget"]}
-    saved = {**record, "itinerary": rain["itinerary"], "swapped": True, "decided": _note(record, text)}
+    saved = {**record, "itinerary": rain["itinerary"], "swapped": True, "decided": _note(record, text),
+             "before_rain": record.get("before_rain") or {k: record[k] for k in RAIN_KEYS if k in record}}
     save_plan(site_dir, plan_id, request, saved, title=record.get("title"))
+    return load_plan(site_dir, plan_id), None
+
+
+def rain_undo(site_dir, plan_id):
+    """改回沒下雨的行程：恢復改用雨天行程之前的景點、預算和決定，不呼叫 Claude"""
+    record = load_plan(site_dir, plan_id)
+    if record is None:
+        return None, "找不到這份行程"
+    before = record.get("before_rain")
+    if not before:
+        return None, "這份行程沒有改用雨天行程"
+    saved = {**{k: v for k, v in record.items() if k not in RAIN_KEYS and k != "before_rain"}, **before}
+    save_plan(site_dir, plan_id, before["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
 
@@ -181,6 +201,7 @@ def edit_plan(site_dir, plan_id, stops):
              "conflicts": [], "pref_issues": [], "edited": True, "decided": _note(record, "手動修改行程")}
     saved.pop("unresolved", None)
     saved.pop("swapped", None)
+    saved.pop("before_rain", None)
     save_plan(site_dir, plan_id, record["request"], saved, title=record.get("title"))
     return load_plan(site_dir, plan_id), None
 
@@ -274,7 +295,7 @@ def save_plan(site_dir, plan_id, request, saved, title=None):
         "title": title or default_title(request),
         "request": request,
         **{k: saved[k] for k in ("itinerary", "conflicts", "unresolved", "pref_issues", "accepted", "decided",
-                                 "edited", "swapped", "revisions", "llm_calls") if k in saved},
+                                 "edited", "swapped", "before_rain", "revisions", "llm_calls") if k in saved},
         "status": result["status"],
     }
     (plan_dir / f"{plan_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
