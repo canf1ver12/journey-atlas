@@ -7,13 +7,13 @@
 
 ## 範圍（第一版）
 
-- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona）、雷克雅維克（Reykjavík）、里斯本（Lisboa）、斯德哥爾摩（Stockholm）、赫爾辛基（Helsinki）、阿姆斯特丹（Amsterdam）、布拉格（Praha）、蘇黎世（Zürich）、盧比安納（Ljubljana），加上冰島環島的維克（Vík）、米湖（Mývatn）、阿克雷里（Akureyri），還有波多（Porto）、辛特拉（Sintra）、羅瓦涅米（Rovaniemi）、琉森（Luzern）、布萊德（Bled）、庫倫洛夫（Český Krumlov），共 20 個，清單在 `data/cities.json`
-- 慕尼黑、倫敦、巴塞隆納以外的城市資料是 Claude 依 2025 年以前的資料草擬，全部標 `verified: false`，要由使用者對照官網確認後才改成 true
+- 城市：慕尼黑（München）、倫敦（London）、巴塞隆納（Barcelona）、雷克雅維克（Reykjavík）、里斯本（Lisboa）、斯德哥爾摩（Stockholm）、赫爾辛基（Helsinki）、阿姆斯特丹（Amsterdam）、布拉格（Praha）、蘇黎世（Zürich）、盧比安納（Ljubljana），加上冰島環島的維克（Vík）、米湖（Mývatn）、阿克雷里（Akureyri），還有波多（Porto）、辛特拉（Sintra）、羅瓦涅米（Rovaniemi）、琉森（Luzern）、布萊德（Bled）、庫倫洛夫（Český Krumlov），以及巴黎（Paris）、羅馬（Roma）、維也納（Wien）、布達佩斯（Budapest）、克拉科夫（Kraków）、雅典（Αθήνα）、哥本哈根（København）、奧斯陸（Oslo）、布魯塞爾（Bruxelles）、都柏林（Dublin）、杜布羅夫尼克（Dubrovnik）、塔林（Tallinn），共 32 個，清單在 `data/cities.json`
+- 慕尼黑、倫敦、巴塞隆納以外的城市資料是 Claude 草擬（前 17 個依 2025 年以前的資料，後 12 個依 2026 年上半年以前的資料），全部標 `verified: false`，要由使用者對照官網確認後才改成 true
 - 行程長度：一天
 - 使用者：一個人的偏好
 - 景點資料：每個城市手動整理的 `data/<city>/places.json`，約 10 個景點，不呼叫外部地圖 API
 - 交通資料：每個城市的 `data/<city>/transport.json`，單程票價和一日票價，沒有一日票的城市（盧比安納）`day_ticket` 是 null，每段都算單程票；冰島環島的維克和米湖沒有大眾運輸，`transit.label` 是「開車」，`fares.ride_name` 是「油錢和停車」，租車費不算在當天花費
-- 金額：每個城市用當地幣別（歐元、英鎊、冰島克朗、瑞典克朗、捷克克朗、瑞士法郎），欄位名稱不帶幣別，顯示格式在 `cities.json` 的 `currency`
+- 金額：每個城市用當地幣別（歐元、英鎊、冰島克朗、瑞典克朗、捷克克朗、瑞士法郎、匈牙利福林、波蘭茲羅提、丹麥克朗、挪威克朗），欄位名稱不帶幣別，顯示格式在 `cities.json` 的 `currency`
 - 可以排的日期範圍寫在 `cities.json` 的 `dates`（2026-12-01 到 2027-03-31），城市還沒整理休館資料的節日（12/24 到 12/26、1/1）不能排，由 `date_problem` 統一判斷。補了那天的 `closed_dates` 就會自動開放
 - 開放時間以冬季（11 月到 3 月）為準；官網沒確認到的資料標 `verified: false`，`note` 寫清楚哪裡不確定
 - 三餐和住宿：第一版只排時段和用預算估花費，不挑具體餐廳和旅館（之後擴充再加餐廳資料）
