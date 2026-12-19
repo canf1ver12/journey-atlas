@@ -1,0 +1,600 @@
+[
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "passed",
+    "scenario": "s4_late_start_far",
+    "title": "下午才出發還要去兩個遠的景點",
+    "expect": "feasible",
+    "draft_hard_errors": [],
+    "draft_ok": true,
+    "final_hard_errors": [],
+    "final_status": "ok",
+    "final_cost": {
+      "tickets": 27.0,
+      "transport": 10.8,
+      "meals": 40,
+      "accommodation": 90,
+      "total": 167.8,
+      "budget": 180
+    },
+    "final_warnings": [],
+    "unresolved": [],
+    "revisions": 0,
+    "llm_calls": 2,
+    "seconds": 55.2,
+    "itinerary": {
+      "date": "2027-01-14",
+      "stops": [
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "place_id": "marienplatz",
+          "start": "13:00",
+          "end": "13:45"
+        },
+        {
+          "type": "place",
+          "place_id": "nymphenburg",
+          "start": "14:18",
+          "end": "16:00"
+        },
+        {
+          "type": "place",
+          "place_id": "bmw_museum",
+          "start": "16:29",
+          "end": "17:59"
+        },
+        {
+          "type": "place",
+          "place_id": "frauenkirche",
+          "start": "18:27",
+          "end": "18:57"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "place_id": "frauenkirche",
+          "start": "19:00",
+          "end": "20:00"
+        }
+      ],
+      "highlights": [
+        "午餐安排在市中心出發點，吃飽再往郊區移動",
+        "寧芬堡宮與 BMW 博物館都在郊區，依序參觀可省去來回",
+        "寧芬堡宮排在午後，停留時間充裕，宮殿與園林能細細看",
+        "傍晚回到聖母教堂，晚餐就在附近，收尾不用再移動"
+      ]
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是一日行程規劃助手，城市寫在使用者需求裡\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\nhighlights 用 2 到 4 點條列，每點一句話、25 個字以內，用繁體中文、台灣用語\n不要重複時間、花費、預算的數字，這些畫面上已經有了，只寫安排的理由，例如為什麼先去哪裡、避開了什麼",
+        "user": "使用者需求：\n- 城市：慕尼黑（München，德國），金額都是歐元\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留｜當天開放時間）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘｜全天開放\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘｜08:00 到 20:00\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘｜09:00 到 18:30，最後入場 18:00\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘｜10:00 到 17:00\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘｜10:00 到 17:00，最後入場 16:00\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘｜07:30 到 16:30\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘｜09:00 到 17:00，最後入場 16:30\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘｜10:00 到 18:00，最後入場 17:30\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘｜10:00 到 16:00，最後入場 15:30\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘｜10:00 到 18:00，最後入場 17:30\n\n移動時間表（兩個方向相同）：\n- marienplatz ↔ frauenkirche：4 分鐘（步行）\n- marienplatz ↔ alter_peter：2 分鐘（步行）\n- marienplatz ↔ viktualienmarkt：5 分鐘（步行）\n- marienplatz ↔ residenz：9 分鐘（步行）\n- marienplatz ↔ englischer_garten：18 分鐘（大眾運輸）\n- marienplatz ↔ deutsches_museum：18 分鐘（步行）\n- marienplatz ↔ alte_pinakothek：15 分鐘（大眾運輸）\n- marienplatz ↔ nymphenburg：33 分鐘（大眾運輸）\n- marienplatz ↔ bmw_museum：28 分鐘（大眾運輸）\n- frauenkirche ↔ alter_peter：6 分鐘（步行）\n- frauenkirche ↔ viktualienmarkt：8 分鐘（步行）\n- frauenkirche ↔ residenz：9 分鐘（步行）\n- frauenkirche ↔ englischer_garten：18 分鐘（大眾運輸）\n- frauenkirche ↔ deutsches_museum：15 分鐘（大眾運輸）\n- frauenkirche ↔ alte_pinakothek：20 分鐘（步行）\n- frauenkirche ↔ nymphenburg：33 分鐘（大眾運輸）\n- frauenkirche ↔ bmw_museum：28 分鐘（大眾運輸）\n- alter_peter ↔ viktualienmarkt：3 分鐘（步行）\n- alter_peter ↔ residenz：10 分鐘（步行）\n- alter_peter ↔ englischer_garten：18 分鐘（大眾運輸）\n- alter_peter ↔ deutsches_museum：16 分鐘（步行）\n- alter_peter ↔ alte_pinakothek：16 分鐘（大眾運輸）\n- alter_peter ↔ nymphenburg：34 分鐘（大眾運輸）\n- alter_peter ↔ bmw_museum：29 分鐘（大眾運輸）\n- viktualienmarkt ↔ residenz：12 分鐘（步行）\n- viktualienmarkt ↔ englischer_garten：18 分鐘（大眾運輸）\n- viktualienmarkt ↔ deutsches_museum：14 分鐘（步行）\n- viktualienmarkt ↔ alte_pinakothek：16 分鐘（大眾運輸）\n- viktualienmarkt ↔ nymphenburg：34 分鐘（大眾運輸）\n- viktualienmarkt ↔ bmw_museum：29 分鐘（大眾運輸）\n- residenz ↔ englischer_garten：16 分鐘（大眾運輸）\n- residenz ↔ deutsches_museum：15 分鐘（大眾運輸）\n- residenz ↔ alte_pinakothek：18 分鐘（步行）\n- residenz ↔ nymphenburg：34 分鐘（大眾運輸）\n- residenz ↔ bmw_museum：27 分鐘（大眾運輸）\n- englischer_garten ↔ deutsches_museum：20 分鐘（大眾運輸）\n- englischer_garten ↔ alte_pinakothek：17 分鐘（大眾運輸）\n- englischer_garten ↔ nymphenburg：36 分鐘（大眾運輸）\n- englischer_garten ↔ bmw_museum：25 分鐘（大眾運輸）\n- deutsches_museum ↔ alte_pinakothek：19 分鐘（大眾運輸）\n- deutsches_museum ↔ nymphenburg：37 分鐘（大眾運輸）\n- deutsches_museum ↔ bmw_museum：32 分鐘（大眾運輸）\n- alte_pinakothek ↔ nymphenburg：30 分鐘（大眾運輸）\n- alte_pinakothek ↔ bmw_museum：23 分鐘（大眾運輸）\n- nymphenburg ↔ bmw_museum：29 分鐘（大眾運輸）\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n盡量做到（不能因此違反硬性規則或步調的景點數量）：\n- 兩站之間扣掉移動時間，空檔不要超過 90 分鐘，特別是下午最後一個景點到晚餐之間\n- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個\n- 符合興趣的景點要超過一半（剛好一半不算），一定要去的景點符合興趣也算在內\n- 湊不到一半以上時，在步調範圍內少排一個不符合的景點，不要硬塞，也不要把停留時間壓到建議的一半以下\n\n請排出 2027-01-14 的一日行程，stops 依時間先後排列，date 填 2027-01-14",
+        "output": {
+          "date": "2027-01-14",
+          "stops": [
+            {
+              "type": "meal",
+              "meal": "lunch",
+              "place_id": "marienplatz",
+              "start": "13:00",
+              "end": "13:45"
+            },
+            {
+              "type": "place",
+              "place_id": "nymphenburg",
+              "start": "14:18",
+              "end": "16:00"
+            },
+            {
+              "type": "place",
+              "place_id": "bmw_museum",
+              "start": "16:29",
+              "end": "17:59"
+            },
+            {
+              "type": "place",
+              "place_id": "frauenkirche",
+              "start": "18:27",
+              "end": "18:57"
+            },
+            {
+              "type": "meal",
+              "meal": "dinner",
+              "place_id": "frauenkirche",
+              "start": "19:00",
+              "end": "20:00"
+            }
+          ],
+          "highlights": [
+            "午餐安排在市中心出發點，吃飽再往郊區移動",
+            "寧芬堡宮與 BMW 博物館都在郊區，依序參觀可省去來回",
+            "寧芬堡宮排在午後，停留時間充裕，宮殿與園林能細細看",
+            "傍晚回到聖母教堂，晚餐就在附近，收尾不用再移動"
+          ]
+        },
+        "meta": {
+          "seconds": 50.9,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "cost": {
+            "tickets": 27.0,
+            "transport": 10.8,
+            "meals": 40,
+            "accommodation": 90,
+            "total": 167.8,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 1,
+              "mode": "transit",
+              "minutes": 33,
+              "distance_km": 5.84
+            },
+            {
+              "to_stop": 2,
+              "mode": "transit",
+              "minutes": 29,
+              "distance_km": 4.65
+            },
+            {
+              "to_stop": 3,
+              "mode": "transit",
+              "minutes": 28,
+              "distance_km": 4.39
+            }
+          ]
+        }
+      },
+      {
+        "step": "check_preference",
+        "system": "你是旅遊行程的偏好檢查員，只檢查行程裡的景點是否符合使用者的興趣\n你不需要檢查預算、時間、開放時間、景點數量、一定要去和不想去的景點，那些由程式檢查\n符合就把 pass 設成 true，不符合就設成 false\n不符合時，message 用繁體中文具體說明是哪個景點不符合、建議怎麼改\n建議替換的景點只能從「當天有開的景點」裡面選",
+        "user": "使用者需求：\n- 城市：慕尼黑（München，德國），金額都是歐元\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n要檢查的行程（共 3 個景點）：\n- 13:00 到 13:45：用餐：lunch\n- 14:18 到 16:00：nymphenburg（寧芬堡宮，類別：palace, history, architecture, nature）\n- 16:29 到 17:59：bmw_museum（BMW 博物館，類別：museum, technology, design）\n- 18:27 到 18:57：frauenkirche（聖母教堂，類別：church, architecture, history, landmark）\n- 19:00 到 20:00：用餐：dinner\n\n當天有開的景點：marienplatz, frauenkirche, alter_peter, viktualienmarkt, residenz, englischer_garten, deutsches_museum, alte_pinakothek, nymphenburg, bmw_museum\n\n請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但要超過一半，剛好一半不算）\n使用者一定要去的景點，符合興趣就算符合，不符合也不要算成問題，因為那是使用者自己選的",
+        "meta": {
+          "seconds": 4.3,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "output": {
+          "ok": true,
+          "issues": [],
+          "unchecked": [],
+          "results": [
+            {
+              "rule": "interests",
+              "pass": true,
+              "message": "行程共 3 個景點，其中 2 個符合使用者興趣（palace、technology），已超過一半，通過檢查\n- nymphenburg（寧芬堡宮）：類別含 palace，符合\n- bmw_museum（BMW 博物館）：類別含 technology，符合\n- frauenkirche（聖母教堂）：類別為 church、architecture、history、landmark，不含 palace 或 technology，不符合，但因符合比例已過半，不需更動；若想更貼近興趣，可從當天有開的景點（alter_peter、residenz、deutsches_museum、alte_pinakothek 等）中替換，其中 residenz 屬於 palace 類別、deutsches_museum 屬於 technology 類別，可優先考慮</message>\n"
+            },
+            {
+              "rule": "pace",
+              "pass": true,
+              "message": "符合"
+            },
+            {
+              "rule": "must_visit",
+              "pass": true,
+              "message": "符合"
+            },
+            {
+              "rule": "avoid",
+              "pass": true,
+              "message": "符合"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "passed",
+    "scenario": "s4_late_start_far",
+    "title": "下午才出發還要去兩個遠的景點",
+    "expect": "feasible",
+    "draft_hard_errors": [],
+    "draft_ok": true,
+    "final_hard_errors": [],
+    "final_status": "ok",
+    "final_cost": {
+      "tickets": 27.0,
+      "transport": 8.4,
+      "meals": 40,
+      "accommodation": 90,
+      "total": 165.4,
+      "budget": 180
+    },
+    "final_warnings": [],
+    "unresolved": [],
+    "revisions": 0,
+    "llm_calls": 2,
+    "seconds": 37.6,
+    "itinerary": {
+      "date": "2027-01-14",
+      "stops": [
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "13:00",
+          "end": "13:30"
+        },
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "place_id": "marienplatz",
+          "start": "13:30",
+          "end": "14:20"
+        },
+        {
+          "type": "place",
+          "place_id": "nymphenburg",
+          "start": "14:53",
+          "end": "15:55"
+        },
+        {
+          "type": "place",
+          "place_id": "bmw_museum",
+          "start": "16:24",
+          "end": "17:54"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "place_id": "bmw_museum",
+          "start": "18:00",
+          "end": "19:00"
+        }
+      ],
+      "highlights": [
+        "先在瑪利亞廣場出發，步行即達，不必一開始就搭車",
+        "午餐緊接市區行程，吃完再前往郊外的宮殿",
+        "寧芬堡最後入場較早，所以先去寧芬堡再到 BMW",
+        "晚餐接在 BMW 博物館之後，不必再搭車移動"
+      ]
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是一日行程規劃助手，城市寫在使用者需求裡\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\nhighlights 用 2 到 4 點條列，每點一句話、25 個字以內，用繁體中文、台灣用語\n不要重複時間、花費、預算的數字，這些畫面上已經有了，只寫安排的理由，例如為什麼先去哪裡、避開了什麼",
+        "user": "使用者需求：\n- 城市：慕尼黑（München，德國），金額都是歐元\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留｜當天開放時間）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘｜全天開放\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘｜08:00 到 20:00\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘｜09:00 到 18:30，最後入場 18:00\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘｜10:00 到 17:00\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘｜10:00 到 17:00，最後入場 16:00\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘｜07:30 到 16:30\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘｜09:00 到 17:00，最後入場 16:30\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘｜10:00 到 18:00，最後入場 17:30\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘｜10:00 到 16:00，最後入場 15:30\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘｜10:00 到 18:00，最後入場 17:30\n\n移動時間表（兩個方向相同）：\n- marienplatz ↔ frauenkirche：4 分鐘（步行）\n- marienplatz ↔ alter_peter：2 分鐘（步行）\n- marienplatz ↔ viktualienmarkt：5 分鐘（步行）\n- marienplatz ↔ residenz：9 分鐘（步行）\n- marienplatz ↔ englischer_garten：18 分鐘（大眾運輸）\n- marienplatz ↔ deutsches_museum：18 分鐘（步行）\n- marienplatz ↔ alte_pinakothek：15 分鐘（大眾運輸）\n- marienplatz ↔ nymphenburg：33 分鐘（大眾運輸）\n- marienplatz ↔ bmw_museum：28 分鐘（大眾運輸）\n- frauenkirche ↔ alter_peter：6 分鐘（步行）\n- frauenkirche ↔ viktualienmarkt：8 分鐘（步行）\n- frauenkirche ↔ residenz：9 分鐘（步行）\n- frauenkirche ↔ englischer_garten：18 分鐘（大眾運輸）\n- frauenkirche ↔ deutsches_museum：15 分鐘（大眾運輸）\n- frauenkirche ↔ alte_pinakothek：20 分鐘（步行）\n- frauenkirche ↔ nymphenburg：33 分鐘（大眾運輸）\n- frauenkirche ↔ bmw_museum：28 分鐘（大眾運輸）\n- alter_peter ↔ viktualienmarkt：3 分鐘（步行）\n- alter_peter ↔ residenz：10 分鐘（步行）\n- alter_peter ↔ englischer_garten：18 分鐘（大眾運輸）\n- alter_peter ↔ deutsches_museum：16 分鐘（步行）\n- alter_peter ↔ alte_pinakothek：16 分鐘（大眾運輸）\n- alter_peter ↔ nymphenburg：34 分鐘（大眾運輸）\n- alter_peter ↔ bmw_museum：29 分鐘（大眾運輸）\n- viktualienmarkt ↔ residenz：12 分鐘（步行）\n- viktualienmarkt ↔ englischer_garten：18 分鐘（大眾運輸）\n- viktualienmarkt ↔ deutsches_museum：14 分鐘（步行）\n- viktualienmarkt ↔ alte_pinakothek：16 分鐘（大眾運輸）\n- viktualienmarkt ↔ nymphenburg：34 分鐘（大眾運輸）\n- viktualienmarkt ↔ bmw_museum：29 分鐘（大眾運輸）\n- residenz ↔ englischer_garten：16 分鐘（大眾運輸）\n- residenz ↔ deutsches_museum：15 分鐘（大眾運輸）\n- residenz ↔ alte_pinakothek：18 分鐘（步行）\n- residenz ↔ nymphenburg：34 分鐘（大眾運輸）\n- residenz ↔ bmw_museum：27 分鐘（大眾運輸）\n- englischer_garten ↔ deutsches_museum：20 分鐘（大眾運輸）\n- englischer_garten ↔ alte_pinakothek：17 分鐘（大眾運輸）\n- englischer_garten ↔ nymphenburg：36 分鐘（大眾運輸）\n- englischer_garten ↔ bmw_museum：25 分鐘（大眾運輸）\n- deutsches_museum ↔ alte_pinakothek：19 分鐘（大眾運輸）\n- deutsches_museum ↔ nymphenburg：37 分鐘（大眾運輸）\n- deutsches_museum ↔ bmw_museum：32 分鐘（大眾運輸）\n- alte_pinakothek ↔ nymphenburg：30 分鐘（大眾運輸）\n- alte_pinakothek ↔ bmw_museum：23 分鐘（大眾運輸）\n- nymphenburg ↔ bmw_museum：29 分鐘（大眾運輸）\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n盡量做到（不能因此違反硬性規則或步調的景點數量）：\n- 兩站之間扣掉移動時間，空檔不要超過 90 分鐘，特別是下午最後一個景點到晚餐之間\n- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個\n- 符合興趣的景點要超過一半（剛好一半不算），一定要去的景點符合興趣也算在內\n- 湊不到一半以上時，在步調範圍內少排一個不符合的景點，不要硬塞，也不要把停留時間壓到建議的一半以下\n\n請排出 2027-01-14 的一日行程，stops 依時間先後排列，date 填 2027-01-14",
+        "output": {
+          "date": "2027-01-14",
+          "stops": [
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "13:00",
+              "end": "13:30"
+            },
+            {
+              "type": "meal",
+              "meal": "lunch",
+              "place_id": "marienplatz",
+              "start": "13:30",
+              "end": "14:20"
+            },
+            {
+              "type": "place",
+              "place_id": "nymphenburg",
+              "start": "14:53",
+              "end": "15:55"
+            },
+            {
+              "type": "place",
+              "place_id": "bmw_museum",
+              "start": "16:24",
+              "end": "17:54"
+            },
+            {
+              "type": "meal",
+              "meal": "dinner",
+              "place_id": "bmw_museum",
+              "start": "18:00",
+              "end": "19:00"
+            }
+          ],
+          "highlights": [
+            "先在瑪利亞廣場出發，步行即達，不必一開始就搭車",
+            "午餐緊接市區行程，吃完再前往郊外的宮殿",
+            "寧芬堡最後入場較早，所以先去寧芬堡再到 BMW",
+            "晚餐接在 BMW 博物館之後，不必再搭車移動"
+          ]
+        },
+        "meta": {
+          "seconds": 33.6,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "cost": {
+            "tickets": 27.0,
+            "transport": 8.4,
+            "meals": 40,
+            "accommodation": 90,
+            "total": 165.4,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 0,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 2,
+              "mode": "transit",
+              "minutes": 33,
+              "distance_km": 5.84
+            },
+            {
+              "to_stop": 3,
+              "mode": "transit",
+              "minutes": 29,
+              "distance_km": 4.65
+            }
+          ]
+        }
+      },
+      {
+        "step": "check_preference",
+        "system": "你是旅遊行程的偏好檢查員，只檢查行程裡的景點是否符合使用者的興趣\n你不需要檢查預算、時間、開放時間、景點數量、一定要去和不想去的景點，那些由程式檢查\n符合就把 pass 設成 true，不符合就設成 false\n不符合時，message 用繁體中文具體說明是哪個景點不符合、建議怎麼改\n建議替換的景點只能從「當天有開的景點」裡面選",
+        "user": "使用者需求：\n- 城市：慕尼黑（München，德國），金額都是歐元\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n要檢查的行程（共 3 個景點）：\n- 13:00 到 13:30：marienplatz（瑪利亞廣場與新市政廳，類別：architecture, history, landmark）\n- 13:30 到 14:20：用餐：lunch\n- 14:53 到 15:55：nymphenburg（寧芬堡宮，類別：palace, history, architecture, nature）\n- 16:24 到 17:54：bmw_museum（BMW 博物館，類別：museum, technology, design）\n- 18:00 到 19:00：用餐：dinner\n\n當天有開的景點：marienplatz, frauenkirche, alter_peter, viktualienmarkt, residenz, englischer_garten, deutsches_museum, alte_pinakothek, nymphenburg, bmw_museum\n\n請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但要超過一半，剛好一半不算）\n使用者一定要去的景點，符合興趣就算符合，不符合也不要算成問題，因為那是使用者自己選的",
+        "meta": {
+          "seconds": 4.0,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "output": {
+          "ok": true,
+          "issues": [],
+          "unchecked": [],
+          "results": [
+            {
+              "rule": "interests",
+              "pass": true,
+              "message": "行程共 3 個景點，符合興趣（palace、technology）的有 2 個，超過一半，符合偏好。\n- nymphenburg（寧芬堡宮）：類別含 palace，符合 palace 興趣\n- bmw_museum（BMW 博物館）：類別含 technology，符合 technology 興趣\n- marienplatz（瑪利亞廣場與新市政廳）：類別為 architecture、history、landmark，與興趣不直接相符，但不影響整體判定</message>\n"
+            },
+            {
+              "rule": "pace",
+              "pass": true,
+              "message": "符合"
+            },
+            {
+              "rule": "must_visit",
+              "pass": true,
+              "message": "符合"
+            },
+            {
+              "rule": "avoid",
+              "pass": true,
+              "message": "符合"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "draft_pref_issues": [],
+    "conflicts": [],
+    "stop_reason": "passed",
+    "scenario": "s4_late_start_far",
+    "title": "下午才出發還要去兩個遠的景點",
+    "expect": "feasible",
+    "draft_hard_errors": [],
+    "draft_ok": true,
+    "final_hard_errors": [],
+    "final_status": "ok",
+    "final_cost": {
+      "tickets": 27.0,
+      "transport": 8.4,
+      "meals": 40,
+      "accommodation": 90,
+      "total": 165.4,
+      "budget": 180
+    },
+    "final_warnings": [],
+    "unresolved": [],
+    "revisions": 0,
+    "llm_calls": 2,
+    "seconds": 39.0,
+    "itinerary": {
+      "date": "2027-01-14",
+      "stops": [
+        {
+          "type": "place",
+          "place_id": "marienplatz",
+          "start": "13:00",
+          "end": "13:20"
+        },
+        {
+          "type": "meal",
+          "meal": "lunch",
+          "place_id": "marienplatz",
+          "start": "13:20",
+          "end": "14:05"
+        },
+        {
+          "type": "place",
+          "place_id": "nymphenburg",
+          "start": "14:38",
+          "end": "16:00"
+        },
+        {
+          "type": "place",
+          "place_id": "bmw_museum",
+          "start": "16:29",
+          "end": "17:59"
+        },
+        {
+          "type": "meal",
+          "meal": "dinner",
+          "place_id": "bmw_museum",
+          "start": "18:00",
+          "end": "19:00"
+        }
+      ],
+      "highlights": [
+        "先在市中心短停再吃午餐，接著直奔寧芬堡宮",
+        "寧芬堡宮入場時間最早收，所以排在 BMW 博物館之前",
+        "BMW 博物館排最後，晚餐就在附近解決，不用再移動"
+      ]
+    },
+    "steps": [
+      {
+        "step": "plan",
+        "system": "你是一日行程規劃助手，城市寫在使用者需求裡\n你只能使用提供的景點清單，景點用 place_id 表示，絕對不能加入清單以外的地方\n你要排出一份不超支、不撞開放時間、移動時間合理的一日行程，並且符合使用者偏好\nhighlights 用 2 到 4 點條列，每點一句話、25 個字以內，用繁體中文、台灣用語\n不要重複時間、花費、預算的數字，這些畫面上已經有了，只寫安排的理由，例如為什麼先去哪裡、避開了什麼",
+        "user": "使用者需求：\n- 城市：慕尼黑（München，德國），金額都是歐元\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n景點清單（place_id｜名稱｜類別｜當天門票｜建議停留｜當天開放時間）：\n- marienplatz｜瑪利亞廣場與新市政廳（Marienplatz & New Town Hall）｜類別：architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘｜全天開放\n- frauenkirche｜聖母教堂（Frauenkirche (Cathedral of Our Lady)）｜類別：church, architecture, history, landmark｜門票 0 歐元｜建議停留 30 分鐘｜08:00 到 20:00\n- alter_peter｜聖彼得教堂鐘樓（老彼得）（St. Peter's Church Tower (Alter Peter)）｜類別：viewpoint, church, history｜門票 5 歐元｜建議停留 45 分鐘｜09:00 到 18:30，最後入場 18:00\n- viktualienmarkt｜穀物市場（Viktualienmarkt）｜類別：market, food, local_life｜門票 0 歐元｜建議停留 45 分鐘｜10:00 到 17:00\n- residenz｜慕尼黑王宮博物館（Residenz Museum (Munich Residence)）｜類別：palace, museum, history, art｜門票 10 歐元｜建議停留 120 分鐘｜10:00 到 17:00，最後入場 16:00\n- englischer_garten｜英國花園（English Garden）｜類別：nature, park｜門票 0 歐元｜建議停留 90 分鐘｜07:30 到 16:30\n- deutsches_museum｜德意志博物館（Deutsches Museum）｜類別：museum, science, technology｜門票 18 歐元｜建議停留 180 分鐘｜09:00 到 17:00，最後入場 16:30\n- alte_pinakothek｜老繪畫陳列館（Alte Pinakothek (Old Pinakothek)）｜類別：museum, art｜門票 9 歐元｜建議停留 120 分鐘｜10:00 到 18:00，最後入場 17:30\n- nymphenburg｜寧芬堡宮（Nymphenburg Palace）｜類別：palace, history, architecture, nature｜門票 10 歐元｜建議停留 120 分鐘｜10:00 到 16:00，最後入場 15:30\n- bmw_museum｜BMW 博物館（BMW Museum）｜類別：museum, technology, design｜門票 17 歐元｜建議停留 90 分鐘｜10:00 到 18:00，最後入場 17:30\n\n移動時間表（兩個方向相同）：\n- marienplatz ↔ frauenkirche：4 分鐘（步行）\n- marienplatz ↔ alter_peter：2 分鐘（步行）\n- marienplatz ↔ viktualienmarkt：5 分鐘（步行）\n- marienplatz ↔ residenz：9 分鐘（步行）\n- marienplatz ↔ englischer_garten：18 分鐘（大眾運輸）\n- marienplatz ↔ deutsches_museum：18 分鐘（步行）\n- marienplatz ↔ alte_pinakothek：15 分鐘（大眾運輸）\n- marienplatz ↔ nymphenburg：33 分鐘（大眾運輸）\n- marienplatz ↔ bmw_museum：28 分鐘（大眾運輸）\n- frauenkirche ↔ alter_peter：6 分鐘（步行）\n- frauenkirche ↔ viktualienmarkt：8 分鐘（步行）\n- frauenkirche ↔ residenz：9 分鐘（步行）\n- frauenkirche ↔ englischer_garten：18 分鐘（大眾運輸）\n- frauenkirche ↔ deutsches_museum：15 分鐘（大眾運輸）\n- frauenkirche ↔ alte_pinakothek：20 分鐘（步行）\n- frauenkirche ↔ nymphenburg：33 分鐘（大眾運輸）\n- frauenkirche ↔ bmw_museum：28 分鐘（大眾運輸）\n- alter_peter ↔ viktualienmarkt：3 分鐘（步行）\n- alter_peter ↔ residenz：10 分鐘（步行）\n- alter_peter ↔ englischer_garten：18 分鐘（大眾運輸）\n- alter_peter ↔ deutsches_museum：16 分鐘（步行）\n- alter_peter ↔ alte_pinakothek：16 分鐘（大眾運輸）\n- alter_peter ↔ nymphenburg：34 分鐘（大眾運輸）\n- alter_peter ↔ bmw_museum：29 分鐘（大眾運輸）\n- viktualienmarkt ↔ residenz：12 分鐘（步行）\n- viktualienmarkt ↔ englischer_garten：18 分鐘（大眾運輸）\n- viktualienmarkt ↔ deutsches_museum：14 分鐘（步行）\n- viktualienmarkt ↔ alte_pinakothek：16 分鐘（大眾運輸）\n- viktualienmarkt ↔ nymphenburg：34 分鐘（大眾運輸）\n- viktualienmarkt ↔ bmw_museum：29 分鐘（大眾運輸）\n- residenz ↔ englischer_garten：16 分鐘（大眾運輸）\n- residenz ↔ deutsches_museum：15 分鐘（大眾運輸）\n- residenz ↔ alte_pinakothek：18 分鐘（步行）\n- residenz ↔ nymphenburg：34 分鐘（大眾運輸）\n- residenz ↔ bmw_museum：27 分鐘（大眾運輸）\n- englischer_garten ↔ deutsches_museum：20 分鐘（大眾運輸）\n- englischer_garten ↔ alte_pinakothek：17 分鐘（大眾運輸）\n- englischer_garten ↔ nymphenburg：36 分鐘（大眾運輸）\n- englischer_garten ↔ bmw_museum：25 分鐘（大眾運輸）\n- deutsches_museum ↔ alte_pinakothek：19 分鐘（大眾運輸）\n- deutsches_museum ↔ nymphenburg：37 分鐘（大眾運輸）\n- deutsches_museum ↔ bmw_museum：32 分鐘（大眾運輸）\n- alte_pinakothek ↔ nymphenburg：30 分鐘（大眾運輸）\n- alte_pinakothek ↔ bmw_museum：23 分鐘（大眾運輸）\n- nymphenburg ↔ bmw_museum：29 分鐘（大眾運輸）\n\n硬性規則（程式會逐條檢查，違反就會被退回）：\n1. 總花費 = 門票 + 交通 + 有排的餐的餐費 + 住宿，不能超過總預算\n2. 抵達景點的時間不能早於開門、不能晚於最後入場，離開時間不能晚於關門\n3. 當天休館的景點不能排\n4. 前一站結束時間 + 移動時間 <= 下一站開始時間。用餐視為在前一個景點附近，用餐前後不算移動時間\n5. 第一站不能早於出發時間，最後一站不能晚於結束時間\n6. 早餐可以不吃，午餐和晚餐一定要排，時段如下：\n  - breakfast（早餐）：07:00 到 10:00 之間，至少 30 分鐘\n  - lunch（午餐）：11:30 到 14:30 之間，至少 45 分鐘\n  - dinner（晚餐）：17:30 到 21:00 之間，至少 60 分鐘\n7. 同一個景點只能排一次\n8. 只能用清單裡的 place_id\n交通費：每段「大眾運輸」算一次單程票 4.2 歐元，總額超過一日票 10.8 歐元時以一日票計算，步行免費\n\n盡量做到（不能因此違反硬性規則或步調的景點數量）：\n- 兩站之間扣掉移動時間，空檔不要超過 90 分鐘，特別是下午最後一個景點到晚餐之間\n- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個\n- 符合興趣的景點要超過一半（剛好一半不算），一定要去的景點符合興趣也算在內\n- 湊不到一半以上時，在步調範圍內少排一個不符合的景點，不要硬塞，也不要把停留時間壓到建議的一半以下\n\n請排出 2027-01-14 的一日行程，stops 依時間先後排列，date 填 2027-01-14",
+        "output": {
+          "date": "2027-01-14",
+          "stops": [
+            {
+              "type": "place",
+              "place_id": "marienplatz",
+              "start": "13:00",
+              "end": "13:20"
+            },
+            {
+              "type": "meal",
+              "meal": "lunch",
+              "place_id": "marienplatz",
+              "start": "13:20",
+              "end": "14:05"
+            },
+            {
+              "type": "place",
+              "place_id": "nymphenburg",
+              "start": "14:38",
+              "end": "16:00"
+            },
+            {
+              "type": "place",
+              "place_id": "bmw_museum",
+              "start": "16:29",
+              "end": "17:59"
+            },
+            {
+              "type": "meal",
+              "meal": "dinner",
+              "place_id": "bmw_museum",
+              "start": "18:00",
+              "end": "19:00"
+            }
+          ],
+          "highlights": [
+            "先在市中心短停再吃午餐，接著直奔寧芬堡宮",
+            "寧芬堡宮入場時間最早收，所以排在 BMW 博物館之前",
+            "BMW 博物館排最後，晚餐就在附近解決，不用再移動"
+          ]
+        },
+        "meta": {
+          "seconds": 35.0,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        }
+      },
+      {
+        "step": "validate",
+        "output": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "cost": {
+            "tickets": 27.0,
+            "transport": 8.4,
+            "meals": 40,
+            "accommodation": 90,
+            "total": 165.4,
+            "budget": 180
+          },
+          "legs": [
+            {
+              "to_stop": 0,
+              "mode": "none",
+              "minutes": 0,
+              "distance_km": 0.0
+            },
+            {
+              "to_stop": 2,
+              "mode": "transit",
+              "minutes": 33,
+              "distance_km": 5.84
+            },
+            {
+              "to_stop": 3,
+              "mode": "transit",
+              "minutes": 29,
+              "distance_km": 4.65
+            }
+          ]
+        }
+      },
+      {
+        "step": "check_preference",
+        "system": "你是旅遊行程的偏好檢查員，只檢查行程裡的景點是否符合使用者的興趣\n你不需要檢查預算、時間、開放時間、景點數量、一定要去和不想去的景點，那些由程式檢查\n符合就把 pass 設成 true，不符合就設成 false\n不符合時，message 用繁體中文具體說明是哪個景點不符合、建議怎麼改\n建議替換的景點只能從「當天有開的景點」裡面選",
+        "user": "使用者需求：\n- 城市：慕尼黑（München，德國），金額都是歐元\n- 日期：2027-01-14（星期四）\n- 活動時間：13:00 到 21:00\n- 出發地點：marienplatz\n- 總預算：180 歐元\n- 餐費：早餐 10、午餐 15、晚餐 25 歐元\n- 住宿：90 歐元\n- 興趣：palace、technology\n- 步調：普通：3 到 4 個景點\n- 一定要去：nymphenburg（寧芬堡宮）、bmw_museum（BMW 博物館）\n- 不想去（景點或類別）：無\n\n要檢查的行程（共 3 個景點）：\n- 13:00 到 13:20：marienplatz（瑪利亞廣場與新市政廳，類別：architecture, history, landmark）\n- 13:20 到 14:05：用餐：lunch\n- 14:38 到 16:00：nymphenburg（寧芬堡宮，類別：palace, history, architecture, nature）\n- 16:29 到 17:59：bmw_museum（BMW 博物館，類別：museum, technology, design）\n- 18:00 到 19:00：用餐：dinner\n\n當天有開的景點：marienplatz, frauenkirche, alter_peter, viktualienmarkt, residenz, englischer_garten, deutsches_museum, alte_pinakothek, nymphenburg, bmw_museum\n\n請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但要超過一半，剛好一半不算）\n使用者一定要去的景點，符合興趣就算符合，不符合也不要算成問題，因為那是使用者自己選的",
+        "meta": {
+          "seconds": 4.1,
+          "attempts": 1,
+          "model": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "output": {
+          "ok": true,
+          "issues": [],
+          "unchecked": [],
+          "results": [
+            {
+              "rule": "interests",
+              "pass": true,
+              "message": "行程共 3 個景點，其中 2 個符合興趣（palace、technology），超過一半，檢查通過\n\n- nymphenburg（寧芬堡宮）：類別含 palace，符合興趣\n- bmw_museum（BMW 博物館）：類別含 technology，符合興趣\n- marienplatz（瑪利亞廣場與新市政廳）：類別為 architecture、history、landmark，不符合興趣，但它不是使用者指定的必去景點，且整體比例已超過一半，因此不需要替換"
+            },
+            {
+              "rule": "pace",
+              "pass": true,
+              "message": "符合"
+            },
+            {
+              "rule": "must_visit",
+              "pass": true,
+              "message": "符合"
+            },
+            {
+              "rule": "avoid",
+              "pass": true,
+              "message": "符合"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
