@@ -25,17 +25,17 @@
   "items": [
     {
       "kind": "place",
-      "id": "fishermans_bastion",
-      "name": "漁人堡",
-      "name_en": "Fisherman's Bastion",
+      "id": "hungarian_parliament",
+      "name": "匈牙利國會大廈",
+      "name_en": "Hungarian Parliament Building",
       "start": "08:17",
       "end": "08:57",
-      "icon": "tower",
-      "price": 0,
-      "lat": 47.5022,
-      "lng": 19.0348,
-      "gmap": "https://www.google.com/maps/search/?api=1&query=Hal%C3%A1szb%C3%A1stya%2C%20Budapest",
-      "ticket_url": null,
+      "icon": "landmark",
+      "price": 14000,
+      "lat": 47.5071,
+      "lng": 19.0457,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Orsz%C3%A1gh%C3%A1z%2C%20Budapest",
+      "ticket_url": "https://www.parlament.hu/en/web/visitors",
       "ticket_note": null
     },
     {
