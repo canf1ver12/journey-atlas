@@ -242,6 +242,19 @@ def test_checker_prompt_lists_open_places():
     assert "residenz" not in open_line and "frauenkirche" in open_line
 
 
+def test_planner_knows_the_interest_rule_the_checker_uses():
+    for text in (prompts.planner_prompt(BASE_REQUEST, PLACES, TRANSPORT),
+                 prompts.reviser_prompt(BASE_REQUEST, VALID_ITINERARY, [], [], PLACES, TRANSPORT)):
+        assert "符合興趣的景點要超過一半" in text
+    assert "要超過一半" in prompts.checker_prompt(BASE_REQUEST, VALID_ITINERARY, PLACES)
+    assert "超過一半" not in prompts.planner_prompt({**BASE_REQUEST, "interests": []}, PLACES, TRANSPORT)
+
+
+def test_checker_prompt_counts_matching_must_visits():
+    text = prompts.checker_prompt({**BASE_REQUEST, "must_visit": ["residenz"]}, VALID_ITINERARY, PLACES)
+    assert "一定要去的景點，符合興趣就算符合" in text
+
+
 def test_itinerary_schema_asks_for_bullet_highlights():
     assert "highlights" in prompts.ITINERARY_SCHEMA["required"]
     assert "不要重複時間、花費" in prompts.PLANNER_SYSTEM

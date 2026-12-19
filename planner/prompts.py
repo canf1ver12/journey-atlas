@@ -126,6 +126,15 @@ def _travel_block(request, places, transport):
     return "\n".join(lines)
 
 
+def interest_rule(request):
+    """興趣檢查的標準，排程和修正時先講清楚，免得排好才被退回；沒選興趣就不用提"""
+    if not request.get("interests"):
+        return ""
+    return """
+- 符合興趣的景點要超過一半（剛好一半不算），一定要去的景點符合興趣也算在內
+- 湊不到一半以上時，在步調範圍內少排一個不符合的景點，不要硬塞，也不要把停留時間壓到建議的一半以下"""
+
+
 def _rules_block(request, transport):
     fares = transport["fares"]
     unit = currency_name(request)
@@ -147,7 +156,7 @@ def _rules_block(request, transport):
 
 盡量做到（不能因此違反硬性規則或步調的景點數量）：
 - 兩站之間扣掉移動時間，空檔不要超過 {LONG_GAP_MIN} 分鐘，特別是下午最後一個景點到晚餐之間
-- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個"""
+- 空檔太長時，先把景點往後排或在開放時間內多留一點時間，景點數量還沒到步調上限再多排一個{interest_rule(request)}"""
 
 
 def _request_block(request, places):
@@ -230,8 +239,8 @@ def checker_prompt(request, itinerary, places):
 
 當天有開的景點：{', '.join(open_ids)}
 
-請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但多數要符合）
-使用者一定要去的景點不用算進去"""
+請檢查景點類別是否大致符合使用者興趣（不用每個都符合，但要超過一半，剛好一半不算）
+使用者一定要去的景點，符合興趣就算符合，不符合也不要算成問題，因為那是使用者自己選的"""
 
 
 def reviser_prompt(request, itinerary, hard_errors, pref_issues, places, transport, warnings=(), with_tools=True):
