@@ -40,8 +40,9 @@ def sources(path):
         for row in data:
             if "itinerary" not in row:
                 continue
-            s = scenarios[row["scenario"]]
-            out.append((row["scenario"], normalize_request({**config["base"], **s["request"]}), row["itinerary"], s["title"]))
+            # newer rows carry their own request, older ones are all from scenarios.json
+            request = row.get("request") or {**config["base"], **scenarios[row["scenario"]]["request"]}
+            out.append((row["scenario"], normalize_request(request), row["itinerary"], row["title"]))
         return out
     return [(path.stem.split("-", 2)[-1], normalize_request(data["request"]), data["itinerary"], None)]
 

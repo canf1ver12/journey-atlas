@@ -7,6 +7,7 @@
     python3 scripts/run_experiment.py                  # 跑全部情境
     python3 scripts/run_experiment.py --only s1 s3     # 只跑部分情境
     python3 scripts/run_experiment.py --reps 2         # 每個情境跑 2 次
+    python3 scripts/run_experiment.py --scenarios experiments/scenarios_cities.json   # 倫敦和巴塞隆納的驗證情境
     python3 scripts/run_experiment.py --no-tools       # 消融實驗：不給開放時間和移動時間表，只看草稿
 """
 
@@ -23,6 +24,8 @@ sys.path.insert(0, str(ROOT))
 from planner.agent import plan_trip  # noqa: E402
 from planner.data import city_data  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
+
+DEFAULT_SCENARIOS = ROOT / "experiments" / "scenarios.json"
 
 CODE_ZH = {
     "over_budget": "超支",
@@ -48,8 +51,9 @@ def summarize_errors(errors):
     return "、".join(f"{CODE_ZH.get(c, c)} ×{n}" for c, n in counts.items()) or "無"
 
 
-def run_one(scenario, base, places, transport, max_revisions, with_tools=True, draft_only=False):
+def run_one(scenario, base, max_revisions, with_tools=True, draft_only=False):
     request = {**base, **scenario["request"]}
+    places, transport = city_data(request)
     try:
         result = plan_trip(request, places, transport,
                            max_revisions=0 if draft_only else max_revisions,
@@ -74,6 +78,7 @@ def run_one(scenario, base, places, transport, max_revisions, with_tools=True, d
         "stop_reason": result["stop_reason"],
         "scenario": scenario["id"],
         "title": scenario["title"],
+        "request": request,
         "expect": scenario["expect"],
         "draft_hard_errors": draft_check["errors"],
         "draft_ok": draft_check["ok"],
@@ -180,17 +185,19 @@ def main():
     parser.add_argument("--max-revisions", type=int, default=3)
     parser.add_argument("--no-tools", action="store_true", help="不提供當天開放時間和移動時間表（自動只跑草稿）")
     parser.add_argument("--draft-only", action="store_true", help="只生成草稿，不檢查偏好、不修正")
+    parser.add_argument("--scenarios", type=Path, default=DEFAULT_SCENARIOS, help="情境檔，預設是慕尼黑的 6 個情境")
     args = parser.parse_args()
     draft_only = args.draft_only or args.no_tools
     with_tools = not args.no_tools
 
-    config = json.loads((ROOT / "experiments" / "scenarios.json").read_text(encoding="utf-8"))
+    config = json.loads(args.scenarios.read_text(encoding="utf-8"))
     scenarios = config["scenarios"]
     if args.only:
         scenarios = [s for s in scenarios if any(s["id"].startswith(p) for p in args.only)]
 
-    places, transport = city_data(config["base"])  # the scenarios are all in one city
     tag = "" if not draft_only else ("-draft-no-tools" if not with_tools else "-draft")
+    if args.scenarios.resolve() != DEFAULT_SCENARIOS:
+        tag += "-" + args.scenarios.stem.removeprefix("scenarios_")
     out_dir = ROOT / "experiments" / "results" / f"{datetime.now():%Y%m%d-%H%M%S}{tag}"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -199,7 +206,7 @@ def main():
     for rep in range(args.reps):
         for s in scenarios:
             print(f"[{len(rows) + 1}/{total}] {s['title']}（陷阱：{s['trap']}）")
-            row = run_one(s, config["base"], places, transport, args.max_revisions, with_tools, draft_only)
+            row = run_one(s, config["base"], args.max_revisions, with_tools, draft_only)
             rows.append(row)
             if "error" in row:
                 print(f"    執行失敗：{row['error']}")

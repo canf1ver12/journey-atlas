@@ -207,7 +207,8 @@
 ├── examples/                # 使用者需求範例
 ├── runs/                    # 每次執行的完整紀錄（不進 git）
 ├── experiments/
-│   ├── scenarios.json       # 6 個有陷阱的測試情境
+│   ├── scenarios.json       # 6 個有陷阱的測試情境（慕尼黑）
+│   ├── scenarios_cities.json # 倫敦和巴塞隆納的驗證情境，不要看著結果調 Prompt
 │   └── results/             # 每次實驗的 summary.md 和 raw.json
 ├── tests/                   # pytest
 ├── scripts/
