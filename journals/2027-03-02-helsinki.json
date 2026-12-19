@@ -47,21 +47,6 @@
     },
     {
       "kind": "place",
-      "id": "temppeliaukio_church",
-      "name": "岩石教堂",
-      "name_en": "Temppeliaukio Rock Church",
-      "start": "10:00",
-      "end": "10:30",
-      "icon": "church",
-      "price": 8,
-      "lat": 60.173,
-      "lng": 24.9254,
-      "gmap": "https://www.google.com/maps/search/?api=1&query=Temppeliaukion%20kirkko%2C%20Helsinki",
-      "ticket_url": null,
-      "ticket_note": null
-    },
-    {
-      "kind": "place",
       "id": "kiasma",
       "name": "奇亞斯瑪當代美術館",
       "name_en": "Kiasma Museum of Contemporary Art",
@@ -87,8 +72,8 @@
       "id": "oodi_library",
       "name": "頌歌中央圖書館",
       "name_en": "Helsinki Central Library Oodi",
-      "start": "12:50",
-      "end": "13:35",
+      "start": "13:45",
+      "end": "14:40",
       "icon": "landmark",
       "price": 0,
       "lat": 60.1738,
@@ -98,11 +83,26 @@
       "ticket_note": null
     },
     {
+      "kind": "place",
+      "id": "temppeliaukio_church",
+      "name": "岩石教堂",
+      "name_en": "Temppeliaukio Rock Church",
+      "start": "15:55",
+      "end": "16:30",
+      "icon": "church",
+      "price": 8,
+      "lat": 60.173,
+      "lng": 24.9254,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Temppeliaukion%20kirkko%2C%20Helsinki",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

@@ -39,12 +39,6 @@
       },
       {
         "type": "place",
-        "place_id": "dyrholaey",
-        "start": "10:15",
-        "end": "11:15"
-      },
-      {
-        "type": "place",
         "place_id": "vik_black_beach",
         "start": "11:30",
         "end": "12:00"
@@ -58,25 +52,33 @@
       {
         "type": "place",
         "place_id": "vik_church",
-        "start": "13:00",
-        "end": "13:20"
+        "start": "13:35",
+        "end": "14:00"
+      },
+      {
+        "type": "place",
+        "place_id": "dyrholaey",
+        "start": "15:15",
+        "end": "16:30"
       },
       {
         "type": "meal",
-        "start": "18:00",
-        "end": "19:00",
+        "start": "17:30",
+        "end": "18:30",
         "meal": "dinner"
       }
     ],
     "highlights": [
-      "一早先去雷尼斯黑沙灘，開門後就到，時間最充裕",
-      "依序接迪霍拉嶼與維克黑沙灘，同方向車程較短",
-      "午餐安排在黑沙灘之後，吃完步行回維克教堂",
-      "維克教堂步行可達，結束行程不用再開車"
+      "迪霍拉嶼排在午餐後，空檔不會太長",
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "迪霍拉嶼換到別的時段",
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

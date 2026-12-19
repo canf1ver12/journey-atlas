@@ -87,8 +87,8 @@
       "id": "glacier_garden",
       "name": "冰河公園",
       "name_en": "Glacier Garden",
-      "start": "14:10",
-      "end": "15:25",
+      "start": "15:00",
+      "end": "16:30",
       "icon": "gear",
       "price": 22,
       "lat": 47.0584,
@@ -101,8 +101,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

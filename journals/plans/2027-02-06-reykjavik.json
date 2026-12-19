@@ -60,8 +60,8 @@
       {
         "type": "place",
         "place_id": "hafnarhus",
-        "start": "13:45",
-        "end": "15:00"
+        "start": "15:00",
+        "end": "16:30"
       },
       {
         "type": "meal",
@@ -79,7 +79,10 @@
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

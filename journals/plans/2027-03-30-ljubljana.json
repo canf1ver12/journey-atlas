@@ -45,15 +45,15 @@
       },
       {
         "type": "meal",
-        "start": "11:30",
-        "end": "12:15",
+        "start": "12:50",
+        "end": "13:35",
         "meal": "lunch"
       },
       {
         "type": "place",
         "place_id": "plecnik_house",
-        "start": "12:31",
-        "end": "13:31"
+        "start": "14:55",
+        "end": "16:10"
       },
       {
         "type": "place",
@@ -70,13 +70,15 @@
     ],
     "highlights": [
       "先逛中央市場，趁早上人潮與在地攤商最熱鬧",
-      "城堡等開門後入場，避免提早到的空等",
       "普雷契尼克故居排在午餐後，參觀建築細節較從容",
-      "傍晚登上摩天樓咖啡廳俯瞰市區，晚餐就在附近吃"
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

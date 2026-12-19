@@ -80,8 +80,8 @@
       "id": "parc_ciutadella",
       "name": "城堡公園",
       "name_en": "Parc de la Ciutadella",
-      "start": "13:47",
-      "end": "14:47",
+      "start": "15:10",
+      "end": "16:25",
       "icon": "tree",
       "price": 0,
       "lat": 41.3881,
@@ -94,8 +94,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:30",
-      "end": "19:45"
+      "start": "17:30",
+      "end": "18:45"
     }
   ],
   "diary": {},

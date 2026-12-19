@@ -72,8 +72,8 @@
       "id": "quinta_da_regaleira",
       "name": "雷加萊拉莊園",
       "name_en": "Quinta da Regaleira",
-      "start": "14:05",
-      "end": "15:35",
+      "start": "14:40",
+      "end": "16:30",
       "icon": "palace",
       "price": 15,
       "lat": 38.7963,
@@ -86,8 +86,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

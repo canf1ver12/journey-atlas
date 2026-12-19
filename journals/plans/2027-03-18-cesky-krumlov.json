@@ -28,7 +28,6 @@
       {
         "type": "meal",
         "meal": "breakfast",
-        "place_id": "namesti_svornosti",
         "start": "08:00",
         "end": "08:30"
       },
@@ -54,32 +53,35 @@
         "type": "meal",
         "meal": "lunch",
         "place_id": "egon_schiele_centrum",
-        "start": "11:46",
-        "end": "12:31"
+        "start": "12:50",
+        "end": "13:35"
       },
       {
         "type": "place",
         "place_id": "fotoatelier_seidel",
-        "start": "12:36",
-        "end": "13:36"
+        "start": "14:45",
+        "end": "16:00"
       },
       {
         "type": "meal",
         "meal": "dinner",
         "place_id": "fotoatelier_seidel",
-        "start": "18:00",
-        "end": "19:00"
+        "start": "17:30",
+        "end": "18:30"
       }
     ],
     "highlights": [
       "先去城堡塔，開館即入場避開午前人潮",
       "聖維特教堂順路接在城堡後，步行不繞路",
       "席勒中心與照相館相鄰，藝術參觀連貫好走",
-      "午餐緊接席勒中心，參觀後直接用餐不折返"
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

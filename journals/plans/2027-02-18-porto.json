@@ -46,12 +46,6 @@
       },
       {
         "type": "place",
-        "place_id": "palacio_da_bolsa",
-        "start": "09:45",
-        "end": "10:30"
-      },
-      {
-        "type": "place",
         "place_id": "mercado_bolhao",
         "start": "10:55",
         "end": "11:35"
@@ -60,26 +54,33 @@
         "type": "meal",
         "meal": "lunch",
         "place_id": "mercado_bolhao",
-        "start": "11:35",
-        "end": "12:20"
+        "start": "13:00",
+        "end": "13:45"
+      },
+      {
+        "type": "place",
+        "place_id": "palacio_da_bolsa",
+        "start": "15:35",
+        "end": "16:30"
       },
       {
         "type": "meal",
         "meal": "dinner",
-        "place_id": "mercado_bolhao",
-        "start": "18:00",
-        "end": "19:00"
+        "start": "17:30",
+        "end": "18:30"
       }
     ],
     "highlights": [
-      "一早先到萊羅書店，趁開門後人少拍照又不排隊",
-      "證券交易所宮接在書店後，建築動線順路又不用折返",
-      "波良市場排在午餐前，邊逛邊看在地食材最有感",
-      "步行串起所有景點，下午留白方便自由散步或提早吃晚餐"
+      "證券交易所宮排在午餐後，空檔不會太長",
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "證券交易所宮換到別的時段",
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

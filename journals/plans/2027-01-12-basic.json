@@ -31,8 +31,7 @@
         "type": "meal",
         "start": "08:00",
         "end": "08:40",
-        "meal": "breakfast",
-        "place_id": "marienplatz"
+        "meal": "breakfast"
       },
       {
         "type": "place",
@@ -61,27 +60,29 @@
       },
       {
         "type": "place",
-        "start": "13:18",
-        "end": "15:18",
+        "start": "13:55",
+        "end": "16:25",
         "place_id": "alte_pinakothek"
       },
       {
         "type": "meal",
-        "start": "18:00",
-        "end": "19:15",
+        "start": "17:30",
+        "end": "18:45",
         "meal": "dinner",
         "place_id": "alte_pinakothek"
       }
     ],
     "highlights": [
-      "這次改為依步行時間重新安排各站的開始時間",
       "上午先逛教堂與鐘樓，避開午後遊客高峰",
       "王宮排在上午，午餐後再前往老繪畫陳列館",
       "全程步行，不用轉乘大眾運輸，行程較輕鬆"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "調整各站時間"
+  ],
   "revisions": 1,
   "llm_calls": 3,
   "status": "ok"

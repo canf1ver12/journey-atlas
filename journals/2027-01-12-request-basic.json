@@ -87,8 +87,8 @@
       "id": "alte_pinakothek",
       "name": "老繪畫陳列館",
       "name_en": "Alte Pinakothek (Old Pinakothek)",
-      "start": "13:18",
-      "end": "15:18",
+      "start": "13:55",
+      "end": "16:25",
       "icon": "frame",
       "price": 9,
       "lat": 48.1482,
@@ -101,8 +101,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:15"
+      "start": "17:30",
+      "end": "18:45"
     }
   ],
   "diary": {

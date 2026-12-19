@@ -80,8 +80,8 @@
       "id": "straza_hill",
       "name": "斯特拉札山",
       "name_en": "Straža Hill",
-      "start": "14:55",
-      "end": "15:55",
+      "start": "15:15",
+      "end": "16:30",
       "icon": "tree",
       "price": 0,
       "lat": 46.365,
@@ -94,8 +94,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:15"
+      "start": "17:30",
+      "end": "18:45"
     }
   ],
   "diary": {},

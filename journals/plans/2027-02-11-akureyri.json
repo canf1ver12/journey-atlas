@@ -52,14 +52,14 @@
       {
         "type": "place",
         "place_id": "akureyri_art_museum",
-        "start": "12:15",
-        "end": "13:15"
+        "start": "12:20",
+        "end": "13:20"
       },
       {
         "type": "place",
         "place_id": "forest_lagoon",
-        "start": "13:34",
-        "end": "15:04"
+        "start": "14:40",
+        "end": "16:30"
       },
       {
         "type": "meal",
@@ -70,16 +70,17 @@
     ],
     "highlights": [
       "先逛植物園，趁早上自然安靜時散步",
-      "教堂依開門時間安排，避免提早抵達空等",
       "午餐安排在教堂與美術館之間，銜接順暢",
-      "森林溫泉排在下午，兼顧大自然與放鬆"
+      "森林溫泉排在下午，兼顧大自然與放鬆",
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [
-    "從第 4 站到阿克雷里美術館需要約 2 分鐘，最早 12:17 才能抵達，但行程排 12:15 開始"
+  "pref_issues": [],
+  "tuned": [
+    "調整各站時間"
   ],
   "revisions": 0,
   "llm_calls": 1,
-  "status": "unresolved"
+  "status": "ok"
 }

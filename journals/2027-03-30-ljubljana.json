@@ -64,16 +64,16 @@
       "kind": "meal",
       "meal": "lunch",
       "name": "午餐",
-      "start": "11:30",
-      "end": "12:15"
+      "start": "12:50",
+      "end": "13:35"
     },
     {
       "kind": "place",
       "id": "plecnik_house",
       "name": "普雷契尼克故居",
       "name_en": "Plečnik House",
-      "start": "12:31",
-      "end": "13:31",
+      "start": "14:55",
+      "end": "16:10",
       "icon": "landmark",
       "price": 8,
       "lat": 46.0448,

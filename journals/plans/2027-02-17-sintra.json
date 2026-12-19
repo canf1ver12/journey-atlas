@@ -28,7 +28,6 @@
       {
         "type": "meal",
         "meal": "breakfast",
-        "place_id": "sintra_village",
         "start": "08:00",
         "end": "08:30"
       },
@@ -54,25 +53,29 @@
       {
         "type": "place",
         "place_id": "quinta_da_regaleira",
-        "start": "14:05",
-        "end": "15:35"
+        "start": "14:40",
+        "end": "16:30"
       },
       {
         "type": "meal",
         "meal": "dinner",
         "place_id": "quinta_da_regaleira",
-        "start": "18:00",
-        "end": "19:00"
+        "start": "17:30",
+        "end": "18:30"
       }
     ],
     "highlights": [
       "先去摩爾人城堡，開門後直接前往，避開後來的人潮",
       "午餐安排在佩納宮旁，用餐後不必再移動",
-      "雷加萊拉莊園放在下午，步行可達，節奏不趕"
+      "雷加萊拉莊園放在下午，步行可達，節奏不趕",
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

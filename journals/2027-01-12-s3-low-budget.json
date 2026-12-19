@@ -28,8 +28,8 @@
       "id": "marienplatz",
       "name": "瑪利亞廣場與新市政廳",
       "name_en": "Marienplatz & New Town Hall",
-      "start": "08:00",
-      "end": "08:30",
+      "start": "08:40",
+      "end": "09:15",
       "icon": "landmark",
       "price": 0,
       "lat": 48.1374,
@@ -43,29 +43,14 @@
       "id": "frauenkirche",
       "name": "聖母教堂",
       "name_en": "Frauenkirche (Cathedral of Our Lady)",
-      "start": "08:34",
-      "end": "09:04",
+      "start": "10:20",
+      "end": "10:55",
       "icon": "church",
       "price": 0,
       "lat": 48.1386,
       "lng": 11.5736,
       "gmap": "https://www.google.com/maps/search/?api=1&query=Frauenkirche%2C%20M%C3%BCnchen",
       "ticket_url": null,
-      "ticket_note": null
-    },
-    {
-      "kind": "place",
-      "id": "residenz",
-      "name": "慕尼黑王宮博物館",
-      "name_en": "Residenz Museum (Munich Residence)",
-      "start": "10:00",
-      "end": "12:00",
-      "icon": "palace",
-      "price": 10,
-      "lat": 48.141,
-      "lng": 11.5788,
-      "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen",
-      "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm",
       "ticket_note": null
     },
     {
@@ -91,11 +76,26 @@
       "ticket_note": null
     },
     {
+      "kind": "place",
+      "id": "residenz",
+      "name": "慕尼黑王宮博物館",
+      "name_en": "Residenz Museum (Munich Residence)",
+      "start": "14:00",
+      "end": "16:30",
+      "icon": "palace",
+      "price": 10,
+      "lat": 48.141,
+      "lng": 11.5788,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Residenzmuseum%2C%20M%C3%BCnchen",
+      "ticket_url": "https://www.residenz-muenchen.de/deutsch/tourist/eintritt.htm",
+      "ticket_note": null
+    },
+    {
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {
@@ -104,7 +104,7 @@
     "entries": {
       "marienplatz": "一早先到瑪利亞廣場，冷風吹得臉都痛了，人還不多，拍照很順",
       "frauenkirche": "走進聖母教堂，安靜到不想出聲，抬頭看塔好高，心裡暖了一下",
-      "residenz": "在王宮博物館待了兩小時，房間一間比一間華麗，腳都站痠了",
+      "residenz": "在王宮博物館待了兩個半小時，房間一間比一間華麗，腳都站痠了",
       "viktualienmarkt": "中午到穀物市場逛逛，攤位排得滿滿的，邊走邊吃超滿足"
     },
     "outro": "晚餐的熱湯暖到心裡，今天真的很值得",

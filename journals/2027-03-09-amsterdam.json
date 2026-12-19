@@ -65,8 +65,8 @@
       "id": "van_gogh_museum",
       "name": "梵谷美術館",
       "name_en": "Van Gogh Museum",
-      "start": "12:20",
-      "end": "14:05",
+      "start": "12:25",
+      "end": "14:10",
       "icon": "frame",
       "price": 22,
       "lat": 52.3584,
@@ -80,8 +80,8 @@
       "id": "vondelpark",
       "name": "馮德爾公園",
       "name_en": "Vondelpark",
-      "start": "14:20",
-      "end": "15:05",
+      "start": "15:35",
+      "end": "16:30",
       "icon": "tree",
       "price": 0,
       "lat": 52.358,
@@ -94,8 +94,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

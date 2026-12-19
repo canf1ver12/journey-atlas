@@ -39,12 +39,6 @@
       },
       {
         "type": "place",
-        "place_id": "temppeliaukio_church",
-        "start": "10:00",
-        "end": "10:30"
-      },
-      {
-        "type": "place",
         "place_id": "kiasma",
         "start": "10:45",
         "end": "12:00"
@@ -58,25 +52,33 @@
       {
         "type": "place",
         "place_id": "oodi_library",
-        "start": "12:50",
-        "end": "13:35"
+        "start": "13:45",
+        "end": "14:40"
+      },
+      {
+        "type": "place",
+        "place_id": "temppeliaukio_church",
+        "start": "15:55",
+        "end": "16:30"
       },
       {
         "type": "meal",
-        "start": "18:00",
-        "end": "19:00",
+        "start": "17:30",
+        "end": "18:30",
         "meal": "dinner"
       }
     ],
     "highlights": [
-      "先看主教座堂，再搭車在岩石教堂開門時入場",
-      "岩石教堂與奇亞斯瑪步行可達，集中看建築與設計",
-      "午餐安排在奇亞斯瑪附近，參觀後不用折返市中心",
-      "最後到頌歌圖書館，建築與設計兼顧且免費入場"
+      "岩石教堂排在午餐後，空檔不會太長",
+      "各站時間攤開，慢慢逛不用趕"
     ]
   },
   "conflicts": [],
-  "unresolved": [],
+  "pref_issues": [],
+  "tuned": [
+    "岩石教堂換到別的時段",
+    "調整各站時間"
+  ],
   "revisions": 0,
   "llm_calls": 2,
   "status": "ok"

@@ -47,21 +47,6 @@
     },
     {
       "kind": "place",
-      "id": "dyrholaey",
-      "name": "迪霍拉嶼",
-      "name_en": "Dyrhólaey",
-      "start": "10:15",
-      "end": "11:15",
-      "icon": "tree",
-      "price": 0,
-      "lat": 63.4024,
-      "lng": -19.129,
-      "gmap": "https://www.google.com/maps/search/?api=1&query=Dyrh%C3%B3laey%2C%20V%C3%ADk%20%C3%AD%20M%C3%BDrdal",
-      "ticket_url": null,
-      "ticket_note": null
-    },
-    {
-      "kind": "place",
       "id": "vik_black_beach",
       "name": "維克黑沙灘",
       "name_en": "Vík Black Sand Beach",
@@ -87,8 +72,8 @@
       "id": "vik_church",
       "name": "維克教堂",
       "name_en": "Vík Church",
-      "start": "13:00",
-      "end": "13:20",
+      "start": "13:35",
+      "end": "14:00",
       "icon": "church",
       "price": 0,
       "lat": 63.4199,
@@ -98,11 +83,26 @@
       "ticket_note": null
     },
     {
+      "kind": "place",
+      "id": "dyrholaey",
+      "name": "迪霍拉嶼",
+      "name_en": "Dyrhólaey",
+      "start": "15:15",
+      "end": "16:30",
+      "icon": "tree",
+      "price": 0,
+      "lat": 63.4024,
+      "lng": -19.129,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Dyrh%C3%B3laey%2C%20V%C3%ADk%20%C3%AD%20M%C3%BDrdal",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

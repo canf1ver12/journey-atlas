@@ -62,21 +62,6 @@
     },
     {
       "kind": "place",
-      "id": "palacio_da_bolsa",
-      "name": "證券交易所宮",
-      "name_en": "Palácio da Bolsa",
-      "start": "09:45",
-      "end": "10:30",
-      "icon": "palace",
-      "price": 12,
-      "lat": 41.1413,
-      "lng": -8.6157,
-      "gmap": "https://www.google.com/maps/search/?api=1&query=Pal%C3%A1cio%20da%20Bolsa%2C%20Porto",
-      "ticket_url": "https://www.palaciodabolsa.com/en/",
-      "ticket_note": null
-    },
-    {
-      "kind": "place",
       "id": "mercado_bolhao",
       "name": "波良市場",
       "name_en": "Bolhão Market",
@@ -94,15 +79,30 @@
       "kind": "meal",
       "meal": "lunch",
       "name": "午餐",
-      "start": "11:35",
-      "end": "12:20"
+      "start": "13:00",
+      "end": "13:45"
+    },
+    {
+      "kind": "place",
+      "id": "palacio_da_bolsa",
+      "name": "證券交易所宮",
+      "name_en": "Palácio da Bolsa",
+      "start": "15:35",
+      "end": "16:30",
+      "icon": "palace",
+      "price": 12,
+      "lat": 41.1413,
+      "lng": -8.6157,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Pal%C3%A1cio%20da%20Bolsa%2C%20Porto",
+      "ticket_url": "https://www.palaciodabolsa.com/en/",
+      "ticket_note": null
     },
     {
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

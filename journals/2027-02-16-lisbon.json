@@ -79,16 +79,16 @@
       "kind": "meal",
       "meal": "lunch",
       "name": "午餐",
-      "start": "12:10",
-      "end": "13:00"
+      "start": "13:00",
+      "end": "13:50"
     },
     {
       "kind": "place",
       "id": "lisbon_cathedral",
       "name": "里斯本主教座堂",
       "name_en": "Lisbon Cathedral",
-      "start": "13:40",
-      "end": "14:20",
+      "start": "15:40",
+      "end": "16:30",
       "icon": "church",
       "price": 5,
       "lat": 38.7099,
@@ -101,8 +101,8 @@
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},

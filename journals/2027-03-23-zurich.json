@@ -40,21 +40,6 @@
     },
     {
       "kind": "place",
-      "id": "lake_zurich_promenade",
-      "name": "蘇黎世湖畔步道",
-      "name_en": "Lake Zurich Promenade",
-      "start": "08:40",
-      "end": "09:20",
-      "icon": "tree",
-      "price": 0,
-      "lat": 47.364,
-      "lng": 8.5465,
-      "gmap": "https://www.google.com/maps/search/?api=1&query=Seepromenade%20Utoquai%2C%20Z%C3%BCrich",
-      "ticket_url": null,
-      "ticket_note": null
-    },
-    {
-      "kind": "place",
       "id": "kunsthaus_zurich",
       "name": "蘇黎世美術館",
       "name_en": "Kunsthaus Zürich",
@@ -80,8 +65,8 @@
       "id": "fraumunster",
       "name": "聖母大教堂",
       "name_en": "Fraumünster",
-      "start": "13:00",
-      "end": "13:30",
+      "start": "13:50",
+      "end": "14:25",
       "icon": "church",
       "price": 5,
       "lat": 47.3698,
@@ -91,11 +76,26 @@
       "ticket_note": null
     },
     {
+      "kind": "place",
+      "id": "lake_zurich_promenade",
+      "name": "蘇黎世湖畔步道",
+      "name_en": "Lake Zurich Promenade",
+      "start": "15:40",
+      "end": "16:30",
+      "icon": "tree",
+      "price": 0,
+      "lat": 47.364,
+      "lng": 8.5465,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Seepromenade%20Utoquai%2C%20Z%C3%BCrich",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
       "kind": "meal",
       "meal": "dinner",
       "name": "晚餐",
-      "start": "18:00",
-      "end": "19:00"
+      "start": "17:30",
+      "end": "18:30"
     }
   ],
   "diary": {},
