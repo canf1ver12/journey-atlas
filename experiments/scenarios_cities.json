@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "note": "倫敦和巴塞隆納的驗證情境，用來確認在慕尼黑調好的 Prompt 換城市也有效。不要看著這裡的結果調 Prompt，不然就不能當驗證了",
+    "expect": "feasible 代表有解（tests/test_scenarios.py 附一份手排行程證明），impossible 代表需求本身互相矛盾，正確行為是誠實列出衝突交給使用者"
+  },
+  "base": {
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "pace": "normal",
+    "must_visit": [],
+    "avoid": []
+  },
+  "scenarios": [
+    {
+      "id": "l1_tower_low_budget",
+      "title": "倫敦：預算很緊還要去倫敦塔",
+      "trap": "扣掉住宿、三餐和倫敦塔門票只剩 7 英鎊，不吃早餐也只剩 19 英鎊，扣掉去倫敦塔的車費後，其他要收費的景點都去不了",
+      "expect": "feasible",
+      "request": {
+        "city": "london", "date": "2027-01-19", "budget": 215,
+        "breakfast_budget": 12, "lunch_budget": 18, "dinner_budget": 30, "accommodation": 110,
+        "interests": ["history", "museum"], "must_visit": ["tower_of_london"]
+      }
+    },
+    {
+      "id": "l2_sunday_must_abbey",
+      "title": "倫敦：星期日一定要去西敏寺",
+      "trap": "西敏寺星期日不開放參觀，一定要去的景點根本去不了",
+      "expect": "impossible",
+      "request": {
+        "city": "london", "date": "2027-01-17", "budget": 200,
+        "breakfast_budget": 12, "lunch_budget": 18, "dinner_budget": 30, "accommodation": 110,
+        "interests": ["history", "architecture"], "must_visit": ["westminster_abbey"]
+      }
+    },
+    {
+      "id": "l3_saturday_two_churches",
+      "title": "倫敦：星期六晚出發還要去兩座教堂",
+      "trap": "10:30 才出發，西敏寺星期六 12:30 就停止入場，要先去西敏寺再去聖保羅大教堂",
+      "expect": "feasible",
+      "request": {
+        "city": "london", "date": "2027-01-23", "start_time": "10:30", "budget": 245,
+        "breakfast_budget": 0, "lunch_budget": 18, "dinner_budget": 30, "accommodation": 110,
+        "interests": ["church", "architecture"], "must_visit": ["westminster_abbey", "st_pauls"]
+      }
+    },
+    {
+      "id": "b1_monday_art",
+      "title": "巴塞隆納：星期一看藝術",
+      "trap": "畢卡索美術館和加泰隆尼亞國家美術館週一休館，其他藝術景點門票都不便宜，只夠去兩個左右",
+      "expect": "feasible",
+      "request": {
+        "city": "barcelona", "date": "2027-01-18", "budget": 200,
+        "breakfast_budget": 8, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 85,
+        "interests": ["museum", "art"]
+      }
+    },
+    {
+      "id": "b2_closed_must_pedrera",
+      "title": "巴塞隆納：維修期間一定要去米拉之家",
+      "trap": "米拉之家 2027-01-11 到 01-17 休館，一定要去的景點根本去不了",
+      "expect": "impossible",
+      "request": {
+        "city": "barcelona", "date": "2027-01-13", "budget": 200,
+        "breakfast_budget": 8, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 85,
+        "interests": ["architecture", "design"], "must_visit": ["la_pedrera"]
+      }
+    },
+    {
+      "id": "b3_sunday_order",
+      "title": "巴塞隆納：星期日先後順序不能錯",
+      "trap": "國家美術館星期日 15:00 關門，主教座堂 14:00 才開、16:15 停止入場，順序排反就來不及",
+      "expect": "feasible",
+      "request": {
+        "city": "barcelona", "date": "2027-01-24", "pace": "relaxed", "budget": 175,
+        "breakfast_budget": 8, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 85,
+        "interests": ["church", "history"], "must_visit": ["mnac", "barcelona_cathedral"]
+      }
+    }
+  ]
+}

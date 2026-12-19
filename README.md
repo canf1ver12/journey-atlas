@@ -110,6 +110,9 @@ python3 scripts/run_plan.py examples/request_basic.json --max-revisions 0
 python3 scripts/run_experiment.py
 python3 scripts/run_experiment.py --only s1 s3
 
+# 跑倫敦和巴塞隆納的驗證情境，每個跑 3 次
+python3 scripts/run_experiment.py --scenarios experiments/scenarios_cities.json --reps 3
+
 # 把跑過的結果重新畫成 HTML，不花訂閱額度
 python3 scripts/render_run.py experiments/results/20261210-145815/raw.json
 

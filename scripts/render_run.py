@@ -32,7 +32,7 @@ def main():
         for row in data:
             if "itinerary" not in row:
                 continue
-            request = normalize_request({**config["base"], **scenarios[row["scenario"]]["request"]})
+            request = normalize_request(row.get("request") or {**config["base"], **scenarios[row["scenario"]]["request"]})
             places, transport = city_data(request)
             out = path.parent / f"{row['scenario']}.html"
             out.write_text(render_html(rebuild(request, row, places, transport), request, places, transport=transport), encoding="utf-8")
