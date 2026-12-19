@@ -14,7 +14,7 @@ from planner.data import city_data, city_info, money, start_location, ticket_pri
 from planner.decisions import CATEGORY_ZH
 from planner.ics import to_ics
 from planner.style import API_JS, PAPER_BG, PICK_CSS, TAPE_CSS
-from planner.swaps import rain_plan
+from planner.swaps import planned_places, rain_plan
 from planner.travel import transit_label
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
 
@@ -74,7 +74,18 @@ def _calendar_link(result, request, places):
 
 
 def _rain_section(result, request, places, transport, plan_id):
-    """下雨的話：室外景點換成哪個室內景點，純程式算，行程裡沒有室外景點就不顯示"""
+    """下雨的話：室外景點換成哪個室內景點，純程式算，行程裡沒有室外景點就不顯示
+
+    已經改用雨天行程的話，列出改回去會恢復的景點和按鈕
+    """
+    before = result.get("before_rain")
+    if plan_id and before:
+        now = planned_places(result["itinerary"])
+        back = [places[p]["name"] for p in planned_places(before["itinerary"]) if p not in now and p in places]
+        return ('<section class="note rain"><span class="tape">下雨的話</span><ul><li>現在是雨天行程</li>'
+                f'<li>改回去會恢復：{_e("、".join(back))}</li></ul>'
+                '<div class="go"><button class="chip cobalt" type="button" id="sunBtn">改回沒下雨的行程</button>'
+                '<span role="status" aria-live="polite"></span></div></section>')
     rain = rain_plan(result["itinerary"], request, places, transport)
     if not rain["swaps"] and all(reason == "就是出發地點" for _, reason in rain["kept"]):
         return ""
@@ -304,6 +315,11 @@ EDIT_JS = """<script>
     if (!confirm("把室外景點換成上面列的室內景點？手帳會一起更新")) return;
     openEditor(false);
     send("rain", { plan_id: editData.plan }, rainBtn.nextElementSibling, "換成室內景點中……", [rainBtn, editBtn, replanBtn]);
+  });
+  const sunBtn = document.getElementById("sunBtn");
+  if (sunBtn) sunBtn.addEventListener("click", () => {
+    openEditor(false);
+    send("rain-undo", { plan_id: editData.plan }, sunBtn.nextElementSibling, "改回原本的行程中……", [sunBtn, editBtn, replanBtn]);
   });
 </script>"""
 

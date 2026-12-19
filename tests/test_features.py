@@ -9,7 +9,7 @@ from planner.agent import step_progress
 from planner.data import city_data, to_minutes
 from planner.decisions import apply_choices
 from planner.ics import to_ics
-from planner.plan_page import decide, load_plan, opening_days, rain_swap, render_plan_page, revalidate, save_plan
+from planner.plan_page import decide, load_plan, edit_plan, opening_days, rain_swap, rain_undo, render_plan_page, revalidate, save_plan
 from planner.render import google_maps_url, render_html
 from planner.swaps import fit_swap, rain_plan, swap_options
 from planner.validator import validate
@@ -118,6 +118,29 @@ def test_rain_swap_saves_the_indoor_plan(tmp_path):
     assert record["request"]["budget"] == 179
     assert rain_swap(tmp_path, plan_id)[1]  # nothing left to swap
     assert rain_swap(tmp_path, "missing")[1]
+
+
+def test_rain_undo_puts_the_original_plan_back(tmp_path):
+    plan_id = saved_plan(tmp_path)
+    original = load_plan(tmp_path, plan_id)
+    page_path = tmp_path / "plans" / f"{plan_id}.html"
+    assert rain_undo(tmp_path, plan_id)[1]  # not a rainy plan yet
+    rain_swap(tmp_path, plan_id)
+    page = page_path.read_text(encoding="utf-8")
+    assert 'id="sunBtn"' in page and 'id="rainBtn"' not in page and "改回去會恢復：城堡公園" in page
+    record, error = rain_undo(tmp_path, plan_id)
+    assert error is None and record == original
+    page = page_path.read_text(encoding="utf-8")
+    assert 'id="rainBtn"' in page and 'id="sunBtn"' not in page
+    assert rain_undo(tmp_path, "missing")[1]
+
+
+def test_editing_a_rainy_plan_drops_the_way_back(tmp_path):
+    plan_id = saved_plan(tmp_path)
+    record, _ = rain_swap(tmp_path, plan_id)
+    record, error = edit_plan(tmp_path, plan_id, record["itinerary"]["stops"])
+    assert error is None and "before_rain" not in record
+    assert rain_undo(tmp_path, plan_id)[1]
 
 
 def test_itinerary_page_shows_rain_section_only_with_outdoor_places():

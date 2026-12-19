@@ -26,6 +26,7 @@ from planner.data import city_data, normalize_request  # noqa: E402
 from planner.journal import build_journal, render_journal_html, slugify, write_diary  # noqa: E402
 from planner.llm import LLMError  # noqa: E402
 from planner.plan_page import default_title, find_journal, find_plan, load_plan, rerender_plan  # noqa: E402
+from planner.swaps import planned_places  # noqa: E402
 
 JOURNAL_DIR = ROOT / "journals"
 
@@ -73,6 +74,7 @@ def sync_journal(plan_id, old=None):
     journal = build_journal(request, record["itinerary"], places, old.get("id") or plan_id, title=title)
     if old.get("diary"):
         planned = {it["id"] for it in journal["items"] if it["kind"] == "place"}
+        planned |= set(planned_places(record.get("before_rain", {}).get("itinerary", {})))  # may come back after the rain
         entries = {p: text for p, text in old["diary"].get("entries", {}).items() if p in planned}
         journal["diary"] = {**old["diary"], "entries": entries}
     return save_journal(journal)
