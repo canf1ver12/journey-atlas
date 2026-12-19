@@ -1,7 +1,7 @@
 """把排好的行程變成一頁旅行手帳
 
 - build_journal()：從行程整理出手帳需要的資料（景點、時間、門票、路線）
-- write_diary()：請 Claude 寫範例日記（選用，會花一次訂閱額度）
+- write_diary()：請 Claude 寫範例日記，程式檢查，沒過就重寫（選用，會花 1 到 3 次訂閱額度）
 - render_journal_html()：輸出 crayon-pantry 蠟筆風格的拼貼手帳頁，可以拖曳、改字、加照片、換主題
 
 手帳頁不需要網路：路線小圖用 SVG 畫，不載入地圖圖磚
@@ -12,8 +12,9 @@ import json
 import re
 from pathlib import Path
 
-from planner.data import city_info, start_location, ticket_price, to_minutes, weekday_of
-from planner.llm import call_claude
+from planner.data import city_info, list_cities, load_places, start_location, ticket_price, to_minutes, weekday_of
+from planner.diary_check import check_diary, drop_failed
+from planner.llm import LLMError, call_claude
 from planner.render import google_maps_url
 from planner.style import PAGE_BG
 from planner.validator import MEAL_RULES, WEEKDAY_ZH
@@ -31,7 +32,10 @@ ICON_BY_CATEGORY = [
 DIARY_SYSTEM = """你是旅行手帳的寫作助手，幫使用者寫一份「範例日記」，讓他知道手帳可以怎麼寫
 用第一人稱、繁體中文、台灣用語、輕鬆口語的語氣，像真人寫在手帳上的短句
 每一句 30 個字以內，不要用破折號和分號
-這是示範用的虛構內容，只根據行程寫感受和小細節，不要編造具體的人名或店名"""
+這是示範用的虛構內容，只根據行程寫感受和小細節，不要編造具體的人名或店名
+只寫行程裡有的景點，提到幾點、待多久、早上或下午時要和行程的時間一樣"""
+
+MAX_DIARY_REWRITES = 2
 
 DIARY_SCHEMA = {
     "type": "object",
@@ -159,16 +163,52 @@ def diary_prompt(journal):
 - outro：結尾一句話"""
 
 
-def write_diary(journal, llm=call_claude):
-    """請 Claude 寫範例日記，回傳 {"title", "intro", "entries": {place_id: text}, "outro"}"""
+def rewrite_prompt(journal, diary, issues):
+    draft = {**diary, "entries": [{"place_id": k, "text": v} for k, v in diary["entries"].items()]}
+    return f"""{diary_prompt(journal)}
+
+這是上一版：
+{json.dumps(draft, ensure_ascii=False, indent=2)}
+
+程式檢查發現這些地方和行程對不上：
+{chr(10).join(f"- {i['field']}：{i['message']}" for i in issues)}
+
+請改掉這些問題，其他句子照抄，輸出完整的日記"""
+
+
+def _parse_diary(out):
+    return {"title": out["title"], "intro": out["intro"],
+            "entries": {e["place_id"]: e["text"] for e in out["entries"]}, "outro": out["outro"]}
+
+
+def write_diary(journal, llm=call_claude, max_rewrites=MAX_DIARY_REWRITES):
+    """請 Claude 寫範例日記，程式檢查（diary_check.py），沒過就附上問題請它重寫，最多 max_rewrites 次
+
+    回傳 {"title", "intro", "entries": {place_id: text}, "outro", "generated_by", "rewrites", "removed"}
+    交出問題最少的一版，還是不對的句子拿掉（removed 記下原因），不放錯的內容
+    第一次就失敗會丟出 LLMError，重寫時失敗就用目前最好的一版
+    """
+    city = next(c["id"] for c in list_cities() if c["name_local"] == journal["city"])
+    places = load_places(city)
     out, _meta = llm(DIARY_SYSTEM, diary_prompt(journal), DIARY_SCHEMA)
-    valid_ids = {it["id"] for it in journal["items"] if it["kind"] == "place"}
+    diary = best = _parse_diary(out)
+    issues = best_issues = check_diary(journal, diary, places)
+    rewrites = 0
+    while issues and rewrites < max_rewrites:
+        try:
+            out, _meta = llm(DIARY_SYSTEM, rewrite_prompt(journal, diary, issues), DIARY_SCHEMA)
+        except LLMError:
+            break
+        rewrites += 1
+        diary = _parse_diary(out)
+        issues = check_diary(journal, diary, places)
+        if len(issues) < len(best_issues):
+            best, best_issues = diary, issues
     return {
-        "title": out["title"],
-        "intro": out["intro"],
-        "entries": {e["place_id"]: e["text"] for e in out["entries"] if e["place_id"] in valid_ids},
-        "outro": out["outro"],
+        **drop_failed(best, best_issues),
         "generated_by": "Claude（範例日記，可以直接修改）",
+        "rewrites": rewrites,
+        "removed": [i["message"] for i in best_issues],
     }
 
 

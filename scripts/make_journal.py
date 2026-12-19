@@ -91,7 +91,7 @@ def rebuild_atlas():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("path", nargs="?", help="runs/ 裡的紀錄，或 experiments/results/ 裡的 raw.json")
-    parser.add_argument("--diary", action="store_true", help="請 Claude 寫範例日記（每本手帳花 1 次額度）")
+    parser.add_argument("--diary", action="store_true", help="請 Claude 寫範例日記（每本手帳花 1 到 3 次額度，程式檢查沒過會重寫）")
     parser.add_argument("--color", help="主題色，例如 #2c4a6e，不給就依城市和季節自動配色")
     parser.add_argument("--atlas-only", action="store_true")
     args = parser.parse_args()
@@ -106,6 +106,9 @@ def main():
                 try:
                     print(f"請 Claude 寫 {journal_id} 的範例日記……")
                     journal["diary"] = write_diary(journal)
+                    print(f"  程式檢查後重寫 {journal['diary']['rewrites']} 次")
+                    for message in journal["diary"]["removed"]:
+                        print(f"  還是不對，拿掉這一句：{message}")
                 except LLMError as e:
                     print(f"  日記沒寫成，先做空白手帳：{e}")
             print(f"手帳：{save_journal(journal).relative_to(ROOT)}")

@@ -51,7 +51,7 @@ def test_write_diary_keeps_only_known_places():
                 "entries": [{"place_id": "residenz", "text": "天花板好華麗"},
                             {"place_id": "hofbraeuhaus", "text": "這個不在行程裡"}]}, {"seconds": 0}
 
-    diary = write_diary(j, llm=fake)
+    diary = write_diary(j, llm=fake, max_rewrites=0)
     assert diary["entries"] == {"residenz": "天花板好華麗"}
     assert "範例日記" in diary["generated_by"]
 
