@@ -1,0 +1,83 @@
+{
+  "id": "2027-02-27-oslo",
+  "title": "孟克和峽灣邊的歌劇院",
+  "request": {
+    "date": "2027-02-27",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "art",
+      "architecture"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "munch_museum"
+    ],
+    "avoid": [],
+    "budget": 2500,
+    "breakfast_budget": 110,
+    "lunch_budget": 190,
+    "dinner_budget": 330,
+    "accommodation": 1200,
+    "city": "oslo",
+    "start_location": "karl_johans_gate"
+  },
+  "itinerary": {
+    "date": "2027-02-27",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "karl_johans_gate",
+        "start": "08:30",
+        "end": "09:00"
+      },
+      {
+        "type": "place",
+        "place_id": "oslo_opera_house",
+        "start": "09:18",
+        "end": "10:00"
+      },
+      {
+        "type": "place",
+        "place_id": "munch_museum",
+        "start": "10:04",
+        "end": "12:04"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:10",
+        "end": "13:00"
+      },
+      {
+        "type": "place",
+        "place_id": "norway_national_museum",
+        "start": "13:20",
+        "end": "16:20"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:40"
+      }
+    ],
+    "highlights": [
+      "先逛卡爾約翰大街，再步行到歌劇院，路線順又不用搭車",
+      "孟克美術館開門即入場，避開人潮，看完展再吃午餐",
+      "午後前往國家博物館，慢慢欣賞藝術與設計不趕路",
+      "晚餐緊接在最後景點附近，中間空檔短不奔波"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "2027-02-04-athens",
+  "title": "衛城和普拉卡老街",
+  "request": {
+    "date": "2027-02-04",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "acropolis"
+    ],
+    "avoid": [],
+    "budget": 170,
+    "breakfast_budget": 6,
+    "lunch_budget": 14,
+    "dinner_budget": 24,
+    "accommodation": 75,
+    "city": "athens",
+    "start_location": "syntagma_square"
+  },
+  "itinerary": {
+    "date": "2027-02-04",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:30"
+      },
+      {
+        "type": "place",
+        "place_id": "acropolis",
+        "start": "08:50",
+        "end": "10:50"
+      },
+      {
+        "type": "place",
+        "place_id": "acropolis_museum",
+        "start": "11:00",
+        "end": "13:00"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "13:00",
+        "end": "13:50"
+      },
+      {
+        "type": "place",
+        "place_id": "plaka",
+        "start": "14:00",
+        "end": "15:30"
+      },
+      {
+        "type": "place",
+        "place_id": "syntagma_square",
+        "start": "15:40",
+        "end": "16:40"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "highlights": [
+      "衛城與衛城博物館相鄰，步行接續參觀，不必折返",
+      "午後慢逛普拉卡，再步行到憲法廣場，縮短到晚餐的空檔",
+      "四個景點皆符合歷史與建築興趣，主題一致"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 1,
+  "llm_calls": 3,
+  "status": "ok"
+}

@@ -1,0 +1,83 @@
+{
+  "id": "2027-03-04-tallinn",
+  "title": "中世紀老城和潛水艇",
+  "request": {
+    "date": "2027-03-04",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "technology"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "seaplane_harbour"
+    ],
+    "avoid": [],
+    "budget": 160,
+    "breakfast_budget": 8,
+    "lunch_budget": 14,
+    "dinner_budget": 25,
+    "accommodation": 75,
+    "city": "tallinn",
+    "start_location": "raekoja_plats"
+  },
+  "itinerary": {
+    "date": "2027-03-04",
+    "stops": [
+      {
+        "type": "place",
+        "place_id": "raekoja_plats",
+        "start": "08:00",
+        "end": "08:25"
+      },
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:30",
+        "end": "09:15"
+      },
+      {
+        "type": "place",
+        "place_id": "raeapteek",
+        "start": "10:00",
+        "end": "10:20"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "11:30",
+        "end": "12:30"
+      },
+      {
+        "type": "place",
+        "place_id": "tallinn_dome_church",
+        "start": "13:00",
+        "end": "13:40"
+      },
+      {
+        "type": "place",
+        "place_id": "seaplane_harbour",
+        "start": "14:00",
+        "end": "16:30"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "highlights": [
+      "從市政廳廣場出發並步行進入舊城，景點之間都在步行圈內",
+      "早餐排在藥局開門前，上午不必空等",
+      "聖母主教座堂排在午餐後，避開上午人潮並留足入場時間",
+      "水上飛機港排在下午長時間參觀，晚餐前不留太長空檔"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

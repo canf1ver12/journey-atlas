@@ -1,0 +1,83 @@
+{
+  "id": "2027-01-15-dublin",
+  "title": "凱爾經和凱爾特黃金",
+  "request": {
+    "date": "2027-01-15",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "museum",
+      "history"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "trinity_book_of_kells"
+    ],
+    "avoid": [],
+    "budget": 230,
+    "breakfast_budget": 10,
+    "lunch_budget": 17,
+    "dinner_budget": 30,
+    "accommodation": 125,
+    "city": "dublin",
+    "start_location": "hapenny_bridge"
+  },
+  "itinerary": {
+    "date": "2027-01-15",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:45"
+      },
+      {
+        "type": "place",
+        "place_id": "national_gallery_ireland",
+        "start": "09:15",
+        "end": "10:45"
+      },
+      {
+        "type": "place",
+        "place_id": "trinity_book_of_kells",
+        "start": "10:52",
+        "end": "12:22"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:30",
+        "end": "13:30"
+      },
+      {
+        "type": "place",
+        "place_id": "national_museum_archaeology",
+        "start": "13:37",
+        "end": "15:07"
+      },
+      {
+        "type": "place",
+        "place_id": "chester_beatty",
+        "start": "15:22",
+        "end": "16:52"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:30"
+      }
+    ],
+    "highlights": [
+      "先去國家美術館，開門時間最早，早上不用空等",
+      "凱爾經安排在上午後段，前後都是步行可達的景點",
+      "考古博物館與切斯特比替都在步行圈內，不需搭車",
+      "最後以切斯特比替收尾，結束後直接前往晚餐"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

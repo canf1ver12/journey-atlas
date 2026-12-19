@@ -1,0 +1,110 @@
+{
+  "id": "2027-03-04-tallinn",
+  "title": "中世紀老城和潛水艇",
+  "city": "Tallinn",
+  "city_en": "TALLINN",
+  "date": "2027-03-04",
+  "weekday": "星期四",
+  "season": "spring",
+  "theme_color": "#c7864a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "市政廳廣場",
+    "lat": 59.437,
+    "lng": 24.7453
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "raekoja_plats",
+      "name": "市政廳廣場",
+      "name_en": "Town Hall Square",
+      "start": "08:00",
+      "end": "08:25",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 59.437,
+      "lng": 24.7453,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Raekoja%20plats%2C%20Tallinn",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:30",
+      "end": "09:15"
+    },
+    {
+      "kind": "place",
+      "id": "raeapteek",
+      "name": "市政廳藥局",
+      "name_en": "Town Hall Pharmacy",
+      "start": "10:00",
+      "end": "10:20",
+      "icon": "landmark",
+      "price": 0,
+      "lat": 59.4375,
+      "lng": 24.7459,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Raeapteek%2C%20Tallinn",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:30",
+      "end": "12:30"
+    },
+    {
+      "kind": "place",
+      "id": "tallinn_dome_church",
+      "name": "聖母主教座堂",
+      "name_en": "St Mary's Cathedral (Dome Church)",
+      "start": "13:00",
+      "end": "13:40",
+      "icon": "church",
+      "price": 5,
+      "lat": 59.4372,
+      "lng": 24.7389,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Tallinna%20Toomkirik%2C%20Tallinn",
+      "ticket_url": "https://visittallinn.ee/eng",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "seaplane_harbour",
+      "name": "水上飛機港海事博物館",
+      "name_en": "Seaplane Harbour",
+      "start": "14:00",
+      "end": "16:30",
+      "icon": "gear",
+      "price": 20,
+      "lat": 59.4513,
+      "lng": 24.7383,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Lennusadam%2C%20Tallinn",
+      "ticket_url": "https://meremuuseum.ee/lennusadam/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-03-04-tallinn.html"
+}

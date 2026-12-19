@@ -1,0 +1,83 @@
+{
+  "id": "2027-01-30-dubrovnik",
+  "title": "冬天的城牆和老城",
+  "request": {
+    "date": "2027-01-30",
+    "start_time": "08:00",
+    "end_time": "21:00",
+    "interests": [
+      "history",
+      "viewpoint"
+    ],
+    "pace": "normal",
+    "must_visit": [
+      "dubrovnik_walls"
+    ],
+    "avoid": [],
+    "budget": 170,
+    "breakfast_budget": 8,
+    "lunch_budget": 16,
+    "dinner_budget": 28,
+    "accommodation": 75,
+    "city": "dubrovnik",
+    "start_location": "stradun"
+  },
+  "itinerary": {
+    "date": "2027-01-30",
+    "stops": [
+      {
+        "type": "meal",
+        "meal": "breakfast",
+        "start": "08:00",
+        "end": "08:40"
+      },
+      {
+        "type": "place",
+        "place_id": "dubrovnik_walls",
+        "start": "09:00",
+        "end": "11:20"
+      },
+      {
+        "type": "place",
+        "place_id": "franciscan_monastery",
+        "start": "11:21",
+        "end": "12:01"
+      },
+      {
+        "type": "meal",
+        "meal": "lunch",
+        "start": "12:05",
+        "end": "12:50"
+      },
+      {
+        "type": "place",
+        "place_id": "old_port_dubrovnik",
+        "start": "13:00",
+        "end": "13:40"
+      },
+      {
+        "type": "place",
+        "place_id": "modern_art_dubrovnik",
+        "start": "15:00",
+        "end": "16:30"
+      },
+      {
+        "type": "meal",
+        "meal": "dinner",
+        "start": "17:30",
+        "end": "18:45"
+      }
+    ],
+    "highlights": [
+      "先逛城牆，趁開門後人少時拍照俯瞰舊城",
+      "修道院排在午餐前，避開下午入場截止時間",
+      "老港口緊接午餐後，沿途步行不走回頭路",
+      "現代美術館留到下午，銜接晚餐前不會空檔太久"
+    ]
+  },
+  "conflicts": [],
+  "unresolved": [],
+  "revisions": 0,
+  "llm_calls": 2,
+  "status": "ok"
+}

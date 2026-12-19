@@ -1,0 +1,110 @@
+{
+  "id": "2027-02-25-copenhagen",
+  "title": "丹麥設計和小美人魚",
+  "city": "København",
+  "city_en": "COPENHAGEN",
+  "date": "2027-02-25",
+  "weekday": "星期四",
+  "season": "winter",
+  "theme_color": "#5b5f8a",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "市政廳廣場",
+    "lat": 55.6761,
+    "lng": 12.5683
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "09:00",
+      "end": "09:40"
+    },
+    {
+      "kind": "place",
+      "id": "smk_denmark",
+      "name": "丹麥國立美術館",
+      "name_en": "SMK – National Gallery of Denmark",
+      "start": "10:00",
+      "end": "11:40",
+      "icon": "frame",
+      "price": 130,
+      "lat": 55.6888,
+      "lng": 12.5787,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Statens%20Museum%20for%20Kunst%2C%20K%C3%B8benhavn",
+      "ticket_url": "https://www.smk.dk/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "11:40",
+      "end": "12:40"
+    },
+    {
+      "kind": "place",
+      "id": "ny_carlsberg_glyptotek",
+      "name": "新嘉士伯美術館",
+      "name_en": "Ny Carlsberg Glyptotek",
+      "start": "13:00",
+      "end": "14:40",
+      "icon": "frame",
+      "price": 125,
+      "lat": 55.6729,
+      "lng": 12.5722,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Ny%20Carlsberg%20Glyptotek%2C%20K%C3%B8benhavn",
+      "ticket_url": "https://glyptoteket.com/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "designmuseum_danmark",
+      "name": "丹麥設計博物館",
+      "name_en": "Designmuseum Danmark",
+      "start": "15:00",
+      "end": "16:30",
+      "icon": "frame",
+      "price": 130,
+      "lat": 55.6868,
+      "lng": 12.5931,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Designmuseum%20Danmark%2C%20K%C3%B8benhavn",
+      "ticket_url": "https://designmuseum.dk/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "little_mermaid",
+      "name": "小美人魚像",
+      "name_en": "The Little Mermaid",
+      "start": "16:45",
+      "end": "17:05",
+      "icon": "frame",
+      "price": 0,
+      "lat": 55.6929,
+      "lng": 12.5993,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Den%20Lille%20Havfrue%2C%20K%C3%B8benhavn",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:40"
+    }
+  ],
+  "diary": {},
+  "html": "2027-02-25-copenhagen.html"
+}

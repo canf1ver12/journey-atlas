@@ -1,0 +1,110 @@
+{
+  "id": "2027-03-20-krakow",
+  "title": "瓦維爾城堡和老猶太區",
+  "city": "Kraków",
+  "city_en": "KRAKOW",
+  "date": "2027-03-20",
+  "weekday": "星期六",
+  "season": "spring",
+  "theme_color": "#5f86a8",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "中央集市廣場",
+    "lat": 50.0617,
+    "lng": 19.9373
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    {
+      "kind": "place",
+      "id": "wawel_castle",
+      "name": "瓦維爾城堡",
+      "name_en": "Wawel Royal Castle",
+      "start": "09:00",
+      "end": "11:00",
+      "icon": "palace",
+      "price": 59,
+      "lat": 50.054,
+      "lng": 19.9354,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Zamek%20Kr%C3%B3lewski%20na%20Wawelu%2C%20Krak%C3%B3w",
+      "ticket_url": "https://wawel.krakow.pl/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "rynek_underground",
+      "name": "集市廣場地下博物館",
+      "name_en": "Rynek Underground Museum",
+      "start": "11:15",
+      "end": "12:45",
+      "icon": "gear",
+      "price": 42,
+      "lat": 50.0614,
+      "lng": 19.9378,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Podziemia%20Rynku%2C%20Krak%C3%B3w",
+      "ticket_url": "https://muzeumkrakowa.pl/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "12:45",
+      "end": "13:30"
+    },
+    {
+      "kind": "place",
+      "id": "wawel_cathedral",
+      "name": "瓦維爾大教堂",
+      "name_en": "Wawel Cathedral",
+      "start": "13:44",
+      "end": "14:44",
+      "icon": "church",
+      "price": 25,
+      "lat": 50.0546,
+      "lng": 19.9354,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Katedra%20Wawelska%2C%20Krak%C3%B3w",
+      "ticket_url": "https://www.katedra-wawelska.pl/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "old_synagogue_krakow",
+      "name": "老猶太會堂",
+      "name_en": "Old Synagogue",
+      "start": "15:02",
+      "end": "16:02",
+      "icon": "museum",
+      "price": 20,
+      "lat": 50.0514,
+      "lng": 19.9487,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Stara%20Synagoga%2C%20Krak%C3%B3w",
+      "ticket_url": "https://muzeumkrakowa.pl/en",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:30"
+    }
+  ],
+  "diary": {},
+  "html": "2027-03-20-krakow.html"
+}

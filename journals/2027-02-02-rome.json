@@ -1,0 +1,110 @@
+{
+  "id": "2027-02-02-rome",
+  "title": "競技場和萬神殿",
+  "city": "Roma",
+  "city_en": "ROME",
+  "date": "2027-02-02",
+  "weekday": "星期二",
+  "season": "winter",
+  "theme_color": "#6b4f6e",
+  "theme_presets": [
+    "#2c4a6e",
+    "#5b5f8a",
+    "#3f7d6e",
+    "#2f7fa3",
+    "#a8513a",
+    "#b86b7a",
+    "#c08a2e",
+    "#4a4a4a"
+  ],
+  "start": {
+    "name": "威尼斯廣場與祖國祭壇",
+    "lat": 41.8946,
+    "lng": 12.4831
+  },
+  "items": [
+    {
+      "kind": "meal",
+      "meal": "breakfast",
+      "name": "早餐",
+      "start": "08:00",
+      "end": "08:40"
+    },
+    {
+      "kind": "place",
+      "id": "piazza_venezia",
+      "name": "威尼斯廣場與祖國祭壇",
+      "name_en": "Piazza Venezia and Altar of the Fatherland",
+      "start": "09:30",
+      "end": "10:00",
+      "icon": "tower",
+      "price": 0,
+      "lat": 41.8946,
+      "lng": 12.4831,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Altare%20della%20Patria%2C%20Roma",
+      "ticket_url": null,
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "colosseum",
+      "name": "羅馬競技場與古羅馬廣場",
+      "name_en": "Colosseum and Roman Forum",
+      "start": "10:16",
+      "end": "13:16",
+      "icon": "landmark",
+      "price": 18,
+      "lat": 41.8902,
+      "lng": 12.4922,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma",
+      "ticket_url": "https://colosseo.it/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "lunch",
+      "name": "午餐",
+      "start": "13:20",
+      "end": "14:10"
+    },
+    {
+      "kind": "place",
+      "id": "pantheon_rome",
+      "name": "萬神殿",
+      "name_en": "Pantheon",
+      "start": "14:30",
+      "end": "15:15",
+      "icon": "church",
+      "price": 5,
+      "lat": 41.8986,
+      "lng": 12.4769,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Roma",
+      "ticket_url": "https://www.pantheonroma.com/en/",
+      "ticket_note": null
+    },
+    {
+      "kind": "place",
+      "id": "castel_sant_angelo",
+      "name": "聖天使堡",
+      "name_en": "Castel Sant'Angelo",
+      "start": "15:40",
+      "end": "17:10",
+      "icon": "museum",
+      "price": 16,
+      "lat": 41.9031,
+      "lng": 12.4663,
+      "gmap": "https://www.google.com/maps/search/?api=1&query=Castel%20Sant%27Angelo%2C%20Roma",
+      "ticket_url": "https://www.castelsantangelo.com/",
+      "ticket_note": null
+    },
+    {
+      "kind": "meal",
+      "meal": "dinner",
+      "name": "晚餐",
+      "start": "17:30",
+      "end": "18:40"
+    }
+  ],
+  "diary": {},
+  "html": "2027-02-02-rome.html"
+}
