@@ -59,7 +59,7 @@
 
   /* centred without a transform on the row, so the two buttons do not share one moving layer */
   .actions {
-    position: fixed; z-index: 3; left: 0; right: 0; bottom: 96px;
+    position: fixed; z-index: 3; left: 0; right: 0; bottom: 122px;
     display: flex; justify-content: center; align-items: flex-end; gap: 18px; pointer-events: none;
   }
   .actions .cbtn { pointer-events: auto; }
@@ -70,12 +70,18 @@
 
   /* floating timeline */
   .timeline {
-    position: fixed; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%);
-    width: min(720px, calc(100vw - 32px)); height: 58px; padding: 10px 26px 0;
-    background: rgba(248,247,243,.9); border-radius: 18px 22px 16px 24px;
+    position: fixed; z-index: 3; left: 50%; bottom: 40px; transform: translateX(-50%);
+    width: min(1240px, calc(100vw - 32px)); height: 62px;
+    background: var(--paper); border-radius: 18px 22px 16px 24px;
     box-shadow: 0 8px 22px rgba(0,0,0,.3);
   }
-  #track { position: relative; height: 22px; cursor: pointer; touch-action: pan-y; }
+  /* dots keep their spacing: when they need more room than the bar has, the bar scrolls sideways */
+  #scroll { height: 100%; padding: 11px 30px 0; overflow: auto hidden; scrollbar-width: none; border-radius: inherit; }
+  #scroll::-webkit-scrollbar { display: none; }
+  #scroll { --l: 0px; --r: 0px; mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+  #scroll.more-l { --l: 46px; }
+  #scroll.more-r { --r: 46px; }
+  #track { position: relative; height: 46px; cursor: pointer; touch-action: pan-x; }
   #track .base, #fill { position: absolute; top: 10px; left: 0; height: 3px; border-radius: 2px; }
   #track .base { right: 0; background: #cfc9bd; }
   #fill { background: var(--cobalt-d); width: 0; transition: width .4s; }
@@ -87,8 +93,10 @@
   .tdot.near, .tdot.picked { transform: scale(1.35); z-index: 1; }
   .tdot:focus-visible { outline: 3px dashed var(--orange); outline-offset: 3px; }
   .tdot.off { opacity: .35; }
-  .tlabels { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #6b665c; white-space: nowrap; }
-  #tPicked { color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+  .month, #tPicked { position: absolute; top: 25px; font-size: 13px; line-height: 18px; white-space: nowrap; color: #6b665c; }
+  .month { margin-left: -8px; }
+  #tPicked { color: var(--ink); background: var(--paper); padding: 0 8px; }
+  #tPicked:empty { display: none; }
   /* paper label that floats above the dot under the pointer */
   #tip {
     position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 1; isolation: isolate; pointer-events: none;
@@ -105,7 +113,7 @@
 
   /* drawer floats on paper with rounded corners */
   aside.drawer {
-    position: fixed; z-index: 4; top: 86px; right: 16px; bottom: 92px; width: 310px;
+    position: fixed; z-index: 4; top: 86px; right: 16px; bottom: 118px; width: 310px;
     background: var(--paper); border-radius: 18px; padding: 18px 18px 14px; overflow-y: auto;
     box-shadow: 0 12px 30px rgba(0,0,0,.35);
     transform: translateX(calc(100% + 30px)); transition: transform .45s cubic-bezier(.2,.8,.2,1);
@@ -175,7 +183,7 @@
 
   @media (max-width: 700px) {
     .stamp { width: 170px; }
-    .actions { bottom: 88px; gap: 10px; }
+    .actions { bottom: 116px; gap: 10px; }
     .cbtn { font-size: 18px; padding: 8px 18px 10px; }
     aside.drawer { left: 16px; width: auto; }
   }
@@ -219,9 +227,8 @@
 </aside>
 
 <div class="timeline">
-  <div id="track"><div class="base"></div><div id="fill"></div></div>
+  <div id="scroll"><div id="track"><div class="base"></div><div id="fill"></div><span id="tPicked"></span></div></div>
   <div id="tip" aria-hidden="true"><b></b><span></span></div>
-  <div class="tlabels"><span id="tFirst"></span><span id="tPicked"></span><span id="tLast"></span></div>
 </div>
 
 <div id="opening"><span></span></div>
@@ -851,7 +858,7 @@ map.on("load", () => {
                  layout: { "line-cap": "round", "line-join": "round" },
                  paint: { "line-color": ["get", "color"], "line-width": 4, "line-opacity": .85, "line-dasharray": [2, 2] } });
   highlight(null);
-  if (trips.length) setUpto(trips.length - 1); else drawMarkers();
+  drawMarkers();
   setTimeout(spin, 600);
 });
 
@@ -941,21 +948,32 @@ addEventListener("pageshow", e => {
 const track = document.getElementById("track");
 const fill = document.getElementById("fill");
 if (trips.length) {
-  const first = new Date(trips[0].date), last = new Date(trips[trips.length - 1].date);
-  const span = last - first;
-  // dots follow the dates, but trips on the same or nearby days are pushed apart so none hides under another
-  const DOT_GAP = 22;
+  // dots are grouped by month and evenly spread, never closer than DOT_GAP
+  const DOT_GAP = 28, MONTH_GAP = 18;
+  const scroller = document.getElementById("scroll"), picked = document.getElementById("tPicked");
+  const newMonth = i => i === 0 || trips[i].date.slice(0, 7) !== trips[i - 1].date.slice(0, 7);
   let spots = [];
   const spreadDots = () => {
-    const n = trips.length, g = DOT_GAP / Math.max(track.clientWidth, 1) * 100;
+    const n = trips.length;
     if (n === 1) { spots = [50]; return; }
-    if (g * (n - 1) >= 100) { spots = trips.map((_, i) => i / (n - 1) * 100); return; }
-    spots = trips.map(t => span ? (new Date(t.date) - first) / span * 100 : 50);
-    for (let i = 1; i < n; i++) spots[i] = Math.max(spots[i], spots[i - 1] + g);
-    spots[n - 1] = Math.min(spots[n - 1], 100);
-    for (let i = n - 2; i >= 0; i--) spots[i] = Math.min(spots[i], spots[i + 1] - g);
-    spots[0] = Math.max(spots[0], 0);
-    for (let i = 1; i < n; i++) spots[i] = Math.max(spots[i], spots[i - 1] + g);
+    const extra = trips.map((_, i) => i && newMonth(i) ? MONTH_GAP : 0);
+    const extraSum = extra.reduce((a, b) => a + b, 0);
+    const pad = getComputedStyle(scroller);
+    const room = scroller.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    const width = Math.max(room, DOT_GAP * (n - 1) + extraSum);
+    track.style.width = width + "px";
+    const gap = (width - extraSum) / (n - 1);
+    let x = 0;
+    spots = trips.map((_, i) => (x += i ? gap + extra[i] : 0) / width * 100);
+  };
+  const showEdges = () => {   // fade the side that has more dots to scroll to
+    scroller.classList.toggle("more-l", scroller.scrollLeft > 2);
+    scroller.classList.toggle("more-r", scroller.scrollLeft < scroller.scrollWidth - scroller.clientWidth - 2);
+  };
+  // the picked trip's name sits under its dot, kept inside the track
+  const placePicked = () => {
+    const x = track.clientWidth * pos(upto) / 100 - picked.offsetWidth / 2;
+    picked.style.left = Math.max(-8, Math.min(x, track.clientWidth - picked.offsetWidth + 8)) + "px";
   };
   const pos = i => spots[i];
   const cityOf = t => t.city_zh && t.city_zh !== t.city ? `${t.city_zh} ${t.city}` : t.city;
@@ -966,7 +984,7 @@ if (trips.length) {
     dots().forEach(d => d.classList.remove("near"));
   };
   const showTip = i => {
-    const t = trips[i], bar = track.parentElement.getBoundingClientRect(), r = track.getBoundingClientRect();
+    const t = trips[i], bar = scroller.parentElement.getBoundingClientRect(), r = track.getBoundingClientRect();
     tip.querySelector("b").textContent = t.title;
     tip.querySelector("span").textContent = `${cityOf(t)}・${t.date}（${t.weekday}）`;
     tip.style.setProperty("--c", t.color);
@@ -978,6 +996,9 @@ if (trips.length) {
   const placeDots = () => {
     spreadDots();
     track.querySelectorAll(".tdot").forEach((d, i) => d.style.left = pos(i) + "%");
+    track.querySelectorAll(".month").forEach(m => m.style.left = pos(+m.dataset.i) + "%");
+    placePicked();
+    showEdges();
     if (fill.style.width) fill.style.width = pos(upto) + "%";   // only once a trip has been picked
   };
   trips.forEach((t, i) => {
@@ -990,6 +1011,13 @@ if (trips.length) {
     d.onfocus = () => { if (d.matches(":focus-visible")) showTip(i); };
     d.onblur = hideTip;
     track.appendChild(d);
+    if (newMonth(i)) {
+      const [y, m] = t.date.split("-"), label = document.createElement("span");
+      label.className = "month";
+      label.dataset.i = i;
+      label.textContent = i === 0 || trips[i - 1].date.slice(0, 4) !== y ? `${y} 年 ${+m} 月` : `${+m} 月`;
+      track.insertBefore(label, picked);
+    }
   });
   // the dots are packed tightly, so the whole track reacts and the nearest dot answers
   const nearest = x => {
@@ -1002,13 +1030,19 @@ if (trips.length) {
     const i = e.detail ? nearest(e.clientX) : dots().indexOf(e.target);   // detail is 0 for the keyboard
     if (i < 0) return;
     setUpto(i);
-    document.getElementById("tPicked").textContent = `${trips[i].date} ${trips[i].title}`;
+    picked.textContent = `${trips[i].date} ${trips[i].title}`;
+    placePicked();
+    scroller.scrollTo({ left: track.clientWidth * pos(i) / 100 - scroller.clientWidth / 2 + 30, behavior: "smooth" });
     flyToTrip(trips[i]);
   });
   placeDots();
   addEventListener("resize", placeDots);
-  document.getElementById("tFirst").textContent = trips[0].date;
-  document.getElementById("tLast").textContent = trips.length > 1 ? trips[trips.length - 1].date : "";
+  scroller.addEventListener("scroll", () => { hideTip(); showEdges(); });
+  scroller.addEventListener("wheel", e => {   // a plain mouse wheel scrolls the bar sideways
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || scroller.scrollWidth <= scroller.clientWidth) return;
+    e.preventDefault();
+    scroller.scrollLeft += e.deltaY;
+  }, { passive: false });
   var setUpto = i => {
     upto = i;
     track.querySelectorAll(".tdot").forEach((d, k) => d.classList.toggle("off", k > i));
@@ -1017,7 +1051,7 @@ if (trips.length) {
     drawMarkers();
   };
   var showAll = () => {
-    document.getElementById("tPicked").textContent = "";
+    picked.textContent = "";
     if (upto === trips.length - 1 && !fill.style.width) return;
     setUpto(trips.length - 1);
     fill.style.width = "";
