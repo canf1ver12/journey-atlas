@@ -601,6 +601,27 @@
       }
     },
     {
+      "id": "bergen",
+      "name": "卑爾根",
+      "timezone": "Europe/Oslo",
+      "name_local": "Bergen",
+      "name_en": "BERGEN",
+      "country": "挪威",
+      "currency": {
+        "code": "NOK",
+        "name": "挪威克朗",
+        "format": "{} kr"
+      },
+      "default_start": "bryggen",
+      "default_request": {
+        "budget": 2600,
+        "breakfast_budget": 110,
+        "lunch_budget": 190,
+        "dinner_budget": 330,
+        "accommodation": 1200
+      }
+    },
+    {
       "id": "brussels",
       "name": "布魯塞爾",
       "timezone": "Europe/Brussels",

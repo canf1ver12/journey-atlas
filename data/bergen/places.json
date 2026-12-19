@@ -1,0 +1,831 @@
+{
+  "meta": {
+    "city": "Bergen",
+    "season": "winter",
+    "season_note": "開放時間以冬季（11 月到 3 月）為準，其他季節的時間可能不同",
+    "currency": "NOK",
+    "price_note": "成人全票價格",
+    "compiled_on": "2026-12-19",
+    "compiled_by": "Claude 在 2026-12-19 查官網和卑爾根遊客中心的開放時間表，還沒給使用者確認（verified: false）",
+    "hours_format": "每天一個 [開門, 關門] 區間，null 代表當天公休",
+    "last_entry_note": "last_entry_before_close_min 是關門前幾分鐘停止入場，抵達時間不能晚於這個時間"
+  },
+  "places": [
+    {
+      "id": "bryggen",
+      "name": "布呂根木屋碼頭",
+      "name_en": "Bryggen Hanseatic Wharf",
+      "name_local": "Bryggen",
+      "lat": 60.3974,
+      "lng": 5.3235,
+      "categories": [
+        "landmark",
+        "history",
+        "architecture",
+        "shopping"
+      ],
+      "indoor": false,
+      "duration_min": 45,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "00:00",
+          "23:59"
+        ],
+        "tue": [
+          "00:00",
+          "23:59"
+        ],
+        "wed": [
+          "00:00",
+          "23:59"
+        ],
+        "thu": [
+          "00:00",
+          "23:59"
+        ],
+        "fri": [
+          "00:00",
+          "23:59"
+        ],
+        "sat": [
+          "00:00",
+          "23:59"
+        ],
+        "sun": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "漢薩商人留下的彩色木屋，世界遺產，走進木屋之間的窄巷免費，小店各有營業時間。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://whc.unesco.org/en/list/59",
+      "verified": false
+    },
+    {
+      "id": "floyen",
+      "name": "弗洛伊恩山纜車和觀景台",
+      "name_en": "Fløibanen Funicular and Mount Fløyen",
+      "name_local": "Fløyen",
+      "lat": 60.3946,
+      "lng": 5.3428,
+      "categories": [
+        "viewpoint",
+        "nature",
+        "landmark"
+      ],
+      "indoor": false,
+      "duration_min": 90,
+      "price": 145,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:30",
+          "23:59"
+        ],
+        "tue": [
+          "07:30",
+          "23:59"
+        ],
+        "wed": [
+          "07:30",
+          "23:59"
+        ],
+        "thu": [
+          "07:30",
+          "23:59"
+        ],
+        "fri": [
+          "07:30",
+          "23:59"
+        ],
+        "sat": [
+          "08:00",
+          "23:59"
+        ],
+        "sun": [
+          "08:00",
+          "23:59"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "門票是冬季來回纜車票，搭車約 6 分鐘，停留時間包含上下山。纜車站在魚市場旁邊。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://www.floyen.no/en/floibanen/prices-and-ticket-types",
+      "verified": false,
+      "ticket_url": "https://www.floyen.no/en/floibanen/buy-tickets"
+    },
+    {
+      "id": "fisketorget",
+      "name": "卑爾根魚市場",
+      "name_en": "Bergen Fish Market",
+      "name_local": "Fisketorget",
+      "lat": 60.3947,
+      "lng": 5.3242,
+      "categories": [
+        "market",
+        "food",
+        "local_life"
+      ],
+      "indoor": true,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "09:00",
+          "21:30"
+        ],
+        "tue": [
+          "09:00",
+          "21:30"
+        ],
+        "wed": [
+          "09:00",
+          "21:30"
+        ],
+        "thu": [
+          "09:00",
+          "21:30"
+        ],
+        "fri": [
+          "09:00",
+          "21:30"
+        ],
+        "sat": [
+          "09:00",
+          "21:30"
+        ],
+        "sun": [
+          "09:00",
+          "21:30"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "冬天只有室內市場，可以看和吃海鮮。時間依2026-12-10 遊客中心的開放時間表。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://en.visitbergen.com/dbimgs/Opening-hours-10-12-2026.pdf",
+      "verified": false
+    },
+    {
+      "id": "bergenhus_fortress",
+      "name": "卑爾根堡壘",
+      "name_en": "Bergenhus Fortress",
+      "name_local": "Bergenhus festning",
+      "lat": 60.4003,
+      "lng": 5.318,
+      "categories": [
+        "history",
+        "park",
+        "viewpoint"
+      ],
+      "indoor": false,
+      "duration_min": 40,
+      "price": 0,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "07:00",
+          "23:00"
+        ],
+        "tue": [
+          "07:00",
+          "23:00"
+        ],
+        "wed": [
+          "07:00",
+          "23:00"
+        ],
+        "thu": [
+          "07:00",
+          "23:00"
+        ],
+        "fri": [
+          "07:00",
+          "23:00"
+        ],
+        "sat": [
+          "07:00",
+          "23:00"
+        ],
+        "sun": [
+          "07:00",
+          "23:00"
+        ]
+      },
+      "last_entry_before_close_min": 0,
+      "closed_dates": [],
+      "note": "港口邊的堡壘園區，戶外免費，裡面的國王大廳和塔樓另外買票。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://bymuseet.no/en/museum/hakonshallen/",
+      "verified": false
+    },
+    {
+      "id": "hakonshallen",
+      "name": "哈康國王大廳",
+      "name_en": "King Håkon's Hall",
+      "name_local": "Håkonshallen",
+      "lat": 60.39967,
+      "lng": 5.31742,
+      "categories": [
+        "history",
+        "architecture",
+        "palace"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 120,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:00"
+        ],
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-02-11"
+      ],
+      "note": "13 世紀的國王宴會廳。官網寫 12 月開到 20 日，遊客中心寫 12 月暫停開放，所以 2027-01-07 以前先當作休館。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://bymuseet.no/en/museum/hakonshallen/",
+      "verified": false
+    },
+    {
+      "id": "rosenkrantz_tower",
+      "name": "羅森克蘭茲塔",
+      "name_en": "Rosenkrantz Tower",
+      "name_local": "Rosenkrantztårnet",
+      "lat": 60.39901,
+      "lng": 5.31829,
+      "categories": [
+        "history",
+        "architecture",
+        "viewpoint"
+      ],
+      "indoor": true,
+      "duration_min": 45,
+      "price": 170,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "16:00"
+        ],
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "10:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-02-13"
+      ],
+      "note": "文藝復興時期的塔樓，爬窄樓梯到屋頂看港口。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://bymuseet.no/en/museum/the-rosenkrantz-tower/",
+      "verified": false
+    },
+    {
+      "id": "bryggens_museum",
+      "name": "布呂根博物館",
+      "name_en": "Bryggens Museum",
+      "name_local": "Bryggens Museum",
+      "lat": 60.39838,
+      "lng": 5.32277,
+      "categories": [
+        "museum",
+        "history"
+      ],
+      "indoor": true,
+      "duration_min": 60,
+      "price": 170,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "17:00"
+        ],
+        "tue": [
+          "10:00",
+          "17:00"
+        ],
+        "wed": [
+          "10:00",
+          "17:00"
+        ],
+        "thu": [
+          "10:00",
+          "17:00"
+        ],
+        "fri": [
+          "10:00",
+          "17:00"
+        ],
+        "sat": [
+          "10:00",
+          "17:00"
+        ],
+        "sun": [
+          "10:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06"
+      ],
+      "note": "蓋在考古遺址上，展出中世紀的卑爾根。官網只列出 2027-01-07 之後，12 月的時間依遊客中心，年底幾天先當作休館。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://bymuseet.no/en/museum/bryggens-museum/",
+      "verified": false
+    },
+    {
+      "id": "mariakirken_bergen",
+      "name": "聖瑪利亞教堂",
+      "name_en": "St. Mary's Church",
+      "name_local": "Mariakirken",
+      "lat": 60.3989,
+      "lng": 5.32343,
+      "categories": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "indoor": true,
+      "duration_min": 25,
+      "price": 100,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "12:00",
+          "16:00"
+        ],
+        "tue": [
+          "12:00",
+          "14:00"
+        ],
+        "wed": null,
+        "thu": [
+          "12:00",
+          "14:00"
+        ],
+        "fri": [
+          "12:00",
+          "14:00"
+        ],
+        "sat": null,
+        "sun": null
+      },
+      "last_entry_before_close_min": 15,
+      "closed_dates": [],
+      "note": "卑爾根現存最老的建築，開放時間很短，有葬禮時不開放。時間依2026-12-10 遊客中心的開放時間表。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://en.visitbergen.com/dbimgs/Opening-hours-10-12-2026.pdf",
+      "verified": false
+    },
+    {
+      "id": "kode_rasmus_meyer",
+      "name": "Kode 美術館 Rasmus Meyer 館",
+      "name_en": "Kode Rasmus Meyer",
+      "name_local": "Kode Rasmus Meyer",
+      "lat": 60.38948,
+      "lng": 5.32755,
+      "categories": [
+        "museum",
+        "art"
+      ],
+      "indoor": true,
+      "duration_min": 90,
+      "price": 200,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": [
+          "11:00",
+          "18:00"
+        ],
+        "thu": [
+          "11:00",
+          "18:00"
+        ],
+        "fri": [
+          "11:00",
+          "18:00"
+        ],
+        "sat": [
+          "11:00",
+          "16:00"
+        ],
+        "sun": [
+          "11:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-18",
+        "2027-01-19",
+        "2027-01-20",
+        "2027-01-21",
+        "2027-01-22",
+        "2027-01-23",
+        "2027-01-24",
+        "2027-01-25",
+        "2027-01-26",
+        "2027-01-27",
+        "2027-01-28",
+        "2027-01-29",
+        "2027-01-30",
+        "2027-01-31",
+        "2027-02-01",
+        "2027-02-02",
+        "2027-02-03",
+        "2027-02-04",
+        "2027-02-05",
+        "2027-02-06",
+        "2027-02-07",
+        "2027-02-08",
+        "2027-02-09",
+        "2027-02-10",
+        "2027-02-11",
+        "2027-02-12",
+        "2027-02-13",
+        "2027-02-14",
+        "2027-02-15",
+        "2027-02-16",
+        "2027-02-17",
+        "2027-02-18",
+        "2027-02-19",
+        "2027-02-20",
+        "2027-02-21",
+        "2027-02-22",
+        "2027-02-23",
+        "2027-02-24",
+        "2027-02-25",
+        "2027-02-26",
+        "2027-02-27",
+        "2027-02-28",
+        "2027-03-01"
+      ],
+      "note": "有孟克的收藏，2027-01-01 到 03-01 整修關閉。門票包含所有 Kode 館。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://www.kodebergen.no/en/visit",
+      "verified": false,
+      "ticket_url": "https://www.kodebergen.no/en/billetter"
+    },
+    {
+      "id": "kode_lysverket",
+      "name": "Kode 美術館 Lysverket 館",
+      "name_en": "Kode Lysverket",
+      "name_local": "Kode Lysverket",
+      "lat": 60.3892,
+      "lng": 5.3291,
+      "categories": [
+        "museum",
+        "art",
+        "design"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 200,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": null,
+        "wed": [
+          "11:00",
+          "18:00"
+        ],
+        "thu": [
+          "11:00",
+          "18:00"
+        ],
+        "fri": [
+          "11:00",
+          "18:00"
+        ],
+        "sat": [
+          "11:00",
+          "16:00"
+        ],
+        "sun": [
+          "11:00",
+          "16:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13",
+        "2027-01-14"
+      ],
+      "note": "新展覽 2027-01-15 開始。和 Rasmus Meyer 館是同一張門票，同一天兩館都去的話花費會多算一次。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://www.kodebergen.no/en/visit",
+      "verified": false,
+      "ticket_url": "https://www.kodebergen.no/en/billetter"
+    },
+    {
+      "id": "bergen_university_museum",
+      "name": "卑爾根大學自然史博物館",
+      "name_en": "University Museum of Bergen, Natural History",
+      "name_local": "Universitetsmuseet i Bergen",
+      "lat": 60.3877,
+      "lng": 5.32156,
+      "categories": [
+        "museum",
+        "science",
+        "nature"
+      ],
+      "indoor": true,
+      "duration_min": 75,
+      "price": 180,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "10:00",
+          "16:00"
+        ],
+        "wed": [
+          "10:00",
+          "16:00"
+        ],
+        "thu": [
+          "10:00",
+          "16:00"
+        ],
+        "fri": [
+          "10:00",
+          "16:00"
+        ],
+        "sat": [
+          "10:00",
+          "16:00"
+        ],
+        "sun": [
+          "11:00",
+          "17:00"
+        ]
+      },
+      "last_entry_before_close_min": 30,
+      "closed_dates": [
+        "2026-12-31"
+      ],
+      "note": "以鯨魚骨架展廳聞名，週一休館。官網票價 180，遊客中心寫 150，這裡用官網的。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://www4.uib.no/en/university-museum-of-bergen/visit-the-museum/plan-your-visit",
+      "verified": false
+    },
+    {
+      "id": "bergen_aquarium",
+      "name": "卑爾根水族館",
+      "name_en": "Bergen Aquarium",
+      "name_local": "Akvariet i Bergen",
+      "lat": 60.3997,
+      "lng": 5.3038,
+      "categories": [
+        "nature",
+        "science"
+      ],
+      "indoor": true,
+      "duration_min": 105,
+      "price": 380,
+      "price_rules": [],
+      "hours": {
+        "mon": [
+          "10:00",
+          "18:00"
+        ],
+        "tue": [
+          "10:00",
+          "18:00"
+        ],
+        "wed": [
+          "10:00",
+          "18:00"
+        ],
+        "thu": [
+          "10:00",
+          "18:00"
+        ],
+        "fri": [
+          "10:00",
+          "18:00"
+        ],
+        "sat": [
+          "10:00",
+          "18:00"
+        ],
+        "sun": [
+          "10:00",
+          "18:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [
+        "2026-12-31"
+      ],
+      "note": "在諾德內斯半島尖端，看得到企鵝和海獅。時間依官網，票價依遊客中心。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://www.akvariet.no/en/opening-hours",
+      "verified": false,
+      "ticket_url": "https://billett.akvariet.no/en"
+    },
+    {
+      "id": "ulriken",
+      "name": "烏爾里肯山纜車",
+      "name_en": "Ulriken643 Cable Car",
+      "name_local": "Ulriken",
+      "lat": 60.37747,
+      "lng": 5.38713,
+      "categories": [
+        "viewpoint",
+        "nature"
+      ],
+      "indoor": false,
+      "duration_min": 105,
+      "price": 435,
+      "price_rules": [],
+      "hours": {
+        "mon": null,
+        "tue": [
+          "09:00",
+          "19:00"
+        ],
+        "wed": [
+          "09:00",
+          "19:00"
+        ],
+        "thu": [
+          "09:00",
+          "23:00"
+        ],
+        "fri": [
+          "09:00",
+          "23:00"
+        ],
+        "sat": [
+          "09:00",
+          "23:00"
+        ],
+        "sun": [
+          "09:00",
+          "19:00"
+        ]
+      },
+      "last_entry_before_close_min": 60,
+      "closed_dates": [],
+      "note": "卑爾根七座山裡最高的一座，門票是來回纜車票，風大會停駛。時間和票價依2026-12-10 遊客中心的開放時間表，2027 年的沒有查到。Claude 在 2026-12-19 查的，等使用者確認",
+      "source": "https://en.visitbergen.com/things-to-do/ulriken643-p824813",
+      "verified": false,
+      "ticket_url": "https://ulriken643.no/en/prices"
+    }
+  ]
+}

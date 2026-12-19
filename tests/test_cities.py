@@ -174,12 +174,14 @@ def test_all_cities_are_listed():
                              "amsterdam", "prague", "zurich", "ljubljana", "vik", "myvatn", "akureyri", "porto",
                              "sintra", "rovaniemi", "lucerne", "bled", "cesky_krumlov", "paris", "rome", "vienna",
                              "budapest", "krakow", "athens", "copenhagen", "oslo", "brussels", "dublin",
-                             "dubrovnik", "tallinn"}
+                             "dubrovnik", "tallinn", "bergen"}
 
 
 @pytest.mark.parametrize("city, amount, text", [
     ("reykjavik", 1400, "1400 kr"), ("stockholm", 43, "43 kr"), ("prague", 300, "300 CZK"), ("zurich", 4.6, "CHF 4.6"),
     ("budapest", 72000, "72000 Ft"), ("krakow", 59, "59 PLN"), ("copenhagen", 140, "140 kr"), ("oslo", 46, "46 kr"),
+    ("bergen", 145, "145 kr"),
+    ("bergen", 145, "145 kr"),
 ])
 def test_money_in_the_new_currencies(city, amount, text):
     assert money(amount, {"city": city}) == text
