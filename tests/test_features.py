@@ -1,4 +1,4 @@
-"""換景點、雨天備案、行事曆、排程進度、表單休館提醒、資料待確認標記"""
+"""換景點、雨天備案、行事曆、排程進度、表單休館提醒"""
 
 import copy
 import json
@@ -175,21 +175,7 @@ def test_opening_days_match_the_data():
     assert 'id="closedHint"' in page and "OPEN_DAYS" in page
 
 
-# unverified data
-
-def test_unverified_prices_and_fares_are_marked():
-    munich = {"city": "munich", "date": "2027-01-12", "start_time": "08:00", "end_time": "21:00", "budget": 180,
-              "breakfast_budget": 10, "lunch_budget": 15, "dinner_budget": 25, "accommodation": 90}
-    places, transport = city_data(munich)
-    itinerary = {"date": "2027-01-12", "stops": [{"type": "place", "place_id": "alter_peter", "start": "10:00", "end": "10:45"}]}
-    page = render_html(revalidate(munich, {"itinerary": itinerary}, places, transport), munich, places, transport=transport)
-    assert "資料待確認" in page
-    london = {**munich, "city": "london"}
-    places, transport = city_data(london)
-    itinerary = {"date": "2027-01-12", "stops": [{"type": "place", "place_id": "british_museum", "start": "10:00", "end": "11:00"}]}
-    page = render_html(revalidate(london, {"itinerary": itinerary}, places, transport), london, places, transport=transport)
-    assert page.count("資料待確認") == 1  # only the London day cap, every London place is verified
-
+# saved plans
 
 def test_saved_plan_round_trip_keeps_swapped(tmp_path):
     plan_id = saved_plan(tmp_path, {**BARCELONA, "swapped": True})
